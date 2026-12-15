@@ -1,0 +1,72 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Algèbre linéaire, dualité, matrices et déterminants}
+\concours{agreg}
+\chapterid{agreg-ch-04-algebre-lineaire}
+\domain{Algèbre \& Géométrie}
+\order{4}
+\readingtime{35}
+\programref{Bibm@th Agrég. interne · Leçons 112, 113, 114, 115}
+\sourcelabel{Bibm@th — Algèbre linéaire et déterminants (Agrég. interne)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+\linkedmethods{m-agreg-dualite-hyperplans,m-agreg-det-blocs}
+\linkedexercises{ex-agreg-lin-1}
+\linkeddemos{demo-rang-equivalence,demo-vandermonde,demo-comatrice}
+
+\begin{document}
+\maketitle
+
+L'algèbre linéaire à l'Agrégation interne approfondit les outils fondamentaux : dualité et hyperplans, rang et équivalence matricielle, matrices par blocs, comatrice, déterminants de Vandermonde et de Cauchy, et générateurs de $\GL_n(\K)$ et $\SL_n(\K)$.
+
+\begin{objectives}
+\item Maîtriser la dualité en dimension finie (base duale, orthogonalité, hyperplans comme noyaux de formes linéaires).
+\item Exploiter l'équivalence matricielle ($A \sim J_r$), la trace (caractérisation des hyperplans de $\M_n(\K)$) et les opérations de transvection.
+\item Calculer des déterminants structurés (blocs, Vandermonde, tridiagonaux, circulants) et utiliser la comatrice.
+\end{objectives}
+
+\section{Dualité, hyperplans et rang matriciel}
+
+\begin{definition}[Dual, orthogonal et bidual]
+Soit $E$ un $\K$-espace vectoriel de dimension finie $n$. Son dual est $E^* = \mathcal{L}(E, \K)$. Pour toute partie $A \subset E$, son \textbf{orthogonal} (ou annulateur) est le sous-espace $A^\circ = \{\varphi \in E^* \mid \forall x \in A,\; \varphi(x) = 0\}$. L'application canonique $\Phi : E \to E^{**}$ définie par $\Phi(x)(\varphi) = \varphi(x)$ est un isomorphisme indépendant de tout choix de base.
+\end{definition}
+
+\begin{theorem}[Dualité et caractérisation des hyperplans]
+Soit $E$ un $\K$-espace vectoriel de dimension finie $n$ et $E^* = \mathcal{L}(E, \K)$ son dual.
+\begin{enumerate}
+\item À toute base $(e_1, \dots, e_n)$ de $E$ correspond une unique base duale $(e_1^*, \dots, e_n^*)$ de $E^*$ telle que $e_i^*(e_j) = \delta_{i,j}$.
+\item Les hyperplans de $E$ sont exactement les noyaux des formes linéaires non nulles ; deux formes linéaires ont même noyau si et seulement si elles sont proportionnelles.
+\item Tout sous-espace $F$ de dimension $p$ est l'intersection de $n - p$ hyperplans indépendants, et $\dim F^\circ = n - \dim F$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proposition}[Équivalence matricielle, trace et transvections]
+\begin{enumerate}
+\item Deux matrices $A, B \in \M_{p,q}(\K)$ sont équivalentes ($B = Q^{-1}AP$) si et seulement si elles ont même rang $r$ ; chacune est alors équivalente à $J_r = \begin{pmatrix} I_r & 0 \\ 0 & 0 \end{pmatrix}$.
+\item Les matrices de transvection $T_{i,j}(\lambda) = I_n + \lambda E_{i,j}$ ($i \neq j$) engendrent le groupe spécial linéaire $\SL_n(\K)$, et avec les dilatations engendrent $\GL_n(\K)$.
+\item L'application $A \mapsto (M \mapsto \tr(AM))$ est un isomorphisme de $\M_n(\K)$ sur $(\M_n(\K))^*$. En particulier, les formes linéaires sur $\M_n(\K)$ vérifiant $\varphi(AB) = \varphi(BA)$ sont exactement les multiples de la trace.
+\end{enumerate}
+\end{proposition}
+
+\section{Déterminants structurés et comatrice}
+
+\begin{theorem}[Déterminant par blocs, Vandermonde et comatrice]
+\begin{enumerate}
+\item Pour toute matrice triangulaire par blocs $M = \begin{pmatrix} A & B \\ 0 & D \end{pmatrix}$ ($A, D$ carrées), $\det(M) = \det(A)\det(D)$.
+\item \textbf{Complément de Schur :} si $A \in \GL_p(\K)$, alors $\det\begin{pmatrix} A & B \\ C & D \end{pmatrix} = \det(A)\,\det(D - C A^{-1} B)$.
+\item \textbf{Déterminant de Vandermonde :} $\det\big(x_j^{i-1}\big)_{1 \le i,j \le n} = \prod_{1 \le i < j \le n} (x_j - x_i)$.
+\item \textbf{Formule de la comatrice :} pour toute $A \in \M_n(\K)$, $A \cdot \mathrm{Com}(A)^T = \mathrm{Com}(A)^T \cdot A = \det(A)\, I_n$. De plus, $\rg(\mathrm{Com}(A)) = n$ si $\rg(A) = n$, $1$ si $\rg(A) = n-1$, et $0$ si $\rg(A) \le n-2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{example}[Formule $\det(I_p + AB) = \det(I_q + BA)$ par blocs]
+Soient $A \in \M_{p,q}(\K)$ et $B \in \M_{q,p}(\K)$. En appliquant le complément de Schur aux deux factorisations par blocs de $M = \begin{pmatrix} I_p & -A \\ B & I_q \end{pmatrix}$, on obtient :
+$$\det(I_p)\det(I_q + BA) = \det(M) = \det(I_q)\det(I_p + AB),$$
+ce qui établit immédiatement $\det(I_p + AB) = \det(I_q + BA)$, et par suite $\chi_{AB}(X) = X^{p-q}\chi_{BA}(X)$ pour $p \ge q$.
+\end{example}
+
+\begin{jury}[Point de vigilance du jury]
+Attention : pour une matrice par blocs $M = \begin{pmatrix} A & B \\ C & D \end{pmatrix}$ où $A, B, C, D \in \M_n(\K)$, on n'a $\det(M) = \det(AD - BC)$ \textbf{que si deux blocs convenables commutent} (par exemple $CD = DC$ avec $D$ inversible, via le complément de Schur) !
+\end{jury}
+
+\end{document}

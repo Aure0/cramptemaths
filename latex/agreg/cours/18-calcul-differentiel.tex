@@ -1,0 +1,62 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Calcul différentiel dans $\R^n$ : différentielle, extrema et fonctions implicites}
+\concours{agreg}
+\chapterid{agreg-ch-18-calcul-diff}
+\domain{Analyse \& Topologie}
+\order{18}
+\readingtime{40}
+\programref{Bibm@th Agrég. interne · Calcul différentiel · Leçons 217, 218, 219}
+\sourcelabel{Bibm@th — Calcul différentiel (Agrég. interne)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+\linkedmethods{m-agreg-extrema-hessienne,m-agreg-extrema-lies}
+\linkedexercises{ex-agreg-diff-1}
+\linkeddemos{demo-schwarz,demo-extrema-lies,demo-inversion-locale}
+
+\begin{document}
+\maketitle
+
+Le calcul différentiel dans les espaces vectoriels normés de dimension finie (différentielle de Fréchet, matrice jacobienne, règle de la chaîne, théorème de Schwarz, formule de Taylor à l'ordre 2, extrema libres et liés, inversion locale et fonctions implicites) est un chapitre phare de l'Agrégation interne.
+
+\begin{objectives}
+\item Calculer la différentielle d'une application (y compris sur $\M_n(\R)$, ex. $M \mapsto M^2$, $M \mapsto M^{-1}$, $M \mapsto \det M$).
+\item Étudier les points critiques et déterminer les extrema locaux/globaux à l'aide de la matrice hessienne et de la compacité/coercivité.
+\item Appliquer les multiplicateurs de Lagrange (extrema liés), le théorème d'inversion locale et le théorème des fonctions implicites.
+\end{objectives}
+
+\section{Différentiabilité, Schwarz et extrema libres}
+
+\begin{definition}[Différentielle et matrice jacobienne]
+Soit $U$ un ouvert de $E$ et $f : U \to F$ ($E, F$ EVN de dimension finie). $f$ est \textbf{différentiable en $a \in U$} s'il existe $L \in \mathcal{L}(E, F)$ (notée $df(a)$) telle que :
+$$f(a + h) = f(a) + L(h) + o(\|h\|) \qquad (h \to 0).$$
+$f$ est de classe $\mathcal{C}^1$ sur $U$ si et seulement si toutes ses dérivées partielles $\frac{\partial f}{\partial x_j}$ existent et sont continues sur $U$.
+\end{definition}
+
+\begin{theorem}[Théorème de Schwarz et classification par la hessienne]
+Soit $f : U \to \R$ de classe $\mathcal{C}^2$ sur un ouvert $U \subset \R^n$.
+\begin{enumerate}
+\item \textbf{Schwarz :} la matrice hessienne $H_f(a) = \left(\frac{\partial^2 f}{\partial x_i \partial x_j}(a)\right)_{1 \le i,j \le n}$ est \textbf{symétrique}.
+\item \textbf{Taylor-Young à l'ordre 2 :} $f(a+h) = f(a) + \langle \nabla f(a), h \rangle + \frac{1}{2} \langle H_f(a)h, h \rangle + o(\|h\|^2)$.
+\item En un point critique $a$ ($\nabla f(a) = 0$) : si $H_f(a) \in \mathcal{S}_n^{++}(\R)$, $a$ est un minimum local strict ; si $H_f(a)$ a deux valeurs propres de signes strictement opposés, $a$ est un point selle (ni min ni max).
+\end{enumerate}
+\end{theorem}
+
+\section{Inversion locale, fonctions implicites et extrema liés}
+
+\begin{theorem}[Inversion locale, fonctions implicites et extrema liés]
+\begin{enumerate}
+\item \textbf{Inversion locale :} si $f \in \mathcal{C}^1(U, \R^n)$ et $df(a) \in \GL_n(\R)$, il existe des ouverts $V \ni a$ et $W \ni f(a)$ tels que $f : V \to W$ soit un $\mathcal{C}^1$-difféomorphisme, avec $d(f^{-1})(f(a)) = (df(a))^{-1}$.
+\item \textbf{Extrema liés (Lagrange) :} si $f, g_1, \dots, g_p \in \mathcal{C}^1(U, \R)$ et si $f$ admet un extremum local en $a$ sous les contraintes $g_1(x) = \dots = g_p(x) = 0$ avec $(dg_1(a), \dots, dg_p(a))$ libre, alors il existe $(\lambda_1, \dots, \lambda_p) \in \R^p$ tels que $df(a) = \sum_{k=1}^p \lambda_k dg_k(a)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{counterexample}[Existence des dérivées partielles n'implique même pas la continuité !]
+La fonction $f(x, y) = \frac{xy}{x^2+y^2}$ si $(x,y) \neq (0,0)$ et $f(0,0)=0$ admet des dérivées partielles nulles en $(0,0)$, mais n'est même pas continue en $(0,0)$ car $f(t, t) = \frac{1}{2} \neq 0$.
+\end{counterexample}
+
+\begin{jury}[Point de vigilance du jury]
+Pour un extremum \textbf{global} sur un ouvert $U$ (comme $\R^n$), la hessienne ne suffit pas ! Vérifier soit la convexité de $f$, soit la \textbf{coercivité} ($\lim_{\|x\| \to +\infty} f(x) = +\infty$) qui ramène la recherche du minimum global à un compact fermé borné.
+\end{jury}
+
+\end{document}

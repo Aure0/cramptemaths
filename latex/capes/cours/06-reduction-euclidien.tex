@@ -1,0 +1,70 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Réduction des endomorphismes et espaces euclidiens}
+\concours{capes}
+\chapterid{capes-ch-06-reduction-euclidien}
+\domain{Algèbre linéaire}
+\order{6}
+\readingtime{35}
+\programref{Bibm@th CAPES · Algèbre linéaire L2--L3 (Diagonalisation, Espaces euclidiens)}
+\sourcelabel{Bibm@th — Réduction et espaces euclidiens (CAPES)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=capes/index}
+\linkedmethods{m-capes-diagonalisation,m-capes-gram-schmidt}
+\linkedexercises{ex-capes-red-1,ex-capes-eucl-1}
+\linkeddemos{demo-capes-cauchy-schwarz,demo-somme-directe-propres,demo-spectral-symetrique}
+
+\begin{document}
+\maketitle
+
+La diagonalisation des matrices (calcul de puissances $A^n$, suites récurrentes couplées, systèmes différentiels) et la géométrie des espaces euclidiens (Cauchy-Schwarz, projection orthogonale, Gram-Schmidt, théorème spectral) forment le sommet de l'algèbre au CAPES.
+
+\begin{objectives}
+\item Calculer le polynôme caractéristique, déterminer les valeurs propres et sous-espaces propres, et décider de la diagonalisabilité d'une matrice.
+\item Exploiter l'inégalité de Cauchy-Schwarz, le procédé de Gram-Schmidt et la projection orthogonale (meilleure approximation).
+\item Appliquer le théorème spectral aux matrices symétriques réelles et reconnaître les matrices orthogonales de $O_2(\R)$ et $O_3(\R)$.
+\end{objectives}
+
+\section{Éléments propres et diagonalisation}
+
+\begin{definition}[Valeur propre, vecteur propre, polynôme caractéristique]
+Soit $u \in \mathcal{L}(E)$ ($\dim E = n$). Un scalaire $\lambda \in \K$ est \textbf{valeur propre} de $u$ s'il existe $x \neq 0$ tel que $u(x) = \lambda x$. Le sous-espace $E_\lambda(u) = \Ker(u - \lambda \id_E)$ est le sous-espace propre associé. Le polynôme caractéristique est $\chi_u(X) = \det(X \id_E - u)$ (ou $\det(u - X\id_E)$).
+\end{definition}
+
+\begin{theorem}[Critères de diagonalisation]
+Soit $u \in \mathcal{L}(E)$ en dimension finie $n$. Les assertions suivantes sont équivalentes :
+\begin{enumerate}
+\item $u$ est diagonalisable (il existe une base de $E$ formée de vecteurs propres de $u$).
+\item $E = \bigoplus_{\lambda \in \Sp(u)} E_\lambda(u)$, soit $\sum_{\lambda \in \Sp(u)} \dim E_\lambda(u) = n$.
+\item $\chi_u$ est scindé sur $\K$ et, pour toute valeur propre $\lambda$, $\dim E_\lambda(u) = m(\lambda)$ (multiplicité dans $\chi_u$).
+\end{enumerate}
+En particulier, si $\chi_u$ possède $n$ racines distinctes dans $\K$, alors $u$ est diagonalisable.
+\end{theorem}
+
+\begin{proposition}[Indépendance linéaire des sous-espaces propres]
+Pour des valeurs propres $\lambda_1, \dots, \lambda_r$ deux à deux distinctes de $u$, la somme $E_{\lambda_1}(u) + \dots + E_{\lambda_r}(u)$ est directe.
+\end{proposition}
+
+\section{Espaces euclidiens, orthogonalité et théorème spectral}
+
+\begin{theorem}[Inégalité de Cauchy-Schwarz et inégalité de Minkowski]
+Dans un espace préhilbertien réel $(E, \langle \cdot, \cdot \rangle)$, pour tous $u, v \in E$ :
+$$|\langle u, v \rangle| \le \|u\|\,\|v\|, \qquad \|u + v\| \le \|u\| + \|v\|.$$
+L'égalité dans Cauchy-Schwarz a lieu si et seulement si $(u, v)$ est liée.
+\end{theorem}
+
+\begin{theorem}[Projection orthogonale et distance à un sous-espace]
+Soit $F$ un sous-espace vectoriel d'un espace euclidien $E$. Alors $E = F \oplus F^\perp$. Si $(e_1, \dots, e_p)$ est une base orthonormée de $F$, le projeté orthogonal de $x \in E$ sur $F$ est
+$$p_F(x) = \sum_{k=1}^p \langle x, e_k \rangle e_k,$$
+et $p_F(x)$ est l'unique vecteur de $F$ minimisant la distance $\|x - y\|$ pour $y \in F$.
+\end{theorem}
+
+\begin{theorem}[Théorème spectral (matrices symétriques réelles)]
+Toute matrice symétrique réelle $S \in \mathcal{S}_n(\R)$ est diagonalisable dans une base orthonormée : il existe $P \in O_n(\R)$ et $D$ diagonale réelle telles que $S = P D P^T$.
+\end{theorem}
+
+\begin{jury}[Point de vigilance du jury]
+Un vecteur propre est par définition \textbf{non nul} ! Par ailleurs, une matrice réelle peut être diagonalisable dans $\C$ sans l'être dans $\R$ (exemple : la matrice de rotation $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$).
+\end{jury}
+
+\end{document}

@@ -1,0 +1,68 @@
+\documentclass[11pt,a4paper]{article}
+\input{../preamble}
+
+\title{Révisions L2 (S3--S4) — Algèbre linéaire, réduction, espaces euclidiens et formes quadratiques}
+\concours{capes}
+\chapterid{licence-l2-algebre-lin-bilin}
+\domain{Parcours Licence L2}
+\level{L2}
+\order{103}
+\readingtime{40}
+\programref{Exo7 L2 · Bibm@th L2/CPGE · Réduction des endomorphismes, Euclidiens \& Bilinéaire}
+\sourcelabel{Exo7 L2 \& Bibm@th — Algèbre linéaire et bilinéaire L2}
+\sourceurl{https://exo7.emath.fr/}
+\linkedmethods{m-capes-diagonalisation,m-capes-gram-schmidt}
+\linkedexercises{ex-l2-lin-1,ex-l2-eucl-1}
+\linkeddemos{demo-cayley-hamilton,demo-spectral-symetrique,demo-gram-schmidt,demo-sylvester}
+
+\begin{document}
+\maketitle
+
+L'algèbre linéaire et bilinéaire de L2 (réduction d'endomorphismes, polynômes annulateurs, espaces euclidiens, projection orthogonale, théorème spectral et formes quadratiques) représente le cœur technique des écrits du CAPES externe et de la première épreuve de l'Agrégation interne.
+
+\begin{objectives}
+\item Maîtriser tous les critères de diagonalisabilité (sous-espaces propres, polynôme caractéristique scindé + multiplicité, polynôme annulateur scindé à racines simples).
+\item Appliquer Gram-Schmidt, calculer une projection orthogonale et résoudre un problème de moindres carrés.
+\item Diagonaliser une matrice symétrique réelle en base orthonormée et déterminer la signature d'une forme quadratique (Gauss / Sylvester).
+\end{objectives}
+
+\section{Réduction d'endomorphismes en dimension finie (L2)}
+
+\begin{theorem}[Critères fondamentaux de diagonalisation et trigonalisation]
+Soit $u \in \mathcal{L}(E)$ avec $\dim E = n$ et $\chi_u(X) = \det(X I_n - A)$.
+\begin{enumerate}
+\item $u$ est \textbf{trigonalisable} sur $\K \iff \chi_u$ est scindé sur $\K$ (toujours vrai sur $\C$). Dans ce cas, $\tr(u) = \sum_{i=1}^n \lambda_i$ et $\det(u) = \prod_{i=1}^n \lambda_i$.
+\item $u$ est \textbf{diagonalisable} sur $\K$ ssi l'une des conditions équivalentes suivantes est vérifiée :
+\begin{itemize}
+\item $E = \bigoplus_{\lambda \in \Sp(u)} E_\lambda(u)$ ;
+\item $\chi_u$ est scindé sur $\K$ et, pour toute valeur propre $\lambda$, $\dim E_\lambda(u) = m_\lambda(\chi_u)$ ;
+\item $u$ admet un polynôme annulateur scindé à racines simples sur $\K$ (i.e. son polynôme minimal $\mu_u$ est scindé à racines simples).
+\end{itemize}
+\item \textbf{Cayley-Hamilton :} $\chi_u(u) = 0$, donc $\mu_u \mid \chi_u$ et $\mu_u, \chi_u$ ont exactement les mêmes racines.
+\end{enumerate}
+\end{theorem}
+
+\begin{example}[Réduction rapide d'une matrice de rang 1]
+Soit $A = U V^T \in \M_n(\K)$ non nulle ($U, V \in \M_{n, 1}(\K)$). Alors $\rg(A) = 1$, donc $\dim \Ker(A) = n - 1$, $0$ est valeur propre d'ordre géométrique $n - 1$, et la dernière valeur propre vaut $\tr(A) = V^T U$ (vecteur propre $U$). Ainsi $\chi_A(X) = X^{n-1}(X - \tr(A))$, et $A$ est diagonalisable si et seulement si $\tr(A) \neq 0$ (si $\tr(A) = 0$, $A^2 = 0$ est nilpotente non nulle donc non diagonalisable).
+\end{example}
+
+\section{Espaces euclidiens, isométries et théorème spectral}
+
+\begin{theorem}[Projection orthogonale, moindres carrés et théorème spectral]
+Soit $(E, \langle \cdot, \cdot \rangle)$ un espace euclidien de dimension finie.
+\begin{enumerate}
+\item \textbf{Projection orthogonale :} pour tout sous-espace $F \subset E$ de base orthonormée $(e_1, \dots, e_p)$, le projeté orthogonal de $x$ sur $F$ est $p_F(x) = \sum_{i=1}^p \langle x, e_i \rangle e_i$, et $d(x, F) = \|x - p_F(x)\| = \min_{y \in F} \|x - y\|$.
+\item \textbf{Théorème spectral :} tout endomorphisme symétrique $u \in \mathcal{S}(E)$ est diagonalisable dans une \textbf{base orthonormée} de $E$. En matrices : $\forall A \in \mathcal{S}_n(\R),\; \exists P \in O_n(\R),\; P^T A P = \operatorname{diag}(\lambda_1, \dots, \lambda_n)$.
+\item \textbf{Classification des isométries en dimension 2 et 3 :} dans $O_2(\R)$, toute isométrie est soit une rotation ($\det = 1$), soit une réflexion orthogonale ($\det = -1$). Dans $SO_3(\R)$, toute isométrie directe est une rotation autour d'un axe dirigé par $\Ker(u - \id)$ d'angle $\theta$ donné par $\tr(u) = 1 + 2\cos\theta$.
+\end{enumerate}
+\end{theorem}
+
+\begin{example}[Problème classique de moindres carrés dans $L^2([0, 1])$]
+Minimiser $\int_0^1 (t^2 - at - b)^2\,dt$ revient à projeter $t^2$ sur $F = \Vect(1, t)$ muni du produit scalaire $\langle f, g \rangle = \int_0^1 f(t)g(t)\,dt$. Les équations normales $\langle t^2 - at - b, 1 \rangle = 0$ et $\langle t^2 - at - b, t \rangle = 0$ donnent $\frac{1}{3} - \frac{a}{2} - b = 0$ et $\frac{1}{4} - \frac{a}{3} - \frac{b}{2} = 0$, soit $a = 1$, $b = -\frac{1}{6}$, et le minimum vaut $\frac{1}{180}$.
+\end{example}
+
+\begin{jury}[Vigilance du jury en L2 algèbre linéaire]
+Une matrice triangulaire par blocs $\begin{pmatrix} A & B \\ 0 & C \end{pmatrix}$ vérifie $\chi_M = \chi_A \chi_C$, mais la diagonalisabilité de $A$ et $C$ ne suffit pas à garantir celle de $M$ (ex. $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$). En géométrie euclidienne, ne jamais oublier de \textbf{normaliser} les vecteurs propres avant de former la matrice orthogonale $P \in O_n(\R)$ !
+\end{jury}
+
+\end{document}

@@ -1,0 +1,70 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Nombres complexes, géométrie complexe et trigonométrie}
+\concours{capes}
+\chapterid{capes-ch-03-complexes}
+\domain{Algèbre \& Arithmétique}
+\order{3}
+\readingtime{25}
+\programref{Bibm@th CAPES · Terminale Maths Expertes \& L1 Algèbre}
+\sourcelabel{Bibm@th — Nombres complexes et trigonométrie (CAPES)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=capes/index}
+\linkedmethods{m-capes-complexes-trigo}
+\linkedexercises{ex-capes-comp-1,ex-capes-comp-2}
+\linkeddemos{demo-capes-ineg-triangulaire,demo-capes-racines-unite}
+
+\begin{document}
+\maketitle
+
+Les nombres complexes offrent une passerelle remarquable entre algèbre (racines de polynômes, racines $n$-ièmes), analyse (linéarisation trigonométrique) et géométrie euclidienne plane (similitudes, alignement, cocyclicité).
+
+\begin{objectives}
+\item Passer librement entre formes algébrique, trigonométrique et exponentielle et exploiter les formules de Moivre et d'Euler.
+\item Déterminer les racines $n$-ièmes d'un nombre complexe et résoudre les équations du second degré à coefficients complexes.
+\item Traduire les configurations géométriques planes (distances, angles orientés, transformations directes) à l'aide des affixes.
+\end{objectives}
+
+\section{Structure algébrique, module et argument}
+
+\begin{definition}[Module, conjugué et exponentielle complexe]
+Pour $z = x + iy \in \C$ ($x, y \in \R$), son conjugué est $\bar{z} = x - iy$ et son module est $|z| = \sqrt{z\bar{z}} = \sqrt{x^2+y^2}$. Pour $\theta \in \R$, on pose $e^{i\theta} = \cos\theta + i\sin\theta$. L'application $\theta \mapsto e^{i\theta}$ est un morphisme surjectif de $(\R,+)$ sur le groupe unité $\mathbb{U} = \{z \in \C \mid |z| = 1\}$ de noyau $2\pi\Z$.
+\end{definition}
+
+\begin{proposition}[Inégalité triangulaire et cas d'égalité]
+Pour tous $z, w \in \C$, $\big||z| - |w|\big| \le |z + w| \le |z| + |w|$, avec égalité $|z+w| = |z| + |w|$ si et seulement si $z = 0$ ou il existe $\lambda \in \R_+$ tel que $w = \lambda z$.
+\end{proposition}
+
+\begin{proof}
+On compare les carrés : $|z+w|^2 = (z+w)(\bar{z}+\bar{w}) = |z|^2 + |w|^2 + 2\operatorname{Re}(z\bar{w}) \le |z|^2 + |w|^2 + 2|z\bar{w}| = (|z|+|w|)^2$. L'égalité équivaut à $\operatorname{Re}(z\bar{w}) = |z\bar{w}|$, c'est-à-dire $z\bar{w} \in \R_+$. Si $z \neq 0$, cela s'écrit $\bar{w}/|z|^2 = \lambda/z$ soit $w = \lambda z$ avec $\lambda \in \R_+$.
+\end{proof}
+
+\section{Formules trigonométriques et racines $n$-ièmes}
+
+\begin{proposition}[Formules d'Euler, de Moivre et angle moitié]
+Pour tous $\theta, \varphi \in \R$ et $n \in \Z$ :
+$$\cos\theta = \frac{e^{i\theta} + e^{-i\theta}}{2}, \qquad \sin\theta = \frac{e^{i\theta} - e^{-i\theta}}{2i}, \qquad (e^{i\theta})^n = e^{in\theta}.$$
+Technique de l'angle moitié :
+$$e^{i\theta} + e^{i\varphi} = 2\cos\!\left(\frac{\theta-\varphi}{2}\right) e^{i\frac{\theta+\varphi}{2}}, \qquad e^{i\theta} - e^{i\varphi} = 2i\sin\!\left(\frac{\theta-\varphi}{2}\right) e^{i\frac{\theta+\varphi}{2}}.$$
+\end{proposition}
+
+\begin{theorem}[Racines $n$-ièmes de l'unité et d'un complexe]
+Pour $n \in \N^*$, l'ensemble $\mathbb{U}_n = \{z \in \C \mid z^n = 1\}$ est un sous-groupe cyclique d'ordre $n$ de $(\mathbb{U}, \times)$ engendré par $\omega = e^{2i\pi/n}$ :
+$$\mathbb{U}_n = \left\{e^{2ik\pi/n} \;\middle|\; k \in \llbracket 0, n-1 \rrbracket\right\}, \qquad \text{et pour } n \ge 2,\; \sum_{z \in \mathbb{U}_n} z = 0.$$
+Tout complexe non nul $Z = r e^{i\alpha}$ ($r > 0$) possède exactement $n$ racines $n$-ièmes, données par $z_k = r^{1/n} e^{i(\alpha + 2k\pi)/n}$ ($0 \le k \le n-1$).
+\end{theorem}
+
+\section{Nombres complexes et géométrie euclidienne plane}
+
+\begin{proposition}[Interprétation géométrique des quotients et similitudes]
+Soient $A(a), B(b), C(c), D(d)$ quatre points du plan complexe avec $A \neq B$ et $C \neq D$. Alors :
+$$\left|\frac{d-c}{b-a}\right| = \frac{CD}{AB}, \qquad \arg\!\left(\frac{d-c}{b-a}\right) \equiv (\overrightarrow{AB}, \overrightarrow{CD}) \pmod{2\pi}.$$
+Les points $A, B, C$ ($A \neq B$) sont alignés si et seulement si $\frac{c-a}{b-a} \in \R$ ; les droites $(AB)$ et $(AC)$ sont perpendiculaires si et seulement si $\frac{c-a}{b-a} \in i\R^*$.
+Une similitude directe du plan est une application de la forme $z \mapsto az + b$ ($a \in \C^*$, $b \in \C$) : translation si $a=1$, composée commutative d'une rotation d'angle $\arg(a)$ et d'une homothétie de rapport $|a|$ de même centre $\omega = \frac{b}{1-a}$ si $a \neq 1$.
+\end{proposition}
+
+\begin{jury}[Vigilance CAPES sur les écritures complexes]
+Ne jamais écrire $\sqrt{z}$ pour un nombre complexe non réel positif ! Pour résoudre $z^2 = \Delta$ avec $\Delta \in \C \setminus \R_+$, résoudre algébriquement le système sur $(x,y) \in \R^2$ : $x^2 - y^2 = \operatorname{Re}(\Delta)$, $x^2 + y^2 = |\Delta|$ et $2xy = \operatorname{Im}(\Delta)$.
+\end{jury}
+
+\end{document}

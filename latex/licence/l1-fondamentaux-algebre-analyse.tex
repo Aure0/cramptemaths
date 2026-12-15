@@ -1,0 +1,77 @@
+\documentclass[11pt,a4paper]{article}
+\input{../preamble}
+
+\title{Révisions L1 (S1--S2) — Fondamentaux d'algèbre, suites, fonctions et développements limités}
+\concours{capes}
+\chapterid{licence-l1-algebre-analyse}
+\domain{Parcours Licence L1}
+\level{L1}
+\order{101}
+\readingtime{40}
+\programref{Exo7 L1 (Université de Lille) · Tronc commun L1 Mathématiques · Socle CAPES \& Agrég.}
+\sourcelabel{Exo7 L1 (exo7.emath.fr) \& Bibm@th — Algèbre et Analyse L1}
+\sourceurl{https://exo7.emath.fr/}
+\linkedmethods{m-capes-l1-sommes-recurrence}
+\linkedexercises{ex-l1-logique-1,ex-l1-complexes-1,ex-l1-suites-1,ex-l1-dl-1}
+\linkeddemos{demo-capes-absurde-sqrt2,demo-cesaro,demo-capes-rolle,demo-taylor-young}
+
+\begin{document}
+\maketitle
+
+Ce cours de révision synthétique reprend l'intégralité du socle de première année de licence (L1 / MPSI) exigé sans faille au CAPES externe et à l'Agrégation interne : logique, nombres réels, complexes, polynômes, calcul matriciel de base, suites réelles, fonctions usuelles, dérivation et développements limités.
+
+\begin{objectives}
+\item Maîtriser les techniques de calcul sommatoire (télescopage, binôme de Newton, sommes géométriques) et les preuves par récurrence ou analyse-synthèse.
+\item Mobiliser sans hésitation la propriété de la borne supérieure dans $\R$, les suites monotones/adjacentes et les théorèmes d'analyse réelle (TVI, Rolle, TAF).
+\item Calculer rapidement des développements limités, équivalents, limites indéterminées et résoudre un système linéaire par pivot de Gauss.
+\end{objectives}
+
+\section{Socle algébrique L1 : sommes, complexes, polynômes et matrices}
+
+\begin{proposition}[Identités algébriques et sommes usuelles à connaître par cœur]
+Pour tous $a, b \in \C$, $q \in \C \setminus \{1\}$ et $n \in \N$ :
+\begin{enumerate}
+\item $\sum_{k=0}^n q^k = \frac{1 - q^{n+1}}{1 - q}$, \quad $a^n - b^n = (a - b)\sum_{k=0}^{n-1} a^k b^{n-1-k}$, \quad $(a + b)^n = \sum_{k=0}^n \binom{n}{k} a^k b^{n-k}$.
+\item $\sum_{k=1}^n k = \frac{n(n+1)}{2}$, \quad $\sum_{k=1}^n k^2 = \frac{n(n+1)(2n+1)}{6}$, \quad $\sum_{k=1}^n k^3 = \left(\frac{n(n+1)}{2}\right)^2$.
+\item \textbf{Complexes :} $e^{i\theta} + e^{i\varphi} = 2\cos\!\left(\frac{\theta - \varphi}{2}\right) e^{i\frac{\theta + \varphi}{2}}$ (factorisation par l'angle moitié) et $\sum_{k=0}^{n-1} \omega^k = 0$ pour toute racine $n$-ième de l'unité $\omega \neq 1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{example}[Technique de l'angle moitié sur une somme trigonométrique]
+Pour calculer $C_n = \sum_{k=0}^n \cos(kx)$ ($x \notin 2\pi\Z$), on passe en complexe :
+$$\sum_{k=0}^n e^{ikx} = \frac{1 - e^{i(n+1)x}}{1 - e^{ix}} = \frac{e^{i\frac{n+1}{2}x}\left(-2i\sin\!\left(\frac{n+1}{2}x\right)\right)}{e^{i\frac{x}{2}}\left(-2i\sin\!\left(\frac{x}{2}\right)\right)} = e^{i\frac{n}{2}x} \frac{\sin\!\left(\frac{n+1}{2}x\right)}{\sin\!\left(\frac{x}{2}\right)},$$
+d'où $C_n = \cos\!\left(\frac{nx}{2}\right) \frac{\sin\!\left(\frac{n+1}{2}x\right)}{\sin\!\left(\frac{x}{2}\right)}$.
+\end{example}
+
+\begin{proposition}[Pivot de Gauss, rang et théorème du rang en dimension finie]
+Toute matrice $A \in \M_{p, n}(\K)$ est équivalente par opérations élémentaires sur les lignes à une matrice échelonnée réduite. Le \textbf{rang} $\rg(A)$ est le nombre de pivots non nuls. Pour $u \in \mathcal{L}(E, F)$ avec $\dim E < +\infty$, on a $\dim E = \dim \Ker(u) + \rg(u)$ ; en particulier, si $\dim E = \dim F$, alors $u$ injectif $\iff u$ surjectif $\iff u$ bijectif.
+\end{proposition}
+
+\section{Socle analytique L1 : $\R$, suites, fonctions usuelles et DL}
+
+\begin{theorem}[Propriété de la borne supérieure et théorèmes de convergence des suites]
+Toute partie non vide et majorée de $\R$ admet une borne supérieure $\sup A$ caractérisée par : $\forall x \in A,\, x \le M$ et $\forall \eps > 0,\, \exists x \in A,\, M - \eps < x \le M$. Il en découle :
+\begin{itemize}
+\item Toute suite croissante et majorée converge vers $\sup\{u_n\}$.
+\item Deux suites adjacentes ($u_n$ croissante, $v_n$ décroissante, $v_n - u_n \to 0$) convergent vers la même limite $\ell$ et vérifient $u_n \le \ell \le v_n$.
+\item \textbf{Bolzano-Weierstrass :} de toute suite réelle bornée on peut extraire une sous-suite convergente.
+\end{itemize}
+\end{theorem}
+
+\begin{proposition}[Formulaire express des développements limités usuels en $0$]
+\begin{itemize}
+\item $e^x = 1 + x + \frac{x^2}{2!} + \dots + \frac{x^n}{n!} + o(x^n)$ ; \quad $\ln(1 + x) = x - \frac{x^2}{2} + \frac{x^3}{3} - \dots + (-1)^{n-1}\frac{x^n}{n} + o(x^n)$.
+\item $\sin x = x - \frac{x^3}{6} + \frac{x^5}{120} + o(x^5)$ ; \quad $\cos x = 1 - \frac{x^2}{2} + \frac{x^4}{24} + o(x^4)$ ; \quad $\tan x = x + \frac{x^3}{3} + \frac{2x^5}{15} + o(x^5)$.
+\item $(1 + x)^\alpha = 1 + \alpha x + \frac{\alpha(\alpha - 1)}{2}x^2 + \dots + \binom{\alpha}{n}x^n + o(x^n)$ ; \quad $\arctan x = x - \frac{x^3}{3} + \frac{x^5}{5} + o(x^5)$.
+\end{itemize}
+\end{proposition}
+
+\begin{example}[Calcul de limite par DL en $0$]
+Pour déterminer $\lim_{x \to 0} \frac{\sin x - x\cos x}{x^3}$, on écrit $\sin x = x - \frac{x^3}{6} + o(x^3)$ et $x\cos x = x - \frac{x^3}{2} + o(x^3)$, d'où $\sin x - x\cos x = \left(-\frac{1}{6} + \frac{1}{2}\right)x^3 + o(x^3) = \frac{1}{3}x^3 + o(x^3)$. La limite vaut donc $\frac{1}{3}$.
+\end{example}
+
+\begin{jury}[Erreur L1 fréquemment sanctionnée aux concours]
+On ne peut \textbf{jamais additionner des équivalents} ni les composer sans précaution (ex. $e^{x + x^2} \not\sim e^x$ en $+\infty$ car $e^{x^2} \to +\infty$ !). Dès qu'une somme d'équivalents s'annule ou qu'on passe à l'exponentielle, passer impérativement aux \textbf{développements limités} (ou asymptotiques).
+\end{jury}
+
+\end{document}

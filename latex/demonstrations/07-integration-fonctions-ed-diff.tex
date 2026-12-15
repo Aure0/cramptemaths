@@ -1,0 +1,647 @@
+\documentclass[11pt,a4paper]{article}
+\input{../preamble}
+
+\title{Collection de Démonstrations — Intégration, Séries de Fonctions, Fourier, Calcul Différentiel et EDO}
+\concours{agreg}
+\domain{Analyse \& Topologie}
+\sourcelabel{Bibm@th \& Rapports de jury Agrégation interne}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+
+\begin{document}
+\maketitle
+
+\begin{demonstration}[Calcul de l'intégrale de Gauss $\int_{-\infty}^{+\infty} e^{-t^2}\,dt = \sqrt{\pi}$]
+\meta{id}{demo-gauss-integrale}
+\meta{concours}{capes,agreg}
+\meta{domain}{Analyse \& Topologie}
+\meta{exigibilite}{classique}
+\meta{boardtime}{6 min}
+\meta{keyidea}{Méthode de Fubini--Tonelli en coordonnées polaires sur $I^2 = \iint_{\R^2} e^{-(x^2+y^2)}\,dx\,dy$, ou méthode élémentaire 1D par encadrement de $e^{-t^2}$ entre $(1+t^2)^{-n}$ et $(1-t^2)^n$ (Wallis).}
+\meta{lessons}{CAPES-L16, AG-236, AG-239}
+\meta{prooflabel}{Fubini--Tonelli en coordonnées polaires}
+\begin{statement}
+$I = \int_0^{+\infty} e^{-t^2}\,dt = \frac{\sqrt{\pi}}{2}$, et $\int_{-\infty}^{+\infty} e^{-t^2}\,dt = \sqrt{\pi}$.
+\end{statement}
+\begin{proof}
+\begin{step}[Méthode 2D par Fubini--Tonelli et polaires]
+$t \mapsto e^{-t^2}$ est positive et intégrable sur $\R_+$ (dominée par $e^{-t}$ sur $[1,+\infty[$). Par Tonelli :
+$$I^2 = \int_0^{+\infty}\int_0^{+\infty} e^{-(x^2+y^2)}\,dx\,dy.$$
+En passant en coordonnées polaires $(x, y) = (r\cos\theta, r\sin\theta)$ sur $]0, +\infty[ \times ]0, \pi/2[$ ($dx\,dy = r\,dr\,d\theta$) :
+$$I^2 = \int_0^{\pi/2} d\theta \int_0^{+\infty} r e^{-r^2}\,dr = \frac{\pi}{2} \left[-\frac{1}{2}e^{-r^2}\right]_0^{+\infty} = \frac{\pi}{4}.$$
+Comme $I > 0$, $I = \frac{\sqrt{\pi}}{2}$, et par parité $\int_{-\infty}^{+\infty} e^{-t^2}\,dt = \sqrt{\pi}$.
+\end{step}
+\end{proof}
+\begin{altproof}[Fonction auxiliaire 1D (sans Fubini, niveau CAPES/MPSI)]
+\begin{step}[Dérivation de $F(x) + G(x)$]
+Pour $x \ge 0$, posons $F(x) = \left(\int_0^x e^{-t^2}\,dt\right)^2$ et $G(x) = \int_0^1 \frac{e^{-x^2(1+t^2)}}{1+t^2}\,dt$.
+Par dérivation sous l'intégrale sur le segment $[0, 1]$ (fonction $\mathcal{C}^1$ sur $\R_+ \times [0, 1]$),
+$$G'(x) = -2x \int_0^1 e^{-x^2(1+t^2)}\,dt = -2x e^{-x^2} \int_0^1 e^{-(xt)^2}\,dt = -2 e^{-x^2} \int_0^x e^{-u^2}\,du = -F'(x)$$
+via le changement de variable $u = xt$.
+\end{step}
+\begin{step}[Passage à la limite $x \to +\infty$]
+Ainsi $F + G$ est constante sur $\R_+$, égale à $F(0) + G(0) = 0 + \int_0^1 \frac{dt}{1+t^2} = \frac{\pi}{4}$.
+Or $0 \le G(x) \le e^{-x^2}\int_0^1 \frac{dt}{1+t^2} = \frac{\pi}{4} e^{-x^2} \to 0$ quand $x \to +\infty$. En faisant $x \to +\infty$, $I^2 = \lim_{x \to +\infty} F(x) = \frac{\pi}{4}$, d'où $I = \frac{\sqrt{\pi}}{2}$.
+\end{step}
+\end{altproof}
+\begin{altproof}[Encadrement par les intégrales de Wallis]
+\begin{step}[Inégalités polynomiales de convexité]
+De $e^u \ge 1 + u$ pour tout $u \in \R$, on tire pour tout $n \ge 1$ :
+- $1 - \frac{t^2}{n} \le e^{-t^2/n}$ sur $[0, \sqrt{n}]$, d'où $\left(1 - \frac{t^2}{n}\right)^n \le e^{-t^2}$ sur $[0, \sqrt{n}]$ ;
+- $1 + \frac{t^2}{n} \le e^{t^2/n}$ sur $\R_+$, d'où $e^{-t^2} \le \left(1 + \frac{t^2}{n}\right)^{-n}$ sur $\R_+$.
+\end{step}
+\begin{step}[Changements de variable et équivalent de Wallis]
+En posant $t = \sqrt{n}\sin\theta$ à gauche et $t = \sqrt{n}\tan\theta$ à droite, on obtient :
+$$\sqrt{n}\, W_{2n+1} \le \int_0^{+\infty} e^{-t^2}\,dt \le \sqrt{n}\, W_{2n-2}.$$
+Comme $W_k \sim \sqrt{\frac{\pi}{2k}}$, les deux bornes tendent vers $\sqrt{\frac{\pi}{4}} = \frac{\sqrt{\pi}}{2}$, d'où $I = \frac{\sqrt{\pi}}{2}$.
+\end{step}
+\end{altproof}
+\begin{jury}
+\item Disposer des trois preuves (polaires, fonction auxiliaire 1D, Wallis) permet de s'adapter instantanément au niveau exigé (CAPES 1D sans Fubini, ou Agrégation).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Calcul et semi-convergence de l'intégrale de Dirichlet]
+\meta{id}{demo-dirichlet-int}
+\meta{concours}{capes,agreg}
+\meta{domain}{Analyse \& Topologie}
+\meta{exigibilite}{classique}
+\meta{boardtime}{8 min}
+\meta{keyidea}{Prouver la semi-convergence par IPP et minoration sur $[k\pi, (k+1)\pi]$ ; calculer la valeur $\pi/2$ par $F(x) = \int_0^{+\infty} e^{-xt}\frac{\sin t}{t}\,dt$ ou par le noyau de Dirichlet et le lemme de Riemann--Lebesgue.}
+\meta{lessons}{CAPES-L16, AG-236, AG-239}
+\meta{prooflabel}{Noyau de Dirichlet et Riemann--Lebesgue}
+\begin{statement}
+L'intégrale de Dirichlet $\int_0^{+\infty} \frac{\sin t}{t}\,dt$ est semi-convergente et vaut $\frac{\pi}{2}$.
+\end{statement}
+\begin{proof}
+\begin{step}[Semi-convergence]
+En $0$, $\frac{\sin t}{t} \to 1$. Par IPP sur $[1, X]$, $\int_1^X \frac{\sin t}{t}\,dt = \cos 1 - \frac{\cos X}{X} - \int_1^X \frac{\cos t}{t^2}\,dt$ converge quand $X \to +\infty$. En revanche $\int_{k\pi}^{(k+1)\pi} \frac{|\sin t|}{t}\,dt \ge \frac{2}{(k+1)\pi}$ montre la divergence de $\int_0^{+\infty} \frac{|\sin t|}{t}\,dt$.
+\end{step}
+\begin{step}[Valeur $\pi/2$ via Riemann--Lebesgue]
+Pour tout $n \in \N^*$, $\int_0^{\pi/2} \frac{\sin((2n+1)t)}{\sin t}\,dt = \int_0^{\pi/2} \left(1 + 2\sum_{k=1}^n \cos(2kt)\right)dt = \frac{\pi}{2}$.
+La fonction $g(t) = \frac{1}{\sin t} - \frac{1}{t}$ est prolongeable en une fonction $\mathcal{C}^1$ sur $[0, \pi/2]$ ($g(t) = \frac{t}{6} + o(t)$ en $0$). Par le lemme de Riemann--Lebesgue (une IPP), $\int_0^{\pi/2} g(t)\sin((2n+1)t)\,dt \to 0$.
+Or $\int_0^{\pi/2} \frac{\sin((2n+1)t)}{t}\,dt = \int_0^{(2n+1)\pi/2} \frac{\sin u}{u}\,du \to \int_0^{+\infty} \frac{\sin u}{u}\,du$. En passant à la limite, $\int_0^{+\infty} \frac{\sin u}{u}\,du = \frac{\pi}{2}$.
+\end{step}
+\end{proof}
+\begin{altproof}[Transformée de Laplace $F(x) = \int_0^{+\infty} e^{-xt}\frac{\sin t}{t}\,dt$]
+\begin{step}[Calcul de $F(x)$ pour $x > 0$]
+Pour $x > 0$, la fonction $t \mapsto e^{-xt}\frac{\sin t}{t}$ est intégrable sur $\R_+$. Par dérivation sous l'intégrale sur tout $[a, +\infty[$ ($a > 0$, domination $|e^{-xt}\sin t| \le e^{-at} \in L^1$),
+$$F'(x) = -\int_0^{+\infty} e^{-xt}\sin t\,dt = -\operatorname{Im}\int_0^{+\infty} e^{-(x-i)t}\,dt = -\frac{1}{1 + x^2}.$$
+Comme $|F(x)| \le \int_0^{+\infty} e^{-xt}\,dt = \frac{1}{x} \to 0$ quand $x \to +\infty$, on obtient $F(x) = \frac{\pi}{2} - \arctan x$ pour tout $x > 0$.
+\end{step}
+\begin{step}[Justification délicate de la continuité en $0^+$]
+Par IPP sur $[0, +\infty[$ (avec $u(t) = e^{-xt}/t$ et $v(t) = 1 - \cos t$ pour éviter le pôle en $0$), on écrit :
+$$F(x) = \int_0^{+\infty} \frac{1 - \cos t}{t^2} e^{-xt}\,dt + x \int_0^{+\infty} \frac{1 - \cos t}{t} e^{-xt}\,dt.$$
+La première intégrale converge vers $\int_0^{+\infty} \frac{1-\cos t}{t^2}\,dt = \int_0^{+\infty} \frac{\sin t}{t}\,dt$ par convergence dominée (domination par $\frac{1-\cos t}{t^2} \in L^1(\R_+)$), et la seconde vaut $O(x \ln(1/x)) \to 0$ quand $x \to 0^+$. D'où $\int_0^{+\infty} \frac{\sin t}{t}\,dt = \lim_{x \to 0^+} F(x) = \frac{\pi}{2}$.
+\end{step}
+\end{altproof}
+\begin{jury}
+\item La preuve par le noyau de Dirichlet évite toute délicatesse en $0^+$ ; dans la preuve par Laplace, ne jamais invoquer la convergence dominée directement sur $e^{-xt}\frac{\sin t}{t}$ (non intégrable en $x=0$ !), mais passer par l'IPP avec $1 - \cos t$ ou le critère d'Abel uniforme.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Résolution générale de l'équation différentielle linéaire d'ordre 1]
+\meta{id}{demo-capes-ed-ordre1}
+\meta{concours}{capes,agreg}
+\meta{domain}{Analyse \& Topologie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Multiplier $y' + a(t)y = b(t)$ par le facteur intégrant $e^{A(t)}$ (où $A' = a$) pour reconnaître $(y(t)e^{A(t)})' = b(t)e^{A(t)}$.}
+\meta{lessons}{CAPES-L16, AG-220}
+\begin{statement}
+Soient $a, b : I \to \C$ continues sur un intervalle $I$ et $A$ une primitive de $a$. Les solutions sur $I$ de $y' + a(t)y = b(t)$ sont les fonctions $y(t) = \left(C + \int_{t_0}^t b(s)e^{A(s)}\,ds\right) e^{-A(t)}$ ($C \in \C$).
+\end{statement}
+\begin{proof}
+\begin{step}[Facteur intégrant]
+Comme $e^{A(t)} \neq 0$ pour tout $t \in I$, une fonction dérivable $y$ vérifie $y'(t) + a(t)y(t) = b(t)$ ssi :
+$$e^{A(t)} y'(t) + a(t)e^{A(t)} y(t) = b(t)e^{A(t)} \iff \big(e^{A(t)} y(t)\big)' = b(t)e^{A(t)}.$$
+\end{step}
+\begin{step}[Intégration sur l'intervalle $I$]
+$I$ étant un intervalle et $t \mapsto b(t)e^{A(t)}$ étant continue, ceci équivaut à l'existence d'une constante $C \in \C$ telle que $e^{A(t)}y(t) = C + \int_{t_0}^t b(s)e^{A(s)}\,ds$, d'où la formule (et l'unicité du problème de Cauchy $y(t_0) = y_0$).
+\end{step}
+\end{proof}
+\begin{jury}
+\item Le raisonnement par équivalences directes via le facteur intégrant $e^{A(t)}$ prouve en un seul bloc l'existence, l'unicité et la formule de variation de la constante !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Résolution de l'équation différentielle linéaire d'ordre 2 à coefficients constants]
+\meta{id}{demo-ed-ordre2-cc}
+\meta{concours}{capes,agreg}
+\meta{domain}{Analyse \& Topologie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{5 min}
+\meta{keyidea}{Factoriser l'opérateur différentiel $(D - r_1)(D - r_2)(y) = 0$ sur $\C$ et intégrer deux fois via l'ordre 1.}
+\meta{lessons}{CAPES-L16, AG-220}
+\begin{statement}
+Soit $y'' + ay' + by = 0$ ($a, b \in \C$) d'équation caractéristique $r^2 + ar + b = 0$ de racines $r_1, r_2 \in \C$. Les solutions complexes sont $C_1 e^{r_1 t} + C_2 e^{r_2 t}$ si $r_1 \neq r_2$, et $(C_1 + C_2 t)e^{r_1 t}$ si $r_1 = r_2$.
+\end{statement}
+\begin{proof}
+\begin{step}[Factorisation et changement d'inconnue $y(t) = z(t)e^{r_1 t}$]
+Posons $y(t) = z(t) e^{r_1 t}$. Comme $r_1 + r_2 = -a$ et $r_1 r_2 = b$, on a :
+$$y'' + ay' + by = e^{r_1 t}\big(z'' + (2r_1 + a)z' + (r_1^2 + ar_1 + b)z\big) = e^{r_1 t}\big(z'' + (r_1 - r_2)z'\big).$$
+\end{step}
+\begin{step}[Intégration selon $r_1 = r_2$ ou $r_1 \neq r_2$]
+- Si $r_1 = r_2$, $z'' = 0 \iff z(t) = C_1 + C_2 t$, donc $y(t) = (C_1 + C_2 t)e^{r_1 t}$.
+- Si $r_1 \neq r_2$, $z'' + (r_1 - r_2)z' = 0 \iff z'(t) = K e^{(r_2 - r_1)t} \iff z(t) = C_1 + C_2 e^{(r_2 - r_1)t}$, donc $y(t) = C_1 e^{r_1 t} + C_2 e^{r_2 t}$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Dans le cas réel avec $\Delta < 0$ ($r_{1,2} = \alpha \pm i\beta$), prendre les parties réelles et imaginaires donne $e^{\alpha t}(A\cos(\beta t) + B\sin(\beta t))$.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème d'approximation de Weierstrass par les polynômes de Bernstein]
+\meta{id}{demo-weierstrass-bernstein}
+\meta{concours}{agreg}
+\meta{domain}{Analyse \& Topologie}
+\meta{exigibilite}{classique}
+\meta{boardtime}{9 min}
+\meta{keyidea}{Interpréter $B_n(f)(x) = \sum_{k=0}^n f(k/n)\binom{n}{k}x^k(1-x)^{n-k} = \E[f(S_n/n)]$ avec $S_n \sim \mathcal{B}(n, x)$, puis combiner Heine et l'inégalité de Bienaymé--Tchebychev.}
+\meta{lessons}{AG-241, AG-260}
+\meta{prooflabel}{Probabiliste (polynômes de Bernstein)}
+\begin{statement}
+Toute fonction continue $f : [0, 1] \to \R$ est limite uniforme sur $[0, 1]$ de la suite des polynômes de Bernstein $B_n(f)(x) = \sum_{k=0}^{n} f\!\left(\frac{k}{n}\right) \binom{n}{k} x^k (1 - x)^{n-k}$.
+\end{statement}
+\begin{proof}
+\begin{step}[Interprétation probabiliste]
+Fixons $x \in [0, 1]$ et soit $S_n \sim \mathcal{B}(n, x)$ (espérance $nx$, variance $nx(1-x)$). Alors $B_n(f)(x) = \E\!\left[f\!\left(\frac{S_n}{n}\right)\right]$ et $f(x) = \E[f(x)]$.
+\end{step}
+\begin{step}[Découpage par Heine et Bienaymé--Tchebychev]
+Fixons $\varepsilon > 0$. Par le théorème de Heine, il existe $\delta > 0$ tel que $|u - v| \le \delta \implies |f(u) - f(v)| \le \varepsilon$. Notons $M = \|f\|_\infty$.
+En séparant l'événement $A = \left\{\left|\frac{S_n}{n} - x\right| \le \delta\right\}$ et son complémentaire $\overline{A}$ :
+$$|B_n(f)(x) - f(x)| \le \E\!\left[\left|f\!\left(\frac{S_n}{n}\right) - f(x)\right| \mathbf{1}_A\right] + \E\!\left[\left|f\!\left(\frac{S_n}{n}\right) - f(x)\right| \mathbf{1}_{\overline{A}}\right] \le \varepsilon + 2M \, \P\!\left(\left|\frac{S_n}{n} - x\right| > \delta\right).$$
+Par Bienaymé--Tchebychev, $\P\!\left(\left|\frac{S_n}{n} - x\right| > \delta\right) \le \frac{\V(S_n/n)}{\delta^2} = \frac{x(1-x)}{n\delta^2} \le \frac{1}{4n\delta^2}$ (indépendant de $x$ !).
+Donc $\|B_n(f) - f\|_\infty \le \varepsilon + \frac{M}{2n\delta^2} \le 2\varepsilon$ pour $n$ assez grand.
+\end{step}
+\end{proof}
+\begin{altproof}[Analytique par convolution (noyaux polynomiaux de Landau)]
+\begin{step}[Réduction à $f$ nulle aux bords et prolongement]
+Quitte à retrancher la fonction affine $x \mapsto f(0) + (f(1) - f(0))x$, on suppose $f(0) = f(1) = 0$ et l'on prolonge $f$ par $0$ hors de $[0, 1]$ (continue bornée sur $\R$).
+Pour $n \ge 1$, définissons le noyau de Landau $Q_n(t) = c_n (1 - t^2)^n$ sur $[-1, 1]$ où $c_n^{-1} = \int_{-1}^1 (1 - t^2)^n\,dt$. Par l'inégalité de Bernoulli, $(1 - t^2)^n \ge 1 - n t^2$ sur $[0, 1/\sqrt{n}]$, d'où $c_n^{-1} \ge 2\int_0^{1/\sqrt{n}} (1 - n t^2)\,dt = \frac{4}{3\sqrt{n}}$ et donc $c_n \le \sqrt{n}$.
+\end{step}
+\begin{step}[Convolution polynomiale et concentration en $0$]
+Posons $P_n(x) = \int_0^1 f(t) Q_n(x - t)\,dt$ : en développant $(1 - (x-t)^2)^n$, $P_n$ est un polynôme de degré $\le 2n$. Par le changement de variable $u = t - x$, pour tout $x \in [0, 1]$, $P_n(x) = \int_{-1}^{1} f(x + u) Q_n(u)\,du$.
+Pour $\varepsilon > 0$ fixé et $\delta > 0$ donné par Heine :
+$$|P_n(x) - f(x)| \le \int_{|u| \le \delta} \varepsilon Q_n(u)\,du + 2\|f\|_\infty \int_{\delta \le |u| \le 1} \sqrt{n}(1 - \delta^2)^n\,du \le \varepsilon + 4\|f\|_\infty \sqrt{n}(1 - \delta^2)^n \xrightarrow[n\to\infty]{} \varepsilon.$$
+\end{step}
+\end{altproof}
+\begin{jury}
+\item La preuve probabiliste (Bernstein) s'insère dans les leçons 241 et 260 ; la preuve par convolution (Landau) illustre magnifiquement les approximations de l'unité en analyse !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème de Dini]
+\meta{id}{demo-dini}
+\meta{concours}{agreg}
+\meta{domain}{Analyse \& Topologie}
+\meta{exigibilite}{classique}
+\meta{boardtime}{5 min}
+\meta{keyidea}{Raisonner par l'absurde sur la suite décroissante $g_n = f - f_n \ge 0$ : si $\|g_n\|_\infty \ge \varepsilon_0$, choisir $x_n \in K$ tel que $g_n(x_n) \ge \varepsilon_0$ et extraire par compacité de $K$.}
+\meta{lessons}{AG-204, AG-241}
+\begin{statement}
+Soit $K$ un espace métrique compact et $(f_n)$ une suite croissante de fonctions continues $K \to \R$ qui converge simplement vers une fonction \textbf{continue} $f : K \to \R$. Alors $(f_n)$ converge uniformément vers $f$ sur $K$.
+\end{statement}
+\begin{proof}
+\begin{step}[Réduction à une suite décroissante vers $0$]
+Posons $g_n = f - f_n$. Chaque $g_n$ est continue, $g_n \ge g_{n+1} \ge 0$ et $g_n(x) \to 0$ pour tout $x \in K$.
+\end{step}
+\begin{step}[Extraction par compacité]
+Supposons par l'absurde que $\|g_n\|_\infty \not\to 0$. Comme $\|g_n\|_\infty$ est décroissante, il existe $\varepsilon_0 > 0$ et pour tout $n$ un point $x_n \in K$ tel que $g_n(x_n) \ge \varepsilon_0$.
+$K$ étant compact, il existe une extractrice $\varphi$ telle que $x_{\varphi(n)} \to a \in K$.
+Fixons un entier $p$ arbitraire. Pour tout $n$ tel que $\varphi(n) \ge p$, la décroissance donne $g_p(x_{\varphi(n)}) \ge g_{\varphi(n)}(x_{\varphi(n)}) \ge \varepsilon_0$.
+En faisant tendre $n \to +\infty$ à $p$ fixé (par continuité de $g_p$ en $a$), on obtient $g_p(a) \ge \varepsilon_0$ pour tout $p$, ce qui contredit $g_p(a) \to 0$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Contre-exemples obligatoires si l'on retire une hypothèse : $f_n(x) = x^n$ sur $[0, 1]$ (limite non continue) ; $f_n(x) = x/n$ sur $\R_+$ (non compact).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème de dérivation sous une limite uniforme]
+\meta{id}{demo-interversion-derivee}
+\meta{concours}{agreg}
+\meta{domain}{Analyse \& Topologie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{5 min}
+\meta{keyidea}{Écrire $f_n(x) = f_n(a) + \int_a^x f_n'(t)\,dt$ sur un segment $[a, b]$ et passer à la limite uniforme sous l'intégrale (cas $\mathcal{C}^1$).}
+\meta{lessons}{AG-241}
+\begin{statement}
+Soit $(f_n)$ une suite de fonctions de classe $\mathcal{C}^1$ sur un intervalle $I$ telle que : (i) il existe $a \in I$ où $(f_n(a))$ converge ; (ii) $(f_n')$ converge uniformément sur tout segment de $I$ vers une fonction $g$. Alors $(f_n)$ converge uniformément sur tout segment de $I$ vers une fonction $f \in \mathcal{C}^1(I)$ telle que $f' = g$.
+\end{statement}
+\begin{proof}
+\begin{step}[Représentation intégrale]
+La fonction $g$ est continue sur $I$ (limite uniforme locale des fonctions continues $f_n'$). Pour tout $x \in I$, $f_n(x) = f_n(a) + \int_a^x f_n'(t)\,dt$.
+\end{step}
+\begin{step}[Passage à la limite uniforme sur tout segment]
+Soit $J \subset I$ un segment contenant $a$, de longueur $L$. Posons $f(x) = \lim f_n(a) + \int_a^x g(t)\,dt$ ; alors $f \in \mathcal{C}^1(I)$ et $f' = g$.
+Pour tout $x \in J$ :
+$$|f_n(x) - f(x)| \le |f_n(a) - f(a)| + \left|\int_a^x (f_n'(t) - g(t))\,dt\right| \le |f_n(a) - f(a)| + L \|f_n' - g\|_{\infty, J} \xrightarrow[n\to\infty]{} 0,$$
+ce qui établit la convergence uniforme de $(f_n)$ vers $f$ sur $J$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item La version sans continuité des $f_n'$ (dérivables seulement) se prouve par l'IAF sur les taux d'accroissement de $f_n - f_p$ (critère de Cauchy uniforme).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Régularité $\mathcal{C}^\infty$ et équivalent en $1^+$ de la fonction $\zeta$ de Riemann]
+\meta{id}{demo-zeta-riemann-cinfini}
+\meta{concours}{agreg}
+\meta{domain}{Analyse \& Topologie}
+\meta{exigibilite}{classique}
+\meta{boardtime}{5 min}
+\meta{keyidea}{Convergence normale de la série des dérivées $k$-ièmes sur tout $[a, +\infty[$ ($a > 1$), puis encadrement série--intégrale pour l'équivalent en $1^+$.}
+\meta{lessons}{AG-241, AG-230}
+\begin{statement}
+$\zeta(x) = \sum_{n=1}^{+\infty} n^{-x}$ est de classe $\mathcal{C}^\infty$ sur $]1, +\infty[$ avec $\zeta^{(k)}(x) = \sum_{n=1}^{+\infty} (-\ln n)^k n^{-x}$, et $\zeta(x) \sim_{1^+} \frac{1}{x-1}$.
+\end{statement}
+\begin{proof}
+\begin{step}[Convergence normale des dérivées sur $[a, +\infty[$]
+Soit $a > 1$ et $k \in \N$. Sur $[a, +\infty[$, $|(n^{-x})^{(k)}| = (\ln n)^k n^{-x} \le (\ln n)^k n^{-a}$. Comme $n^{(a+1)/2} \cdot (\ln n)^k n^{-a} = (\ln n)^k n^{-(a-1)/2} \to 0$ et $\frac{a+1}{2} > 1$, la série $\sum (\ln n)^k n^{-a}$ converge. Donc $\sum (n^{-x})^{(k)}$ converge normalement sur $[a, +\infty[$ pour tout $a > 1$ et tout $k \in \N$, d'où $\zeta \in \mathcal{C}^\infty(]1, +\infty[)$.
+\end{step}
+\begin{step}[Équivalent en $1^+$]
+La décroissance de $t \mapsto t^{-x}$ sur $[1, +\infty[$ fournit $\int_1^{+\infty} t^{-x}\,dt \le \zeta(x) \le 1 + \int_1^{+\infty} t^{-x}\,dt$, soit $\frac{1}{x-1} \le \zeta(x) \le 1 + \frac{1}{x-1}$. En multipliant par $x - 1 > 0$, $(x-1)\zeta(x) \to 1$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Prolongement méromorphe bonus (1 ligne) : $\eta(x) = \sum_{n=1}^{+\infty} \frac{(-1)^{n-1}}{n^x} = (1 - 2^{1-x})\zeta(x)$ prolonge $\zeta$ sur $]0, +\infty[ \setminus \{1\}$ !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Lemme d'Abel pour les séries entières]
+\meta{id}{demo-lemme-abel-se}
+\meta{concours}{agreg}
+\meta{domain}{Analyse \& Topologie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{3 min}
+\meta{keyidea}{Comparer $|a_n z^n| = |a_n z_0^n| \cdot |z/z_0|^n \le M q^n$ à une série géométrique convergente ($q = |z/z_0| < 1$).}
+\meta{lessons}{AG-243}
+\begin{statement}
+Si la suite $(a_n z_0^n)$ est bornée ($z_0 \in \C^*$), alors pour tout $z \in \C$ tel que $|z| < |z_0|$, la série $\sum a_n z^n$ converge absolument (et normalement sur tout disque fermé $\overline{D}(0, r)$ avec $r < |z_0|$).
+\end{statement}
+\begin{proof}
+\begin{step}[Comparaison géométrique]
+Soit $M \ge 0$ tel que $\forall n \in \N,\; |a_n z_0^n| \le M$. Pour tout $z \in \overline{D}(0, r)$ ($0 \le r < |z_0|$), posons $q = \frac{r}{|z_0|} \in [0, 1[$. Alors :
+$$|a_n z^n| = |a_n z_0^n| \left|\frac{z}{z_0}\right|^n \le M q^n.$$
+La série géométrique $\sum M q^n$ convergeant, $\sum a_n z^n$ converge normalement sur $\overline{D}(0, r)$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item En déduire immédiatement la définition du rayon de convergence $R = \sup\{r \ge 0 \mid (a_n r^n) \text{ bornée}\}$ et la dichotomie $|z| < R$ (CVA) vs $|z| > R$ (divergence grossière).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème radial d'Abel]
+\meta{id}{demo-abel-radial}
+\meta{concours}{agreg}
+\meta{domain}{Analyse \& Topologie}
+\meta{exigibilite}{classique}
+\meta{boardtime}{7 min}
+\meta{keyidea}{Effectuer une transformation d'Abel sur le reste $\sum_{n=N+1}^P a_n x^n$ en utilisant les restes $r_n = \sum_{k=n}^{+\infty} a_k$ (après normalisation $R = 1$) pour prouver la convergence uniforme sur $[0, 1]$.}
+\meta{lessons}{AG-243}
+\begin{statement}
+Soit $f(x) = \sum_{n=0}^{+\infty} a_n x^n$ une série entière de rayon $R \in ]0, +\infty[$ telle que la série numérique $\sum a_n R^n$ converge. Alors $\sum a_n x^n$ converge uniformément sur $[0, R]$, et $\lim_{x \to R^-} f(x) = \sum_{n=0}^{+\infty} a_n R^n$.
+\end{statement}
+\begin{proof}
+\begin{step}[Normalisation à $R = 1$ et écriture par les restes]
+Quitte à poser $b_n = a_n R^n$, supposons $R = 1$ et $\sum a_n$ convergente. Notons $r_n = \sum_{k=n}^{+\infty} a_k \to 0$, de sorte que $a_n = r_n - r_{n+1}$.
+\end{step}
+\begin{step}[Sommation d'Abel sur les restes]
+Soit $\varepsilon > 0$. Il existe $N$ tel que $\forall n \ge N,\; |r_n| \le \varepsilon$.
+Pour tous $q > p \ge N$ et tout $x \in [0, 1]$ :
+$$\sum_{n=p}^{q} a_n x^n = \sum_{n=p}^{q} (r_n - r_{n+1}) x^n = r_p x^p - r_{q+1} x^q + \sum_{n=p+1}^{q} r_n (x^n - x^{n-1}).$$
+Comme $x \in [0, 1]$, $x^{n-1} - x^n \ge 0$, donc par inégalité triangulaire :
+$$\left|\sum_{n=p}^{q} a_n x^n\right| \le \varepsilon x^p + \varepsilon x^q + \varepsilon \sum_{n=p+1}^{q} (x^{n-1} - x^n) = \varepsilon(x^p + x^q + x^p - x^q) = 2\varepsilon x^p \le 2\varepsilon.$$
+Par le critère de Cauchy uniforme, la série converge uniformément sur $[0, 1]$, donc sa somme est continue en $1^-$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Applications immédiates : $\sum_{n=1}^\infty \frac{(-1)^{n-1}}{n} = \ln 2$ et $\sum_{n=0}^\infty \frac{(-1)^n}{2n+1} = \frac{\pi}{4}$.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Unicité du DSE et formule de Cauchy pour les coefficients]
+\meta{id}{demo-unicite-dse}
+\meta{concours}{agreg}
+\meta{domain}{Analyse \& Topologie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Dérivation terme à terme sur $]-R, R[$ donnant $a_n = \frac{f^{(n)}(0)}{n!}$, ou intégration sur le cercle $|z| = r < R$ donnant $a_n = \frac{1}{2\pi r^n}\int_0^{2\pi} f(re^{i\theta})e^{-in\theta}\,d\theta$.}
+\meta{lessons}{AG-243}
+\begin{statement}
+Si $f(z) = \sum_{n=0}^{+\infty} a_n z^n$ a un rayon de convergence $R > 0$, alors pour tout $r \in ]0, R[$ et tout $n \in \N$, $a_n = \frac{f^{(n)}(0)}{n!} = \frac{1}{2\pi r^n} \int_0^{2\pi} f(r e^{i\theta}) e^{-in\theta}\,d\theta$ (d'où les inégalités de Cauchy $|a_n| \le M(r)/r^n$ et le théorème de Liouville).
+\end{statement}
+\begin{proof}
+\begin{step}[Formule intégrale de Cauchy sur le cercle]
+Fixons $r \in ]0, R[$ et $p \in \N$. Sur $[0, 2\pi]$, la série $\sum_{n=0}^{+\infty} a_n r^n e^{i(n-p)\theta}$ converge normalement (car $\sum |a_n| r^n < +\infty$).
+En intégrant terme à terme sur $[0, 2\pi]$ et en utilisant $\int_0^{2\pi} e^{ik\theta}\,d\theta = 2\pi \delta_{k,0}$ :
+$$\int_0^{2\pi} f(r e^{i\theta}) e^{-ip\theta}\,d\theta = \sum_{n=0}^{+\infty} a_n r^n \int_0^{2\pi} e^{i(n-p)\theta}\,d\theta = 2\pi a_p r^p.$$
+\end{step}
+\begin{step}[Inégalités de Cauchy et théorème de Liouville]
+En majorant le module : $|a_p| \le \frac{1}{r^p} \sup_{|z|=r} |f(z)|$.
+Si $R = +\infty$ et $f$ est bornée sur $\C$ par $M$, alors $|a_p| \le \frac{M}{r^p} \to 0$ quand $r \to +\infty$ pour tout $p \ge 1$, donc $f$ est constante (théorème de Liouville) !
+\end{step}
+\end{proof}
+\begin{jury}
+\item En 5 lignes, cette formule donne l'unicité, les inégalités de Cauchy, le théorème de Liouville ET une deuxième preuve éclair du théorème de d'Alembert--Gauss (en appliquant Liouville à $1/P$)!
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Identité de Parseval pour les séries de Fourier]
+\meta{id}{demo-parseval-fourier}
+\meta{concours}{agreg}
+\meta{domain}{Analyse \& Topologie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{7 min}
+\meta{keyidea}{Dans l'espace préhilbertien $\mathcal{C}_{2\pi}$, $S_N(f)$ est le projeté orthogonal de $f$ sur $\mathcal{T}_N$, donc $\|f - S_N(f)\|_2 \le \|f - P\|_2$ pour tout polynôme trigonométrique $P \in \mathcal{T}_N$, et conclure par la densité des polynômes trigonométriques (Fejér / Stone--Weierstrass).}
+\meta{lessons}{AG-246}
+\begin{statement}
+Pour toute fonction $f : \R \to \C$ continue par morceaux et $2\pi$-périodique, $\frac{1}{2\pi}\int_0^{2\pi} |f(t)|^2\,dt = \sum_{n \in \Z} |c_n(f)|^2$.
+\end{statement}
+\begin{proof}
+\begin{step}[Projection orthogonale et inégalité de Bessel]
+Munissons les fonctions $2\pi$-périodiques continues par morceaux du produit scalaire $\langle f, g \rangle = \frac{1}{2\pi}\int_0^{2\pi} f(t)\overline{g(t)}\,dt$. La famille $(e_n)_{n \in \Z}$ ($e_n(t) = e^{int}$) est orthonormée, et $S_N(f) = \sum_{|n| \le N} c_n(f) e_n$ est le projeté orthogonal de $f$ sur $\mathcal{T}_N = \Vect(e_{-N}, \dots, e_N)$.
+Par Pythagore, $\|f - S_N(f)\|_2^2 = \|f\|_2^2 - \sum_{|n| \le N} |c_n(f)|^2$.
+\end{step}
+\begin{step}[Passage à la limite par densité de $\mathcal{T}$]
+Si $f$ est continue $2\pi$-périodique, par le théorème de Fejér (ou Stone--Weierstrass), pour tout $\varepsilon > 0$ il existe $P \in \mathcal{T}_N$ tel que $\|f - P\|_\infty \le \varepsilon$, d'où $\|f - S_N(f)\|_2 \le \|f - P\|_2 \le \|f - P\|_\infty \le \varepsilon$.
+Si $f$ est seulement continue par morceaux, on l'approche d'abord en norme $\|\cdot\|_2$ par une fonction continue $2\pi$-périodique (raccordement affine autour des points de discontinuité).
+Dans tous les cas $\|f - S_N(f)\|_2 \to 0$, d'où $\sum_{n \in \Z} |c_n(f)|^2 = \|f\|_2^2$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Bien distinguer les deux étapes : d'abord $f$ continue (via Fejér en norme $\infty$), puis extension aux fonctions continues par morceaux par densité de $\mathcal{C}_{2\pi}$ dans $\mathcal{CM}_{2\pi}$ pour $\|\cdot\|_2$.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Lemme de Riemann--Lebesgue]
+\meta{id}{demo-riemann-lebesgue}
+\meta{concours}{capes,agreg}
+\meta{domain}{Analyse \& Topologie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Démontrer le résultat pour une fonction en escalier (calcul direct) ou $\mathcal{C}^1$ (une IPP), puis étendre par densité en norme $L^1$.}
+\meta{lessons}{AG-236, AG-246}
+\begin{statement}
+Pour toute fonction $f \in L^1([a, b], \C)$ (en particulier continue par morceaux), $\lim_{|\lambda| \to +\infty} \int_a^b f(t) e^{i\lambda t}\,dt = 0$. En particulier, les coefficients de Fourier $c_n(f) \to 0$ quand $|n| \to +\infty$.
+\end{statement}
+\begin{proof}
+\begin{step}[Cas d'une fonction en escalier]
+Pour une indicatrice $\mathbf{1}_{[\alpha, \beta]}$ et $\lambda \neq 0$, $\left|\int_\alpha^\beta e^{i\lambda t}\,dt\right| = \left|\frac{e^{i\lambda\beta} - e^{i\lambda\alpha}}{i\lambda}\right| \le \frac{2}{|\lambda|} \to 0$. Par linéarité, le résultat vaut pour toute fonction en escalier $\varphi$.
+\end{step}
+\begin{step}[Passage au cas général par densité]
+Soit $\varepsilon > 0$. Par densité des fonctions en escalier (ou $\mathcal{C}^1$) dans $L^1([a, b])$, il existe une fonction en escalier $\varphi$ telle que $\int_a^b |f(t) - \varphi(t)|\,dt \le \frac{\varepsilon}{2}$.
+Alors $\left|\int_a^b f(t)e^{i\lambda t}\,dt\right| \le \int_a^b |f - \varphi| + \left|\int_a^b \varphi(t)e^{i\lambda t}\,dt\right| \le \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon$ pour $|\lambda|$ assez grand.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Même preuve identique sur $\R$ tout entier pour $f \in L^1(\R)$ : la transformée de Fourier $\widehat{f}(\xi)$ tend vers $0$ en $\pm \infty$ !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème de Fejér (convergence uniforme des moyennes de Cesàro)]
+\meta{id}{demo-fejer}
+\meta{concours}{agreg}
+\meta{domain}{Analyse \& Topologie}
+\meta{exigibilite}{classique}
+\meta{boardtime}{9 min}
+\meta{keyidea}{Exprimer $\sigma_N(f)(x) = \frac{1}{2\pi}\int_{-\pi}^{\pi} f(x-t) K_N(t)\,dt$ où le noyau de Fejér $K_N(t) = \frac{1}{N}\left(\frac{\sin(Nt/2)}{\sin(t/2)}\right)^2$ est une approximation de l'unité positive.}
+\meta{lessons}{AG-246}
+\begin{statement}
+Pour toute fonction continue $2\pi$-périodique $f : \R \to \C$, les moyennes de Cesàro $\sigma_N(f) = \frac{1}{N}\sum_{k=0}^{N-1} S_k(f)$ convergent uniformément vers $f$ sur $\R$.
+\end{statement}
+\begin{proof}
+\begin{step}[Calcul du noyau de Fejér $K_N$]
+Comme $S_k(f)(x) = \frac{1}{2\pi}\int_{-\pi}^{\pi} f(x-t) D_k(t)\,dt$ avec $D_k(t) = \frac{\sin((k+1/2)t)}{\sin(t/2)}$, on a $\sigma_N(f)(x) = \frac{1}{2\pi}\int_{-\pi}^{\pi} f(x-t) K_N(t)\,dt$ où :
+$$K_N(t) = \frac{1}{N}\sum_{k=0}^{N-1} D_k(t) = \frac{1}{N}\left(\frac{\sin(Nt/2)}{\sin(t/2)}\right)^2 \ge 0.$$
+De plus $\frac{1}{2\pi}\int_{-\pi}^{\pi} K_N(t)\,dt = 1$, et pour tout $\delta \in ]0, \pi[$, sur $\delta \le |t| \le \pi$, $0 \le K_N(t) \le \frac{1}{N \sin^2(\delta/2)} \to 0$ uniformément.
+\end{step}
+\begin{step}[Estimation de $|\sigma_N(f)(x) - f(x)|$]
+Soit $\varepsilon > 0$. Par continuité uniforme de $f$ sur $\R$, il existe $\delta \in ]0, \pi[$ tel que $|t| \le \delta \implies |f(x-t) - f(x)| \le \varepsilon$ pour tout $x \in \R$.
+En coupant l'intégrale en $|t| \le \delta$ et $\delta \le |t| \le \pi$ et en utilisant $K_N \ge 0$ :
+$$|\sigma_N(f)(x) - f(x)| \le \frac{1}{2\pi}\int_{|t| \le \delta} \varepsilon K_N(t)\,dt + \frac{1}{2\pi}\int_{\delta \le |t| \le \pi} 2\|f\|_\infty K_N(t)\,dt \le \varepsilon + \frac{2\|f\|_\infty}{N \sin^2(\delta/2)} \le 2\varepsilon$$
+pour $N$ assez grand, indépendamment de $x$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item La positivité de $K_N \ge 0$ est la différence décisive par rapport au noyau de Dirichlet $D_N$ (qui change de signe et échoue à converger uniformément pour certaines fonctions continues).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Régularité $\mathcal{C}^\infty$ et propriétés de la fonction $\Gamma$ d'Euler]
+\meta{id}{demo-gamma-euler}
+\meta{concours}{agreg}
+\meta{domain}{Analyse \& Topologie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{6 min}
+\meta{keyidea}{Appliquer le théorème de dérivation sous le signe intégral sur chaque compact $[a, b] \subset ]0, +\infty[$ avec la fonction dominante $|\ln t|^k (t^{a-1} + t^{b-1}) e^{-t}$.}
+\meta{lessons}{AG-239}
+\begin{statement}
+La fonction $\Gamma(x) = \int_0^{+\infty} t^{x-1} e^{-t}\,dt$ est de classe $\mathcal{C}^\infty$ sur $]0, +\infty[$, log-convexe, vérifie $\Gamma(x+1) = x\Gamma(x)$, $\Gamma(n+1) = n!$ et $\Gamma(1/2) = \sqrt{\pi}$.
+\end{statement}
+\begin{proof}
+\begin{step}[Domaine et régularité $\mathcal{C}^\infty$]
+Sur $[a, b] \subset ]0, +\infty[$, $t^{x-1} \le t^{a-1}$ sur $]0, 1]$ et $t^{x-1} \le t^{b-1}$ sur $[1, +\infty[$.
+Donc la dérivée $k$-ième en $x$ de $f(x, t) = t^{x-1} e^{-t}$ vérifie $|(\ln t)^k t^{x-1} e^{-t}| \le |\ln t|^k (t^{a-1} + t^{b-1}) e^{-t} \in L^1(]0, +\infty[)$ (en $0^+$, négligeable devant $t^{a/2 - 1}$ ; en $+\infty$, négligeable devant $e^{-t/2}$).
+Par dérivation sous le signe intégral, $\Gamma \in \mathcal{C}^\infty(]0, +\infty[)$ et $\Gamma^{(k)}(x) = \int_0^{+\infty} (\ln t)^k t^{x-1} e^{-t}\,dt$.
+\end{step}
+\begin{step}[Relation fonctionnelle et log-convexité]
+Une IPP donne $\Gamma(x+1) = x\Gamma(x)$, d'où $\Gamma(n+1) = n!$. L'inégalité de Cauchy--Schwarz donne $(\Gamma'(x))^2 \le \Gamma(x)\Gamma''(x)$, soit $(\ln \Gamma)''(x) \ge 0$ : $\Gamma$ est log-convexe. Enfin $t = u^2$ relie $\Gamma(1/2)$ à l'intégrale de Gauss : $\Gamma(1/2) = \sqrt{\pi}$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Toujours souligner la domination par $t^{a-1} + t^{b-1}$ sur le segment $[a, b]$ pour traiter d'un seul coup les voisinages de $0^+$ et de $+\infty$ !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Transformée de Fourier de la gaussienne]
+\meta{id}{demo-transformee-fourier-gaussienne}
+\meta{concours}{agreg}
+\meta{domain}{Analyse \& Topologie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{5 min}
+\meta{keyidea}{Dériver $F(\xi) = \int_{-\infty}^{+\infty} e^{-t^2/2} e^{-i\xi t}\,dt$ sous le signe intégral (Leibniz), intégrer par parties pour obtenir $F'(\xi) = -\xi F(\xi)$, et résoudre.}
+\meta{lessons}{AG-239, AG-261}
+\begin{statement}
+Pour tout $\xi \in \R$, $\int_{-\infty}^{+\infty} e^{-t^2/2} e^{-i\xi t}\,dt = \sqrt{2\pi} e^{-\xi^2/2}$. En particulier, la fonction caractéristique de $\mathcal{N}(0, 1)$ est $\varphi(t) = e^{-t^2/2}$.
+\end{statement}
+\begin{proof}
+\begin{step}[Dérivabilité sous le signe intégral]
+Posons $F(\xi) = \int_{-\infty}^{+\infty} e^{-t^2/2} e^{-i\xi t}\,dt$. La dérivée partielle en $\xi$ vaut $-i t e^{-t^2/2} e^{-i\xi t}$, de module $|t| e^{-t^2/2} \in L^1(\R)$ (indépendant de $\xi$).
+Donc $F$ est de classe $\mathcal{C}^1$ sur $\R$ et $F'(\xi) = -i \int_{-\infty}^{+\infty} t e^{-t^2/2} e^{-i\xi t}\,dt$.
+\end{step}
+\begin{step}[Intégration par parties et équation différentielle]
+En intégrant par parties avec $u(t) = e^{-i\xi t}$ et $v'(t) = -t e^{-t^2/2}$ ($v(t) = e^{-t^2/2}$, termes de bord nuls en $\pm \infty$) :
+$$F'(\xi) = i \int_{-\infty}^{+\infty} (-t e^{-t^2/2}) e^{-i\xi t}\,dt = -i \int_{-\infty}^{+\infty} e^{-t^2/2} (-i\xi e^{-i\xi t})\,dt = -\xi F(\xi).$$
+Donc $F(\xi) = F(0) e^{-\xi^2/2} = \sqrt{2\pi} e^{-\xi^2/2}$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Résultat central à la croisée des intégrales à paramètres (239) et des probabilités (loi normale, TCL, 261).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème de Schwarz (symétrie de la hessienne)]
+\meta{id}{demo-schwarz}
+\meta{concours}{agreg}
+\meta{domain}{Analyse \& Topologie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{5 min}
+\meta{keyidea}{Appliquer deux fois le TAF à la différence seconde symétrique $\Delta(h, k) = f(a+h, b+k) - f(a+h, b) - f(a, b+k) + f(a, b)$ dans les deux ordres.}
+\meta{lessons}{AG-214, AG-215}
+\begin{statement}
+Soit $f : U \subset \R^2 \to \R$ de classe $\mathcal{C}^2$ sur un ouvert $U$. Pour tout $(a, b) \in U$, $\frac{\partial^2 f}{\partial x \partial y}(a, b) = \frac{\partial^2 f}{\partial y \partial x}(a, b)$.
+\end{statement}
+\begin{proof}
+\begin{step}[Double application du TAF à $\Delta(h, k)$]
+Pour $(h, k)$ assez petit, considérons $\Delta(h, k) = f(a+h, b+k) - f(a+h, b) - f(a, b+k) + f(a, b)$.
+En posant $\varphi(x) = f(x, b+k) - f(x, b)$, on a $\Delta(h, k) = \varphi(a+h) - \varphi(a) = h \varphi'(a + \theta_1 h)$ ($\theta_1 \in ]0, 1[$), soit :
+$$\Delta(h, k) = h\left(\frac{\partial f}{\partial x}(a + \theta_1 h, b+k) - \frac{\partial f}{\partial x}(a + \theta_1 h, b)\right) = hk \frac{\partial^2 f}{\partial y \partial x}(a + \theta_1 h, b + \theta_2 k).$$
+\end{step}
+\begin{step}[Symétrie et passage à la limite]
+Par un calcul symétrique en commençant par $y$, il existe $\theta_3, \theta_4 \in ]0, 1[$ tels que $\Delta(h, k) = hk \frac{\partial^2 f}{\partial x \partial y}(a + \theta_3 h, b + \theta_4 k)$.
+En divisant par $hk \neq 0$ et en faisant tendre $(h, k) \to (0, 0)$, la continuité des dérivées secondes en $(a, b)$ donne $\frac{\partial^2 f}{\partial y \partial x}(a, b) = \frac{\partial^2 f}{\partial x \partial y}(a, b)$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Contre-exemple célèbre si $f$ n'est pas $\mathcal{C}^2$ (Peano) : $f(x, y) = xy \frac{x^2 - y^2}{x^2 + y^2}$ (et $f(0,0) = 0$) vérifie $\partial_{xy} f(0,0) = -1 \neq +1 = \partial_{yx} f(0,0)$ !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème des extrema liés (multiplicateurs de Lagrange)]
+\meta{id}{demo-extrema-lies}
+\meta{concours}{agreg}
+\meta{domain}{Analyse \& Topologie}
+\meta{exigibilite}{classique}
+\meta{boardtime}{7 min}
+\meta{keyidea}{Montrer l'inclusion $\bigcap_{i=1}^p \Ker dg_i(a) \subset \Ker df(a)$ en appliquant le théorème des fonctions implicites (ou courbes tracées sur la sous-variété), puis conclure par le lemme d'algèbre linéaire sur les formes linéaires.}
+\meta{lessons}{AG-214, AG-215}
+\begin{statement}
+Soient $f, g_1, \dots, g_p : U \subset \R^n \to \R$ de classe $\mathcal{C}^1$ et $a \in \Gamma = \{x \in U \mid g_1(x) = \dots = g_p(x) = 0\}$. Si $f|_\Gamma$ présente un extremum local en $a$ et si $(dg_1(a), \dots, dg_p(a))$ est libre, alors il existe $\lambda_1, \dots, \lambda_p \in \R$ tels que $df(a) = \sum_{i=1}^p \lambda_i dg_i(a)$.
+\end{statement}
+\begin{proof}
+\begin{step}[Inclusion des noyaux via le théorème des fonctions implicites]
+Notons $G = (g_1, \dots, g_p) : U \to \R^p$. Comme $dG(a)$ est surjective, quitte à permuter les coordonnées, $\R^n = \R^{n-p} \times \R^p$ avec $D_y G(a_1, a_2)$ inversible.
+Par le théorème des fonctions implicites, localement autour de $a$, $\Gamma$ est le graphe $y = \psi(x)$ d'une fonction $\mathcal{C}^1$ vérifiant $G(x, \psi(x)) = 0$.
+Pour tout $h \in \R^{n-p}$, $t \mapsto f(a_1 + th, \psi(a_1 + th))$ admet un extremum local en $0$, donc $df(a)(h, d\psi(a_1)(h)) = 0$.
+Or les vecteurs $(h, d\psi(a_1)(h))$ décrivent exactement $\Ker dG(a) = \bigcap_{i=1}^p \Ker dg_i(a)$. Donc $\bigcap_{i=1}^p \Ker dg_i(a) \subset \Ker df(a)$.
+\end{step}
+\begin{step}[Lemme de dualité]
+En dimension finie, toute forme linéaire $df(a)$ qui s'annule sur l'intersection des noyaux de $dg_1(a), \dots, dg_p(a)$ est combinaison linéaire de ces formes : $df(a) = \sum_{i=1}^p \lambda_i dg_i(a)$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Toujours illustrer sur le quotient de Rayleigh (théorème spectral) ou l'inégalité arithmético-géométrique.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème d'inversion locale]
+\meta{id}{demo-inversion-locale}
+\meta{concours}{agreg}
+\meta{domain}{Analyse \& Topologie}
+\meta{exigibilite}{classique}
+\meta{boardtime}{10 min}
+\meta{keyidea}{Se ramener à $a = 0$, $f(0) = 0$, $df(0) = \id$, puis résoudre $f(x) = y \iff x = y + (x - f(x)) = \Phi_y(x)$ par le théorème du point fixe de Banach--Picard sur une boule fermée.}
+\meta{lessons}{AG-214, AG-204}
+\begin{statement}
+Soit $f : U \subset E \to F$ de classe $\mathcal{C}^1$ entre deux espaces de Banach, et $a \in U$ tel que $df(a) \in \operatorname{Isom}(E, F)$. Il existe des ouverts $V \ni a$ et $W \ni f(a)$ tels que $f|_V : V \to W$ soit un $\mathcal{C}^1$-difféomorphisme.
+\end{statement}
+\begin{proof}
+\begin{step}[Normalisation et contraction]
+En remplaçant $f(x)$ par $df(a)^{-1}(f(a+x) - f(a))$, supposons $E = F$, $a = 0$, $f(0) = 0$ et $df(0) = \id$. Posons $g(x) = x - f(x)$, de sorte que $dg(0) = 0$.
+Par continuité de $dg$, il existe $r > 0$ tel que $\overline{B}(0, r) \subset U$ et $\forall x \in \overline{B}(0, r),\; \|dg(x)\| \le \frac{1}{2}$. Par l'IAF, $g$ est $\frac{1}{2}$-lipschitzienne sur $\overline{B}(0, r)$.
+\end{step}
+\begin{step}[Résolution de $f(x) = y$ par Banach--Picard]
+Fixons $y \in B(0, r/2)$ et posons $\Phi_y(x) = y + g(x)$. Pour $x \in \overline{B}(0, r)$, $\|\Phi_y(x)\| \le \|y\| + \|g(x) - g(0)\| < \frac{r}{2} + \frac{r}{2} = r$, donc $\Phi_y$ envoie le complet $\overline{B}(0, r)$ dans lui-même (et même dans $B(0, r)$) et est $\frac{1}{2}$-contractante.
+Il existe donc un unique $x = \psi(y) \in B(0, r)$ tel que $f(x) = y$. En posant $W = B(0, r/2)$ et $V = f^{-1}(W) \cap B(0, r)$, $f|_V : V \to W$ est bijective de réciproque $\psi$ ($2$-lipschitzienne, car $\|x_1 - x_2\| \le \|y_1 - y_2\| + \frac{1}{2}\|x_1 - x_2\|$).
+\end{step}
+\begin{step}[Différentiabilité $\mathcal{C}^1$ de $\psi$]
+Quitte à réduire $r$, $df(x) \in \operatorname{Isom}(E)$ sur $V$ (car $\operatorname{Isom}(E)$ est ouvert). Pour $y, y+k \in W$, $x = \psi(y)$, $x+h = \psi(y+k)$ ($h = O(k)$ car $\psi$ est $2$-lipschitzienne) :
+$$\psi(y+k) - \psi(y) - df(x)^{-1}(k) = -df(x)^{-1}\big(f(x+h) - f(x) - df(x)(h)\big) = o(\|h\|) = o(\|k\|).$$
+Donc $\psi$ est différentiable avec $d\psi(y) = (df(\psi(y)))^{-1}$, qui est continue en $y$ (car l'inversion est continue sur $\operatorname{Isom}(E)$).
+\end{step}
+\end{proof}
+\begin{jury}
+\item Développement majeur de la leçon 214 (calcul différentiel) et de la leçon 204 (point fixe) : penser à l'ouvert $\operatorname{Isom}(E)$ et au caractère $2$-lipschitzien de $\psi$ qui rend la différentiabilité immédiate.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème de Cauchy--Lipschitz linéaire (global)]
+\meta{id}{demo-cauchy-lipschitz-lin}
+\meta{concours}{agreg}
+\meta{domain}{Analyse \& Topologie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{7 min}
+\meta{keyidea}{Réécrire $X' = A(t)X + B(t)$, $X(t_0) = X_0$ sous forme intégrale $X = T(X)$ sur tout compact $[a, b] \ni t_0$, et prouver qu'une itérée $T^p$ (ou $T$ pour une norme pondérée $e^{-\alpha |t - t_0|}$) est contractante.}
+\meta{lessons}{AG-220, AG-204}
+\begin{statement}
+Soient $A \in \mathcal{C}(I, \M_n(\K))$ et $B \in \mathcal{C}(I, \K^n)$ sur un intervalle $I$, $t_0 \in I$ et $X_0 \in \K^n$. Le problème de Cauchy $X'(t) = A(t)X(t) + B(t)$, $X(t_0) = X_0$, admet une unique solution définie sur $I$ tout entier.
+\end{statement}
+\begin{proof}
+\begin{step}[Formulation intégrale sur un compact $J = [a, b] \subset I$]
+$X \in \mathcal{C}^1(J, \K^n)$ est solution ssi $X \in \mathcal{C}(J, \K^n)$ est point fixe de $T(X)(t) = X_0 + \int_{t_0}^t (A(s)X(s) + B(s))\,ds$.
+Posons $M = \sup_{t \in J} \|A(t)\|_{\mathrm{op}}$ et munissons $E = \mathcal{C}(J, \K^n)$ de la norme pondérée $\|X\|_\alpha = \sup_{t \in J} e^{-\alpha |t - t_0|} \|X(t)\|$ avec $\alpha = 2M + 1$ (équivalente à $\|\cdot\|_\infty$, donc $E$ est complet).
+\end{step}
+\begin{step}[Contraction de $T$ pour $\|\cdot\|_\alpha$ et recollement sur $I$]
+Pour $X, Y \in E$ et $t \ge t_0$ (cas $t \le t_0$ symétrique) :
+$$\|T(X)(t) - T(Y)(t)\| \le \int_{t_0}^t M e^{\alpha(s - t_0)} \|X - Y\|_\alpha\,ds = \frac{M}{\alpha}(e^{\alpha(t-t_0)} - 1)\|X - Y\|_\alpha \le \frac{M}{\alpha} e^{\alpha(t-t_0)} \|X - Y\|_\alpha.$$
+Ainsi $\|T(X) - T(Y)\|_\alpha \le \frac{M}{2M+1} \|X - Y\|_\alpha$ avec $\frac{M}{2M+1} < \frac{1}{2} < 1$. Par Banach--Picard, il existe une unique solution sur chaque compact $J \ni t_0$. Par unicité sur les intersections, elles se recollent en une unique solution globale sur $I$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item La norme pondérée de Bielecki $\|X\|_\alpha$ prouve Cauchy--Lipschitz linéaire global en 5 minutes propres et directes !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Lemme de Gronwall]
+\meta{id}{demo-gronwall}
+\meta{concours}{agreg}
+\meta{domain}{Analyse \& Topologie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{3 min}
+\meta{keyidea}{Dériver la fonction $\Phi(t) \exp\left(-\int_{t_0}^t a(s)\,ds\right)$ où $\Phi(t) = C + \int_{t_0}^t a(s)\varphi(s)\,ds$.}
+\meta{lessons}{AG-220}
+\begin{statement}
+Soient $\varphi, a : [t_0, T] \to \R_+$ continues et $C \ge 0$ tels que $\forall t \in [t_0, T],\; \varphi(t) \le C + \int_{t_0}^t a(s)\varphi(s)\,ds$. Alors $\forall t \in [t_0, T],\; \varphi(t) \le C \exp\!\left(\int_{t_0}^t a(s)\,ds\right)$.
+\end{statement}
+\begin{proof}
+\begin{step}[Fonction auxiliaire $\mathcal{C}^1$ décroissante]
+Posons $\Phi(t) = C + \int_{t_0}^t a(s)\varphi(s)\,ds$ et $A(t) = \int_{t_0}^t a(s)\,ds$. On a $\varphi(t) \le \Phi(t)$ et $\Phi'(t) = a(t)\varphi(t) \le a(t)\Phi(t)$ (car $a(t) \ge 0$).
+Posons $g(t) = \Phi(t) e^{-A(t)}$. Sa dérivée vaut $g'(t) = (\Phi'(t) - a(t)\Phi(t))e^{-A(t)} \le 0$.
+\end{step}
+\begin{step}[Conclusion]
+Donc $g$ est décroissante sur $[t_0, T]$ : $g(t) \le g(t_0) = C$, c'est-à-dire $\varphi(t) \le \Phi(t) \le C e^{A(t)}$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Application directe : unicité pour Cauchy--Lipschitz (avec $C = 0 \implies \varphi \equiv 0$) et dépendance continue par rapport à la condition initiale.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Formule de Liouville pour le wronskien]
+\meta{id}{demo-wronskien-liouville}
+\meta{concours}{agreg}
+\meta{domain}{Analyse \& Topologie}
+\meta{exigibilite}{classique}
+\meta{boardtime}{5 min}
+\meta{keyidea}{Dériver $W(t) = \det(X_1(t), \dots, X_n(t))$ par multilinéarité du déterminant, en remplaçant $X_j'(t) = A(t)X_j(t)$ et en reconnaissant la différentielle de $\det$ en $I_n$ égale à la trace.}
+\meta{lessons}{AG-220, AG-151}
+\begin{statement}
+Soient $X_1, \dots, X_n$ des solutions sur $I$ de $X'(t) = A(t)X(t)$ ($A \in \mathcal{C}(I, \M_n(\K))$). Leur wronskien $W(t) = \det(X_1(t), \dots, X_n(t))$ vérifie $W'(t) = \tr(A(t)) W(t)$, donc $W(t) = W(t_0) \exp\!\left(\int_{t_0}^t \tr(A(s))\,ds\right)$.
+\end{statement}
+\begin{proof}
+\begin{step}[Dérivation du déterminant]
+Notons $M(t) = (X_1(t) \mid \dots \mid X_n(t))$, de sorte que $M'(t) = A(t)M(t)$.
+Par multilinéarité du déterminant, $W'(t) = \sum_{j=1}^n \det(X_1(t), \dots, A(t)X_j(t), \dots, X_n(t))$.
+Pour $M$ fixé, si $M(t)$ est inversible (ou par identité algébrique générale sur $u \mapsto \sum_j \det(x_1, \dots, u(x_j), \dots, x_n) = \tr(u)\det(x_1,\dots,x_n)$), cette somme vaut exactement $\tr(A(t)) \det(M(t)) = \tr(A(t)) W(t)$.
+\end{step}
+\begin{step}[Intégration et conséquence]
+Cette équation différentielle scalaire d'ordre 1 s'intègre en $W(t) = W(t_0) \exp\!\left(\int_{t_0}^t \tr(A(s))\,ds\right)$. En particulier, $W$ ne s'annule jamais sur $I$ ou est identiquement nul.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Corollaire matriciel immédiat (en prenant $A$ constante et $M(t) = e^{tA}$) : $\det(e^A) = e^{\tr(A)}$ !
+\end{jury}
+\end{demonstration}
+
+\end{document}

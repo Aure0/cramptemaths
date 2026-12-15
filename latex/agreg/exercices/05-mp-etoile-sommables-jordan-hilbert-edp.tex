@@ -1,0 +1,211 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Exercices Agrégation Interne (Tome 5) — Familles sommables, Réduction MP*, Hilbert/Banach \& Calcul diff. avancé}
+\concours{agreg}
+\domain{Exercices Agrégation}
+\sourcelabel{Bibm@th Math Spé / Agrégation, Maths-France (J.-L. Rouget) \& Mathprepa (C. Bertault)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+
+\begin{document}
+\maketitle
+
+\begin{exercise}[Série de Lambert et identité d'Euler par Fubini discret]
+\meta{id}{ex-agreg-somm-1}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-31-familles-sommables}
+\meta{domain}{Analyse}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-familles-sommables}
+Pour $q \in \C$ tel que $|q| < 1$, montrer que la famille $(q^{kn})_{(k,n) \in (\N^*)^2}$ est sommable et en déduire que :
+$$\sum_{n=1}^{+\infty} \frac{q^n}{1 - q^n} = \sum_{m=1}^{+\infty} d(m)\, q^m,$$
+où $d(m)$ désigne le nombre de diviseurs positifs de l'entier $m$.
+\begin{hint}
+Majorer $\sum_{n=1}^{+\infty} \sum_{k=1}^{+\infty} |q|^{kn}$, puis regrouper les termes par paquets $kn = m$.
+\end{hint}
+\begin{solution}
+Soit $r = |q| \in [0, 1[$. Pour chaque $n \ge 1$, $\sum_{k=1}^{+\infty} r^{kn} = \frac{r^n}{1 - r^n} \le \frac{r^n}{1 - r}$. Comme $\sum_{n=1}^{+\infty} r^n = \frac{r}{1 - r} < +\infty$, on a :
+$$\sum_{n=1}^{+\infty} \sum_{k=1}^{+\infty} |q^{kn}| \le \frac{r}{(1 - r)^2} < +\infty.$$
+La famille $(q^{kn})_{(k,n) \in (\N^*)^2}$ est donc sommable. En sommant d'abord sur $k$ à $n$ fixé, on obtient $\sum_{n=1}^{+\infty} \frac{q^n}{1 - q^n}$. En regroupant par paquets $I_m = \{(k, n) \in (\N^*)^2 \mid kn = m\}$ (dont le cardinal est précisément $d(m)$), le théorème de sommation par paquets donne :
+$$\sum_{n=1}^{+\infty} \frac{q^n}{1 - q^n} = \sum_{m=1}^{+\infty} \sum_{(k,n) \in I_m} q^m = \sum_{m=1}^{+\infty} d(m)\, q^m.$$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[Produit de Cauchy et contre-exemple à Fubini sans sommabilité]
+\meta{id}{ex-agreg-somm-2}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-31-familles-sommables}
+\meta{domain}{Analyse}
+\meta{difficulty}{3}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-familles-sommables}
+\begin{enumerate}
+\item Pour $z, w \in \C$, démontrer par le théorème du produit de Cauchy que $\exp(z + w) = \exp(z)\exp(w)$.
+\item On définit pour $(p, q) \in (\N^*)^2$ la famille $u_{p,q} = \frac{1}{p^2 - q^2}$ si $p \ne q$, et $u_{p,p} = 0$. Calculer les deux sommes itérées $\sum_{p=1}^{+\infty} \left(\sum_{q=1}^{+\infty} u_{p,q}\right)$ et $\sum_{q=1}^{+\infty} \left(\sum_{p=1}^{+\infty} u_{p,q}\right)$. Que conclure ?
+\end{enumerate}
+\begin{hint}
+Pour 2, décomposer $\frac{1}{p^2 - q^2} = \frac{1}{2p}\left(\frac{1}{p-q} + \frac{1}{p+q}\right)$ et observer un télescopage partiel !
+\end{hint}
+\begin{solution}
+1. Les séries $\sum \frac{z^n}{n!}$ et $\sum \frac{w^n}{n!}$ sont absolument convergentes pour tous $z, w \in \C$. Par le théorème du produit de Cauchy, la série de terme général $c_n = \sum_{k=0}^n \frac{z^k}{k!}\frac{w^{n-k}}{(n-k)!} = \frac{(z+w)^n}{n!}$ converge et sa somme vaut $\exp(z)\exp(w)$.
+2. À $p \ge 1$ fixé et $N > p$, écrivons :
+$$\sum_{\substack{q=1 \\ q \ne p}}^N \frac{1}{p^2 - q^2} = \frac{1}{2p}\left(\sum_{q=1}^{p-1}\frac{1}{p-q} - \sum_{q=p+1}^N \frac{1}{q-p} + \sum_{\substack{q=1 \\ q \ne p}}^N \frac{1}{p+q}\right).$$
+Or $\sum_{q=1}^{p-1}\frac{1}{p-q} = H_{p-1}$, $\sum_{q=p+1}^N \frac{1}{q-p} = H_{N-p}$, et $\sum_{q=1, q\ne p}^N \frac{1}{p+q} = H_{N+p} - H_p - \frac{1}{2p}$. Comme $H_{N+p} - H_{N-p} \to 0$ quand $N \to +\infty$, on obtient :
+$$\sum_{q=1}^{+\infty} u_{p,q} = \frac{1}{2p}\left(H_{p-1} - H_p - \frac{1}{2p}\right) = -\frac{3}{4p^2}.$$
+Par suite, $\sum_{p=1}^{+\infty} \left(\sum_{q=1}^{+\infty} u_{p,q}\right) = -\frac{3}{4}\sum_{p=1}^{+\infty}\frac{1}{p^2} = -\frac{\pi^2}{8}$. Par antisymétrie ($u_{q,p} = -u_{p,q}$), l'autre somme itérée vaut $+\frac{\pi^2}{8} \ne -\frac{\pi^2}{8}$. On en déduit que la famille $(u_{p,q})$ n'est pas sommable.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[Réduction de Jordan et racines carrées d'une matrice nilpotente]
+\meta{id}{ex-agreg-jord-1}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-32-reduction-avancee}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{difficulty}{3}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-jordan-nilpotents}
+Soit $A = \begin{pmatrix} 2 & 1 & 0 & 0 \\ 0 & 2 & 0 & 0 \\ 0 & 0 & 2 & 1 \\ 0 & 0 & 0 & 2 \end{pmatrix} \in \M_4(\C)$.
+\begin{enumerate}
+\item Déterminer les polynômes caractéristique et minimal de $A$, ainsi que sa décomposition de Dunford $A = D + N$.
+\item Calculer $A^k$ pour tout $k \in \Z$ et $\exp(tA)$ pour tout $t \in \R$.
+\item Montrer qu'un bloc de Jordan nilpotent $J_n$ ($n \ge 2$) n'admet aucune racine carrée dans $\M_n(\C)$. Qu'en est-il de $N = A - 2I_4$ ?
+\end{enumerate}
+\begin{hint}
+Pour 3, si $M^2 = J_n$, observer que $M$ est nilpotente donc $M^n = 0$, et comparer $\rg(M^2)$ et $\rg(M)$. Pour $N$, penser à un bloc de Jordan de taille $4$ !
+\end{hint}
+\begin{solution}
+1. $\chi_A(X) = (X - 2)^4$. On a $N = A - 2I_4 \ne 0$ et $N^2 = 0$, donc $\mu_A(X) = (X - 2)^2$. Comme $2I_4$ est diagonalisable, $N$ nilpotente et $(2I_4)N = N(2I_4)$, la décomposition de Dunford est $D = 2I_4$ et $N = A - 2I_4$.
+2. Pour tout $k \in \N$, par le binôme (car $DN = ND$ et $N^2 = 0$), $A^k = (2I_4 + N)^k = 2^k I_4 + k 2^{k-1} N$. On vérifie que $A^{-1} = \frac{1}{2}I_4 - \frac{1}{4}N$, de sorte que la formule reste valable pour tout $k \in \Z$. De même :
+$$\exp(tA) = \exp(2t I_4)\exp(tN) = e^{2t}(I_4 + tN).$$
+3. Si $M \in \M_n(\C)$ vérifiait $M^2 = J_n$, alors $M^{2n} = J_n^n = 0$, donc $M$ serait nilpotente dans $\M_n(\C)$, d'où $M^n = 0$. Alors $J_n^{n-1} = M^{2n-2} = 0$ dès que $2n - 2 \ge n$, c'est-à-dire $n \ge 2$, contradiction puisque $J_n^{n-1} \ne 0$. En revanche, pour $N$ (constitué de deux blocs $J_2$), en posant $M = J_4$, on a $M^2$ de rang $2$ et $(M^2)^2 = M^4 = 0$, donc $M^2$ est semblable à $N$ (même suite de noyaux $d_1 = 2, d_2 = 4$). Si $N = P M^2 P^{-1}$, alors $(P M P^{-1})^2 = N$ : $N$ admet donc une racine carrée !
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[Dimension du commutant et caractérisation des endomorphismes normaux]
+\meta{id}{ex-agreg-jord-2}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-32-reduction-avancee}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{difficulty}{3}
+\meta{examtype}{Oral}
+\meta{methods}{m-agreg-commutant-normaux}
+\begin{enumerate}
+\item Soit $u \in \End(\C^n)$ un endomorphisme diagonalisable dont les valeurs propres distinctes ont pour multiplicités $m_1, \dots, m_r$. Déterminer $\dim \mathcal{C}(u)$ et montrer que $\dim \mathcal{C}(u) \ge n$, avec égalité si et seulement si $u$ a $n$ valeurs propres distinctes.
+\item Soit $E$ un espace hermitien et $u \in \End(E)$ un endomorphisme normal tel que $\Sp(u) \subset \R$ (resp. $\Sp(u) \subset \mathbb{U}$). Montrer que $u$ est autoadjoint (resp. unitaire).
+\end{enumerate}
+\begin{hint}
+Pour 1, décomposer $\mathcal{C}(u)$ sur la somme directe des sous-espaces propres. Pour 2, utiliser le théorème spectral des endomorphismes normaux.
+\end{hint}
+\begin{solution}
+1. Comme $u$ est diagonalisable, $\C^n = \bigoplus_{k=1}^r E_{\lambda_k}$ avec $\dim E_{\lambda_k} = m_k$ et $\sum_{k=1}^r m_k = n$. Tout $v \in \mathcal{C}(u)$ laisse stable chaque $E_{\lambda_k}$, et réciproquement la donnée d'une famille $(v_k)_{1 \le k \le r} \in \prod_{k=1}^r \End(E_{\lambda_k})$ définit un unique $v \in \mathcal{C}(u)$. D'où $\mathcal{C}(u) \simeq \prod_{k=1}^r \End(E_{\lambda_k})$ et :
+$$\dim \mathcal{C}(u) = \sum_{k=1}^r m_k^2 \ge \sum_{k=1}^r m_k = n,$$
+car $m_k \in \N^* \implies m_k^2 \ge m_k$, avec égalité si et seulement si $m_k = 1$ pour tout $k$, c'est-à-dire $r = n$ valeurs propres distinctes.
+2. Puisque $u$ est normal sur un espace hermitien, il existe une base orthonormée $\mathcal{B}$ dans laquelle $\Mat_{\mathcal{B}}(u) = D = \diag(\lambda_1, \dots, \lambda_n)$, et alors $\Mat_{\mathcal{B}}(u^*) = D^* = \diag(\overline{\lambda_1}, \dots, \overline{\lambda_n})$.
+Si $\Sp(u) \subset \R$, alors $\overline{\lambda_k} = \lambda_k$ pour tout $k$, donc $D^* = D$ et $u^* = u$ ($u$ est autoadjoint).
+Si $\Sp(u) \subset \mathbb{U}$, alors $|\lambda_k|^2 = 1$ pour tout $k$, donc $D^* D = I_n$ et $u^* u = \Id_E$ ($u$ est unitaire).
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[Distance d'un monôme aux polynômes de degré inférieur dans $L^2(0, 1)$]
+\meta{id}{ex-agreg-hilb-1}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-33-hilbert-banach}
+\meta{domain}{Analyse}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-hilbert-projection}
+On munit $H = L^2([0, 1], \R)$ de son produit scalaire usuel $\langle f, g \rangle = \int_0^1 f(t)g(t)\,\mathrm{d}t$.
+\begin{enumerate}
+\item Calculer $\inf_{(a, b) \in \R^2} \int_0^1 (t^2 - at - b)^2\,\mathrm{d}t$ et déterminer le couple $(a, b)$ réalisant ce minimum.
+\item Plus généralement, exprimer $\inf_{P \in \R_{n-1}[X]} \int_0^1 |t^n - P(t)|^2\,\mathrm{d}t$ à l'aide du déterminant de Cauchy (matrice de Hilbert).
+\end{enumerate}
+\begin{hint}
+Écrire les équations normales $\langle t^2 - at - b, 1 \rangle = 0$ et $\langle t^2 - at - b, t \rangle = 0$, puis utiliser le déterminant de Gram pour la question 2.
+\end{hint}
+\begin{solution}
+1. Le sous-espace $F = \Vect(1, t)$ est de dimension finie $2$, donc fermé dans $H$. L'infimum est le carré de la distance $d(t^2, F)^2$, atteint uniquement en la projection orthogonale $p_F(t^2) = at + b$, caractérisée par $t^2 - at - b \perp 1$ et $t^2 - at - b \perp t$ :
+$$\begin{cases} \frac{1}{3} - \frac{a}{2} - b = 0 \\ \frac{1}{4} - \frac{a}{3} - \frac{b}{2} = 0 \end{cases} \iff \begin{cases} a = 1 \\ b = -\frac{1}{6} \end{cases}$$
+La distance au carré vaut alors :
+$$d(t^2, F)^2 = \langle t^2 - t + \tfrac{1}{6}, t^2 \rangle = \frac{1}{5} - \frac{1}{4} + \frac{1}{18} = \frac{36 - 45 + 10}{180} = \frac{1}{180}.$$
+2. Par la formule du déterminant de Gram, $d(t^n, \R_{n-1}[X])^2 = \frac{\det H_{n+1}}{\det H_n}$, où $H_k = \left(\frac{1}{i + j - 1}\right)_{1 \le i,j \le k}$ est la matrice de Hilbert. Le déterminant de Cauchy donne $\det H_k = \frac{(1! 2! \cdots (k-1)!)^4}{1! 2! \cdots (2k-1)!}$, d'où :
+$$d(t^n, \R_{n-1}[X])^2 = \frac{(n!)^4}{(2n)!\,(2n+1)!} = \frac{1}{(2n+1)\binom{2n}{n}^2}.$$
+Vérification pour $n = 2$ : $\frac{1}{5 \cdot \binom{4}{2}^2} = \frac{1}{5 \cdot 36} = \frac{1}{180}$.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[Opérateur de shift sur $\ell^2(\N)$ et application de Banach-Steinhaus]
+\meta{id}{ex-agreg-hilb-2}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-33-hilbert-banach}
+\meta{domain}{Analyse}
+\meta{difficulty}{4}
+\meta{examtype}{Oral}
+\meta{methods}{m-agreg-hilbert-projection,m-agreg-baire-banach}
+\begin{enumerate}
+\item Sur l'espace de Hilbert $\ell^2(\N, \C)$, on définit le décalage à droite $S(x_0, x_1, \dots) = (0, x_0, x_1, \dots)$. Calculer l'adjoint $S^*$, montrer que $S$ n'a aucune valeur propre, et déterminer les valeurs propres de $S^*$.
+\item Soit $(a_n)_{n \in \N} \in \C^{\N}$ telle que pour toute suite $x = (x_n) \in \ell^2(\N, \C)$, la série $\sum_{n=0}^{+\infty} a_n x_n$ converge. Montrer à l'aide de Banach-Steinhaus et de Riesz que $(a_n) \in \ell^2(\N, \C)$.
+\end{enumerate}
+\begin{hint}
+Pour 1, résoudre $S(x) = \lambda x$ coordonnée par coordonnée. Pour 2, introduire les formes linéaires continues $\varphi_N(x) = \sum_{n=0}^N a_n x_n$ de norme $\left(\sum_{n=0}^N |a_n|^2\right)^{1/2}$.
+\end{hint}
+\begin{solution}
+1. Pour tous $x, y \in \ell^2(\N)$, $\langle S(x), y \rangle = \sum_{n=0}^{+\infty} x_n \overline{y_{n+1}} = \langle x, S^*(y) \rangle$, où $S^*(y_0, y_1, \dots) = (y_1, y_2, \dots)$ (décalage à gauche). Si $S(x) = \lambda x$, alors $0 = \lambda x_0$ et $x_{n-1} = \lambda x_n$ pour tout $n \ge 1$ : si $\lambda = 0$, $x = 0$ ; si $\lambda \ne 0$, $x_0 = 0$ puis par récurrence $x_n = 0$ pour tout $n$. Donc $\Sp_p(S) = \emptyset$. En revanche, $S^*(y) = \lambda y \iff \forall n,\; y_n = \lambda^n y_0$, qui appartient à $\ell^2(\N)$ (avec $y_0 \ne 0$) si et seulement si $|\lambda| < 1$ : les valeurs propres de $S^*$ forment le disque unité ouvert $D(0, 1)$.
+2. Pour chaque $N \in \N$, posons $\varphi_N(x) = \sum_{n=0}^N a_n x_n$. C'est une forme linéaire continue sur l'espace de Hilbert (donc de Banach) $\ell^2(\N)$, de norme $\|\varphi_N\|_{\mathrm{op}} = \left(\sum_{n=0}^N |a_n|^2\right)^{1/2}$ (par Cauchy-Schwarz et égalité sur $x^{(N)} = (\overline{a_0}, \dots, \overline{a_N}, 0, \dots)$). Par hypothèse, pour tout $x \in \ell^2(\N)$, la suite $(\varphi_N(x))_{N \ge 0}$ converge, donc est bornée. Le théorème de Banach-Steinhaus entraîne $\sup_{N \ge 0} \|\varphi_N\|_{\mathrm{op}} < +\infty$, c'est-à-dire $\sum_{n=0}^{+\infty} |a_n|^2 < +\infty$ : $(a_n) \in \ell^2(\N)$.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[Inégalité de Hadamard via les multiplicateurs de Lagrange]
+\meta{id}{ex-agreg-edp-1}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-34-calcul-diff-edp}
+\meta{domain}{Calcul différentiel}
+\meta{difficulty}{4}
+\meta{examtype}{Oral}
+\meta{methods}{m-agreg-lagrange-contraintes}
+À l'aide des multiplicateurs de Lagrange, démontrer l'inégalité de Hadamard : pour toute matrice $M \in \M_n(\R)$ de colonnes $C_1, \dots, C_n \in \R^n$ (muni de la norme euclidienne $\|\cdot\|_2$),
+$$|\det(M)| \le \prod_{j=1}^n \|C_j\|_2.$$
+\begin{hint}
+Par homogénéité par colonnes, se ramener à maximiser $f(C_1, \dots, C_n) = \det(C_1, \dots, C_n)$ sur le compact $K = (S^{n-1})^n$, puis utiliser la linéarité du déterminant par rapport à chaque colonne.
+\end{hint}
+\begin{solution}
+Si une colonne est nulle, l'inégalité est triviale. Sinon, par multilinéarité du déterminant, on peut diviser chaque colonne $C_j$ par $\|C_j\|_2 > 0$ et se ramener à montrer que $|\det(M)| \le 1$ sur le compact $K = \{M = (C_1, \dots, C_n) \mid \forall j,\; g_j(M) = \|C_j\|_2^2 - 1 = 0\}$.
+La fonction $f(M) = \det(M)$ étant continue sur le compact $K$, son maximum global est atteint en un point $M_0 = (C_1, \dots, C_n) \in K$ (avec $f(M_0) \ge \det(I_n) = 1 > 0$). Pour chaque $j$, $\mathrm{d}g_j(M_0) \cdot H = 2\langle C_j, H_j \rangle$, où $H_j$ est la $j$-ième colonne de $H$. Ces $n$ formes linéaires portent sur des colonnes disjointes et sont non nulles (car $\|C_j\|_2 = 1$), donc elles sont linéairement indépendantes.
+Par le théorème des multiplicateurs de Lagrange, il existe $\lambda_1, \dots, \lambda_n \in \R$ tels que pour toute matrice $H = (H_1, \dots, H_n)$ :
+$$\sum_{j=1}^n \det(C_1, \dots, H_j, \dots, C_n) = \sum_{j=1}^n 2\lambda_j \langle C_j, H_j \rangle.$$
+Pour $i \ne j$ fixés, choisissons $H$ dont seule la $j$-ième colonne est non nulle et vaut $H_j = C_i$. Le membre de gauche est nul (deux colonnes égales à $C_i$), donc $2\lambda_j \langle C_j, C_i \rangle = 0$. En prenant ensuite $H_j = C_j$, on obtient $\det(M_0) = 2\lambda_j \|C_j\|_2^2 = 2\lambda_j > 0$, donc $\lambda_j \ne 0$. Par conséquent $\langle C_j, C_i \rangle = 0$ pour tous $i \ne j$ : la matrice $M_0$ est orthogonale, d'où $\det(M_0) = 1$. En appliquant le même raisonnement à $-f$, on conclut $|\det(M)| \le 1$ sur $K$.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[EDP linéaire du premier ordre et fonctions harmoniques radiales]
+\meta{id}{ex-agreg-edp-2}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-34-calcul-diff-edp}
+\meta{domain}{Calcul différentiel}
+\meta{difficulty}{3}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-edp-changement-variables}
+\begin{enumerate}
+\item Déterminer les fonctions $f \in \mathcal{C}^1(\R^2, \R)$ vérifiant $a\frac{\partial f}{\partial x} + b\frac{\partial f}{\partial y} = c f$ où $(a, b) \in \R^2 \setminus \{(0, 0)\}$ et $c \in \R$.
+\item Déterminer les fonctions $u \in \mathcal{C}^2(\R^n \setminus \{0\}, \R)$ ($n \ge 2$) qui sont radiales ($u(x) = \varphi(\|x\|_2)$) et harmoniques ($\Delta u = \sum_{i=1}^n \frac{\partial^2 u}{\partial x_i^2} = 0$).
+\end{enumerate}
+\begin{hint}
+Pour 1, effectuer un changement de variables linéaire inversible $(u, v) = (ax + by, -bx + ay)$. Pour 2, calculer $\Delta(\varphi(r))$ où $r = \|x\|_2 > 0$.
+\end{hint}
+\begin{solution}
+1. L'application linéaire $\Phi(x, y) = (ax + by, -bx + ay) = (u, v)$ a pour déterminant $a^2 + b^2 > 0$ : c'est un $\mathcal{C}^\infty$-difféomorphisme de $\R^2$ sur $\R^2$. Posons $f(x, y) = g(u, v)$. Par la règle de la chaîne :
+$$a\partial_x f + b\partial_y f = a(a\partial_u g - b\partial_v g) + b(b\partial_u g + a\partial_v g) = (a^2 + b^2)\,\partial_u g.$$
+L'EDP équivaut donc à $\partial_u g(u, v) = \frac{c}{a^2 + b^2} g(u, v)$ sur $\R^2$, dont les solutions $\mathcal{C}^1$ sont $g(u, v) = \psi(v)\exp\left(\frac{cu}{a^2 + b^2}\right)$ avec $\psi \in \mathcal{C}^1(\R, \R)$. Ainsi :
+$$f(x, y) = \psi(-bx + ay)\exp\left(\frac{c(ax + by)}{a^2 + b^2}\right), \qquad \psi \in \mathcal{C}^1(\R, \R).$$
+2. Posons $r = \|x\|_2 > 0$. Comme $\partial_{x_i} r = \frac{x_i}{r}$, on a $\partial_{x_i} u = \varphi'(r)\frac{x_i}{r}$, puis :
+$$\partial_{x_i x_i} u = \varphi''(r)\frac{x_i^2}{r^2} + \varphi'(r)\left(\frac{1}{r} - \frac{x_i^2}{r^3}\right).$$
+En sommant pour $i = 1, \dots, n$, il vient $\Delta u(x) = \varphi''(r) + \frac{n-1}{r}\varphi'(r) = 0$.
+On résout $(r^{n-1}\varphi'(r))' = 0 \iff \varphi'(r) = \frac{A}{r^{n-1}}$ ($A \in \R$) :
+\begin{itemize}
+\item Si $n = 2$ : $u(x) = A\ln\|x\|_2 + B$ ($A, B \in \R$).
+\item Si $n \ge 3$ : $u(x) = \frac{C}{\|x\|_2^{n-2}} + B$ ($B, C \in \R$) (potentiel newtonien en dimension $3$).
+\end{itemize}
+\end{solution}
+\end{exercise}
+
+\end{document}

@@ -1,0 +1,72 @@
+\documentclass[11pt,a4paper]{article}
+\input{../preamble}
+
+\title{Révisions L1 (S1--S2) — Géométrie euclidienne, arithmétique dans $\Z$ et probabilités finies}
+\concours{capes}
+\chapterid{licence-l1-geom-arith-probas}
+\domain{Parcours Licence L1}
+\level{L1}
+\order{102}
+\readingtime{35}
+\programref{Exo7 L1 · Programmes Lycée \& L1 · Arithmétique, Géométrie plane/espace et Dénombrement}
+\sourcelabel{Exo7 L1 \& Bibm@th — Arithmétique, Géométrie et Probabilités L1}
+\sourceurl{https://exo7.emath.fr/}
+\linkedmethods{m-capes-l1-sommes-recurrence}
+\linkedexercises{ex-l1-arith-1}
+\linkeddemos{demo-capes-bezout,demo-capes-fermat,demo-capes-alkashi,demo-capes-bienayme-tchebychev}
+
+\begin{document}
+\maketitle
+
+Ce second parcours de révision L1 rassemble trois piliers centraux du CAPES externe et des leçons d'oral : l'arithmétique élémentaire dans $\Z$ (Euclide, Bézout, Gauss, congruences), la géométrie affine et euclidienne du plan et de l'espace (produit scalaire, produit vectoriel, barycentres, transformations) et le dénombrement / probabilités sur univers fini.
+
+\begin{objectives}
+\item Résoudre une équation diophantienne linéaire $ax + by = c$ et un système de congruences par algorithme d'Euclide étendu et théorème chinois.
+\item Calculer distances, angles, aires et volumes à l'aide du produit scalaire, du déterminant $2\times 2$, du produit vectoriel et du produit mixte.
+\item Modéliser un problème de dénombrement (arrangements, combinaisons, inclusion-exclusion) et manipuler probabilités conditionnelles, Bayes et lois finies usuelles.
+\end{objectives}
+
+\section{Arithmétique dans $\Z$ et congruences}
+
+\begin{theorem}[Triptyque Bézout -- Gauss -- Fermat]
+Soient $a, b, c \in \Z$ et $p$ un nombre premier :
+\begin{enumerate}
+\item \textbf{Bézout :} $\pgcd(a, b) = 1 \iff \exists (u, v) \in \Z^2,\; au + bv = 1$.
+\item \textbf{Gauss :} si $a \mid bc$ et $\pgcd(a, b) = 1$, alors $a \mid c$.
+\item \textbf{Petit théorème de Fermat :} $a^p \equiv a \pmod{p}$, et si $p \nmid a$, alors $a^{p-1} \equiv 1 \pmod{p}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{example}[Résolution complète de $17x + 12y = 5$ dans $\Z^2$]
+L'algorithme d'Euclide donne $17 = 1\cdot 12 + 5$, $12 = 2\cdot 5 + 2$, $5 = 2\cdot 2 + 1$, d'où en remontant $1 = 5 - 2(12 - 2\cdot 5) = 5\cdot 5 - 2\cdot 12 = 5(17 - 12) - 2\cdot 12 = 5\cdot 17 - 7\cdot 12$. En multipliant par $5$, $(x_0, y_0) = (25, -35)$ est solution particulière. L'équation équivaut à $17(x - 25) = 12(-35 - y)$ ; par Gauss ($\pgcd(17, 12) = 1$), $x = 25 + 12k$ et $y = -35 - 17k$ ($k \in \Z$), soit plus simplement $(1 + 12m, -1 - 17m)$ ($m \in \Z$).
+\end{example}
+
+\section{Géométrie du plan et de l'espace (L1)}
+
+\begin{proposition}[Formules métriques indispensables dans $\R^2$ et $\R^3$]
+\begin{itemize}
+\item \textbf{Distance d'un point à une droite / un plan :} $d(M_0, \mathcal{D} : ax + by + c = 0) = \frac{|ax_0 + by_0 + c|}{\sqrt{a^2 + b^2}}$ ; dans l'espace, $d(M_0, \mathcal{P} : ax + by + cz + d = 0) = \frac{|ax_0 + by_0 + cz_0 + d|}{\sqrt{a^2 + b^2 + c^2}}$.
+\item \textbf{Aire et volume :} $\mathcal{A}(ABC) = \frac{1}{2}|\det(\overrightarrow{AB}, \overrightarrow{AC})| = \frac{1}{2}\|\overrightarrow{AB} \wedge \overrightarrow{AC}\|$ ; $\mathcal{V}(ABCD) = \frac{1}{6}|\det(\overrightarrow{AB}, \overrightarrow{AC}, \overrightarrow{AD})|$.
+\item \textbf{Distance d'un point $M$ à une droite $\mathcal{D}(A, \vec{u})$ de l'espace :} $d(M, \mathcal{D}) = \frac{\|\overrightarrow{AM} \wedge \vec{u}\|}{\|\vec{u}\|}$.
+\item \textbf{Formule d'Al-Kashi :} $BC^2 = AB^2 + AC^2 - 2\,AB\cdot AC\cos(\widehat{BAC})$.
+\end{itemize}
+\end{proposition}
+
+\section{Dénombrement et probabilités sur un univers fini}
+
+\begin{theorem}[Formule des probabilités totales, Bayes et crible de Poincaré]
+Si $(B_1, \dots, B_n)$ est un système complet d'événements de probabilités non nulles :
+$$\P(A) = \sum_{i=1}^n \P(B_i)\P_{B_i}(A), \qquad \P_A(B_k) = \frac{\P(B_k)\P_{B_k}(A)}{\sum_{i=1}^n \P(B_i)\P_{B_i}(A)}.$$
+Pour le dénombrement d'une union finie (formule du crible / inclusion-exclusion) :
+$$\left|\bigcup_{i=1}^n A_i\right| = \sum_{k=1}^n (-1)^{k-1} \sum_{1 \le i_1 < \dots < i_k \le n} |A_{i_1} \cap \dots \cap A_{i_k}|.$$
+\end{theorem}
+
+\begin{example}[Nombre de dérangements par la formule du crible]
+Le nombre $D_n$ de permutations de $\{1, \dots, n\}$ sans point fixe vaut $D_n = n! - \left|\bigcup_{i=1}^n F_i\right|$ où $F_i = \{\sigma \mid \sigma(i) = i\}$. Comme $|F_{i_1} \cap \dots \cap F_{i_k}| = (n - k)!$, on obtient $D_n = n!\sum_{k=0}^n \frac{(-1)^k}{k!}$, d'où la probabilité $\frac{D_n}{n!} \to e^{-1} \approx 0{,}368$.
+\end{example}
+
+\begin{jury}[Vigilance du jury en géométrie et probabilités L1]
+En arithmétique, toujours vérifier la \textbf{réciproque} lors de la résolution par analyse-synthèse d'une équation diophantienne. En probabilités, ne jamais confondre événements \textbf{incompatibles} ($A \cap B = \emptyset$) et événements \textbf{indépendants} ($\P(A \cap B) = \P(A)\P(B)$) : deux événements de probabilités non nulles ne peuvent jamais être à la fois incompatibles et indépendants !
+\end{jury}
+
+\end{document}

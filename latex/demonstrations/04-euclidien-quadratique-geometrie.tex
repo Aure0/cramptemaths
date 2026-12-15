@@ -1,0 +1,533 @@
+\documentclass[11pt,a4paper]{article}
+\input{../preamble}
+
+\title{Collection de Démonstrations — Espaces Euclidiens, Formes Quadratiques et Géométrie}
+\concours{agreg}
+\domain{Géométrie}
+\sourcelabel{Bibm@th \& Programmes officiels — Géométrie \& Bilinéarité}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+
+\begin{document}
+\maketitle
+
+\begin{demonstration}[Inégalité de Cauchy--Schwarz et cas d'égalité]
+\meta{id}{demo-capes-cauchy-schwarz}
+\meta{concours}{capes,agreg}
+\meta{domain}{Géométrie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Étudier le trinôme du second degré positif $P(t) = \|x + ty\|^2 = \|y\|^2 t^2 + 2\langle x, y \rangle t + \|x\|^2 \ge 0$ et son discriminant $\Delta \le 0$.}
+\meta{lessons}{CAPES-L06, AG-157}
+\meta{prooflabel}{Trinôme du second degré}
+\begin{statement}
+Dans tout espace préhilbertien réel $(E, \langle \cdot, \cdot \rangle)$, pour tous $x, y \in E$, $|\langle x, y \rangle| \le \|x\|\|y\|$, avec égalité ssi $(x, y)$ est liée.
+\end{statement}
+\begin{proof}
+\begin{step}[Cas $y = 0$ et trinôme positif]
+Si $y = 0$, l'égalité $0 = 0$ est triviale et $(x, 0)$ est liée. Supposons $y \neq 0$. Pour tout $t \in \R$,
+$$P(t) = \|x + ty\|^2 = \|y\|^2 t^2 + 2\langle x, y \rangle t + \|x\|^2 \ge 0.$$
+\end{step}
+\begin{step}[Discriminant et cas d'égalité]
+Ce trinôme de degré $2$ étant toujours positif ou nul, son discriminant réduit vérifie $\Delta' = \langle x, y \rangle^2 - \|x\|^2 \|y\|^2 \le 0$, d'où $|\langle x, y \rangle| \le \|x\|\|y\|$.
+Il y a égalité ssi $\Delta' = 0$, soit ssi $P$ admet une racine réelle $t_0$, c'est-à-dire $\|x + t_0 y\|^2 = 0 \iff x = -t_0 y$, autrement dit $(x, y)$ est liée.
+\end{step}
+\end{proof}
+\begin{altproof}[Identité de Lagrange (en coordonnées dans $\R^n$)]
+\begin{step}[Identité algébrique de Lagrange]
+Pour $x = (x_1, \dots, x_n)$ et $y = (y_1, \dots, y_n)$ dans $\R^n$, un développement direct donne l'identité de Lagrange :
+$$\left(\sum_{i=1}^{n} x_i^2\right)\left(\sum_{j=1}^{n} y_j^2\right) - \left(\sum_{i=1}^{n} x_i y_i\right)^2 = \sum_{1 \le i < j \le n} (x_i y_j - x_j y_i)^2 \ge 0.$$
+\end{step}
+\begin{step}[Cas d'égalité]
+La somme de carrés est nulle si et seulement si $x_i y_j = x_j y_i$ pour tous $i, j$, ce qui équivaut à la nullité de tous les mineurs $2 \times 2$, c'est-à-dire à la colinéarité de $x$ et $y$.
+\end{step}
+\end{altproof}
+\begin{jury}
+\item En déduire immédiatement l'inégalité de Minkowski $\|x + y\| \le \|x\| + \|y\|$ en développant $\|x + y\|^2$.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Décomposition polaire de $\GL_n(\R)$]
+\meta{id}{demo-decomp-polaire}
+\meta{concours}{agreg}
+\meta{domain}{Géométrie}
+\meta{exigibilite}{classique}
+\meta{boardtime}{8 min}
+\meta{keyidea}{Utiliser l'existence et l'unicité de la racine carrée symétrique définie positive $S = \sqrt{M^\top M}$, poser $O = M S^{-1}$, puis prouver la bicontinuité via la compacité de $O_n(\R)$.}
+\meta{lessons}{AG-157, AG-158, AG-204}
+\begin{statement}
+L'application $\Phi : O_n(\R) \times S_n^{++}(\R) \to \GL_n(\R)$, $(O, S) \mapsto OS$, est un homéomorphisme.
+\end{statement}
+\begin{proof}
+\begin{step}[Existence et unicité de la racine carrée dans $S_n^{++}(\R)$]
+Si $A \in S_n^{++}(\R)$, par le théorème spectral $A = Q \operatorname{diag}(\lambda_1, \dots, \lambda_n) Q^\top$ ($\lambda_i > 0$) ; $S = Q \operatorname{diag}(\sqrt{\lambda_i}) Q^\top \in S_n^{++}(\R)$ vérifie $S^2 = A$.
+Unicité : si $T \in S_n^{++}(\R)$ vérifie $T^2 = A$, alors $T$ diagonalise en b.o.n. et pour chaque valeur propre $\mu > 0$ de $T$, $E_\mu(T) \subset E_{\mu^2}(A)$, avec somme directe égale à $\R^n$, donc $E_\mu(T) = E_{\mu^2}(A) = E_\mu(S)$, d'où $T = S$.
+\end{step}
+\begin{step}[Bijectivité de $\Phi$]
+Pour $M \in \GL_n(\R)$, $M^\top M \in S_n^{++}(\R)$ admet une unique racine carrée $S \in S_n^{++}(\R)$. En posant $O = MS^{-1}$, $O^\top O = S^{-1} M^\top M S^{-1} = I_n$, donc $O \in O_n(\R)$ et $M = OS$. Réciproquement, si $M = O'S'$, alors $M^\top M = S'^2$, donc $S' = S$ et $O' = MS^{-1} = O$.
+\end{step}
+\begin{step}[Homéomorphisme par compacité de $O_n(\R)$]
+$\Phi$ est continue (polynomiale). Si $M_k = O_k S_k \to M = OS$, toute sous-suite convergente de $(O_k)$ dans le compact $O_n(\R)$ a pour limite $O'$ vérifiant $S_{\varphi(k)} = O_{\varphi(k)}^\top M_{\varphi(k)} \to O'^\top M \in S_n^{++}(\R)$, donc $(O', O'^\top M) = (O, S)$ par unicité. Par unicité de la valeur d'adhérence, $O_k \to O$ et $S_k \to S$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Corollaire immédiat : $\GL_n(\R)$ a exactement deux composantes connexes ($\GL_n^+$ et $\GL_n^-$).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Réduction des endomorphismes orthogonaux]
+\meta{id}{demo-reduction-orthogonale}
+\meta{concours}{agreg}
+\meta{domain}{Géométrie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{8 min}
+\meta{keyidea}{Existence d'une droite ou d'un plan stable par $u$ (polynôme irréductible de degré $1$ ou $2$ dans $\R[X]$ divisant $\chi_u$), stabilité de son orthogonal, et récurrence sur $n$.}
+\meta{lessons}{AG-157, AG-161}
+\begin{statement}
+Pour tout $u \in O(E)$ ($\dim E = n$), il existe une base orthonormée dans laquelle la matrice de $u$ est diagonale par blocs avec des blocs $I_p$, $-I_q$ et des matrices de rotation $2 \times 2$ $R(\theta_k) = \begin{pmatrix} \cos\theta_k & -\sin\theta_k \\ \sin\theta_k & \cos\theta_k \end{pmatrix}$ ($\theta_k \in ]0, \pi[$).
+\end{statement}
+\begin{proof}
+\begin{step}[Existence d'un sous-espace stable de dimension 1 ou 2]
+Tout endomorphisme $u$ d'un $\R$-EV de dimension finie $n \ge 1$ admet une droite ou un plan stable $F$ (considérer une valeur propre complexe $\lambda$ et $\Vect(\operatorname{Re} z, \operatorname{Im} z)$, ou un facteur irréductible de degré 1 ou 2 de $\chi_u$).
+\end{step}
+\begin{step}[Stabilité de $F^\perp$]
+Comme $u$ est orthogonal et bijectif, $u(F) = F$. Pour tout $y \in F^\perp$ et $x \in F$, $\langle u(y), x \rangle = \langle y, u^{-1}(x) \rangle = 0$ car $u^{-1}(x) \in F$. Donc $F^\perp$ est stable par $u$.
+\end{step}
+\begin{step}[Récurrence sur la dimension et forme des blocs]
+Par récurrence sur $n$, $E$ se décompose en somme directe orthogonale de droites stables (où $u = \pm \id$) et de plans stables sans droite stable (où $u$ est une rotation $R(\theta)$ avec $\theta \notin \pi\Z$, quitte à échanger les deux vecteurs de la b.o.n. pour avoir $\theta \in ]0, \pi[$).
+\end{step}
+\end{proof}
+\begin{jury}
+\item Conséquence immédiate : $SO_n(\R)$ est connexe par arcs (on relie chaque bloc $R(\theta_k)$ à $I_2$ par $t \mapsto R((1-t)\theta_k)$, et les paires de $-1$ sur la diagonale sont des $R(\pi)$).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Déterminant de Gram et distance à un sous-espace]
+\meta{id}{demo-gram-determinant}
+\meta{concours}{agreg}
+\meta{domain}{Géométrie}
+\meta{exigibilite}{classique}
+\meta{boardtime}{6 min}
+\meta{keyidea}{Décomposer $x = p_F(x) + h$ ($h \in F^\perp$), et remarquer par multilinéarité que $G(x, v_1, \dots, v_p) = G(h, v_1, \dots, v_p) = \|h\|^2 G(v_1, \dots, v_p)$.}
+\meta{lessons}{AG-157, AG-158}
+\begin{statement}
+Soit $(v_1, \dots, v_p)$ une famille libre d'un espace préhilbertien réel $E$ engendrant $F$, et $G(w_1, \dots, w_k) = \det(\langle w_i, w_j \rangle)$. Alors $G(v_1, \dots, v_p) > 0$ et pour tout $x \in E$ :
+$$d(x, F)^2 = \frac{G(x, v_1, \dots, v_p)}{G(v_1, \dots, v_p)}.$$
+\end{statement}
+\begin{proof}
+\begin{step}[Positivité de $G(v_1, \dots, v_p)$]
+La matrice de Gram $\Gamma = (\langle v_i, v_j \rangle)$ vérifie $X^\top \Gamma X = \left\|\sum x_i v_i\right\|^2 > 0$ pour $X \neq 0$ (liberté de la famille), donc $\Gamma \in S_p^{++}(\R)$ et $G(v_1, \dots, v_p) = \det(\Gamma) > 0$.
+\end{step}
+\begin{step}[Formule de la distance]
+Écrivons $x = p_F(x) + h$ avec $p_F(x) = \sum_{j=1}^p \lambda_j v_j \in F$ et $h \in F^\perp$.
+Dans le déterminant $G(x, v_1, \dots, v_p)$, soustrayons $\sum_{j=1}^p \lambda_j L_{j+1}$ à la ligne $L_1$, puis $\sum_{j=1}^p \lambda_j C_{j+1}$ à la colonne $C_1$. Comme $\langle h, v_j \rangle = 0$, la première ligne et la première colonne s'annulent sauf en $(1, 1)$ qui vaut $\langle h, h \rangle = \|h\|^2 = d(x, F)^2$.
+Ainsi $G(x, v_1, \dots, v_p) = d(x, F)^2 \cdot G(v_1, \dots, v_p)$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Application classique en analyse : calcul de $\inf_{a_k} \int_0^{+\infty} e^{-t}(t^n - \sum_{k=0}^{n-1} a_k t^k)^2\,dt$ ou critère de Müntz.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Loi d'inertie de Sylvester]
+\meta{id}{demo-sylvester}
+\meta{concours}{agreg}
+\meta{domain}{Géométrie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{6 min}
+\meta{keyidea}{Si $q(x) = \sum_{i=1}^p \ell_i^2 - \sum_{j=p+1}^{p+q} \ell_j^2 = \sum_{i=1}^{p'} m_i^2 - \sum_{j=p'+1}^{p'+q'} m_j^2$, considérer les sous-espaces $P = \bigcap_{j > p} \Ker \ell_j$ et $N' = \bigcap_{i \le p'} \Ker m_i$ et prouver $P \cap N' = \{0\}$ (en ajoutant $\Ker q$ si besoin).}
+\meta{lessons}{AG-158}
+\begin{statement}
+Soit $q$ une forme quadratique sur un $\R$-espace vectoriel $E$ de dimension $n$. Dans toute décomposition $q(x) = \sum_{i=1}^p \ell_i(x)^2 - \sum_{j=p+1}^{p+q} \ell_j(x)^2$ où $(\ell_1, \dots, \ell_{p+q})$ est libre dans $E^*$, le couple $(p, q)$ (signature de $q$) ne dépend que de $q$.
+\end{statement}
+\begin{proof}
+\begin{step}[Construction de deux sous-espaces de signes opposés]
+Complétons $(\ell_1, \dots, \ell_{p+q})$ en une base $(\ell_1, \dots, \ell_n)$ de $E^*$, de base antéduale $(e_1, \dots, e_n)$. Posons $P = \Vect(e_1, \dots, e_p)$ ($\dim P = p$) ; sur $P \setminus \{0\}$, $q > 0$.
+Dans une seconde décomposition avec base antéduale $(f_1, \dots, f_n)$, posons $N' = \Vect(f_{p'+1}, \dots, f_n)$ ($\dim N' = n - p'$) ; sur $N'$, $q \le 0$.
+\end{step}
+\begin{step}[Intersection nulle et conclusion]
+Pour $x \in P \cap N'$, on a $q(x) \le 0$ ; comme $q > 0$ sur $P \setminus \{0\}$, cela impose $x = 0$.
+Donc $P \cap N' = \{0\}$, d'où $\dim P + \dim N' \le n \iff p + (n - p') \le n \iff p \le p'$. Par symétrie $p = p'$, et en remplaçant $q$ par $-q$, on obtient $q = q'$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Retenir la caractérisation intrinsèque de $p$ : c'est la dimension maximale d'un sous-espace sur lequel $q$ est définie positive !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Algorithme de réduction de Gauss des formes quadratiques]
+\meta{id}{demo-reduction-gauss}
+\meta{concours}{agreg}
+\meta{domain}{Géométrie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{6 min}
+\meta{keyidea}{Récurrence sur le nombre $n$ de variables en éliminant $x_1$ (cas $a_{11} \neq 0$) ou le couple $(x_1, x_2)$ (cas $a_{11} = \dots = a_{nn} = 0$, $a_{12} \neq 0$).}
+\meta{lessons}{AG-158}
+\begin{statement}
+Toute forme quadratique $q$ sur $\R^n$ s'écrit comme combinaison linéaire de $r = \rg(q)$ carrés de formes linéaires indépendantes.
+\end{statement}
+\begin{proof}
+\begin{step}[Cas 1 : existence d'un terme carré non nul]
+Si $q = 0$, $r = 0$. Quitte à permuter les variables, supposons $a_{11} \neq 0$. Écrivons $q(x) = a_{11} x_1^2 + 2 x_1 B(x_2, \dots, x_n) + q_1(x_2, \dots, x_n) = a_{11}\left(x_1 + \frac{1}{a_{11}}B\right)^2 + \tilde{q}_1(x_2, \dots, x_n)$.
+La forme $\ell_1 = x_1 + \frac{1}{a_{11}}B$ est indépendante de toute forme linéaire ne dépendant que de $(x_2, \dots, x_n)$, et on conclut par récurrence sur $\tilde{q}_1$.
+\end{step}
+\begin{step}[Cas 2 : tous les termes carrés sont nuls]
+Si tous les $a_{ii} = 0$ mais $q \neq 0$, supposons $a_{12} \neq 0$. Alors $q(x) = 2 a_{12} x_1 x_2 + x_1 B_1 + x_2 B_2 + q_2(x_3, \dots, x_n) = 2a_{12}\left(x_1 + \frac{B_2}{2a_{12}}\right)\left(x_2 + \frac{B_1}{2a_{12}}\right) + \tilde{q}_2(x_3, \dots, x_n)$.
+Avec $4uv = (u+v)^2 - (u-v)^2$, on fait apparaître deux formes linéaires $\ell_1 = u+v$ et $\ell_2 = u-v$ indépendantes entre elles et de $(x_3, \dots, x_n)$, puis on applique l'hypothèse de récurrence à $\tilde{q}_2$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Toujours expliciter pourquoi les formes linéaires créées sont indépendantes (système triangulaire en $x_1$ ou bloc $\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$ inversible en $(x_1, x_2)$).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Critère de Sylvester (mineurs principaux dominants)]
+\meta{id}{demo-critere-sylvester-sdp}
+\meta{concours}{agreg}
+\meta{domain}{Géométrie}
+\meta{exigibilite}{classique}
+\meta{boardtime}{6 min}
+\meta{keyidea}{Récurrence sur $n$ : si $\Delta_1, \dots, \Delta_{n-1} > 0$, la restriction à $F = \Vect(e_1, \dots, e_{n-1})$ est définie positive donc $E = F \oplus F^\perp$ ; le signe de $q$ sur la droite $F^\perp$ est donné par $\det(A) / \Delta_{n-1}$.}
+\meta{lessons}{AG-158}
+\begin{statement}
+Une matrice symétrique réelle $A \in S_n(\R)$ est définie positive si et seulement si tous ses mineurs principaux dominants $\Delta_k = \det(a_{ij})_{1 \le i,j \le k}$ ($1 \le k \le n$) sont strictement positifs.
+\end{statement}
+\begin{proof}
+\begin{step}[Sens direct]
+Si $A \in S_n^{++}(\R)$, la restriction de la forme quadratique $q_A$ à chaque $F_k = \Vect(e_1, \dots, e_k)$ est définie positive, donc sa matrice $A_k$ est dans $S_k^{++}(\R)$ : ses valeurs propres sont $> 0$, d'où $\Delta_k = \det(A_k) > 0$.
+\end{step}
+\begin{step}[Réciproque par récurrence sur $n$]
+Pour $n = 1$, $\Delta_1 = a_{11} > 0$ suffit. Supposons la propriété au rang $n - 1$, et soient $\Delta_1, \dots, \Delta_n > 0$.
+Par hypothèse de récurrence, $q_A|_{F_{n-1}}$ est définie positive, donc non dégénérée. Ainsi $\R^n = F_{n-1} \oplus F_{n-1}^\perp$, où $F_{n-1}^\perp$ est une droite $\R v$ ($v$ de $n$-ième coordonnée $1$).
+Dans la base $(e_1, \dots, e_{n-1}, v)$ (matrice de passage $P$ triangulaire supérieure unitaire, donc $\det P = 1$), la matrice de $q_A$ est diagonale par blocs $\begin{pmatrix} A_{n-1} & 0 \\ 0 & q_A(v) \end{pmatrix}$.
+En prenant le déterminant : $\Delta_n = \det(P^\top A P) = \Delta_{n-1} \cdot q_A(v)$. Comme $\Delta_n > 0$ et $\Delta_{n-1} > 0$, $q_A(v) > 0$, donc $q_A$ est définie positive sur $\R^n$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Attention au piège : pour $A$ symétrique \textbf{positive} (non définie), la condition $\Delta_k \ge 0$ ne suffit PAS (ex. $\begin{pmatrix} 0 & 0 \\ 0 & -1 \end{pmatrix}$) ; il faut que \emph{tous} les mineurs principaux (pas seulement dominants) soient $\ge 0$.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème d'Al-Kashi]
+\meta{id}{demo-capes-alkashi}
+\meta{concours}{capes}
+\meta{domain}{Géométrie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{2 min}
+\meta{keyidea}{Développer $BC^2 = \|\overrightarrow{AC} - \overrightarrow{AB}\|^2$ par bilinéarité du produit scalaire.}
+\meta{lessons}{CAPES-L17}
+\meta{secondary}{Démonstration exigible au programme de Première Spécialité.}
+\begin{statement}
+Dans tout triangle $ABC$ de côtés $a = BC$, $b = AC$, $c = AB$, on a $a^2 = b^2 + c^2 - 2bc\cos(\widehat{A})$.
+\end{statement}
+\begin{proof}
+\begin{step}[Développement vectoriel]
+Par la relation de Chasles, $\overrightarrow{BC} = \overrightarrow{AC} - \overrightarrow{AB}$, donc :
+$$BC^2 = \|\overrightarrow{AC} - \overrightarrow{AB}\|^2 = AC^2 + AB^2 - 2 \overrightarrow{AB} \cdot \overrightarrow{AC} = b^2 + c^2 - 2bc\cos(\widehat{A}).$$
+\end{step}
+\end{proof}
+\begin{jury}
+\item Enchaîner directement à l'oral avec le théorème de la médiane et la loi des sinus (aire du triangle $\mathcal{A} = \frac{1}{2}bc\sin\widehat{A}$).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème de la médiane]
+\meta{id}{demo-capes-mediane}
+\meta{concours}{capes}
+\meta{domain}{Géométrie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{2 min}
+\meta{keyidea}{Introduire le milieu $I$ de $[AB]$ dans $MA^2 + MB^2 = \|\overrightarrow{MI} + \overrightarrow{IA}\|^2 + \|\overrightarrow{MI} + \overrightarrow{IB}\|^2$ et utiliser $\overrightarrow{IA} + \overrightarrow{IB} = \vec{0}$.}
+\meta{lessons}{CAPES-L17}
+\meta{secondary}{Exigible en Première Spécialité (caractérisation du cercle de diamètre $[AB]$).}
+\begin{statement}
+Pour tous points $A, B, M$ du plan (ou de l'espace) et $I$ le milieu de $[AB]$ :
+$$MA^2 + MB^2 = 2MI^2 + \frac{AB^2}{2}, \qquad \overrightarrow{MA} \cdot \overrightarrow{MB} = MI^2 - \frac{AB^2}{4}.$$
+\end{statement}
+\begin{proof}
+\begin{step}[Identité du parallélogramme]
+Comme $\overrightarrow{IA} = -\overrightarrow{IB}$ et $IA = IB = \frac{AB}{2}$ :
+$$MA^2 + MB^2 = \|\overrightarrow{MI} + \overrightarrow{IA}\|^2 + \|\overrightarrow{MI} - \overrightarrow{IA}\|^2 = 2MI^2 + 2IA^2 = 2MI^2 + \frac{AB^2}{2}.$$
+\end{step}
+\begin{step}[Produit scalaire $\overrightarrow{MA}\cdot\overrightarrow{MB}$]
+De même, $\overrightarrow{MA} \cdot \overrightarrow{MB} = (\overrightarrow{MI} + \overrightarrow{IA})\cdot(\overrightarrow{MI} - \overrightarrow{IA}) = MI^2 - IA^2 = MI^2 - \frac{AB^2}{4}$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Permet de déterminer instantanément les lignes de niveau $MA^2 + MB^2 = k$ et le cercle de diamètre $[AB]$ ($\overrightarrow{MA}\cdot\overrightarrow{MB} = 0$).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème de l'angle inscrit et cocyclicité]
+\meta{id}{demo-angle-inscrit}
+\meta{concours}{capes,agreg}
+\meta{domain}{Géométrie}
+\meta{exigibilite}{classique}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Utiliser les triangles isocèles $OAM$ et $OBM$ en angles orientés de droites (modulo $\pi$) pour éviter toute disjonction de cas de figure.}
+\meta{lessons}{CAPES-L17, CAPES-L18}
+\begin{statement}
+Soient $A, B, M$ trois points distincts d'un cercle de centre $O$. En angles orientés de vecteurs, $2(\overrightarrow{MA}, \overrightarrow{MB}) \equiv (\overrightarrow{OA}, \overrightarrow{OB}) \pmod{2\pi}$.
+\end{statement}
+\begin{proof}
+\begin{step}[Angles orientés dans les triangles isocèles]
+Le triangle $OAM$ est isocèle en $O$, donc $(\overrightarrow{MA}, \overrightarrow{MO}) \equiv (\overrightarrow{AO}, \overrightarrow{AM}) \pmod{2\pi}$, et la somme des angles donne $(\overrightarrow{OM}, \overrightarrow{OA}) \equiv \pi - 2(\overrightarrow{MA}, \overrightarrow{MO}) \pmod{2\pi}$.
+De même dans $OBM$, $(\overrightarrow{OB}, \overrightarrow{OM}) \equiv \pi - 2(\overrightarrow{MO}, \overrightarrow{MB}) \pmod{2\pi}$.
+\end{step}
+\begin{step}[Addition par la relation de Chasles]
+En additionnant : $(\overrightarrow{OB}, \overrightarrow{OA}) \equiv 2\pi - 2(\overrightarrow{MA}, \overrightarrow{MB}) \pmod{2\pi}$, soit $(\overrightarrow{OA}, \overrightarrow{OB}) \equiv 2(\overrightarrow{MA}, \overrightarrow{MB}) \pmod{2\pi}$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item En angles orientés de droites (modulo $\pi$), on obtient directement la caractérisation de la cocyclicité : quatre points non alignés $A, B, M, N$ sont cocycliques ssi $(MA, MB) = (NA, NB) \pmod{\pi}$.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Distance d'un point à un plan dans l'espace]
+\meta{id}{demo-distance-point-plan}
+\meta{concours}{capes}
+\meta{domain}{Géométrie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{3 min}
+\meta{keyidea}{Exprimer $|\overrightarrow{MH} \cdot \vec{n}|$ de deux façons, où $H$ est le projeté orthogonal de $M$ sur le plan $\mathcal{P}$ de vecteur normal $\vec{n}(a, b, c)$.}
+\meta{lessons}{CAPES-L18}
+\meta{secondary}{Exigible en Terminale Spécialité.}
+\begin{statement}
+Dans un repère orthonormé de $\R^3$, la distance d'un point $M(x_M, y_M, z_M)$ au plan $\mathcal{P} : ax + by + cz + d = 0$ vaut $d(M, \mathcal{P}) = \frac{|ax_M + by_M + cz_M + d|}{\sqrt{a^2 + b^2 + c^2}}$.
+\end{statement}
+\begin{proof}
+\begin{step}[Double calcul de $|\overrightarrow{HM} \cdot \vec{n}|$]
+Soit $H(x_H, y_H, z_H)$ le projeté orthogonal de $M$ sur $\mathcal{P}$. Comme $\overrightarrow{HM}$ est colinéaire à $\vec{n}(a,b,c)$, on a $|\overrightarrow{HM} \cdot \vec{n}| = HM \cdot \|\vec{n}\| = d(M, \mathcal{P}) \sqrt{a^2+b^2+c^2}$.
+D'autre part, en coordonnées et sachant $ax_H + by_H + cz_H = -d$ :
+$$\overrightarrow{HM} \cdot \vec{n} = a(x_M - x_H) + b(y_M - y_H) + c(z_M - z_H) = ax_M + by_M + cz_M + d.$$
+En divisant par $\|\vec{n}\| > 0$, on obtient la formule.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Formule analogue en dimension 2 pour la distance d'un point à une droite $ax + by + c = 0$.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorèmes de Ceva et de Ménélaüs]
+\meta{id}{demo-ceva-menelaus}
+\meta{concours}{capes,agreg}
+\meta{domain}{Géométrie}
+\meta{exigibilite}{classique}
+\meta{boardtime}{6 min}
+\meta{keyidea}{Pour Ceva, écrire $A', B', C'$ comme barycentres des sommets de $ABC$ (ou utiliser les déterminants / aires algébriques) ; pour Ménélaüs, projeter sur une droite parallèlement à la sécante.}
+\meta{lessons}{CAPES-L17, AG-162}
+\begin{statement}
+Soit $ABC$ un triangle et $A' \in (BC), B' \in (CA), C' \in (AB)$ distincts des sommets.
+1) (Ceva) $(AA'), (BB'), (CC')$ sont concourantes ou parallèles ssi $\frac{\overline{A'B}}{\overline{A'C}}\cdot\frac{\overline{B'C}}{\overline{B'A}}\cdot\frac{\overline{C'A}}{\overline{C'B}} = -1$.
+2) (Ménélaüs) $A', B', C'$ sont alignés ssi ce même produit vaut $+1$.
+\end{statement}
+\begin{proof}
+\begin{step}[Preuve de Ménélaüs par projection ou coordonnées barycentriques]
+Munissons le plan du repère affine $(A; \overrightarrow{AB}, \overrightarrow{AC})$. Écrivons $\frac{\overline{A'B}}{\overline{A'C}} = -\alpha$, $\frac{\overline{B'C}}{\overline{B'A}} = -\beta$, $\frac{\overline{C'A}}{\overline{C'B}} = -\gamma$ ($\alpha, \beta, \gamma \neq 1$).
+En coordonnées barycentriques, $A' \sim (0, 1, \alpha)$, $B' \sim (\beta, 0, 1)$, $C' \sim (1, \gamma, 0)$.
+Les points $A', B', C'$ sont alignés ssi le déterminant de leurs coordonnées barycentriques est nul :
+$$\det\begin{pmatrix} 0 & \beta & 1 \\ 1 & 0 & \gamma \\ \alpha & 1 & 0 \end{pmatrix} = \alpha\beta\gamma + 1 = 0 \iff (-\alpha)(-\beta)(-\gamma) = +1.$$
+\end{step}
+\begin{step}[Preuve de Ceva par équations de droites]
+Les droites $(AA') : \alpha y - z = 0$, $(BB') : \beta z - x = 0$, $(CC') : \gamma x - y = 0$ (en coordonnées barycentriques) sont concourantes ou parallèles ssi le système homogène a une solution non triviale, soit $\det\begin{pmatrix} 0 & \alpha & -1 \\ -1 & 0 & \beta \\ \gamma & -1 & 0 \end{pmatrix} = \alpha\beta\gamma - 1 = 0 \iff (-\alpha)(-\beta)(-\gamma) = -1$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item La preuve par coordonnées barycentriques (un déterminant $3\times 3$) prouve les deux théorèmes en un seul geste, sans aucune disjonction de cas de parallélisme !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème de Carathéodory]
+\meta{id}{demo-caratheodory}
+\meta{concours}{agreg}
+\meta{domain}{Géométrie}
+\meta{exigibilite}{classique}
+\meta{boardtime}{5 min}
+\meta{keyidea}{Si $x$ est combinaison convexe de $m > n + 1$ points de $A \subset \R^n$, la famille $(a_2 - a_1, \dots, a_m - a_1)$ est liée, ce qui permet d'annuler l'un des poids tout en conservant tous les autres positifs.}
+\meta{lessons}{AG-162, AG-253}
+\begin{statement}
+Soit $A$ une partie de $\R^n$. Tout point de l'enveloppe convexe $\operatorname{Conv}(A)$ est combinaison convexe d'au plus $n + 1$ points de $A$. En particulier, l'enveloppe convexe d'un compact de $\R^n$ est compacte.
+\end{statement}
+\begin{proof}
+\begin{step}[Réduction du nombre de points]
+Soit $x = \sum_{i=1}^m \lambda_i a_i$ avec $a_i \in A$, $\lambda_i > 0$, $\sum \lambda_i = 1$, et supposons $m \ge n + 2$.
+Les $m - 1 \ge n + 1$ vecteurs $a_2 - a_1, \dots, a_m - a_1$ dans $\R^n$ sont liés : il existe $(\mu_2, \dots, \mu_m) \neq 0$ tel que $\sum_{i=2}^m \mu_i(a_i - a_1) = 0$. En posant $\mu_1 = -\sum_{i=2}^m \mu_i$, on a $\sum_{i=1}^m \mu_i a_i = 0$ et $\sum_{i=1}^m \mu_i = 0$ avec au moins un $\mu_i > 0$.
+\end{step}
+\begin{step}[Élimination d'un poids]
+Pour tout $t \in \R$, $x = \sum_{i=1}^m (\lambda_i - t \mu_i) a_i$ avec $\sum (\lambda_i - t\mu_i) = 1$. Choisissons $t_0 = \min\{\lambda_i/\mu_i \mid \mu_i > 0\} > 0$. Alors tous les poids $\lambda_i - t_0 \mu_i$ restent $\ge 0$ et au moins l'un d'eux s'annule ! Par descente finie, on atteint $m \le n + 1$.
+\end{step}
+\begin{step}[Compacité de $\operatorname{Conv}(K)$]
+Si $K$ est compact, $\operatorname{Conv}(K)$ est l'image du compact $\Delta_n \times K^{n+1}$ par l'application continue $(\lambda, a) \mapsto \sum_{i=0}^n \lambda_i a_i$, donc est compact.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Résultat très apprécié en géométrie affine et convexité : penser au contre-exemple en dimension infinie où l'enveloppe convexe d'un compact n'est pas fermée.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Projection sur un convexe fermé et séparation stricte]
+\meta{id}{demo-separation-convexe}
+\meta{concours}{agreg}
+\meta{domain}{Géométrie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{7 min}
+\meta{keyidea}{Existence de $p_C(x)$ par compacité de $C \cap \overline{B}(x, R)$ en dimension finie (ou identité du parallélogramme dans un Hilbert) ; caractérisation $\langle x - p_C(x), y - p_C(x) \rangle \le 0$ par dérivation de $t \mapsto \|x - (1-t)p - ty\|^2$ en $0^+$.}
+\meta{lessons}{AG-157, AG-162, AG-253}
+\begin{statement}
+Soit $C$ un convexe fermé non vide d'un espace euclidien $E$. Pour tout $x \in E$, il existe un unique $p = p_C(x) \in C$ minimisant $\|x - y\|$ ($y \in C$), caractérisé par $\forall y \in C,\; \langle x - p, y - p \rangle \le 0$. De plus, $p_C$ est $1$-lipschitzienne.
+\end{statement}
+\begin{proof}
+\begin{step}[Existence]
+Fixons $y_0 \in C$ et $R = \|x - y_0\|$. La partie $C \cap \overline{B}(x, R)$ est fermée bornée donc compacte en dimension finie. La fonction continue $y \mapsto \|x - y\|$ y atteint son minimum en $p \in C$, qui est minimum global sur $C$.
+\end{step}
+\begin{step}[Caractérisation variationnelle]
+Si $p$ minimise, pour tout $y \in C$ et $t \in ]0, 1]$, $p_t = (1-t)p + ty \in C$, donc $\|x - p\|^2 \le \|x - p - t(y-p)\|^2 = \|x-p\|^2 - 2t\langle x-p, y-p \rangle + t^2\|y-p\|^2$. En divisant par $t$ et faisant $t \to 0^+$, $\langle x-p, y-p \rangle \le 0$.
+Réciproquement, $\|x-y\|^2 = \|x-p\|^2 + \|p-y\|^2 - 2\langle x-p, y-p \rangle \ge \|x-p\|^2$, avec égalité ssi $y = p$ (unicité !).
+\end{step}
+\begin{step}[Caractère $1$-lipschitzien et séparation]
+Pour $x_1, x_2 \in E$, additionner $\langle x_1 - p_1, p_2 - p_1 \rangle \le 0$ et $\langle x_2 - p_2, p_1 - p_2 \rangle \le 0$ donne $\|p_1 - p_2\|^2 \le \langle x_1 - x_2, p_1 - p_2 \rangle \le \|x_1 - x_2\|\|p_1 - p_2\|$.
+Si $x \notin C$, l'hyperplan affine orthogonal à $x - p_C(x)$ passant par $\frac{x + p_C(x)}{2}$ sépare strictement $\{x\}$ et $C$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item En dimension infinie (espace de Hilbert), remplacer l'argument de compacité par l'identité du parallélogramme sur une suite minimisante $(y_n)$ pour montrer qu'elle est de Cauchy !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème de Cartan--Dieudonné]
+\meta{id}{demo-cartan-dieudonne}
+\meta{concours}{agreg}
+\meta{domain}{Géométrie}
+\meta{exigibilite}{classique}
+\meta{boardtime}{7 min}
+\meta{keyidea}{Récurrence sur $n = \dim E$ : pour un vecteur $x$ tel que $u(x) \neq x$, la réflexion $s$ d'hyperplan $(u(x) - x)^\perp$ vérifie $(s \circ u)(x) = x$, ce qui permet de se restreindre à $x^\perp$.}
+\meta{lessons}{AG-161}
+\begin{statement}
+Toute isométrie vectorielle $u \in O(E)$ d'un espace euclidien $E$ de dimension $n$ est la composée d'au plus $n$ réflexions (symétries orthogonales par rapport à des hyperplans).
+\end{statement}
+\begin{proof}
+\begin{step}[Lemme d'échange de deux vecteurs de même norme]
+Si $a, b \in E$ vérifient $\|a\| = \|b\|$ et $a \neq b$, la réflexion $s$ par rapport à l'hyperplan $H = (b - a)^\perp$ échange $a$ et $b$ (en effet $a + b \in H$ car $\langle a+b, b-a \rangle = \|b\|^2 - \|a\|^2 = 0$, et $b - a \in H^\perp$, donc $s(a) = s\!\left(\frac{a+b}{2} - \frac{b-a}{2}\right) = \frac{a+b}{2} + \frac{b-a}{2} = b$).
+\end{step}
+\begin{step}[Récurrence sur $n$]
+Pour $n = 1$, $O(E) = \{\id, -\id\}$ ($0$ ou $1$ réflexion). Supposons le résultat au rang $n - 1$.
+Si $u = \id$, $0$ réflexion suffit. Sinon il existe $x \in E \setminus \{0\}$ tel que $u(x) \neq x$. Par le lemme, la réflexion $s$ d'hyperplan $(u(x) - x)^\perp$ vérifie $s(u(x)) = x$.
+Ainsi $v = s \circ u \in O(E)$ fixe la droite $\R x$, donc laisse stable l'hyperplan $H = (\R x)^\perp$ de dimension $n - 1$. Par hypothèse de récurrence, $v|_H$ est produit d'au plus $n - 1$ réflexions de $H$, qui se prolongent en réflexions de $E$ fixant $x$. Alors $u = s \circ v$ est produit d'au plus $n$ réflexions.
+\end{step}
+\end{proof}
+\begin{jury}
+\item On précise même le nombre minimal : $n - \dim\Ker(u - \id)$ réflexions (avec éventuellement $+2$ dans le cas particulier d'une isométrie affine).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Connexité par arcs de $SO_n(\R)$]
+\meta{id}{demo-so3-connexe}
+\meta{concours}{agreg}
+\meta{domain}{Géométrie}
+\meta{exigibilite}{classique}
+\meta{boardtime}{5 min}
+\meta{keyidea}{Utiliser la forme réduite orthogonale $A = P \operatorname{diag}(I_p, R(\theta_1), \dots, R(\theta_k)) P^\top$ (les $-1$ étant en nombre pair, regroupés en blocs $R(\pi)$) et déformer continûment les angles de $\theta_j$ à $0$.}
+\meta{lessons}{AG-161, AG-204}
+\begin{statement}
+Pour tout $n \ge 1$, le groupe spécial orthogonal $SO_n(\R)$ est connexe par arcs (et compact).
+\end{statement}
+\begin{proof}
+\begin{step}[Forme réduite dans $SO_n(\R)$]
+Soit $A \in SO_n(\R)$. D'après le théorème de réduction orthogonale, il existe $P \in O_n(\R)$ tel que $A = P \operatorname{diag}(I_p, -I_q, R(\theta_1), \dots, R(\theta_r)) P^\top$.
+Comme $\det(A) = (-1)^q = +1$, l'entier $q = 2m$ est pair. En regroupant $-I_{2m}$ en $m$ blocs $R(\pi) = -I_2$, on écrit $A = P \operatorname{diag}(I_p, R(\alpha_1), \dots, R(\alpha_s)) P^\top$.
+\end{step}
+\begin{step}[Chemin continu vers $I_n$]
+Posons $\gamma(t) = P \operatorname{diag}(I_p, R((1-t)\alpha_1), \dots, R((1-t)\alpha_s)) P^\top$ pour $t \in [0, 1]$.
+Alors $\gamma$ est continue, à valeurs dans $SO_n(\R)$, avec $\gamma(0) = A$ et $\gamma(1) = P I_n P^\top = I_n$. Donc $SO_n(\R)$ est connexe par arcs.
+\end{step}
+\end{proof}
+\begin{jury}
+\item En déduire que $O_n(\R)$ possède exactement deux composantes connexes : $SO_n(\R)$ et $O_n^-(\R)$.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Classification des isométries vectorielles de $\R^3$]
+\meta{id}{demo-classification-isometries-r3}
+\meta{concours}{capes,agreg}
+\meta{domain}{Géométrie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{5 min}
+\meta{keyidea}{Discuter selon $\det(u) = \pm 1$ en exploitant le fait que $\chi_u$ est de degré $3$ (impair), donc possède au moins une valeur propre réelle $\pm 1$.}
+\meta{lessons}{CAPES-L18, AG-161}
+\begin{statement}
+Soit $u \in O_3(\R)$. Si $\det(u) = +1$, $u$ est une rotation autour d'un axe dirigé par $\vec{u} \in \Ker(u - \id)$ (ou $\id$). Si $\det(u) = -1$, $u$ est une réflexion par rapport à un plan ou une symétrie-rotation ($-u$ est une rotation).
+\end{statement}
+\begin{proof}
+\begin{step}[Existence d'une valeur propre égale à $\det(u)$]
+Pour $u \in SO_3(\R)$, $\det(u - I_3) = \det(u(I_3 - u^\top)) = \det(u)\det(I_3 - u) = -\det(u - I_3)$, donc $\det(u - I_3) = 0$ : $+1$ est toujours valeur propre de $u$ !
+\end{step}
+\begin{step}[Réduction sur l'orthogonal de l'axe]
+Soit $e_3$ un vecteur propre unitaire associé à $+1$. Le plan $P = (\R e_3)^\perp$ est stable par $u$, et $u|_P \in SO(P)$ (car $\det(u) = 1 \cdot \det(u|_P) = 1$), donc $u|_P$ est une rotation plane d'angle $\theta$ : $u$ est une rotation d'axe $\R e_3$ et d'angle $\theta$ ($\tr u = 1 + 2\cos\theta$).
+Si $\det(u) = -1$, alors $-u \in SO_3(\R)$ est une rotation d'axe $D$ et d'angle $\alpha$, donc $u = (-I_3) \circ (-u)$ est la composée commutative de la réflexion par rapport au plan $D^\perp$ et de la rotation d'axe $D$ et d'angle $\alpha + \pi$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item L'astuce $\det(u - I_3) = -\det(u - I_3)$ pour prouver que $+1$ est valeur propre de toute matrice de $SO_3(\R)$ en 1 ligne fait toujours forte impression à l'oral !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Formules de Frenet et courbure d'une courbe plane]
+\meta{id}{demo-frenet-courbure}
+\meta{concours}{agreg}
+\meta{domain}{Géométrie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{5 min}
+\meta{keyidea}{Dériver l'identité $\|T(s)\|^2 = 1$ par rapport à l'abscisse curviligne $s$ pour montrer $T'(s) \perp T(s)$, donc $T'(s) = \gamma(s) N(s)$.}
+\meta{lessons}{AG-162, AG-214}
+\begin{statement}
+Soit $s \mapsto M(s)$ un arc plan birégulier de classe $\mathcal{C}^2$ paramétré par l'abscisse curviligne ($\|M'(s)\| = 1$). Le repère de Frenet $(T(s), N(s))$ vérifie $T'(s) = \gamma(s) N(s)$ et $N'(s) = -\gamma(s) T(s)$, et pour un paramétrage régulier quelconque $t \mapsto M(t)$, $\gamma(t) = \frac{\det(M'(t), M''(t))}{\|M'(t)\|^3}$.
+\end{statement}
+\begin{proof}
+\begin{step}[Formules de Frenet en abscisse curviligne]
+Comme $\|T(s)\|^2 = 1$, en dérivant on obtient $2\langle T'(s), T(s) \rangle = 0$, donc $T'(s)$ est colinéaire à $N(s)$ : il existe $\gamma(s) \in \R$ tel que $T'(s) = \gamma(s) N(s)$.
+De même $\|N(s)\|^2 = 1 \implies N'(s) \perp N(s)$, et $\langle T, N \rangle = 0 \implies \langle N', T \rangle = -\langle N, T' \rangle = -\gamma(s)$, d'où $N'(s) = -\gamma(s) T(s)$.
+\end{step}
+\begin{step}[Expression en paramétrage quelconque]
+Avec $\frac{ds}{dt} = v(t) = \|M'(t)\| > 0$, on a $M'(t) = v(t) T$ et $M''(t) = v'(t) T + v(t)^2 \gamma N$.
+Par conséquent, $\det(M'(t), M''(t)) = v(t)^3 \gamma \det(T, N) = \|M'(t)\|^3 \gamma(t)$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Rappel géométrique : $\gamma(s) = \frac{d\theta}{ds}$ où $\theta(s)$ est l'angle polaire du vecteur tangent $T(s)$.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Inégalité isopérimétrique par les séries de Fourier (Hurwitz)]
+\meta{id}{demo-inegalite-isoperimetrique}
+\meta{concours}{agreg}
+\meta{domain}{Géométrie}
+\meta{exigibilite}{approfondissement}
+\meta{boardtime}{10 min}
+\meta{keyidea}{Paramétrer la courbe fermée simple de longueur $L$ par $t = \frac{2\pi}{L} s \in [0, 2\pi]$, exprimer l'aire par Green--Riemann et appliquer la formule de Parseval.}
+\meta{lessons}{AG-246, AG-214}
+\begin{statement}
+Soit $\Gamma$ une courbe fermée simple de classe $\mathcal{C}^1$ dans le plan, de longueur $L$, délimitant un domaine d'aire $\mathcal{A}$. Alors $L^2 \ge 4\pi \mathcal{A}$, avec égalité si et seulement si $\Gamma$ est un cercle.
+\end{statement}
+\begin{proof}
+\begin{step}[Paramétrage normalisé et coefficients de Fourier]
+Par reparamétrage proportionnel à l'abscisse curviligne, écrivons $z(t) = x(t) + i y(t)$ pour $t \in [0, 2\pi]$ (de classe $\mathcal{C}^1$, $2\pi$-périodique) avec $|z'(t)| = \frac{L}{2\pi}$ constant.
+Soient $c_n$ les coefficients de Fourier de $z$ ; ceux de $z'$ sont $i n c_n$.
+\end{step}
+\begin{step}[Calcul de $L^2$ et de $\mathcal{A}$ via Parseval]
+Par Parseval appliqué à $z'$ :
+$$\frac{L^2}{4\pi^2} = \frac{1}{2\pi}\int_0^{2\pi} |z'(t)|^2\,dt = \sum_{n \in \Z} n^2 |c_n|^2.$$
+Par la formule de Green--Riemann (en supposant $\Gamma$ parcourue dans le sens direct), $\mathcal{A} = \frac{1}{2}\int_0^{2\pi} (x y' - y x')\,dt = \frac{1}{2}\int_0^{2\pi} \operatorname{Im}(\overline{z(t)} z'(t))\,dt$.
+Par Parseval bilinéaire, $\frac{1}{2\pi}\int_0^{2\pi} \overline{z(t)} z'(t)\,dt = \sum_{n \in \Z} \overline{c_n}(i n c_n) = i \sum_{n \in \Z} n |c_n|^2$, d'où $\frac{\mathcal{A}}{\pi} = \sum_{n \in \Z} n |c_n|^2$.
+\end{step}
+\begin{step}[Comparaison et cas d'égalité]
+Ainsi :
+$$\frac{L^2}{4\pi^2} - \frac{\mathcal{A}}{\pi} = \sum_{n \in \Z} (n^2 - n) |c_n|^2 \ge 0$$
+car $n^2 - n = n(n-1) \ge 0$ pour tout $n \in \Z$. D'où $L^2 \ge 4\pi \mathcal{A}$.
+Il y a égalité ssi $c_n = 0$ pour tout $n \notin \{0, 1\}$, c'est-à-dire $z(t) = c_0 + c_1 e^{it}$ : $\Gamma$ est un cercle de centre $c_0$ et de rayon $|c_1|$ !
+\end{step}
+\end{proof}
+\begin{jury}
+\item Développement étoile de la leçon sur les séries de Fourier (246) : spectaculaire, court (8 minutes) et concluant géométriquement.
+\end{jury}
+\end{demonstration}
+
+\end{document}

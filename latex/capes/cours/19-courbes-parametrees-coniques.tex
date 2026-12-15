@@ -1,0 +1,80 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Courbes paramétrées du plan et coniques}
+\concours{capes}
+\chapterid{capes-ch-19-courbes}
+\domain{Géométrie}
+\level{L2}
+\order{19}
+\readingtime{30}
+\programref{Programme officiel CAPES L3 2026 · Bibm@th CAPES · Courbes planes \& Coniques}
+\sourcelabel{Bibm@th \& Exo7 — Courbes paramétrées et coniques}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=capes/index}
+\linkedmethods{m-capes-courbe-etude}
+\linkedexercises{ex-capes-courbe-1,ex-capes-courbe-2}
+\linkeddemos{demo-courbe-stationnaire,demo-longueur-arc}
+
+\begin{document}
+\maketitle
+
+Explicitement inscrit au programme de la première épreuve d'admissibilité du CAPES externe (réforme L3), l'étude des courbes paramétrées associe analyse différentielle (développements limités, tangentes, branches infinies) et géométrie euclidienne (longueur d'arc, courbure, coniques).
+
+\begin{objectives}
+\item Réduire l'intervalle d'étude d'une courbe paramétrée $t \mapsto (x(t), y(t))$ par périodicité et symétries.
+\item Déterminer la tangente en un point régulier et la nature d'un point stationnaire (inflexion, rebroussement de première ou seconde espèce) via un développement limité.
+\item Étudier les branches infinies, les asymptotes, la longueur d'arc et reconnaître les coniques (ellipse, parabole, hyperbole) par équation réduite ou définition foyer-directrice.
+\end{objectives}
+
+\section{Étude locale, tangentes et points stationnaires}
+
+\begin{definition}[Arc paramétré régulier et point stationnaire]
+Un arc paramétré de classe $\mathcal{C}^k$ ($k \ge 1$) est une application $\gamma : I \to \R^2$, $t \mapsto (x(t), y(t))$, où $I$ est un intervalle réel. Un point $M(t_0) = \gamma(t_0)$ est dit \textbf{régulier} si $\gamma'(t_0) \neq (0,0)$ ; la tangente en $M(t_0)$ est alors la droite passant par $M(t_0)$ dirigée par $\gamma'(t_0)$. Il est dit \textbf{stationnaire} (ou singulier) si $\gamma'(t_0) = (0,0)$.
+\end{definition}
+
+\begin{theorem}[Classification des points stationnaires (allure locale)]
+Soit $\gamma : I \to \R^2$ de classe $\mathcal{C}^\infty$ au voisinage de $t_0$. S'il existe un premier entier $p \ge 1$ tel que $\vec{v} = \gamma^{(p)}(t_0) \neq \vec{0}$, puis un premier entier $q > p$ tel que $(\vec{v}, \vec{w} = \gamma^{(q)}(t_0))$ soit libre, alors la tangente en $M(t_0)$ est dirigée par $\vec{v}$ et, localement,
+$$\gamma(t_0 + h) - \gamma(t_0) = \frac{h^p}{p!}\vec{v} + \frac{h^q}{q!}\vec{w} + o(h^q).$$
+La position locale par rapport à la tangente dépend uniquement de la parité de $(p, q)$ :
+\begin{itemize}
+\item $p$ impair, $q$ pair : \textbf{point ordinaire} (la courbe ne traverse pas la tangente et ne rebrousse pas).
+\item $p$ impair, $q$ impair : \textbf{point d'inflexion} (la courbe traverse sa tangente).
+\item $p$ pair, $q$ impair : \textbf{rebroussement de première espèce} (les deux demi-branches sont de part et d'autre de la tangente).
+\item $p$ pair, $q$ pair : \textbf{rebroussement de seconde espèce} (les deux demi-branches sont du même côté de la tangente).
+\end{itemize}
+\end{theorem}
+
+\begin{example}[Point de rebroussement de la cycloïde et de la courbe $(t^2, t^3)$]
+Pour $\gamma(t) = (t^2, t^3)$ en $t_0 = 0$, on a $\gamma'(0) = (0,0)$, $\gamma''(0) = (2,0) \neq (0,0)$ donc $p = 2$, et $\gamma'''(0) = (0,6)$ non colinéaire à $(2,0)$ donc $q = 3$. Comme $p$ est pair et $q$ impair, l'origine est un point de rebroussement de première espèce à tangente horizontale.
+\end{example}
+
+\section{Branches infinies, longueur d'arc et coniques}
+
+\begin{proposition}[Branches infinies et asymptotes d'une courbe paramétrée]
+Lorsque $t \to t_0$ (fini ou $\pm \infty$) entraîne $\|M(t)\| \to +\infty$ :
+\begin{enumerate}
+\item Si $x(t) \to x_0$ fini et $|y(t)| \to +\infty$, la droite $x = x_0$ est asymptote verticale (symétriquement pour $y = y_0$).
+\item Si $|x(t)| \to +\infty$ et $|y(t)| \to +\infty$, on étudie $\frac{y(t)}{x(t)} \to a$ : si $a \in \R$ et $y(t) - a x(t) \to b \in \R$, alors la droite $y = ax + b$ est asymptote oblique, et le signe de $y(t) - (ax(t) + b)$ donne la position relative.
+\end{enumerate}
+\end{proposition}
+
+\begin{theorem}[Longueur d'un arc $\mathcal{C}^1$ et paramétrage par abscisse curviligne]
+Si $\gamma : [a, b] \to \R^2$ est de classe $\mathcal{C}^1$, la longueur de l'arc est donnée par
+$$L(\gamma) = \int_a^b \|\gamma'(t)\|\,dt = \int_a^b \sqrt{x'(t)^2 + y'(t)^2}\,dt.$$
+Cette intégrale est invariante par changement de paramétrage $\mathcal{C}^1$-difféomorphe. Pour une cycloïde $x(t) = R(t - \sin t)$, $y(t) = R(1 - \cos t)$ sur $[0, 2\pi]$, on a $\|\gamma'(t)\| = 2R\sin(t/2)$ d'où $L = 8R$.
+\end{theorem}
+
+\begin{proposition}[Coniques propres : définition bifocale et monofocale]
+Soient $F$ un point (foyer), $D$ une droite ne passant pas par $F$ (directrice) et $e > 0$ (excentricité). L'ensemble $\mathcal{C} = \{M \in \mathcal{P} \mid MF = e\,d(M, D)\}$ est :
+\begin{itemize}
+\item une \textbf{ellipse} si $0 < e < 1$ (équation réduite $\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$, paramétrage $(a\cos t, b\sin t)$),
+\item une \textbf{parabole} si $e = 1$ (équation réduite $y^2 = 2px$, paramétrage $(\frac{t^2}{2p}, t)$),
+\item une \textbf{hyperbole} si $e > 1$ (équation réduite $\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1$, paramétrage $(\pm a\cosh t, b\sinh t)$).
+\end{itemize}
+\end{proposition}
+
+\begin{jury}[Vigilance du jury du CAPES]
+Ne jamais oublier de dresser un \textbf{tableau de variations conjoint} de $x(t)$ et $y(t)$ avant de tracer la courbe, ni d'indiquer explicitement les transformations géométriques (symétrie axiale, centrale, par rapport à $y = x$) qui justifient la réduction du domaine d'étude.
+\end{jury}
+
+\end{document}

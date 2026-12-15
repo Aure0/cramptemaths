@@ -1,0 +1,69 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Séries numériques}
+\concours{capes}
+\chapterid{capes-ch-12-series}
+\domain{Analyse}
+\order{12}
+\readingtime{30}
+\programref{Bibm@th CAPES · Analyse L2 (Séries numériques à termes positifs et quelconques)}
+\sourcelabel{Bibm@th — Séries numériques (CAPES)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=capes/index}
+\linkedmethods{m-capes-nature-serie}
+\linkedexercises{ex-capes-serie-1}
+\linkeddemos{demo-riemann-series,demo-cssa,demo-stirling-wallis}
+
+\begin{document}
+\maketitle
+
+L'étude des séries numériques prolonge l'étude des suites et prépare les séries entières et les probabilités discrètes : condition nécessaire, séries de référence (géométrique, Riemann, exponentielle), comparaison série-intégrale et critère spécial des séries alternées.
+
+\begin{objectives}
+\item Distinguer nature de la série $\sum u_n$, convergence absolue et semi-convergence, et relier suite et série télescopique.
+\item Appliquer les critères pour les séries à termes positifs (comparaison, équivalents, d'Alembert, comparaison série-intégrale).
+\item Appliquer le critère spécial des séries alternées (Leibniz) et majorer le reste $|R_n|$.
+\end{objectives}
+
+\section{Généralités et séries de référence}
+
+\begin{proposition}[Condition nécessaire et divergence grossière]
+Si la série $\sum u_n$ converge, alors $\lim_{n \to +\infty} u_n = 0$. Par contraposée, si $u_n \not\to 0$, la série diverge grossièrement. La réciproque est fausse : la série harmonique $\sum_{n \ge 1} \frac{1}{n}$ diverge bien que $\frac{1}{n} \to 0$.
+\end{proposition}
+
+\begin{theorem}[Séries de référence]
+\begin{itemize}
+\item \textbf{Série géométrique :} $\sum_{n=0}^{+\infty} q^n$ converge $\iff |q| < 1$, et alors $\sum_{n=0}^{+\infty} q^n = \frac{1}{1-q}$.
+\item \textbf{Séries de Riemann :} $\sum_{n=1}^{+\infty} \frac{1}{n^\alpha}$ ($\alpha \in \R$) converge $\iff \alpha > 1$.
+\item \textbf{Série exponentielle :} pour tout $z \in \C$, $\sum_{n=0}^{+\infty} \frac{z^n}{n!}$ converge absolument et vaut $e^z$.
+\end{itemize}
+\end{theorem}
+
+\section{Séries à termes positifs et séries alternées}
+
+\begin{theorem}[Critères de comparaison et règle de d'Alembert]
+Soient $\sum u_n$ et $\sum v_n$ deux séries à termes \textbf{positifs} (à partir d'un certain rang).
+\begin{enumerate}
+\item Si $0 \le u_n \le v_n$ (ou $u_n = O(v_n)$), alors la convergence de $\sum v_n$ entraîne celle de $\sum u_n$.
+\item Si $u_n \sim v_n$, alors $\sum u_n$ et $\sum v_n$ sont de même nature.
+\item \textbf{Comparaison série-intégrale :} si $f : [n_0, +\infty[ \to \R_+$ est continue décroissante, alors $\sum f(n)$ converge $\iff \int_{n_0}^{+\infty} f(t)\,dt$ converge.
+\item \textbf{Règle de d'Alembert :} si $u_n > 0$ et $\frac{u_{n+1}}{u_n} \to \ell$, la série converge si $\ell < 1$, diverge grossièrement si $\ell > 1$ (cas douteux si $\ell = 1$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Convergence absolue et critère spécial des séries alternées (CSSA)]
+\begin{enumerate}
+\item Toute série absolument convergente ($\sum |u_n|$ converge) est convergente dans $\R$ ou $\C$.
+\item \textbf{CSSA (Leibniz) :} si $(a_n)$ est une suite réelle positive, décroissante et tendant vers $0$, alors la série alternée $\sum (-1)^n a_n$ converge, et son reste $R_n = \sum_{k=n+1}^{+\infty} (-1)^k a_k$ est du signe de son premier terme $(-1)^{n+1} a_{n+1}$ et vérifie $|R_n| \le a_{n+1}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{counterexample}[Attention aux équivalents sur des séries non positives !]
+Les séries $\sum \frac{(-1)^n}{\sqrt{n}}$ (convergente par CSSA) et $\sum \left(\frac{(-1)^n}{\sqrt{n}} + \frac{1}{n}\right)$ (divergente car différence d'une série convergente et de la série harmonique) ont pourtant des termes généraux équivalents ! Il faut impérativement un signe constant pour utiliser $u_n \sim v_n$.
+\end{counterexample}
+
+\begin{jury}[Point de vigilance du jury]
+Toujours vérifier la \textbf{décroissance} de $|u_n|$ dans le CSSA ! Pour une série alternée du type $\sum \frac{(-1)^n}{\sqrt{n} + (-1)^n}$, effectuer un développement asymptotique de $u_n$ pour séparer une série alternée décroissante et une série à signe constant.
+\end{jury}
+
+\end{document}

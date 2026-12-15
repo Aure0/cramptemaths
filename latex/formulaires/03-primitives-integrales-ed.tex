@@ -1,0 +1,70 @@
+\documentclass[11pt,a4paper]{article}
+\input{../preamble}
+
+\concours{commun}
+\chapterid{form-primitives-integrales-ed}
+\domain{Formulaire · Calcul intégral \& EDO}
+\order{3}
+\title{Primitives usuelles, intégrales classiques et équations différentielles}
+\summary{Formulaire Bibm@th complet des primitives fondamentales, règles de changement de variable (Bioche), intégrales remarquables (Wallis, Gauss, Dirichlet) et EDO linéaires.}
+\sourcelabel{Bibm@th — Formulaire de primitives et intégrales}
+\sourceurl{https://www.bibmath.net/formulaire/index.php?action=affiche&quoi=primitives}
+
+\begin{document}
+\maketitle
+
+\section{Primitives usuelles (à une constante près sur un intervalle)}
+
+\begin{proposition}[Puissances, logarithme et exponentielle]
+$$\int x^\alpha\,\mathrm{d}x = \frac{x^{\alpha+1}}{\alpha+1} \quad (\alpha \ne -1), \qquad \int \frac{\mathrm{d}x}{x} = \ln|x|, \qquad \int \ln x\,\mathrm{d}x = x\ln x - x$$
+$$\int e^{ax}\,\mathrm{d}x = \frac{e^{ax}}{a} \quad (a \ne 0), \qquad \int \frac{u'(x)}{u(x)}\,\mathrm{d}x = \ln|u(x)|.$$
+\end{proposition}
+
+\begin{proposition}[Fractions rationnelles et radicaux classiques]
+Pour tout $a > 0$ :
+$$\int \frac{\mathrm{d}x}{x^2 + a^2} = \frac{1}{a}\arctan\left(\frac{x}{a}\right), \qquad \int \frac{\mathrm{d}x}{x^2 - a^2} = \frac{1}{2a}\ln\left|\frac{x-a}{x+a}\right|$$
+$$\int \frac{\mathrm{d}x}{\sqrt{a^2 - x^2}} = \arcsin\left(\frac{x}{a}\right), \qquad \int \frac{\mathrm{d}x}{\sqrt{x^2 + a^2}} = \argsh\left(\frac{x}{a}\right) = \ln\bigl(x + \sqrt{x^2 + a^2}\bigr)$$
+$$\int \frac{\mathrm{d}x}{\sqrt{x^2 - a^2}} = \ln\left|x + \sqrt{x^2 - a^2}\right|.$$
+\end{proposition}
+
+\begin{proposition}[Fonctions trigonométriques et hyperboliques]
+$$\int \tan x\,\mathrm{d}x = -\ln|\cos x|, \qquad \int \frac{\mathrm{d}x}{\cos^2 x} = \tan x, \qquad \int \frac{\mathrm{d}x}{\sin^2 x} = -\frac{1}{\tan x}$$
+$$\int \frac{\mathrm{d}x}{\sin x} = \ln\left|\tan\frac{x}{2}\right|, \qquad \int \frac{\mathrm{d}x}{\cos x} = \ln\left|\tan\left(\frac{x}{2} + \frac{\pi}{4}\right)\right|$$
+$$\int \th x\,\mathrm{d}x = \ln(\ch x), \qquad \int \frac{\mathrm{d}x}{\ch^2 x} = \th x.$$
+\end{proposition}
+
+\section{Règles de Bioche et intégrales remarquables}
+
+\begin{proposition}[Règles de Bioche pour $\omega(x) = f(\cos x, \sin x)\,\mathrm{d}x$]
+\begin{itemize}
+  \item Si $\omega(-x) = \omega(x)$, poser $u = \cos x$.
+  \item Si $\omega(\pi - x) = \omega(x)$, poser $u = \sin x$.
+  \item Si $\omega(\pi + x) = \omega(x)$, poser $u = \tan x$.
+  \item À défaut, le changement universel $t = \tan(x/2)$ ramène l'intégrale à une fraction rationnelle en $t$ avec $\mathrm{d}x = \dfrac{2\,\mathrm{d}t}{1 + t^2}$.
+\end{itemize}
+\end{proposition}
+
+\begin{theorem}[Intégrales classiques à connaître par cœur]
+\begin{itemize}
+  \item Intégrale de Gauss : $\displaystyle \int_{-\infty}^{+\infty} e^{-t^2}\,\mathrm{d}t = \sqrt{\pi}$ et $\displaystyle \int_{0}^{+\infty} e^{-t^2}\,\mathrm{d}t = \frac{\sqrt{\pi}}{2}$.
+  \item Intégrales de Wallis : $W_n = \displaystyle \int_{0}^{\pi/2} \sin^n t\,\mathrm{d}t = \int_{0}^{\pi/2} \cos^n t\,\mathrm{d}t$, avec $(n+1) W_n W_{n+1} = \dfrac{\pi}{2}$ et $W_n \sim \sqrt{\dfrac{\pi}{2n}}$.
+  \item Intégrale de Dirichlet : $\displaystyle \int_{0}^{+\infty} \frac{\sin t}{t}\,\mathrm{d}t = \frac{\pi}{2}$ (semi-convergente, non intégrable au sens de Lebesgue).
+  \item Fonction Gamma d'Euler : $\Gamma(x) = \displaystyle \int_{0}^{+\infty} t^{x-1} e^{-t}\,\mathrm{d}t$ ($x > 0$), $\Gamma(x+1) = x\Gamma(x)$, $\Gamma(n+1) = n!$, $\Gamma(1/2) = \sqrt{\pi}$.
+\end{itemize}
+\end{theorem}
+
+\section{Équations différentielles linéaires}
+
+\begin{proposition}[Ordre 1 et ordre 2 à coefficients constants]
+\begin{itemize}
+  \item Ordre 1 : $y' + a(t) y = b(t)$ sur un intervalle $I$. Si $A$ est une primitive de $a$, la solution homogène est $y_H(t) = C e^{-A(t)}$ et la variation de la constante donne $C'(t) = b(t) e^{A(t)}$.
+  \item Ordre 2 : $ay'' + by' + cy = 0$ ($a \ne 0$, équation caractéristique $ar^2 + br + c = 0$ de discriminant $\Delta = b^2 - 4ac$) :
+\end{itemize}
+$$y_H(t) = \begin{cases}
+\lambda e^{r_1 t} + \mu e^{r_2 t} & \text{si } \Delta > 0 \text{ (racines réelles } r_1 \ne r_2\text{)}, \\
+(\lambda t + \mu) e^{r_0 t} & \text{si } \Delta = 0 \text{ (racine double } r_0\text{)}, \\
+e^{\alpha t}\bigl(\lambda\cos(\beta t) + \mu\sin(\beta t)\bigr) & \text{si } \Delta < 0 \text{ (racines } \alpha \pm i\beta\text{)}.
+\end{cases}$$
+\end{proposition}
+
+\end{document}

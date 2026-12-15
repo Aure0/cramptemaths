@@ -1,0 +1,95 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\concours{agreg}
+\chapterid{agreg-ch-determinants-classiques}
+\domain{Algèbre \& Géométrie}
+\level{L2}
+\order{27}
+\title{Déterminants classiques, calcul par blocs et dualité en dimension finie}
+\programref{Agrégation interne — Programme d'algèbre linéaire (Maths Spé / L2–L3) & Bibm@th}
+\readingtime{35}
+\summary{Déterminants de matrices par blocs, Vandermonde, circulants et Cauchy, comatrice et formule de Cramer, puis espace dual, base duale, hyperplans et orthogonalité en dimension finie.}
+\linkedmethods{agreg-m-vandermonde-blocs, agreg-m-dualite-hyperplans}
+\linkedexercises{agreg-ex-27-1, agreg-ex-27-2}
+\linkeddemos{demo-bib-vandermonde, demo-bib-hyperplan-formes-lineaires}
+\sourcelabel{Bibm@th — Cours Déterminants & Dualité (Math Spé / Agrég interne)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+
+\begin{document}
+\maketitle
+
+\begin{objectives}
+  \item Calculer un déterminant par blocs triangulaires ou par complément de Schur lorsque $A$ est inversible.
+  \item Reconnaître et factoriser un déterminant de Vandermonde, un déterminant circulant ou tridiagonal.
+  \item Exploiter la comatrice et les propriétés du rang de $\operatorname{com}(A)$ selon $\rg(A)$.
+  \item Maîtriser la dualité en dimension finie : base duale, hyperplans, annulateurs et théorème du bidual.
+\end{objectives}
+
+\section{Déterminants par blocs et déterminants classiques}
+
+\begin{theorem}[Déterminant d'une matrice triangulaire par blocs]
+Soient $A \in \M_p(\K)$, $B \in \M_{p,q}(\K)$ et $D \in \M_q(\K)$. Alors :
+$$\det \begin{pmatrix} A & B \\ 0 & D \end{pmatrix} = \det(A)\det(D).$$
+Plus généralement, si $A \in \GL_p(\K)$ et $C \in \M_{q,p}(\K)$ (formule du complément de Schur) :
+$$\det \begin{pmatrix} A & B \\ C & D \end{pmatrix} = \det(A)\,\det\bigl(D - CA^{-1}B\bigr).$$
+\end{theorem}
+
+\begin{theorem}[Déterminant de Vandermonde]
+Soient $a_1, \dots, a_n \in \K$. Le déterminant de Vandermonde associé vaut :
+$$V(a_1, \dots, a_n) = \det \begin{pmatrix}
+1 & a_1 & a_1^2 & \dots & a_1^{n-1} \\
+1 & a_2 & a_2^2 & \dots & a_2^{n-1} \\
+\vdots & \vdots & \vdots & & \vdots \\
+1 & a_n & a_n^2 & \dots & a_n^{n-1}
+\end{pmatrix} = \prod_{1 \le i < j \le n} (a_j - a_i).$$
+En particulier, $V(a_1,\dots,a_n) \ne 0$ si et seulement si les scalaires $a_1, \dots, a_n$ sont deux à deux distincts.
+\end{theorem}
+
+\begin{proposition}[Déterminant circulant et matrice compagnon]
+Soit $C(c_0, \dots, c_{n-1}) \in \M_n(\C)$ la matrice circulant de première ligne $(c_0, \dots, c_{n-1})$, égale à $P(J)$ où $P(X) = \sum_{k=0}^{n-1} c_k X^k$ et $J$ est la matrice de permutation cyclique ($J^n = I_n$). En posant $\omega = e^{2i\pi/n}$ :
+$$\det C(c_0, \dots, c_{n-1}) = \prod_{k=0}^{n-1} P(\omega^k).$$
+\end{proposition}
+
+\begin{proposition}[Comatrice et rang de la comatrice]
+Pour toute matrice $A \in \M_n(\K)$ ($n \ge 2$), on note $\operatorname{com}(A)$ la matrice des cofacteurs. On a l'identité fondamentale :
+$$A\,{}^t\operatorname{com}(A) = {}^t\operatorname{com}(A)\,A = (\det A)\,I_n.$$
+Le rang de la comatrice est entièrement déterminé par celui de $A$ :
+\begin{itemize}
+  \item Si $\rg(A) = n$, alors $\rg(\operatorname{com}(A)) = n$ et $\det(\operatorname{com}(A)) = (\det A)^{n-1}$.
+  \item Si $\rg(A) = n - 1$, alors $\rg(\operatorname{com}(A)) = 1$.
+  \item Si $\rg(A) \le n - 2$, alors $\operatorname{com}(A) = 0$.
+\end{itemize}
+\end{proposition}
+
+\begin{counterexample}[Attention aux blocs non commutants]
+L'identité $\det \begin{pmatrix} A & B \\ C & D \end{pmatrix} = \det(AD - BC)$ est fausse en général si $A, B, C, D \in \M_p(\K)$ ne commutent pas ! Elle est vraie lorsque $C$ et $D$ commutent (avec $D$ inversible, puis par densité sur $\C$ ou polynôme), ou lorsque $A$ et $C$ commutent.
+\end{counterexample}
+
+\section{Dualité, hyperplans et base duale en dimension finie}
+
+\begin{definition}[Espace dual et base duale]
+Soit $E$ un $\K$-espace vectoriel de dimension finie $n$. Son espace dual est $E^* = \mathcal{L}(E, \K)$, de même dimension $n$. Si $\mathcal{B} = (e_1, \dots, e_n)$ est une base de $E$, il existe une unique base $\mathcal{B}^* = (e_1^*, \dots, e_n^*)$ de $E^*$, appelée base duale, telle que :
+$$\forall (i, j) \in \{1,\dots,n\}^2, \qquad e_i^*(e_j) = \delta_{ij}.$$
+Pour tout $x \in E$ et toute $\varphi \in E^*$, on a $x = \sum_{i=1}^n e_i^*(x)\,e_i$ et $\varphi = \sum_{i=1}^n \varphi(e_i)\,e_i^*$.
+\end{definition}
+
+\begin{theorem}[Caractérisation des hyperplans et orthogonalité dans le dual]
+Soit $E$ un $\K$-espace vectoriel de dimension finie $n$.
+\begin{enumerate}
+  \item Un sous-espace $H \subset E$ est un hyperplan ($\dim H = n - 1$) si et seulement s'il existe une forme linéaire non nulle $\varphi \in E^* \setminus \{0\}$ telle que $H = \Ker(\varphi)$. De plus, $\Ker(\varphi) = \Ker(\psi)$ si et seulement si $\varphi$ et $\psi$ sont colinéaires.
+  \item Pour toute partie $A \subset E$, l'orthogonal $A^\circ = \{\varphi \in E^* \mid \forall x \in A,\; \varphi(x) = 0\}$ est un sous-espace de $E^*$ vérifiant, pour tout sous-espace $F \subset E$ :
+\end{enumerate}
+$$\dim F + \dim F^\circ = \dim E, \qquad (F^\circ)^\circ \simeq F.$$
+\end{theorem}
+
+\begin{proposition}[Interpolation de Lagrange vue par la dualité]
+Soient $a_0, \dots, a_n \in \K$ distincts. Les formes linéaires d'évaluation $\varepsilon_k : P \mapsto P(a_k)$ forment une base de $(\K_n[X])^*$, dont la base préduale dans $\K_n[X]$ est exactement la famille des polynômes interpolateurs de Lagrange :
+$$L_k(X) = \prod_{\substack{0 \le j \le n \\ j \ne k}} \frac{X - a_j}{a_k - a_j}, \qquad \varepsilon_i(L_k) = L_k(a_i) = \delta_{ik}.$$
+\end{proposition}
+
+\begin{jury}[Ce qu'attend le jury d'Agrégation interne]
+Savoir passer instantanément d'un point de vue matriciel (rang, déterminant de Vandermonde) à un point de vue géométrique ou dual (indépendance des formes d'évaluation, équation d'hyperplan $\Ker \varphi$). Pour les déterminants par blocs, toujours vérifier la commutativité avant d'écrire $\det(AD - BC)$ ou préférer la factorisation par blocs triangulaires.
+\end{jury}
+
+\end{document}

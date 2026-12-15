@@ -1,0 +1,65 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Graphes, matrices stochastiques et algorithmique (Python)}
+\concours{capes}
+\chapterid{capes-ch-18-graphes-algo}
+\domain{Géométrie \& Probabilités}
+\order{18}
+\readingtime{25}
+\programref{Bibm@th CAPES · Terminale Maths Expertes (Graphes \& Markov) \& Algorithmique Lycée}
+\sourcelabel{Bibm@th — Graphes, chaînes de Markov et algorithmique (CAPES)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=capes/index}
+\linkedmethods{m-capes-markov-graphes}
+\linkedexercises{ex-capes-markov-1}
+\linkeddemos{demo-capes-poignees-mains,demo-markov-stationnaire}
+
+\begin{document}
+\maketitle
+
+Les graphes, les matrices d'adjacence, les chaînes de Markov à espace d'états fini et l'algorithmique (invariants de boucle, dichotomie, méthode d'Euler, Monte-Carlo) sont explicitement évalués au programme de Terminale Mathématiques Expertes et aux épreuves du CAPES.
+
+\begin{objectives}
+\item Relier les puissances $A^k$ de la matrice d'adjacence au nombre de chaînes de longueur $k$ dans un graphe.
+\item Étudier une chaîne de Markov finie (matrice de transition, loi à l'instant $n$, distribution invariante et convergence).
+\item Prouver la terminaison et la correction d'un algorithme (variant, invariant de boucle) et analyser sa complexité.
+\end{objectives}
+
+\section{Graphes et matrices d'adjacence}
+
+\begin{theorem}[Lemme des poignées de mains et nombre de chemins]
+\begin{enumerate}
+\item Dans tout graphe simple non orienté $G = (V, E)$, la somme des degrés des sommets est égale au double du nombre d'arêtes : $\sum_{v \in V} d(v) = 2|E|$. En particulier, le nombre de sommets de degré impair est pair.
+\item Soit $A \in \M_n(\N)$ la matrice d'adjacence d'un graphe orienté ou non orienté. Pour tout $k \in \N^*$, le coefficient $(i, j)$ de $A^k$ est égal au nombre de chemins (ou chaînes) de longueur $k$ reliant le sommet $i$ au sommet $j$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Théorème d'Euler (chaînes et cycles eulériens)]
+Un graphe connexe non orienté admet un \textbf{cycle eulérien} (passant une et une seule fois par chaque arête) si et seulement si tous ses sommets sont de degré pair ; il admet une \textbf{chaîne eulérienne} non fermée si et seulement si exactement deux sommets sont de degré impair.
+\end{theorem}
+
+\section{Chaînes de Markov à nombre fini d'états}
+
+\begin{definition}[Matrice de transition et distribution invariante]
+Une matrice $P = (p_{i,j}) \in \M_r(\R)$ est \textbf{stochastique} si $p_{i,j} \ge 0$ et $\sum_{j=1}^r p_{i,j} = 1$ pour chaque ligne $i$. Si $\pi_0$ est la distribution ligne initiale, la loi à l'instant $n$ est $\pi_n = \pi_0 P^n$. Une distribution $\pi$ est \textbf{invariante} (stationnaire) si $\pi P = \pi$ avec $\sum_i \pi_i = 1$ et $\pi_i \ge 0$.
+\end{definition}
+
+\begin{theorem}[Convergence pour une chaîne de Markov régulière]
+Si une matrice stochastique $P$ possède une puissance $P^k$ dont tous les coefficients sont \textbf{strictement positifs}, alors il existe une unique distribution invariante $\pi$, et pour toute loi initiale $\pi_0$, $\lim_{n \to +\infty} \pi_0 P^n = \pi$ (les lignes de $P^n$ convergent toutes vers $\pi$).
+\end{theorem}
+
+\section{Algorithmique et preuve d'algorithmes}
+
+\begin{proposition}[Terminaison et correction : variant et invariant de boucle]
+Pour démontrer qu'une boucle \texttt{while} est correcte :
+\begin{itemize}
+\item \textbf{Terminaison (variant) :} exhiber une grandeur entière naturelle qui décroît strictement à chaque itération.
+\item \textbf{Correction partielle (invariant) :} exhiber une propriété $\mathcal{I}$ vraie avant la boucle et conservée par chaque itération ; à la sortie, $\mathcal{I} \land \neg(\text{condition})$ fournit le résultat attendu.
+\end{itemize}
+\end{proposition}
+
+\begin{jury}[Point de vigilance du jury]
+Dans les chaînes de Markov (convention programme de Terminale Expertes), la distribution $\pi_n$ est un \textbf{vecteur ligne} et on multiplie à droite : $\pi_{n+1} = \pi_n P$. Bien préciser la convention choisie (ligne ou colonne) dès la première ligne de la copie ou du tableau !
+\end{jury}
+
+\end{document}

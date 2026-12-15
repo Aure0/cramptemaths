@@ -1,0 +1,123 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Fiches Méthodes CAPES Externe (Tome 4) — Calcul algébrique, Systèmes linéaires \& Fonctions usuelles (MPSI / L1)}
+\concours{capes}
+\domain{Méthodologie}
+\sourcelabel{Bibm@th Math Sup, Christophe Bertault (MPSI) \& Exo7}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=mathssup/index}
+
+\begin{document}
+\maketitle
+
+\begin{method}[Calculer une somme simple ou double (télescopage, changement d'indice, Fubini fini)]
+\meta{id}{m-capes-sommes-fubini}
+\meta{concours}{capes}
+\meta{chapterid}{capes-ch-23-calcul-systemes}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{whentouse}{Face à une somme avec coefficients binomiaux, fractions rationnelles ou double indice $(i, j)$ sur un rectangle ou un triangle.}
+\meta{exercises}{ex-capes-calc-1,ex-capes-calc-2}
+\begin{enumerate}
+\item \textbf{Reconnaître un télescopage :} décomposer en éléments simples (ex. $\frac{1}{k(k+1)} = \frac{1}{k} - \frac{1}{k+1}$) ou utiliser la relation de Pascal $\binom{k}{p} = \binom{k+1}{p+1} - \binom{k}{p+1}$.
+\item \textbf{Utiliser le binôme ou la dérivation :} pour $\sum_{k=0}^n k \binom{n}{k} x^k$, utiliser la formule d'absorption $k\binom{n}{k} = n\binom{n-1}{k-1}$ ou dériver $(1+x)^n$.
+\item \textbf{Intervertir une somme double triangulaire :} réécrire $1 \le i \le j \le n$ soit par colonnes ($\sum_{j=1}^n \sum_{i=1}^j$), soit par lignes ($\sum_{i=1}^n \sum_{j=i}^n$), et choisir l'ordre qui rend la somme intérieure explicite.
+\item \textbf{Vérifier sur $n=1$ et $n=2$ :} contrôler immédiatement la formule trouvée sur les petites valeurs de $n$.
+\end{enumerate}
+\begin{workedexample}
+Calculer $S_n = \sum_{1 \le i \le j \le n} \frac{i}{j}$ pour $n \in \N^*$.
+\begin{solution}
+En sommant d'abord sur $i$ (à $j$ fixé), on obtient :
+$$S_n = \sum_{j=1}^n \frac{1}{j} \sum_{i=1}^j i = \sum_{j=1}^n \frac{1}{j} \cdot \frac{j(j+1)}{2} = \frac{1}{2}\sum_{j=1}^n (j+1) = \frac{n(n+3)}{4}.$$
+Vérification : pour $n=1$, $S_1 = 1 = \frac{1 \cdot 4}{4}$ ; pour $n=2$, $S_2 = \frac{1}{1} + \frac{1}{2} + \frac{2}{2} = \frac{5}{2} = \frac{2 \cdot 5}{4}$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne jamais permuter les bornes d'une somme triangulaire sans vérifier l'ensemble des couples $(i, j)$ : faire un petit dessin du triangle d'indices évite toute erreur d'indice !
+\end{jury}
+\end{method}
+
+\begin{method}[Résoudre et discuter un système linéaire par le pivot de Gauss]
+\meta{id}{m-capes-pivot-gauss}
+\meta{concours}{capes}
+\meta{chapterid}{capes-ch-23-calcul-systemes}
+\meta{domain}{Algèbre linéaire}
+\meta{whentouse}{Pour résoudre un système linéaire avec ou sans paramètre, calculer le rang d'une matrice ou inverser une matrice carrée.}
+\meta{exercises}{ex-capes-calc-2,ex-capes-calc-3}
+\begin{enumerate}
+\item Travailler sur la matrice augmentée $(A \mid B)$ en utilisant uniquement des opérations élémentaires réversibles sur les lignes : $L_i \leftrightarrow L_j$, $L_i \leftarrow \lambda L_i$ ($\lambda \ne 0$), $L_i \leftarrow L_i + \mu L_j$ ($i \ne j$).
+\item Si un pivot dépend d'un paramètre $m$, \textbf{distinguer explicitement les cas} avant de diviser par ce pivot (ou échanger deux lignes pour choisir un pivot constant non nul).
+\item Une fois le système échelonné, lire le rang $r$ (nombre de pivots non nuls) : le système est compatible si et seulement si toutes les lignes de zéros de $A$ ont un second membre nul.
+\item Paramétrer l'ensemble des solutions en exprimant les $r$ inconnues principales en fonction des $p - r$ inconnues secondaires.
+\end{enumerate}
+\begin{workedexample}
+Discuter selon $m \in \R$ le système $\begin{cases} x + y + mz = 1 \\ x + my + z = 1 \\ mx + y + z = 1 \end{cases}$.
+\begin{solution}
+Les opérations $L_2 \leftarrow L_2 - L_1$ et $L_3 \leftarrow L_3 - m L_1$ donnent :
+$$\begin{cases} x + y + mz = 1 \\ (m-1)y + (1-m)z = 0 \\ (1-m)y + (1-m^2)z = 1-m \end{cases}$$
+Puis $L_3 \leftarrow L_3 + L_2$ donne $(1-m)(m+2)z = 1-m$.
+\begin{itemize}
+\item Si $m \notin \{1, -2\}$, alors $z = \frac{1}{m+2}$, puis $y = z$ et $x = \frac{1}{m+2}$ : solution unique $\left(\frac{1}{m+2}, \frac{1}{m+2}, \frac{1}{m+2}\right)$.
+\item Si $m = 1$, les trois équations se réduisent à $x + y + z = 1$ : plan affine $\{(1-y-z, y, z) \mid (y,z) \in \R^2\}$.
+\item Si $m = -2$, la troisième ligne devient $0 = 3$ : aucune solution ($\mathcal{S} = \emptyset$).
+\end{itemize}
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Interdiction formelle d'effectuer $L_i \leftarrow \alpha L_i + \beta L_j$ avec $\alpha = 0$, ou de modifier simultanément deux lignes en réutilisant une ligne déjà modifiée !
+\end{jury}
+\end{method}
+
+\begin{method}[Simplifier une expression ou résoudre une équation avec $\arcsin$, $\arccos$, $\arctan$]
+\meta{id}{m-capes-reciproques-trigo}
+\meta{concours}{capes}
+\meta{chapterid}{capes-ch-24-fonctions-usuelles}
+\meta{domain}{Analyse}
+\meta{whentouse}{Pour simplifier $\cos(\arcsin x)$, $\arcsin(\sin x)$, ou démontrer une identité de type $\arctan x + \arctan\frac{1}{x} = \pm \frac{\pi}{2}$.}
+\meta{exercises}{ex-capes-usuel-1,ex-capes-usuel-2}
+\begin{enumerate}
+\item \textbf{Préciser l'intervalle d'arrivée :} $\arcsin(x) \in [-\frac{\pi}{2}, \frac{\pi}{2}]$, $\arccos(x) \in [0, \pi]$, $\arctan(x) \in ]-\frac{\pi}{2}, \frac{\pi}{2}[$. Ne jamais écrire $\arcsin(\sin x) = x$ sans vérifier $x \in [-\frac{\pi}{2}, \frac{\pi}{2}]$ !
+\item \textbf{Méthode par dérivation :} pour établir une identité $f(x) = C$, déterminer le domaine de dérivabilité (attention aux composantes connexes !), montrer que $f'(x) = 0$ sur chaque intervalle connexe, puis évaluer $f$ en un point de chaque intervalle.
+\item \textbf{Méthode par fonction directe :} pour résoudre une équation en $\arctan$, appliquer $\tan$ (implication seulement !) pour trouver les candidats, puis vérifier le signe et la localisation dans $]-\frac{\pi}{2}, \frac{\pi}{2}[$ pour éliminer les fausses solutions.
+\end{enumerate}
+\begin{workedexample}
+Simplifier $f(x) = \arctan\left(\frac{1+x}{1-x}\right) - \arctan(x)$ sur $\R \setminus \{1\}$.
+\begin{solution}
+La fonction $f$ est de classe $\mathcal{C}^1$ sur les deux intervalles connexes $I_1 = ]-\infty, 1[$ et $I_2 = ]1, +\infty[$. Pour tout $x \ne 1$ :
+$$f'(x) = \frac{1}{1 + \left(\frac{1+x}{1-x}\right)^2} \cdot \frac{2}{(1-x)^2} - \frac{1}{1+x^2} = \frac{2}{(1-x)^2 + (1+x)^2} - \frac{1}{1+x^2} = 0.$$
+Ainsi $f$ est constante sur chacun des deux intervalles :
+\begin{itemize}
+\item Sur $]-\infty, 1[$, $f(x) = f(0) = \arctan(1) - 0 = \frac{\pi}{4}$.
+\item Sur $]1, +\infty[$, en faisant tendre $x \to +\infty$, $f(x) = \arctan(-1) - \frac{\pi}{2} = -\frac{3\pi}{4}$.
+\end{itemize}
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Oublier la non-connexité du domaine $\R \setminus \{1\}$ conduit à une constante fausse sur l'un des deux intervalles : c'est l'erreur numéro 1 relevée par les jurys sur les fonctions circulaires réciproques.
+\end{jury}
+\end{method}
+
+\begin{method}[Calculer avec les fonctions hyperboliques ($\ch$, $\sh$, $\th$) et leurs réciproques]
+\meta{id}{m-capes-fonctions-hyperboliques}
+\meta{concours}{capes}
+\meta{chapterid}{capes-ch-24-fonctions-usuelles}
+\meta{domain}{Analyse}
+\meta{whentouse}{Pour résoudre une équation en $\ch/\sh$, linéariser ou intégrer des radicaux $\sqrt{x^2 + 1}$ et $\sqrt{x^2 - 1}$.}
+\meta{exercises}{ex-capes-usuel-2,ex-capes-usuel-3}
+\begin{enumerate}
+\item \textbf{Passer aux exponentielles :} poser $u = e^x > 0$, de sorte que $\ch x = \frac{u + u^{-1}}{2}$ et $\sh x = \frac{u - u^{-1}}{2}$, ce qui ramène une équation hyperbolique à une équation polynomiale en $u > 0$.
+\item \textbf{Exploiter $\ch^2 x - \sh^2 x = 1$ :} pour exprimer une intégrale contenant $\sqrt{1 + t^2}$, poser $t = \sh u$ ($\mathrm{d}t = \ch u\,\mathrm{d}u$, $\sqrt{1+t^2} = \ch u$) ; pour $\sqrt{t^2 - 1}$ ($t \ge 1$), poser $t = \ch u$ ($u \ge 0$).
+\item \textbf{Relier aux logarithmes :} retenir $\argsh x = \ln(x + \sqrt{x^2+1})$, $\argch x = \ln(x + \sqrt{x^2-1})$ ($x \ge 1$) et $\argth x = \frac{1}{2}\ln\frac{1+x}{1-x}$ ($|x| < 1$).
+\end{enumerate}
+\begin{workedexample}
+Calculer une primitive de $f(t) = \frac{1}{\sqrt{t^2 + a^2}}$ ($a > 0$) sur $\R$.
+\begin{solution}
+Le changement de variable $t = a\sh u$ ($u \in \R$) donne $\mathrm{d}t = a\ch u\,\mathrm{d}u$ et $\sqrt{t^2 + a^2} = a\ch u$. Donc :
+$$\int \frac{\mathrm{d}t}{\sqrt{t^2 + a^2}} = \int \frac{a\ch u\,\mathrm{d}u}{a\ch u} = u + C = \argsh\left(\frac{t}{a}\right) + C = \ln\left(t + \sqrt{t^2 + a^2}\right) + C'.$$
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Pour $t = \ch u$, bien imposer $u \ge 0$ afin que $\sqrt{\ch^2 u - 1} = |\sh u| = +\sh u$ sans erreur de signe !
+\end{jury}
+\end{method}
+
+\end{document}

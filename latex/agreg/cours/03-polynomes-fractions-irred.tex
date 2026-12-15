@@ -1,0 +1,57 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Polynômes, irréductibilité, fractions rationnelles et résultant}
+\concours{agreg}
+\chapterid{agreg-ch-03-polynomes}
+\domain{Algèbre \& Géométrie}
+\order{3}
+\readingtime{30}
+\programref{Bibm@th Agrég. interne · Leçons 107, 110, 111}
+\sourcelabel{Bibm@th — Polynômes et fractions rationnelles (Agrég. interne)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+\linkedmethods{m-agreg-eisenstein-irred}
+\linkedexercises{ex-agreg-poly-1}
+\linkeddemos{demo-eisenstein,demo-dalembert-gauss,demo-polynomes-cyclotomiques}
+
+\begin{document}
+\maketitle
+
+Au-delà de l'arithmétique élémentaire de $\K[X]$, l'Agrégation interne demande une maîtrise approfondie de l'irréductibilité dans $\Q[X]$ (lemme de Gauss, critère d'Eisenstein, réduction modulo $p$), des polynômes cyclotomiques, des relations coefficients-racines et des fractions rationnelles.
+
+\begin{objectives}
+\item Prouver l'irréductibilité d'un polynôme dans $\Q[X]$, $\R[X]$, $\C[X]$ et $\F_p[X]$ (Eisenstein, réduction modulo $p$, contenu).
+\item Maîtriser les relations de Viète, les polynômes symétriques élémentaires et les sommes de Newton.
+\item Appliquer la décomposition en éléments simples (y compris pôles multiples) et le théorème de d'Alembert-Gauss.
+\end{objectives}
+
+\section{Irréductibilité dans $\Z[X]$ et $\Q[X]$}
+
+\begin{theorem}[Lemme de Gauss et critère d'Eisenstein]
+\begin{enumerate}
+\item \textbf{Lemme de Gauss :} un polynôme primitif $P \in \Z[X]$ est irréductible dans $\Z[X]$ si et seulement s'il est irréductible dans $\Q[X]$.
+\item \textbf{Critère d'Eisenstein :} soit $P = \sum_{k=0}^n a_k X^k \in \Z[X]$. S'il existe un nombre premier $p$ tel que $p \nmid a_n$, $p \mid a_k$ pour tout $0 \le k \le n-1$, et $p^2 \nmid a_0$, alors $P$ est irréductible dans $\Q[X]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{example}[Irréductibilité du $p$-ième polynôme cyclotomique]
+Pour $p$ premier, $\Phi_p(X) = \frac{X^p - 1}{X - 1} = 1 + X + \dots + X^{p-1}$ est irréductible dans $\Q[X]$ : en posant $Q(X) = \Phi_p(X+1) = \frac{(X+1)^p - 1}{X} = \sum_{k=1}^p \binom{p}{k} X^{k-1}$, le critère d'Eisenstein s'applique immédiatement avec le nombre premier $p$.
+\end{example}
+
+\section{Polynômes symétriques, racines et décomposition en éléments simples}
+
+\begin{proposition}[Relations coefficients-racines et théorème de Newton]
+Si $P(X) = a_n \prod_{i=1}^n (X - x_i) = \sum_{k=0}^n a_k X^k$, alors les polynômes symétriques élémentaires $\sigma_k = \sum_{1 \le i_1 < \dots < i_k \le n} x_{i_1}\cdots x_{i_k}$ vérifient $\sigma_k = (-1)^k \frac{a_{n-k}}{a_n}$. Tout polynôme symétrique en $x_1, \dots, x_n$ s'écrit de manière unique comme polynôme en $\sigma_1, \dots, \sigma_n$.
+\end{proposition}
+
+\begin{theorem}[Décomposition en éléments simples sur $\C(X)$ et $\R(X)$]
+Toute fraction rationnelle $F = \frac{P}{Q} \in \K(X)$ ($P \wedge Q = 1$) se décompose de manière unique sous la forme
+$$F = E + \sum_{i=1}^r \sum_{k=1}^{m_i} \frac{A_{i,k}}{Q_i^k},$$
+où $E \in \K[X]$ est la partie entière, $Q = c \prod_{i=1}^r Q_i^{m_i}$ est la factorisation en irréductibles et $\deg(A_{i,k}) < \deg(Q_i)$.
+\end{theorem}
+
+\begin{jury}[Point de vigilance du jury]
+En cas de réduction modulo $p$ pour prouver l'irréductibilité dans $\Q[X]$, ne jamais oublier la condition $\deg(\bar{P}) = \deg(P)$ (c'est-à-dire $p \nmid a_n$, le coefficient dominant ne doit pas s'annuler modulo $p$ !).
+\end{jury}
+
+\end{document}

@@ -1,0 +1,70 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Didactique des mathématiques, programmes du secondaire et algorithmique Python}
+\concours{capes}
+\chapterid{capes-ch-22-didactique}
+\domain{Didactique \& Algorithmique}
+\level{Secondaire / Didactique}
+\order{22}
+\readingtime{30}
+\programref{BOEN Collège/Lycée · Écrit 2 disciplinaire appliqué \& Oral 1/2 CAPES · Éduscol}
+\sourcelabel{Éduscol, capes-math.org \& APMEP — Programmes et didactique}
+\sourceurl{https://capes-math.org/}
+\linkedmethods{m-capes-erreur-eleve,m-capes-algo-python}
+\linkedexercises{ex-capes-didac-1,ex-capes-didac-2,ex-capes-py-1,ex-capes-py-2}
+\linkeddemos{demo-dichotomie-vitesse,demo-euler-convergence}
+
+\begin{document}
+\maketitle
+
+L'épreuve écrite disciplinaire appliquée et les épreuves orales du CAPES évaluent la capacité à articuler la rigueur universitaire avec les programmes officiels du secondaire (Cycle 4, Seconde, Première, Terminale générale, technologique et options), l'analyse didactique des erreurs d'élèves et la programmation en Python.
+
+\begin{objectives}
+\item Situer précisément chaque notion dans les repères officiels (Cycle 4, Seconde, Première, Terminale Spécialité, Maths Complémentaires et Maths Expertes).
+\item Analyser une production d'élève en identifiant l'obstacle (épistémologique, didactique ou ontogénique), les registres de représentation (Duval) et une remédiation pertinente.
+\item Concevoir, prouver (invariant de boucle, terminaison) et commenter des algorithmes Python du lycée (dichotomie, balayage, méthode des rectangles, Euler, simulation Monte-Carlo).
+\end{objectives}
+
+\section{Repères des programmes officiels et concepts clés de didactique}
+
+\begin{definition}[Concepts didactiques mobilisables à l'écrit 2 et à l'oral]
+\begin{itemize}
+\item \textbf{Registres de représentation sémiotique (Raymond Duval) :} algébrique, graphique, numérique/tableau, géométrique, langage naturel. La compréhension conceptuelle se construit par les \textit{conversions} entre registres.
+\item \textbf{Variables didactiques (Guy Brousseau) :} paramètres d'une situation qu'un enseignant peut modifier pour faire évoluer la stratégie optimale de l'élève (ex. taille des nombres, nature entière ou irrationnelle d'une racine, présence ou non d'un repère).
+\item \textbf{Obstacles (Bachelard / Brousseau) :} une connaissance qui a fonctionné dans un domaine antérieur mais fait échec dans un nouveau contexte (ex. « multiplier agrandit toujours », vrai sur $\N \setminus \{0,1\}$ mais faux sur $]0,1[$ ; ou confusion aire/périmètre).
+\item \textbf{Différenciation pédagogique :} coups de pouce gradués, parcours par niveau, travail sur les erreurs fréquentes sans stigmatiser l'erreur (statut positif de l'erreur).
+\end{itemize}
+\end{definition}
+
+\begin{proposition}[Architecture synthétique des programmes du lycée (BOEN)]
+\begin{enumerate}
+\item \textbf{Seconde :} nombres réels, intervalles, calcul littéral, vecteurs sans puis avec coordonnées, fonctions de référence ($x^2, 1/x, \sqrt{x}, x^3$), statistiques descriptives, probabilités et échantillonnage.
+\item \textbf{Première Spécialité :} second degré, suites arithmétiques et géométriques, dérivation locale et globale, fonction exponentielle, trigonométrie, produit scalaire, probabilités conditionnelles et variables aléatoires finies.
+\item \textbf{Terminale Spécialité :} combinatoire, vecteurs/droites/plans de l'espace, orthogonalité, limites de suites et fonctions, continuité (TVI), convexité, logarithme népérien, primitives, équations différentielles $y' = ay + b$, intégration, loi binomiale, loi des grands nombres (Bienaymé-Tchebychev).
+\item \textbf{Terminale Maths Expertes :} nombres complexes (point de vue algébrique et géométrique), arithmétique (divisibilité, Bézout, Gauss, Fermat), graphes et matrices (chaînes de Markov).
+\end{enumerate}
+\end{proposition}
+
+\begin{example}[Analyse didactique d'une erreur classique sur les probabilités ou l'algèbre]
+Si un élève écrit $\sqrt{a + b} = \sqrt{a} + \sqrt{b}$ ou $(a + b)^2 = a^2 + b^2$, il s'agit d'une \textbf{extension abusive de la linéarité} (obstacle didactique renforcé par la distributivité). Remédiation : contre-exemple numérique immédiat ($a = 9, b = 16$ donne $5 \neq 7$) puis conversion vers le registre géométrique (aire d'un carré de côté $a + b$ découpé en $a^2 + 2ab + b^2$).
+\end{example}
+
+\section{Algorithmique Python et analyse de convergence au lycée}
+
+\begin{proposition}[Algorithmes canoniques des programmes du lycée en Python]
+Les programmes officiels prescrivent cinq familles d'algorithmes que le candidat doit savoir écrire, prouver et analyser :
+\begin{enumerate}
+\item \textbf{Recherche de seuil d'une suite} (boucle \texttt{while}) : justifier la terminaison par la définition de la limite.
+\item \textbf{Dichotomie} pour résoudre $f(x) = 0$ sur $[a, b]$ ($f$ continue strictement monotone, $f(a)f(b) \le 0$) : après $n$ itérations, l'amplitude vaut $\frac{b - a}{2^n}$, donc $n \ge \log_2\!\left(\frac{b-a}{\eps}\right)$ assure une précision $\eps$.
+\item \textbf{Méthode des rectangles / trapèzes} pour approcher $\int_a^b f(t)\,dt$ : erreur en $O(1/n)$ pour les rectangles si $f$ est $\mathcal{C}^1$ (et encadrement exact si $f$ est monotone).
+\item \textbf{Méthode d'Euler} pour $y' = f(t, y)$ : $y_{k+1} = y_k + h f(t_k, y_k)$ (introduite pour construire l'exponentielle via $y' = y$, $y(0) = 1$, donnant $(1 + x/n)^n \to e^x$).
+\item \textbf{Simulation Monte-Carlo} : estimation d'une probabilité ou de $\pi$ par fréquence empirique, précision en $O(1/\sqrt{n})$ justifiée par l'inégalité de Bienaymé-Tchebychev.
+\end{enumerate}
+\end{proposition}
+
+\begin{jury}[Attendus des rapports de jury sur l'écrit 2 et l'oral 1]
+Le jury rappelle qu'une séquence didactique doit toujours distinguer les \textbf{prérequis}, les \textbf{objectifs d'apprentissage}, la \textbf{trace écrite} (définitions, théorèmes, démonstrations exigibles) et les \textbf{exercices différenciés}. En Python, ne jamais tester l'égalité exacte entre deux flottants (\texttt{a == b}) mais utiliser un critère d'arrêt $|b - a| > \eps$, et commenter systématiquement l'invariant de boucle.
+\end{jury}
+
+\end{document}

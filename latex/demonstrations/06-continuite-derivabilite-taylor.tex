@@ -1,0 +1,333 @@
+\documentclass[11pt,a4paper]{article}
+\input{../preamble}
+
+\title{Collection de Démonstrations — Continuité, Dérivabilité, Taylor et Intégrale de Riemann}
+\concours{capes}
+\domain{Analyse}
+\sourcelabel{Bibm@th \& Programmes officiels — Analyse réelle}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=capes/index}
+
+\begin{document}
+\maketitle
+
+\begin{demonstration}[Théorème des valeurs intermédiaires (TVI)]
+\meta{id}{demo-capes-tvi}
+\meta{concours}{capes,agreg}
+\meta{domain}{Analyse}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Se ramener à $f(a) \le 0 \le f(b)$ et poser $c = \sup\{x \in [a,b] \mid f(x) \le 0\}$ (ou utiliser la dichotomie constructive).}
+\meta{lessons}{CAPES-L13, AG-204}
+\meta{prooflabel}{Borne supérieure}
+\begin{statement}
+Si $f : [a, b] \to \R$ est continue et $y$ est compris entre $f(a)$ et $f(b)$, alors il existe $c \in [a, b]$ tel que $f(c) = y$.
+\end{statement}
+\begin{proof}
+\begin{step}[Réduction et construction de $c$ par borne supérieure]
+Quitte à considérer $g = f - y$ ou $y - f$, supposons $f(a) \le 0 \le f(b)$. L'ensemble $A = \{x \in [a, b] \mid f(x) \le 0\}$ est non vide ($a \in A$) et majoré par $b$ : il possède une borne supérieure $c = \sup A \in [a, b]$.
+\end{step}
+\begin{step}[Preuve de $f(c) = 0$ par continuité]
+Par caractérisation de la borne supérieure, il existe une suite $(x_n)$ de $A$ telle que $x_n \to c$. Comme $f(x_n) \le 0$ et $f$ est continue en $c$, $f(c) \le 0$.
+Si $c = b$, alors $0 \le f(b) = f(c) \le 0$ donc $f(c) = 0$. Sinon $c < b$ et pour $n$ grand $c + \frac{1}{n} \in ]c, b]$ n'appartient pas à $A$, donc $f(c + 1/n) > 0$, d'où $f(c) \ge 0$ par continuité. Finalement $f(c) = 0$.
+\end{step}
+\end{proof}
+\begin{altproof}[Dichotomie constructive (suites adjacentes)]
+\begin{step}[Construction des deux suites par récurrence]
+Supposons $f(a) \le 0 \le f(b)$. On pose $a_0 = a$, $b_0 = b$. À chaque étape, soit $m_n = \frac{a_n + b_n}{2}$ : si $f(m_n) \le 0$ on pose $(a_{n+1}, b_{n+1}) = (m_n, b_n)$, sinon $(a_{n+1}, b_{n+1}) = (a_n, m_n)$.
+\end{step}
+\begin{step}[Passage à la limite]
+Par construction, $(a_n)$ est croissante, $(b_n)$ décroissante, $b_n - a_n = \frac{b-a}{2^n} \to 0$, et pour tout $n$, $f(a_n) \le 0 \le f(b_n)$.
+Les suites adjacentes convergent vers une limite commune $c \in [a, b]$. Par continuité de $f$ en $c$, $f(c) = \lim f(a_n) \le 0$ et $f(c) = \lim f(b_n) \ge 0$, donc $f(c) = 0$.
+\end{step}
+\end{altproof}
+\begin{jury}
+\item À l'oral du CAPES, présenter l'algorithme de dichotomie qui donne en prime un encadrement numérique de $c$ à $2^{-n}(b-a)$ près (facilement implémentable en Python).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème des bornes atteintes sur un segment]
+\meta{id}{demo-bornes-atteintes}
+\meta{concours}{capes,agreg}
+\meta{domain}{Analyse}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Considérer une suite maximisante $(x_n)$ dans $[a,b]$ telle que $f(x_n) \to M = \sup_{[a,b]} f \in \R \cup \{+\infty\}$, extraire une sous-suite convergente par Bolzano--Weierstrass et conclure par continuité.}
+\meta{lessons}{CAPES-L13, AG-204}
+\begin{statement}
+Toute fonction continue $f : [a, b] \to \R$ est bornée et atteint ses bornes sur $[a, b]$.
+\end{statement}
+\begin{proof}
+\begin{step}[Suite maximisante et extraction de Bolzano--Weierstrass]
+Posons $M = \sup_{x \in [a,b]} f(x) \in \R \cup \{+\infty\}$. Par définition de la borne supérieure, il existe une suite $(x_n)$ dans $[a, b]$ telle que $f(x_n) \to M$.
+Comme $(x_n)$ est bornée dans $[a, b]$, par Bolzano--Weierstrass elle admet une sous-suite $(x_{\varphi(n)})$ convergeant vers un point $c \in [a, b]$.
+\end{step}
+\begin{step}[Conclusion par continuité]
+Par continuité de $f$ en $c$, $f(x_{\varphi(n)}) \to f(c) \in \R$. Or $f(x_{\varphi(n)}) \to M$, donc par unicité de la limite, $M = f(c) < +\infty$. Ainsi $f$ est majorée et atteint son maximum en $c$ (et de même pour le minimum en considérant $-f$).
+\end{step}
+\end{proof}
+\begin{jury}
+\item Remarquer que cette preuve établit simultanément la majoration ($M < +\infty$) et l'atteinte du maximum en une seule extraction !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème de Heine sur un segment]
+\meta{id}{demo-heine-unif}
+\meta{concours}{capes,agreg}
+\meta{domain}{Analyse}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Raisonner par l'absurde : nier la continuité uniforme fournit deux suites $(x_n), (y_n)$ dans $[a,b]$ avec $|x_n - y_n| \to 0$ et $|f(x_n) - f(y_n)| \ge \varepsilon_0$ ; extraire par Bolzano--Weierstrass.}
+\meta{lessons}{CAPES-L13, AG-204}
+\begin{statement}
+Toute fonction continue $f : [a, b] \to \R$ est uniformément continue sur $[a, b]$.
+\end{statement}
+\begin{proof}
+\begin{step}[Négation de la continuité uniforme]
+Supposons par l'absurde que $f$ ne soit pas uniformément continue sur $[a, b]$. Il existe $\varepsilon_0 > 0$ tel que pour tout $n \ge 1$, on puisse trouver $x_n, y_n \in [a, b]$ vérifiant $|x_n - y_n| < \frac{1}{n}$ et $|f(x_n) - f(y_n)| \ge \varepsilon_0$.
+\end{step}
+\begin{step}[Extraction et contradiction]
+Par Bolzano--Weierstrass, il existe une extractrice $\varphi$ telle que $x_{\varphi(n)} \to c \in [a, b]$.
+Comme $|y_{\varphi(n)} - x_{\varphi(n)}| < \frac{1}{\varphi(n)} \to 0$, on a aussi $y_{\varphi(n)} \to c$.
+Par continuité de $f$ en $c$, $f(x_{\varphi(n)}) - f(y_{\varphi(n)}) \to f(c) - f(c) = 0$, ce qui contredit $|f(x_{\varphi(n)}) - f(y_{\varphi(n)})| \ge \varepsilon_0 > 0$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Contre-exemples obligatoires si l'on retire une hypothèse : $x \mapsto 1/x$ sur $]0, 1]$ (non fermé) et $x \mapsto x^2$ sur $\R$ (non borné).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème de Rolle]
+\meta{id}{demo-capes-rolle}
+\meta{concours}{capes,agreg}
+\meta{domain}{Analyse}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Appliquer le théorème des bornes atteintes à $f$ sur $[a,b]$ : si $f$ n'est pas constante, son max ou son min est atteint en un point intérieur $c \in ]a,b[$ où $f'(c) = 0$.}
+\meta{lessons}{CAPES-L14, AG-228}
+\begin{statement}
+Soit $f : [a, b] \to \R$ ($a < b$) continue sur $[a, b]$, dérivable sur $]a, b[$, telle que $f(a) = f(b)$. Alors il existe $c \in ]a, b[$ tel que $f'(c) = 0$.
+\end{statement}
+\begin{proof}
+\begin{step}[Existence d'un extremum intérieur]
+Si $f$ est constante, tout $c \in ]a, b[$ convient. Sinon, comme $f$ est continue sur $[a, b]$, elle y atteint son minimum $m$ et son maximum $M$, avec $m < M$. Puisque $f(a) = f(b)$, l'un au moins de $m$ ou $M$ est différent de $f(a)$ et est donc atteint en un point $c \in ]a, b[$.
+\end{step}
+\begin{step}[Condition d'extremum local (Fermat)]
+Supposons par exemple que $f(c) = M$. Pour $h > 0$ assez petit, $\frac{f(c+h) - f(c)}{h} \le 0$, donc $f'(c) \le 0$ ; pour $h < 0$ assez petit, $\frac{f(c+h) - f(c)}{h} \ge 0$, donc $f'(c) \ge 0$. Par suite $f'(c) = 0$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Vérifier les trois hypothèses distinctes : continuité sur le fermé $[a, b]$, dérivabilité sur l'ouvert $]a, b[$, valeurs réelles ($t \mapsto e^{it}$ sur $[0, 2\pi]$ contredit Rolle dans $\C$).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème des accroissements finis (TAF)]
+\meta{id}{demo-capes-taf}
+\meta{concours}{capes,agreg}
+\meta{domain}{Analyse}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{3 min}
+\meta{keyidea}{Appliquer le théorème de Rolle à la fonction auxiliaire $g(x) = f(x) - \frac{f(b) - f(a)}{b - a}(x - a)$ (écart entre $f$ et la corde).}
+\meta{lessons}{CAPES-L14, AG-228}
+\begin{statement}
+Soit $f : [a, b] \to \R$ ($a < b$) continue sur $[a, b]$ et dérivable sur $]a, b[$. Il existe $c \in ]a, b[$ tel que $f(b) - f(a) = (b - a)f'(c)$.
+\end{statement}
+\begin{proof}
+\begin{step}[Fonction auxiliaire]
+Posons $g(x) = f(x) - \frac{f(b) - f(a)}{b - a}(x - a)$ pour $x \in [a, b]$.
+$g$ est continue sur $[a, b]$, dérivable sur $]a, b[$, et vérifie $g(a) = f(a)$ et $g(b) = f(b) - (f(b) - f(a)) = f(a) = g(a)$.
+\end{step}
+\begin{step}[Application de Rolle]
+Par le théorème de Rolle, il existe $c \in ]a, b[$ tel que $g'(c) = 0$, soit $f'(c) - \frac{f(b) - f(a)}{b - a} = 0$, d'où $f(b) - f(a) = (b - a)f'(c)$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Enchaîner directement avec le corollaire fondamental du lycée : $f' \ge 0$ sur un intervalle $I \iff f$ croissante sur $I$ (rappeler que l'hypothèse « intervalle » est indispensable).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Unicité et relation fonctionnelle de l'exponentielle]
+\meta{id}{demo-capes-exp-uniq}
+\meta{concours}{capes}
+\meta{domain}{Analyse}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Montrer que $f(x)f(-x)$ est constante égale à $1$ (donc $f$ ne s'annule pas), puis dériver $g(x)/f(x)$ pour l'unicité et $f(x+a)f(-x)$ pour la relation fonctionnelle.}
+\meta{lessons}{CAPES-L14}
+\meta{secondary}{Démonstration exigible au programme de Première Spécialité.}
+\begin{statement}
+Il existe au plus une fonction $f : \R \to \R$ dérivable telle que $f' = f$ et $f(0) = 1$. Elle ne s'annule pas sur $\R$ et vérifie $\forall x, y \in \R,\; f(x + y) = f(x)f(y)$.
+\end{statement}
+\begin{proof}
+\begin{step}[Non-annulation]
+Posons $\varphi(x) = f(x)f(-x)$. Alors $\varphi'(x) = f'(x)f(-x) - f(x)f'(-x) = f(x)f(-x) - f(x)f(-x) = 0$. Donc $\varphi$ est constante égale à $\varphi(0) = f(0)^2 = 1$. Ainsi $\forall x \in \R,\; f(x) \neq 0$ et $f(-x) = \frac{1}{f(x)}$.
+\end{step}
+\begin{step}[Unicité et relation fonctionnelle]
+Si $g$ vérifie aussi $g' = g$ et $g(0) = 1$, posons $h(x) = \frac{g(x)}{f(x)}$. Alors $h'(x) = \frac{g'(x)f(x) - g(x)f'(x)}{f(x)^2} = 0$, donc $h(x) = h(0) = 1$, soit $g = f$.
+Enfin, pour $y \in \R$ fixé, la fonction $u(x) = f(x + y)f(-x)$ a une dérivée nulle ($u'(x) = f(x+y)f(-x) - f(x+y)f(-x) = 0$), donc $u(x) = u(0) = f(y)$, d'où $f(x+y) = f(x)f(y)$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Démonstration phare de la classe de Première : parfaitement rigoureuse et élémentaire.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Inégalité de Jensen pour les fonctions convexes]
+\meta{id}{demo-jensen}
+\meta{concours}{capes,agreg}
+\meta{domain}{Analyse}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Récurrence sur le nombre $n$ de points en regroupant les $n$ premiers poids par associativité barycentrique.}
+\meta{lessons}{CAPES-L14, AG-253}
+\begin{statement}
+Soit $f : I \to \R$ une fonction convexe sur un intervalle $I$. Pour tous $x_1, \dots, x_n \in I$ et $\lambda_1, \dots, \lambda_n \ge 0$ tels que $\sum_{k=1}^{n} \lambda_k = 1$, on a $f\!\left(\sum_{k=1}^{n} \lambda_k x_k\right) \le \sum_{k=1}^{n} \lambda_k f(x_k)$.
+\end{statement}
+\begin{proof}
+\begin{step}[Initialisation et hérédité]
+Pour $n = 1$ c'est trivial, et pour $n = 2$ c'est la définition même de la convexité.
+Supposons la propriété vraie au rang $n$ et considérons $n + 1$ points avec $\sum_{k=1}^{n+1} \lambda_k = 1$. Si $\lambda_{n+1} = 1$, les autres poids sont nuls et il y a égalité.
+Sinon, $s = 1 - \lambda_{n+1} = \sum_{k=1}^{n} \lambda_k > 0$. Posons $y = \sum_{k=1}^{n} \frac{\lambda_k}{s} x_k \in I$ (par convexité de l'intervalle $I$). Alors :
+$$f\!\left(\sum_{k=1}^{n+1} \lambda_k x_k\right) = f(s y + \lambda_{n+1} x_{n+1}) \le s f(y) + \lambda_{n+1} f(x_{n+1}) \le s \sum_{k=1}^{n} \frac{\lambda_k}{s} f(x_k) + \lambda_{n+1} f(x_{n+1}) = \sum_{k=1}^{n+1} \lambda_k f(x_k).$$
+\end{step}
+\end{proof}
+\begin{jury}
+\item Enchaîner directement avec l'inégalité arithmético-géométrique et la version intégrale $f\!\left(\frac{1}{b-a}\int_a^b g\right) \le \frac{1}{b-a}\int_a^b f \circ g$ (via les droites d'appui !).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Formule de Taylor--Young]
+\meta{id}{demo-taylor-young}
+\meta{concours}{capes,agreg}
+\meta{domain}{Analyse}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{5 min}
+\meta{keyidea}{Récurrence sur l'ordre $n$ en appliquant le TAF au reste $R_n(x) = f(x) - \sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!}(x - a)^k$, dont la dérivée est exactement le reste d'ordre $n-1$ de $f'$ !}
+\meta{lessons}{CAPES-L14, AG-228}
+\begin{statement}
+Si $f : I \to \R$ est $n$ fois dérivable en $a \in I$ ($n \ge 1$), alors :
+$$f(a + h) = \sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!} h^k + o(h^n) \quad (h \to 0).$$
+\end{statement}
+\begin{proof}
+\begin{step}[Initialisation $n = 1$]
+Par définition du nombre dérivé $f'(a)$, $\frac{f(a+h) - f(a)}{h} = f'(a) + o(1)$, soit $f(a+h) = f(a) + f'(a)h + o(h)$.
+\end{step}
+\begin{step}[Hérédité $n - 1 \implies n$]
+Supposons la formule vraie à l'ordre $n - 1$, et soit $f$ dérivable $n$ fois en $a$. Alors $f'$ est $(n-1)$ fois dérivable en $a$. Posons $R_n(x) = f(x) - \sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!}(x-a)^k$ au voisinage de $a$.
+On a $R_n(a) = 0$ et $R_n'(x) = f'(x) - \sum_{k=0}^{n-1} \frac{(f')^{(k)}(a)}{k!}(x-a)^k$.
+Par hypothèse de récurrence appliquée à $f'$, $R_n'(x) = o((x-a)^{n-1})$ quand $x \to a$ : pour tout $\varepsilon > 0$, il existe $\delta > 0$ tel que $|t - a| \le \delta \implies |R_n'(t)| \le \varepsilon |t - a|^{n-1}$.
+Par l'IAF (ou TAF) entre $a$ et $a + h$ ($|h| \le \delta$), il existe $c$ entre $a$ et $a+h$ tel que :
+$$|R_n(a + h)| = |R_n(a+h) - R_n(a)| = |h| \cdot |R_n'(c)| \le |h| \cdot \varepsilon |c - a|^{n-1} \le \varepsilon |h|^n.$$
+Donc $R_n(a + h) = o(h^n)$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Souligner que cette preuve n'exige même pas $f \in \mathcal{C}^n$, mais seulement l'existence de $f^{(n)}(a)$ !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Formule de Taylor avec reste intégral]
+\meta{id}{demo-taylor-reste-int}
+\meta{concours}{capes,agreg}
+\meta{domain}{Analyse}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Récurrence sur $n$ par intégration par parties en primitivant $\frac{(b-t)^n}{n!}$ en $-\frac{(b-t)^{n+1}}{(n+1)!}$.}
+\meta{lessons}{CAPES-L14, AG-228}
+\begin{statement}
+Si $f : I \to \C$ est de classe $\mathcal{C}^{n+1}$ sur un intervalle $I$ et $a, b \in I$, alors :
+$$f(b) = \sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!}(b - a)^k + \int_a^b \frac{(b - t)^n}{n!} f^{(n+1)}(t)\,dt.$$
+\end{statement}
+\begin{proof}
+\begin{step}[Initialisation et hérédité par IPP]
+Pour $n = 0$, $f(b) = f(a) + \int_a^b f'(t)\,dt$ par le théorème fondamental de l'analyse.
+Si la formule vaut au rang $n$ et $f \in \mathcal{C}^{n+2}(I)$, intégrons par parties le reste avec $u(t) = f^{(n+1)}(t)$ et $v'(t) = \frac{(b-t)^n}{n!}$ (donc $v(t) = -\frac{(b-t)^{n+1}}{(n+1)!}$) :
+$$\int_a^b \frac{(b-t)^n}{n!} f^{(n+1)}(t)\,dt = \left[-\frac{(b-t)^{n+1}}{(n+1)!} f^{(n+1)}(t)\right]_a^b + \int_a^b \frac{(b-t)^{n+1}}{(n+1)!} f^{(n+2)}(t)\,dt = \frac{(b-a)^{n+1}}{(n+1)!} f^{(n+1)}(a) + \int_a^b \frac{(b-t)^{n+1}}{(n+1)!} f^{(n+2)}(t)\,dt,$$
+ce qui établit la formule au rang $n + 1$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Corollaire immédiat : l'inégalité de Taylor--Lagrange $\left|f(b) - \sum_{k=0}^n \frac{f^{(k)}(a)}{k!}(b-a)^k\right| \le M_{n+1} \frac{|b-a|^{n+1}}{(n+1)!}$, valable y compris pour les fonctions à valeurs vectorielles ou complexes !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème fondamental de l'analyse]
+\meta{id}{demo-capes-th-fond-calcul}
+\meta{concours}{capes,agreg}
+\meta{domain}{Analyse}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Former le taux d'accroissement $\frac{F(x+h) - F(x)}{h} - f(x) = \frac{1}{h}\int_x^{x+h} (f(t) - f(x))\,dt$ et majorer par la continuité de $f$ en $x$.}
+\meta{lessons}{CAPES-L16, AG-236}
+\meta{secondary}{Exigible en Terminale Spécialité (cas $f$ continue croissante).}
+\begin{statement}
+Soit $f : I \to \R$ une fonction continue sur un intervalle $I$ et $a \in I$. La fonction $F(x) = \int_a^x f(t)\,dt$ est l'unique primitive de $f$ sur $I$ qui s'annule en $a$.
+\end{statement}
+\begin{proof}
+\begin{step}[Majoration du taux d'accroissement]
+Fixons $x \in I$ et $\varepsilon > 0$. Par continuité de $f$ en $x$, il existe $\delta > 0$ tel que $|t - x| \le \delta \implies |f(t) - f(x)| \le \varepsilon$.
+Pour tout $h \neq 0$ tel que $x + h \in I$ et $|h| \le \delta$, la relation de Chasles donne :
+$$\left|\frac{F(x + h) - F(x)}{h} - f(x)\right| = \left|\frac{1}{h}\int_x^{x+h} (f(t) - f(x))\,dt\right| \le \frac{1}{|h|} \left|\int_x^{x+h} \varepsilon\,dt\right| = \varepsilon.$$
+\end{step}
+\begin{step}[Conclusion]
+Ainsi $\lim_{h \to 0} \frac{F(x+h) - F(x)}{h} = f(x)$, donc $F$ est dérivable sur $I$ de dérivée $f$, avec $F(a) = 0$. Deux primitives de $f$ sur l'intervalle $I$ différant d'une constante, $F$ est unique et $\int_a^b f(t)\,dt = G(b) - G(a)$ pour toute primitive $G$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item En classe de Terminale, on démontre d'abord le cas $f$ continue croissante par encadrement d'aires $h f(x) \le F(x+h) - F(x) \le h f(x+h)$ ; au CAPES, il faut maîtriser les deux niveaux !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Convergence des sommes de Riemann pour une fonction continue]
+\meta{id}{demo-sommes-riemann}
+\meta{concours}{capes,agreg}
+\meta{domain}{Analyse}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Écrire $\int_a^b f(t)\,dt = \sum_{k=0}^{n-1} \int_{x_k}^{x_{k+1}} f(t)\,dt$ et majorer $|f(t) - f(x_k)| \le \varepsilon$ grâce à la continuité uniforme (théorème de Heine).}
+\meta{lessons}{CAPES-L16, AG-236}
+\begin{statement}
+Soit $f : [a, b] \to \C$ une fonction continue. Alors :
+$$S_n = \frac{b - a}{n} \sum_{k=0}^{n-1} f\!\left(a + k\frac{b - a}{n}\right) \xrightarrow[n\to+\infty]{} \int_a^b f(t)\,dt.$$
+\end{statement}
+\begin{proof}
+\begin{step}[Application du théorème de Heine]
+Posons $x_k = a + k\frac{b-a}{n}$ ($0 \le k \le n$). Fixons $\varepsilon > 0$. Par le théorème de Heine, $f$ est uniformément continue sur $[a, b]$ : il existe $\delta > 0$ tel que $|t - s| \le \delta \implies |f(t) - f(s)| \le \varepsilon$.
+\end{step}
+\begin{step}[Découpage par Chasles et majoration]
+Pour tout $n > \frac{b - a}{\delta}$, chaque pas $x_{k+1} - x_k = \frac{b-a}{n}$ est inférieur à $\delta$. En écrivant $\frac{b-a}{n} f(x_k) = \int_{x_k}^{x_{k+1}} f(x_k)\,dt$ :
+$$\left|S_n - \int_a^b f(t)\,dt\right| = \left|\sum_{k=0}^{n-1} \int_{x_k}^{x_{k+1}} (f(x_k) - f(t))\,dt\right| \le \sum_{k=0}^{n-1} \int_{x_k}^{x_{k+1}} \varepsilon\,dt = (b - a)\varepsilon.$$
+D'où la convergence de $(S_n)$ vers $\int_a^b f(t)\,dt$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Si $f$ est $K$-lipschitzienne (en particulier $\mathcal{C}^1$), la même majoration donne immédiatement la vitesse d'erreur $|S_n - \int_a^b f| \le \frac{K(b-a)^2}{2n}$ (méthode des rectangles).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Inégalité de Cauchy--Schwarz pour les intégrales]
+\meta{id}{demo-cauchy-schwarz-int}
+\meta{concours}{capes,agreg}
+\meta{domain}{Analyse}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{3 min}
+\meta{keyidea}{Appliquer la preuve par le trinôme positif $P(\lambda) = \int_a^b (|f(t)| + \lambda |g(t)|)^2\,dt \ge 0$ (ou directement le cas euclidien sur $\mathcal{C}([a,b], \R)$).}
+\meta{lessons}{CAPES-L16, AG-157, AG-236}
+\begin{statement}
+Pour toutes fonctions continues $f, g : [a, b] \to \R$, $\left(\int_a^b f(t)g(t)\,dt\right)^2 \le \left(\int_a^b f(t)^2\,dt\right)\left(\int_a^b g(t)^2\,dt\right)$, avec égalité ssi $f$ et $g$ sont proportionnelles sur $[a, b]$.
+\end{statement}
+\begin{proof}
+\begin{step}[Positivité du trinôme intégral]
+Pour tout $\lambda \in \R$, la positivité de l'intégrale donne :
+$$P(\lambda) = \int_a^b (f(t) + \lambda g(t))^2\,dt = \lambda^2 \int_a^b g^2 + 2\lambda \int_a^b fg + \int_a^b f^2 \ge 0.$$
+\end{step}
+\begin{step}[Discriminant et cas d'égalité]
+Si $\int_a^b g^2 = 0$, alors $g \equiv 0$ (car $g^2 \ge 0$ est continue) et il y a égalité. Sinon, le discriminant réduit de $P$ est $\le 0$, ce qui donne l'inégalité.
+L'égalité équivaut à l'existence de $\lambda_0 \in \R$ tel que $\int_a^b (f + \lambda_0 g)^2 = 0$, soit $f + \lambda_0 g \equiv 0$ sur $[a, b]$ par continuité.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Penser à préciser que l'argument $h \ge 0$ continue et $\int_a^b h = 0 \implies h \equiv 0$ est indispensable pour le cas d'égalité (dans $L^2$, on obtient seulement l'égalité presque partout).
+\end{jury}
+\end{demonstration}
+
+\end{document}

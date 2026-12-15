@@ -1,0 +1,404 @@
+\documentclass[11pt,a4paper]{article}
+\input{../preamble}
+
+\title{Dossiers Oral 1 CAPES Externe — Épreuve de Leçon}
+\concours{capes}
+\domain{Oral 1 · Leçon}
+\sourcelabel{Bibm@th \& Jury CAPES Externe (capes-math.org)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=capes/index}
+
+\begin{document}
+\maketitle
+
+\begin{orallesson}[Nombres premiers, PGCD, théorèmes de Bézout et de Gauss]
+\meta{id}{oral-capes-l02}
+\meta{concours}{capes}
+\meta{code}{CAPES-L02}
+\meta{oralpart}{lecon}
+\meta{oralpartlabel}{Oral 1 · Leçon}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{levelscope}{Cycle 4 · Terminale Maths Expertes · L1/L2}
+\meta{demos}{demo-capes-euclide-premiers, demo-capes-bezout, demo-capes-fermat, demo-capes-fta}
+\meta{exercises}{ex-capes-arith-1, ex-capes-arith-2}
+\meta{biblio}{Bibm@th — Ressources CAPES Arithmétique; Rapports de jury CAPES (capes-math.org); Exo7 — Cours d'arithmétique}
+\begin{jury}
+\item Articuler les attendus du collège (divisibilité, décomposition en facteurs premiers) et de Terminale Maths Expertes (Euclide, Bézout, Gauss, Fermat).
+\item Mettre en valeur l'aspect algorithmique (algorithme d'Euclide étendu, crible d'Ératosthène en Python) et une application moderne (cryptographie RSA).
+\item Ne pas oublier la réciproque lors de la résolution d'une équation diophantienne $ax + by = c$.
+\end{jury}
+\begin{planpart}[I. Divisibilité, division euclidienne et PGCD]
+\item Rappels sur la divisibilité dans $\Z$ et théorème de la division euclidienne.
+\item Algorithme d'Euclide : terminaison, correction et complexité.
+\item Identité de Bézout, théorème de Bézout et lemme de Gauss.
+\end{planpart}
+\begin{planpart}[II. Nombres premiers et décomposition]
+\item Infinité des nombres premiers (preuve d'Euclide) et test de primalité jusqu'à $\sqrt{n}$.
+\item Théorème fondamental de l'arithmétique (existence et unicité via le lemme d'Euclide).
+\item Petit théorème de Fermat et applications aux congruences.
+\end{planpart}
+\begin{planpart}[III. Applications : équations diophantiennes et cryptographie]
+\item Résolution complète de $ax + by = c$ dans $\Z^2$ et recherche d'inverses modulo $n$.
+\item Ouverture : principe du chiffrement RSA et implémentation de l'exponentiation rapide.
+\end{planpart}
+\begin{questions}
+\item Comment justifier au collège ou en Terminale que $1$ n'est pas considéré comme un nombre premier ?
+\item La réciproque du petit théorème de Fermat est-elle vraie ? Citer un contre-exemple (561).
+\item Quel est le nombre maximal d'étapes de l'algorithme d'Euclide (lien avec Fibonacci) ?
+\end{questions}
+\end{orallesson}
+
+\begin{orallesson}[Nombres complexes : point de vue algébrique et géométrique]
+\meta{id}{oral-capes-l03}
+\meta{concours}{capes}
+\meta{code}{CAPES-L03}
+\meta{oralpart}{lecon}
+\meta{oralpartlabel}{Oral 1 · Leçon}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{levelscope}{Terminale Maths Expertes · L1}
+\meta{demos}{demo-capes-ineg-triangulaire, demo-capes-racines-unite, demo-dalembert-gauss}
+\meta{exercises}{ex-capes-comp-1, ex-capes-comp-2}
+\meta{biblio}{Bibm@th — Nombres complexes CAPES; Programme de Terminale Maths Expertes; Exo7}
+\begin{jury}
+\item Faire vivre la double lecture algébrique (corps $\C$, résolution d'équations) et géométrique (affixes, distances, angles orientés, similitudes directes).
+\item Soigner le passage aux formules d'Euler, de Moivre et la technique de l'angle moitié.
+\end{jury}
+\begin{planpart}[I. Construction, forme algébrique et géométrie plane]
+\item Corps $(\C, +, \times)$, conjugaison, module et inégalité triangulaire (avec cas d'égalité).
+\item Interprétation géométrique : affixe d'un point, d'un vecteur, distances et orthogonalité.
+\end{planpart}
+\begin{planpart}[II. Forme trigonométrique et exponentielle]
+\item Cercle unité $\mathbb{U}$, notation $e^{i\theta}$, relation fonctionnelle et formules d'Euler et de Moivre.
+\item Applications à la trigonométrie : linéarisation et calcul de sommes $\sum \cos(k\theta)$.
+\end{planpart}
+\begin{planpart}[III. Équations polynomiales et racines $n$-ièmes de l'unité]
+\item Résolution des équations du second degré à coefficients réels (puis complexes).
+\item Groupe $\mathbb{U}_n$ des racines $n$-ièmes de l'unité, polygones réguliers et théorème de d'Alembert--Gauss.
+\end{planpart}
+\begin{questions}
+\item Comment motiver l'introduction de $i$ auprès d'élèves de Terminale (histoire des équations cubiques de Cardan--Bombelli) ?
+\item Pourquoi n'existe-t-il pas de relation d'ordre sur $\C$ compatible avec les opérations du corps ?
+\item Comment caractériser un triangle équilatéral direct à l'aide du complexe $j = e^{2i\pi/3}$ ?
+\end{questions}
+\end{orallesson}
+
+\begin{orallesson}[Polynômes, racines et factorisation dans $\R[X]$ et $\C[X]$]
+\meta{id}{oral-capes-l04}
+\meta{concours}{capes}
+\meta{code}{CAPES-L04}
+\meta{oralpart}{lecon}
+\meta{oralpartlabel}{Oral 1 · Leçon}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{levelscope}{Première · Terminale Maths Expertes · L1}
+\meta{demos}{demo-capes-taylor-poly, demo-capes-lagrange-interp, demo-dalembert-gauss}
+\meta{exercises}{ex-capes-poly-1}
+\meta{biblio}{Bibm@th — Polynômes CAPES; Exo7 — Polynômes et fractions rationnelles}
+\begin{jury}
+\item Clarifier le lien entre polynôme formel et fonction polynomiale (tout en restant accessible au niveau lycée pour les exemples du second degré).
+\item Exploiter la factorisation par $(X - a)$, la multiplicité des racines et l'interpolation de Lagrange.
+\end{jury}
+\begin{planpart}[I. Algèbre $\K[X]$ et division euclidienne]
+\item Degré, opérations, intégrité de $\K[X]$ et théorème de la division euclidienne.
+\item Racines, factorisation par $X - a$, nombre maximal de racines d'un polynôme non nul.
+\end{planpart}
+\begin{planpart}[II. Multiplicité et factorisation dans $\C[X]$ et $\R[X]$]
+\item Dérivation formelle, formule de Taylor et caractérisation de l'ordre de multiplicité.
+\item Théorème de d'Alembert--Gauss, polynômes irréductibles de $\C[X]$ et $\R[X]$, relations coefficients--racines.
+\end{planpart}
+\begin{planpart}[III. Interpolation et applications]
+\item Polynômes d'interpolation de Lagrange : existence, unicité et exemple numérique.
+\item Factorisation de $X^n - 1$ et application au calcul de primitives de fractions rationnelles.
+\end{planpart}
+\begin{questions}
+\item Un polynôme de $\R[X]$ de degré impair possède-t-il toujours une racine réelle ? (Oui, par le TVI).
+\item En quoi la distinction polynôme / fonction polynomiale devient-elle essentielle sur un corps fini $\F_p$ ?
+\end{questions}
+\end{orallesson}
+
+\begin{orallesson}[Systèmes linéaires, matrices et applications linéaires]
+\meta{id}{oral-capes-l05}
+\meta{concours}{capes}
+\meta{code}{CAPES-L05}
+\meta{oralpart}{lecon}
+\meta{oralpartlabel}{Oral 1 · Leçon}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{levelscope}{Terminale Maths Expertes · L1/L2}
+\meta{demos}{demo-capes-rang, demo-grassmann, demo-det-inversible, demo-comatrice}
+\meta{exercises}{ex-capes-alg-1, ex-capes-alg-2}
+\meta{biblio}{Bibm@th — Algèbre linéaire CAPES; Exo7 — Algèbre linéaire}
+\begin{jury}
+\item Relier la résolution concrète de systèmes linéaires (pivot de Gauss, Terminale Maths Expertes) aux concepts structurants de rang, noyau, image et inversibilité.
+\item Illustrer le calcul matriciel par des problèmes concrets (graphes, suites récurrentes couplées, transformations géométriques).
+\end{jury}
+\begin{planpart}[I. Calcul matriciel et systèmes linéaires]
+\item Opérations sur $\M_{n,p}(\K)$, non-commutativité et diviseurs de zéro, matrices inversibles $\GL_n(\K)$.
+\item Méthode du pivot de Gauss et structure affine de l'ensemble des solutions de $AX = B$.
+\end{planpart}
+\begin{planpart}[II. Applications linéaires, rang et dimension]
+\item Noyau, image, théorème du rang et caractérisation des isomorphismes en dimension finie.
+\item Formule de Grassmann, changement de base ($A' = P^{-1}AP$) et déterminant comme critère d'inversibilité.
+\end{planpart}
+\begin{planpart}[III. Applications]
+\item Étude d'un système différentiel ou récurrent $X_{n+1} = A X_n$ et modélisation par graphes.
+\end{planpart}
+\begin{questions}
+\item Quelle erreur classique font les élèves en résolvant un système par combinaisons linéaires non équivalentes ?
+\item Comment calculer efficacement l'inverse d'une matrice $3 \times 3$ sans utiliser la comatrice ?
+\end{questions}
+\end{orallesson}
+
+\begin{orallesson}[Suites numériques : convergence, limites et suites récurrentes]
+\meta{id}{oral-capes-l12}
+\meta{concours}{capes}
+\meta{code}{CAPES-L12}
+\meta{oralpart}{lecon}
+\meta{oralpartlabel}{Oral 1 · Leçon}
+\meta{domain}{Analyse}
+\meta{levelscope}{Première · Terminale Spécialité · L1}
+\meta{demos}{demo-capes-suites-adjacentes, demo-bolzano-weierstrass, demo-cesaro, demo-densite-q}
+\meta{exercises}{ex-capes-suite-1, ex-capes-suite-2}
+\meta{biblio}{Bibm@th — Suites numériques CAPES; Programmes de Première et Terminale Spécialité}
+\begin{jury}
+\item Distinguer clairement les énoncés admis au lycée (limite monotone) et leurs justifications fondées sur la propriété de la borne supérieure de $\R$.
+\item Présenter un algorithme de seuil ou de méthode de Héron / dichotomie en Python.
+\end{jury}
+\begin{planpart}[I. Convergence et outils de comparaison]
+\item Définition de la convergence, unicité de la limite, suites bornées et opérations.
+\item Théorème d'encadrement (gendarmes), théorème de la limite monotone et suites adjacentes.
+\end{planpart}
+\begin{planpart}[II. Suites extraites et complétude de $\R$]
+\item Sous-suites $(u_{2n})$ et $(u_{2n+1})$, théorème de Bolzano--Weierstrass et suites de Cauchy.
+\item Moyennes de Cesàro et comparaison asymptotique.
+\end{planpart}
+\begin{planpart}[III. Suites récurrentes et approximations numériques]
+\item Suites arithmético-géométriques et suites $u_{n+1} = f(u_n)$ (intervalle stable, points fixes, représentation en toile d'araignée).
+\item Exemples : constante d'Euler $\gamma$, suite de Héron pour $\sqrt{a}$, nombre d'or.
+\end{planpart}
+\begin{questions}
+\item Une suite qui vérifie $u_{n+1} - u_n \to 0$ converge-t-elle nécessairement ? (Contre-exemple : $H_n = \sum 1/k$).
+\item Comment expliquer géométriquement le comportement de $u_{n+1} = f(u_n)$ en classe de Terminale ?
+\end{questions}
+\end{orallesson}
+
+\begin{orallesson}[Continuité, théorème des valeurs intermédiaires et résolutions d'équations]
+\meta{id}{oral-capes-l13}
+\meta{concours}{capes}
+\meta{code}{CAPES-L13}
+\meta{oralpart}{lecon}
+\meta{oralpartlabel}{Oral 1 · Leçon}
+\meta{domain}{Analyse}
+\meta{levelscope}{Terminale Spécialité · L1}
+\meta{demos}{demo-capes-tvi, demo-bornes-atteintes, demo-heine-unif}
+\meta{exercises}{ex-capes-cont-1}
+\meta{biblio}{Bibm@th — Continuité CAPES; Rapports de jury CAPES}
+\begin{jury}
+\item Insister sur le rôle fondamental de l'hypothèse « intervalle » (connexité) et « segment » (compacité) avec contre-exemples graphiques immédiats.
+\item Présenter l'algorithme de dichotomie avec son invariant de boucle et son critère d'arrêt.
+\end{jury}
+\begin{planpart}[I. Continuité ponctuelle et globale]
+\item Définition par $\varepsilon$--$\delta$ et caractérisation séquentielle, opérations et prolongement par continuité.
+\item Continuité et image d'une suite récurrente convergente $u_{n+1} = f(u_n)$.
+\end{planpart}
+\begin{planpart}[II. Théorème des valeurs intermédiaires et corollaire de la bijection]
+\item Démonstration du TVI par borne supérieure et par dichotomie.
+\item Théorème de la bijection monotone, fonction réciproque et symétrie des courbes.
+\end{planpart}
+\begin{planpart}[III. Continuité sur un segment]
+\item Théorème des bornes atteintes, théorème de Heine (continuité uniforme) et applications (point fixe sur $[0,1]$, cordes horizontales).
+\end{planpart}
+\begin{questions}
+\item Une fonction vérifiant la propriété des valeurs intermédiaires est-elle nécessairement continue ? (Non : $\sin(1/x)$ prolongée par $0$ en $0$, ou une fonction dérivée discontinue par Darboux).
+\item Une bijection continue de $[0, 1[$ sur le cercle unité a-t-elle une réciproque continue ?
+\end{questions}
+\end{orallesson}
+
+\begin{orallesson}[Dérivation, accroissements finis, convexité et études de fonctions]
+\meta{id}{oral-capes-l14}
+\meta{concours}{capes}
+\meta{code}{CAPES-L14}
+\meta{oralpart}{lecon}
+\meta{oralpartlabel}{Oral 1 · Leçon}
+\meta{domain}{Analyse}
+\meta{levelscope}{Première · Terminale Spécialité · L1}
+\meta{demos}{demo-capes-rolle, demo-capes-taf, demo-capes-exp-uniq, demo-jensen, demo-taylor-young}
+\meta{exercises}{ex-capes-deriv-1, ex-capes-conv-1}
+\meta{biblio}{Bibm@th — Dérivabilité et convexité CAPES; Programmes de Première et Terminale}
+\begin{jury}
+\item Faire le lien entre nombre dérivé (pente de tangente, vitesse instantanée) et étude globale des variations via le TAF.
+\item Montrer l'efficacité de la convexité (position par rapport aux tangentes et cordes, points d'inflexion, inégalités de Jensen).
+\end{jury}
+\begin{planpart}[I. Dérivabilité locale et interprétation géométrique]
+\item Taux d'accroissement, tangente, approximation affine (DL à l'ordre 1) et règles de dérivation.
+\item Condition nécessaire d'extremum local (Fermat) et théorème de Rolle.
+\end{planpart}
+\begin{planpart}[II. Théorème et inégalité des accroissements finis]
+\item Preuve du TAF, lien signe de $f'$ / monotonie, et unicité de la fonction exponentielle.
+\item Inégalité des accroissements finis et application aux suites contractantes.
+\end{planpart}
+\begin{planpart}[III. Dérivées d'ordre supérieur, convexité et Taylor]
+\item Convexité : définitions par cordes, tangentes et $f'' \ge 0$ ; inégalité de Jensen et inégalités classiques.
+\item Formules de Taylor--Young et Taylor avec reste intégral.
+\end{planpart}
+\begin{questions}
+\item $f'(x_0) = 0$ implique-t-il un extremum local en $x_0$ ? ($x \mapsto x^3$ en $0$).
+\item Comment introduire la convexité graphiquement en Terminale avant le critère $f'' \ge 0$ ?
+\end{questions}
+\end{orallesson}
+
+\begin{orallesson}[Intégration, primitives et calcul d'aires]
+\meta{id}{oral-capes-l16}
+\meta{concours}{capes}
+\meta{code}{CAPES-L16}
+\meta{oralpart}{lecon}
+\meta{oralpartlabel}{Oral 1 · Leçon}
+\meta{domain}{Analyse}
+\meta{levelscope}{Terminale Spécialité · L1/L2}
+\meta{demos}{demo-capes-th-fond-calcul, demo-sommes-riemann, demo-cauchy-schwarz-int, demo-gauss-integrale}
+\meta{exercises}{ex-capes-int-1, ex-capes-int-2}
+\meta{biblio}{Bibm@th — Intégration CAPES; Programme de Terminale Spécialité}
+\begin{jury}
+\item Articuler l'approche géométrique par l'aire sous la courbe (Terminale, fonctions positives) et la construction rigoureuse de l'intégrale de Riemann (fonctions en escalier, sommes de Riemann).
+\item Insister sur les méthodes effectives de calcul (IPP, changement de variable) et les méthodes numériques (rectangles, trapèzes, Monte-Carlo).
+\end{jury}
+\begin{planpart}[I. Construction et propriétés de l'intégrale]
+\item Intégrale sur un segment : linéarité, positivité, croissance, relation de Chasles, valeur moyenne.
+\item Inégalité de Cauchy--Schwarz intégrale et sommes de Riemann.
+\end{planpart}
+\begin{planpart}[II. Théorème fondamental et techniques de calcul]
+\item Lien primitives / intégrales (preuve au lycée pour $f$ croissante et preuve générale pour $f$ continue).
+\item Intégration par parties et changement de variable (exemples : intégrales de Wallis, primitives de $\ln$ et $\arctan$).
+\end{planpart}
+\begin{planpart}[III. Ouvertures : intégrales impropres et approximation numérique]
+\item Méthodes numériques (rectangles, trapèzes) avec majoration d'erreur, et ouverture sur les intégrales généralisées (Gauss, Dirichlet).
+\end{planpart}
+\begin{questions}
+\item Une fonction intégrable possède-t-elle toujours une primitive ? (Non : fonction en escalier discontinue, par le théorème de Darboux).
+\item Comment utiliser la méthode des rectangles en Terminale pour approcher $\ln 2$ ?
+\end{questions}
+\end{orallesson}
+
+\begin{orallesson}[Produit scalaire dans le plan et dans l'espace : applications métriques]
+\meta{id}{oral-capes-l17}
+\meta{concours}{capes}
+\meta{code}{CAPES-L17}
+\meta{oralpart}{lecon}
+\meta{oralpartlabel}{Oral 1 · Leçon}
+\meta{domain}{Géométrie}
+\meta{levelscope}{Première · Terminale Spécialité · L1}
+\meta{demos}{demo-capes-cauchy-schwarz, demo-capes-alkashi, demo-capes-mediane, demo-distance-point-plan}
+\meta{exercises}{ex-capes-geom-1, ex-capes-eucl-1}
+\meta{biblio}{Bibm@th — Géométrie euclidienne CAPES; Programmes de Première et Terminale}
+\begin{jury}
+\item Présenter les quatre expressions équivalentes du produit scalaire (normes, projeté orthogonal, cosinus, coordonnées en b.o.n.) et savoir choisir la plus efficace selon le problème.
+\item Enchaîner naturellement du plan (Al-Kashi, médiane, cercle) vers l'espace (vecteur normal, équation de plan, distance point-plan).
+\end{jury}
+\begin{planpart}[I. Définitions et propriétés du produit scalaire]
+\item Expressions équivalentes, bilinéarité, symétrie, caractérisation de l'orthogonalité et inégalité de Cauchy--Schwarz.
+\end{planpart}
+\begin{planpart}[II. Applications en géométrie plane]
+\item Théorème d'Al-Kashi, théorème de la médiane, équation cartésienne de droite et de cercle.
+\item Lignes de niveau $MA^2 + MB^2 = k$ et $\overrightarrow{MA}\cdot\overrightarrow{MB} = 0$.
+\end{planpart}
+\begin{planpart}[III. Orthogonalité et distances dans l'espace]
+\item Vecteur normal et équation cartésienne d'un plan, projection orthogonale sur un plan ou une droite.
+\item Calcul de la distance d'un point à un plan et de la distance entre deux droites gauches.
+\end{planpart}
+\begin{questions}
+\item Quel est l'avantage d'introduire le produit scalaire par le projeté orthogonal ou les normes plutôt que par le cosinus ?
+\item Comment prouver qu'une droite est orthogonale à un plan à l'aide de deux droites sécantes ?
+\end{questions}
+\end{orallesson}
+
+\begin{orallesson}[Probabilités conditionnelles, indépendance et formule de Bayes]
+\meta{id}{oral-capes-l20}
+\meta{concours}{capes}
+\meta{code}{CAPES-L20}
+\meta{oralpart}{lecon}
+\meta{oralpartlabel}{Oral 1 · Leçon}
+\meta{domain}{Probabilités \& Statistiques}
+\meta{levelscope}{Première · Terminale Spécialité · L1}
+\meta{demos}{demo-capes-bayes, demo-markov-stationnaire}
+\meta{exercises}{ex-capes-proba-1, ex-capes-markov-1}
+\meta{biblio}{Bibm@th — Probabilités CAPES; Programme de Première Spécialité}
+\begin{jury}
+\item Dissiper impérativement la confusion fréquente chez les élèves entre « incompatibles » ($A \cap B = \emptyset$) et « indépendants » ($\P(A \cap B) = \P(A)\P(B)$).
+\item Illustrer le retournement du conditionnement (Bayes) par un cas parlant (faux positifs d'un test de dépistage).
+\end{jury}
+\begin{planpart}[I. Probabilité conditionnelle et arbres pondérés]
+\item Définition de $\P_A(B)$ ($\P(A) > 0$), vérification que $\P_A$ est une probabilité, règles des arbres pondérés.
+\item Formule des probabilités composées et formule des probabilités totales.
+\end{planpart}
+\begin{planpart}[II. Indépendance d'événements]
+\item Définition symétrique, stabilité par passage au complémentaire, différence entre indépendance deux à deux et mutuelle (exemple du dé tétraédrique / 2 dés).
+\end{planpart}
+\begin{planpart}[III. Formule de Bayes et modélisations dynamiques]
+\item Inversion du conditionnement (paradoxe du test médical) et ouverture sur les chaînes de Markov à 2 états.
+\end{planpart}
+\begin{questions}
+\item Deux événements incompatibles de probabilités non nulles peuvent-ils être indépendants ? (Jamais !).
+\item Comment montrer un contre-exemple simple d'événements indépendants deux à deux mais pas mutuellement indépendants ?
+\end{questions}
+\end{orallesson}
+
+\begin{orallesson}[Variables aléatoires discrètes, loi binomiale et loi des grands nombres]
+\meta{id}{oral-capes-l21}
+\meta{concours}{capes}
+\meta{code}{CAPES-L21}
+\meta{oralpart}{lecon}
+\meta{oralpartlabel}{Oral 1 · Leçon}
+\meta{domain}{Probabilités \& Statistiques}
+\meta{levelscope}{Première · Terminale Spécialité · L1/L2}
+\meta{demos}{demo-capes-bienayme-tchebychev, demo-lois-binomiale-poisson}
+\meta{exercises}{ex-capes-proba-1}
+\meta{biblio}{Bibm@th — Probabilités discrètes CAPES; Programme de Terminale Spécialité}
+\begin{jury}
+\item Montrer l'efficacité de la décomposition en somme de variables de Bernoulli indépendantes pour calculer $\E(X) = np$ et $\V(X) = np(1-p)$ sans calculs lourds de sommes binomiales.
+\item Relier l'inégalité de Bienaymé--Tchebychev, la loi faible des grands nombres et l'intervalle de fluctuation / simulation Python.
+\end{jury}
+\begin{planpart}[I. Loi, espérance et variance d'une variable discrète]
+\item Définitions, linéarité de l'espérance (sans indépendance !), formule de Koenig--Huygens et additivité de la variance sous indépendance.
+\end{planpart}
+\begin{planpart}[II. Lois discrètes usuelles]
+\item Schéma de Bernoulli et loi binomiale $\mathcal{B}(n, p)$, loi géométrique $\mathcal{G}(p)$ (problème du collectionneur), loi de Poisson comme limite de lois binomiales.
+\end{planpart}
+\begin{planpart}[III. Inégalités de concentration et loi des grands nombres]
+\item Inégalités de Markov et de Bienaymé--Tchebychev ; démonstration de la loi faible des grands nombres et simulation de fréquences empiriques.
+\end{planpart}
+\begin{questions}
+\item Pourquoi le coefficient $n$ au dénominateur de $\V(\overline{X}_n) = \sigma^2/n$ implique-t-il une précision en $1/\sqrt{n}$ ?
+\item Comment déterminer la taille d'échantillon $n$ garantissant $\P(|\overline{X}_n - p| \ge 0{,}05) \le 0{,}05$ ?
+\end{questions}
+\end{orallesson}
+
+\begin{orallesson}[Graphes, matrices d'adjacence et chaînes de Markov finies]
+\meta{id}{oral-capes-l24}
+\meta{concours}{capes}
+\meta{code}{CAPES-L24}
+\meta{oralpart}{lecon}
+\meta{oralpartlabel}{Oral 1 · Leçon}
+\meta{domain}{Algorithmique \& Graphes}
+\meta{levelscope}{Terminale Maths Expertes · L1/L2}
+\meta{demos}{demo-capes-poignees-mains, demo-markov-stationnaire}
+\meta{exercises}{ex-capes-markov-1}
+\meta{biblio}{Bibm@th — Graphes et Markov CAPES; Programme de Terminale Maths Expertes}
+\begin{jury}
+\item Valoriser le caractère transversal de la leçon : combinatoire (graphes), algèbre linéaire (puissances de matrices, diagonalisation) et probabilités (états stables).
+\item Proposer une modélisation concrète (météo, flux d'abonnés, marche aléatoire / PageRank simplifié).
+\end{jury}
+\begin{planpart}[I. Vocabulaire des graphes et représentation matricielle]
+\item Graphes non orientés/orientés, degrés, lemme des poignées de mains, connexité et chaînes eulériennes.
+\item Matrice d'adjacence $A$ et interprétation combinatoire des coefficients de $A^k$ (preuve par récurrence).
+\end{planpart}
+\begin{planpart}[II. Graphes probabilistes et chaînes de Markov]
+\item Matrice de transition $P$ (stochastique par lignes), évolution $\pi_n = \pi_0 P^n$.
+\item Recherche de distributions invariantes $\pi P = \pi$ et convergence vers l'état stable (cas $2 \times 2$ par suite arithmético-géométrique et diagonalisation).
+\end{planpart}
+\begin{planpart}[III. Applications et algorithmique]
+\item Plus court chemin (algorithme de Dijkstra) et simulation de trajectoires de Markov en Python.
+\end{planpart}
+\begin{questions}
+\item Toute chaîne de Markov finie converge-t-elle vers un unique état stable ? (Contre-exemples : $P = I_2$ non irréductible, et $P = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ périodique).
+\item Pourquoi $1$ est-il toujours valeur propre d'une matrice stochastique ?
+\end{questions}
+\end{orallesson}
+
+\end{document}

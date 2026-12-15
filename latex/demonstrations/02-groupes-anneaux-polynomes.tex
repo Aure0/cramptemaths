@@ -1,0 +1,295 @@
+\documentclass[11pt,a4paper]{article}
+\input{../preamble}
+
+\title{Collection de Démonstrations — Groupes, Anneaux et Polynômes}
+\concours{agreg}
+\domain{Algèbre \& Géométrie}
+\sourcelabel{Bibm@th \& Rapports de jury Agrégation interne}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+
+\begin{document}
+\maketitle
+
+\begin{demonstration}[Théorème de Lagrange]
+\meta{id}{demo-lagrange}
+\meta{concours}{capes,agreg}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Partitionner $G$ en classes à gauche $gH$, toutes en bijection avec $H$ via $h \mapsto gh$.}
+\meta{lessons}{AG-101, AG-104}
+\begin{statement}
+Soit $G$ un groupe fini et $H$ un sous-groupe de $G$. Alors l'ordre $|H|$ divise $|G|$, et $|G| = [G : H] \cdot |H|$. En particulier, pour tout $g \in G$, $\operatorname{ord}(g) \mid |G|$ et $g^{|G|} = e$.
+\end{statement}
+\begin{proof}
+\begin{step}[Relation d'équivalence et classes à gauche]
+Définissons sur $G$ la relation $x \sim y \iff x^{-1}y \in H$. C'est une relation d'équivalence dont la classe de $g \in G$ est $gH = \{gh \mid h \in H\}$. Les classes à gauche forment donc une partition de $G$.
+\end{step}
+\begin{step}[Équipotence des classes]
+Pour tout $g \in G$, l'application $h \mapsto gh$ est une bijection de $H$ sur $gH$ (d'inverse $x \mapsto g^{-1}x$), donc $|gH| = |H|$.
+En sommant les cardinaux des $[G:H]$ classes distinctes, $|G| = [G : H] \cdot |H|$.
+En prenant $H = \langle g \rangle$, on obtient $\operatorname{ord}(g) \mid |G|$ et $g^{|G|} = e$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Contre-exemple incontournable à la réciproque : $\mathfrak{A}_4$ est d'ordre $12$, mais ne possède aucun sous-groupe d'ordre $6$ !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème de Cauchy sur les groupes finis (preuve de McKay)]
+\meta{id}{demo-cauchy-groupe}
+\meta{concours}{agreg}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{exigibilite}{classique}
+\meta{boardtime}{6 min}
+\meta{keyidea}{Faire agir $\Z/p\Z$ par décalage cyclique sur l'ensemble $X = \{(g_1, \dots, g_p) \in G^p \mid g_1 \cdots g_p = e\}$ de cardinal $|G|^{p-1}$.}
+\meta{lessons}{AG-101, AG-104}
+\meta{prooflabel}{Action combinatoire de McKay}
+\begin{statement}
+Soit $G$ un groupe fini et $p$ un nombre premier divisant $|G|$. Alors $G$ possède au moins un élément d'ordre $p$.
+\end{statement}
+\begin{proof}
+\begin{step}[Définition de $X$ et action de $\Z/p\Z$]
+Posons $X = \{(g_1, \dots, g_p) \in G^p \mid g_1 g_2 \cdots g_p = e\}$. Les $p-1$ premières coordonnées étant libres et la dernière déterminée de façon unique par $g_p = (g_1 \cdots g_{p-1})^{-1}$, on a $|X| = |G|^{p-1}$, qui est divisible par $p$.
+Le groupe $\Z/p\Z$ agit sur $X$ par décalage cyclique : $(g_1, \dots, g_p) \mapsto (g_2, \dots, g_p, g_1)$ (car $g_2 \cdots g_p g_1 = g_1^{-1}(g_1 \cdots g_p) g_1 = e$).
+\end{step}
+\begin{step}[Comptage des points fixes]
+Comme $p$ est premier, toute orbite est de cardinal $1$ ou $p$. Par la formule des classes, $|X| \equiv |\operatorname{Fix}| \pmod p$, donc $p \mid |\operatorname{Fix}|$.
+Or les points fixes sont les $p$-uplets constants $(g, \dots, g)$ tels que $g^p = e$. Comme $(e, \dots, e) \in \operatorname{Fix}$, $|\operatorname{Fix}| \ge 1$ et $p \mid |\operatorname{Fix}|$, donc $|\operatorname{Fix}| \ge p \ge 2$. Il existe donc $g \neq e$ tel que $g^p = e$, d'où $\operatorname{ord}(g) = p$.
+\end{step}
+\end{proof}
+\begin{altproof}[Récurrence sur $|G|$ et équation aux classes]
+\begin{step}[Cas d'un groupe abélien]
+On raisonne par récurrence forte sur $|G|$. Si $G$ est abélien et $x \in G \setminus \{e\}$ est d'ordre $m$ : si $p \mid m$, alors $x^{m/p}$ est d'ordre $p$. Sinon $p \nmid m$, donc $p$ divise $|G/\langle x \rangle| < |G|$ ; par récurrence, $G/\langle x \rangle$ admet un élément $\bar{y}$ d'ordre $p$, et si $d = \operatorname{ord}(y)$ alors $p \mid d$, donc $y^{d/p}$ est d'ordre $p$.
+\end{step}
+\begin{step}[Cas général par l'équation aux classes]
+Si $G$ est quelconque, écrivons l'équation aux classes $|G| = |Z(G)| + \sum_i [G : C_G(x_i)]$ avec $x_i \notin Z(G)$. Si $p$ divise $|C_G(x_i)|$ pour un $i$, comme $|C_G(x_i)| < |G|$ on conclut par récurrence dans $C_G(x_i)$. Sinon $p$ divise chaque indice $[G : C_G(x_i)]$, donc $p$ divise $|Z(G)|$, et on conclut en appliquant le cas abélien au centre $Z(G)$.
+\end{step}
+\end{altproof}
+\begin{jury}
+\item La preuve de McKay tient en 5 minutes chrono au tableau sans aucune hypothèse de commutativité ; la preuve par équation aux classes illustre brillamment les actions par conjugaison.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Formule de Burnside]
+\meta{id}{demo-burnside}
+\meta{concours}{agreg}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{5 min}
+\meta{keyidea}{Double comptage de l'ensemble d'incidence $I = \{(g, x) \in G \times X \mid g \cdot x = x\}$ et application de la formule orbite--stabilisateur.}
+\meta{lessons}{AG-101, AG-104}
+\begin{statement}
+Soit $G$ un groupe fini agissant sur un ensemble fini $X$. Le nombre d'orbites $|X/G|$ vaut :
+$$|X/G| = \frac{1}{|G|} \sum_{g \in G} |\operatorname{Fix}(g)|, \qquad \operatorname{Fix}(g) = \{x \in X \mid g \cdot x = x\}.$$
+\end{statement}
+\begin{proof}
+\begin{step}[Double comptage]
+Comptons de deux manières le cardinal de $I = \{(g, x) \in G \times X \mid g \cdot x = x\}$ :
+$$\sum_{g \in G} |\operatorname{Fix}(g)| = |I| = \sum_{x \in X} |\operatorname{Stab}_G(x)|.$$
+\end{step}
+\begin{step}[Regroupement par orbites]
+Partitionnons $X$ en ses orbites $\mathcal{O} \in X/G$. Pour chaque $x \in \mathcal{O}$, $|\operatorname{Stab}_G(x)| = \frac{|G|}{|\mathcal{O}|}$, donc :
+$$\sum_{x \in X} |\operatorname{Stab}_G(x)| = \sum_{\mathcal{O} \in X/G} \sum_{x \in \mathcal{O}} \frac{|G|}{|\mathcal{O}|} = \sum_{\mathcal{O} \in X/G} |G| = |G| \cdot |X/G|.$$
+En divisant par $|G|$, on obtient la formule de Burnside.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Toujours illustrer Burnside à l'oral sur un exemple concret (coloriages d'un collier ou des faces d'un cube).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Simplicité du groupe alterné $\mathfrak{A}_n$ pour $n \ge 5$]
+\meta{id}{demo-an-simple}
+\meta{concours}{agreg}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{exigibilite}{classique}
+\meta{boardtime}{12 min}
+\meta{keyidea}{Montrer que tous les $3$-cycles sont conjugués dans $\mathfrak{A}_n$ ($n \ge 5$), puis qu'un sous-groupe distingué $H \neq \{\id\}$ contient nécessairement un $3$-cycle.}
+\meta{lessons}{AG-101, AG-104}
+\begin{statement}
+Pour tout entier $n \ge 5$, le groupe alterné $\mathfrak{A}_n$ est simple (ses seuls sous-groupes distingués sont $\{\id\}$ et $\mathfrak{A}_n$).
+\end{statement}
+\begin{proof}
+\begin{step}[Conjugaison des $3$-cycles dans $\mathfrak{A}_n$]
+Soient $c_1, c_2$ deux $3$-cycles. Ils sont conjugués dans $\mathfrak{S}_n$ : $c_2 = \sigma c_1 \sigma^{-1}$. Si $\sigma \notin \mathfrak{A}_n$, comme $n \ge 5$, il existe deux éléments $a, b$ hors du support de $c_1$ ; la transposition $\tau = (a\;b)$ commute avec $c_1$, donc $\sigma \tau \in \mathfrak{A}_n$ conjugue $c_1$ en $c_2$.
+Comme les $3$-cycles engendrent $\mathfrak{A}_n$, il suffit de montrer que tout $H \triangleleft \mathfrak{A}_n$ non trivial contient un $3$-cycle.
+\end{step}
+\begin{step}[Cas $n = 5$ par les classes de conjugaison]
+Dans $\mathfrak{A}_5$ (d'ordre $60$), les classes de conjugaison sont : $\{\id\}$ (taille $1$), les $3$-cycles (taille $20$), les doubles transpositions (taille $15$), et deux classes de $5$-cycles (tailles $12$ et $12$).
+Un sous-groupe distingué $H \neq \{\id\}$ est réunion de classes de conjugaison contenant $\id$, et son ordre divise $60$. Or aucune somme de $1$ et d'un sous-ensemble propre de $\{12, 12, 15, 20\}$ ne divise $60$ ($1+12=13$, $1+15=16$, $1+20=21$, $1+24=25$, $1+27=28$, $1+32=33$, $1+35=36$, $1+47=48$, etc.). Donc $|H| = 60$ et $\mathfrak{A}_5$ est simple !
+\end{step}
+\begin{step}[Récurrence pour $n \ge 6$]
+Supposons $\mathfrak{A}_{n-1}$ simple ($n \ge 6$) et soit $H \triangleleft \mathfrak{A}_n$ non trivial. Pour chaque $i \in \{1, \dots, n\}$, le stabilisateur $S_i \simeq \mathfrak{A}_{n-1}$ vérifie $H \cap S_i \triangleleft S_i$. S'il existe un $i$ tel que $H \cap S_i \neq \{\id\}$, alors par simplicité de $S_i$, $S_i \subset H$ ; donc $H$ contient un $3$-cycle et $H = \mathfrak{A}_n$.
+Sinon, tout élément non trivial de $H$ est sans point fixe. Soit $\sigma \in H \setminus \{\id\}$, et choisissons deux éléments $a \neq b$ tels que $\sigma(a) = b$.
+- Si $\sigma(b) = c \neq a$, comme $n \ge 6$, choisissons $d, e \notin \{a, b, c\}$ distincts et le $3$-cycle $\tau = (c\;d\;e) \in \mathfrak{A}_n$. Alors $\gamma = \sigma^{-1} \tau^{-1} \sigma \tau \in H$ vérifie $\gamma(a) = \sigma^{-1}\tau^{-1}(b) = \sigma^{-1}(b) = a$ (point fixe !), tandis que $\gamma(b) = \sigma^{-1}\tau^{-1}(c) = \sigma^{-1}(e) \neq b$ (car $\sigma(b) = c \neq e$) : donc $\gamma \in (H \cap S_a) \setminus \{\id\}$, contradiction !
+- Si $\sigma(b) = a$, $\sigma$ est un produit de transpositions disjointes dont au moins $3$ (car $n \ge 6$ et sans point fixe) : écrivons $\sigma = (a\;b)(c\;d)(e\;f)\cdots$ et posons $\tau = (a\;c\;e) \in \mathfrak{A}_n$. Alors $\gamma = \sigma^{-1}\tau^{-1}\sigma\tau \in H$ envoie $a \mapsto d \neq a$ mais fixe tous les points hors de $\{a,b,c,d,e,f\}$ ; mieux, avec $\tau = (a\;b\;c) \in \mathfrak{A}_n$, on vérifie $\gamma(e) = \sigma^{-1}\tau^{-1}(f) = \sigma^{-1}(f) = e$ et $\gamma(a) = \sigma^{-1}\tau^{-1}(a) = \sigma^{-1}(c) = d \neq a$, donc $\gamma \in (H \cap S_e) \setminus \{\id\}$, contradiction !
+Ainsi $H = \mathfrak{A}_n$ pour tout $n \ge 5$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item La preuve de $\mathfrak{A}_5$ par les tailles des classes de conjugaison ($1 + 12 + 12 + 15 + 20 = 60$) est un grand classique qui tient en 3 minutes au tableau.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Critère d'irréductibilité d'Eisenstein]
+\meta{id}{demo-eisenstein}
+\meta{concours}{agreg}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{6 min}
+\meta{keyidea}{Supposer $P = QR$ dans $\Z[X]$ (via le lemme de Gauss), réduire modulo $p$ pour obtenir $\overline{P} = \overline{a_n} X^n = \overline{Q}\overline{R}$, et en déduire $p^2 \mid a_0$.}
+\meta{lessons}{AG-107, AG-110}
+\begin{statement}
+Soit $P = \sum_{k=0}^{n} a_k X^k \in \Z[X]$ ($n \ge 1$). S'il existe un nombre premier $p$ tel que $p \nmid a_n$, $p \mid a_k$ pour tout $0 \le k \le n-1$, et $p^2 \nmid a_0$, alors $P$ est irréductible dans $\Q[X]$.
+\end{statement}
+\begin{proof}
+\begin{step}[Réduction à $\Z[X]$ par le lemme de Gauss]
+Quitte à diviser par le contenu de $P$ (non divisible par $p$ car $p \nmid a_n$), on suppose $P$ primitif. Si $P$ était réductible dans $\Q[X]$, par le lemme de Gauss il s'écrirait $P = QR$ dans $\Z[X]$ avec $r = \deg Q \ge 1$ et $s = \deg R \ge 1$.
+\end{step}
+\begin{step}[Réduction modulo $p$ dans le corps $\F_p$]
+Réduisons l'égalité modulo $p$ dans $\F_p[X]$ : $\overline{P} = \overline{a_n} X^n = \overline{Q} \cdot \overline{R}$, avec $\overline{a_n} \neq 0$.
+L'anneau $\F_p[X]$ étant factoriel et $X$ y étant irréductible, les diviseurs unitaires de $X^n$ sont des puissances de $X$. Comme $\deg \overline{Q} \le r$, $\deg \overline{R} \le s$ et $\deg \overline{Q} + \deg \overline{R} = n = r + s$, on a $\overline{Q} = \overline{b_r} X^r$ et $\overline{R} = \overline{c_s} X^s$ avec $r, s \ge 1$.
+\end{step}
+\begin{step}[Contradiction sur le terme constant]
+Ainsi les termes constants $b_0$ de $Q$ et $c_0$ de $R$ sont nuls modulo $p$, c'est-à-dire $p \mid b_0$ et $p \mid c_0$. Par suite $p^2 \mid b_0 c_0 = a_0$, contradiction ! Donc $P$ est irréductible dans $\Q[X]$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Application immédiate incontournable : irréductibilité de $\Phi_p(X) = \frac{X^p-1}{X-1}$ dans $\Q[X]$ via $\Phi_p(X+1)$.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème de d'Alembert--Gauss (preuve analytique par minimum du module)]
+\meta{id}{demo-dalembert-gauss}
+\meta{concours}{capes,agreg}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{exigibilite}{classique}
+\meta{boardtime}{10 min}
+\meta{keyidea}{Montrer que $|P(z)|$ atteint son minimum global en $z_0 \in \C$ par coercivité et compacité, puis prouver $P(z_0) = 0$ en perturbant $z_0 + h$ via le premier terme non nul de Taylor.}
+\meta{lessons}{CAPES-L03, CAPES-L04, AG-110, AG-204}
+\meta{prooflabel}{Minimum du module (topologique)}
+\begin{statement}
+Tout polynôme non constant $P \in \C[X]$ admet au moins une racine dans $\C$.
+\end{statement}
+\begin{proof}
+\begin{step}[Existence d'un minimum global de $|P|$]
+Soit $P(z) = \sum_{k=0}^n a_k z^k$ avec $n \ge 1$ et $a_n \neq 0$. Comme $|P(z)| \sim |a_n||z|^n \to +\infty$ quand $|z| \to +\infty$, il existe $R > 0$ tel que $|z| > R \implies |P(z)| \ge |P(0)|$.
+Sur le disque fermé compact $\overline{D}(0, R)$, la fonction continue $z \mapsto |P(z)|$ atteint son minimum en un point $z_0 \in \C$, qui est donc un minimum global sur $\C$.
+\end{step}
+\begin{step}[Perturbation locale autour de $z_0$]
+Supposons par l'absurde $P(z_0) \neq 0$. Par la formule de Taylor en $z_0$, il existe un plus petit entier $m \in \{1, \dots, n\}$ tel que $c_m = \frac{P^{(m)}(z_0)}{m!} \neq 0$, et :
+$$P(z_0 + h) = P(z_0) + c_m h^m + h^{m+1} Q(h) = P(z_0)\left(1 + \frac{c_m}{P(z_0)} h^m + O(h^{m+1})\right).$$
+Choisissons $u \in \C^*$ tel que $\frac{c_m}{P(z_0)} u^m = -1$ (racine $m$-ième dans $\C$) et posons $h = t u$ avec $t > 0$ petit. Alors :
+$$|P(z_0 + t u)| = |P(z_0)| \cdot |1 - t^m + O(t^{m+1})| \le |P(z_0)|(1 - t^m + C t^{m+1}) < |P(z_0)|$$
+pour $t > 0$ suffisamment petit, ce qui contredit la minimalité de $|P(z_0)|$. Donc $P(z_0) = 0$.
+\end{step}
+\end{proof}
+\begin{altproof}[Théorème de Liouville (analyse complexe)]
+\begin{step}[Application de Liouville à $1/P$]
+Supposons par l'absurde que $P \in \C[X]$ non constant ne s'annule jamais sur $\C$. Alors la fonction $f : z \mapsto \frac{1}{P(z)}$ est holomorphe (entière) sur $\C$ tout entier.
+\end{step}
+\begin{step}[Bornitude et contradiction]
+Comme $\lim_{|z| \to +\infty} |P(z)| = +\infty$, on a $\lim_{|z| \to +\infty} |f(z)| = 0$. Il existe donc $R > 0$ tel que $|f(z)| \le 1$ pour $|z| > R$, et par continuité sur le compact $\overline{D}(0, R)$, $f$ est bornée sur $\C$. Par le théorème de Liouville, $f$ est constante, donc $P$ est constant : contradiction !
+\end{step}
+\end{altproof}
+\begin{jury}
+\item Démonstration très rentable : la preuve par minimum du module se place dans les leçons sur les polynômes (110) et la compacité (204), et la preuve par Liouville en analyse complexe !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Irréductibilité des polynômes cyclotomiques $\Phi_p$ et propriétés de $\Phi_n$]
+\meta{id}{demo-polynomes-cyclotomiques}
+\meta{concours}{agreg}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{exigibilite}{approfondissement}
+\meta{boardtime}{10 min}
+\meta{keyidea}{Démontrer $X^n - 1 = \prod_{d \mid n} \Phi_d(X)$, $\Phi_n \in \Z[X]$, et l'irréductibilité de $\Phi_n$ dans $\Q[X]$ en prouvant que si $\zeta$ est racine d'un facteur irréductible $F$ de $\Phi_n$, alors $\zeta^p$ l'est aussi pour tout premier $p \nmid n$.}
+\meta{lessons}{AG-105, AG-110}
+\begin{statement}
+Pour tout $n \ge 1$, $\Phi_n \in \Z[X]$ est unitaire de degré $\varphi(n)$ et est irréductible dans $\Q[X]$.
+\end{statement}
+\begin{proof}
+\begin{step}[Partition des racines $n$-ièmes par ordre exact]
+Chaque racine $n$-ième de l'unité possède un ordre exact $d \mid n$, d'où $X^n - 1 = \prod_{d \mid n} \Phi_d(X)$. Une récurrence forte utilisant la division euclidienne dans $\Z[X]$ par un polynôme unitaire montre $\Phi_n \in \Z[X]$.
+\end{step}
+\begin{step}[Action de l'élévation à la puissance $p$ sur un facteur irréductible]
+Soit $F \in \Z[X]$ un facteur unitaire irréductible de $\Phi_n$, $\zeta$ une racine de $F$, et $p$ un nombre premier ne divisant pas $n$. Montrons que $\zeta^p$ est encore racine de $F$.
+Sinon, $\zeta^p$ est racine de $G$ où $\Phi_n = FG$ ($G \in \Z[X]$), donc $\zeta$ est racine de $G(X^p)$, d'où $F(X) \mid G(X^p)$ dans $\Z[X]$.
+Réduisons modulo $p$ dans $\F_p[X]$ : $\overline{F}(X) \mid \overline{G}(X^p) = \overline{G}(X)^p$ (Frobenius). Tout facteur irréductible $\overline{H}$ de $\overline{F}$ divise donc $\overline{G}$, si bien que $\overline{H}^2$ divise $\overline{F}\overline{G} = \overline{\Phi_n}$, donc divise $X^n - 1$ dans $\F_p[X]$.
+Or $(X^n - 1)' = n X^{n-1}$ est premier avec $X^n - 1$ dans $\F_p[X]$ puisque $p \nmid n$, donc $X^n - 1$ n'a pas de racine multiple dans une clôture algébrique de $\F_p$ : contradiction !
+\end{step}
+\begin{step}[Conclusion]
+Par récurrence sur les facteurs premiers de $k$, pour tout $k$ premier avec $n$, $\zeta^k$ est racine de $F$. Donc toutes les racines primitives $n$-ièmes sont racines de $F$, d'où $\deg F \ge \varphi(n) = \deg \Phi_n$ et $F = \Phi_n$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Grand classique d'agrégation (preuve de Dedekind). Bien justifier que $F$ et $G$ sont dans $\Z[X]$ grâce au lemme de Gauss.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Cyclicité des sous-groupes finis du groupe multiplicatif d'un corps]
+\meta{id}{demo-corps-fini-cyclique}
+\meta{concours}{agreg}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{6 min}
+\meta{keyidea}{Utiliser le fait que $X^d - 1$ a au plus $d$ racines dans un corps, et comparer avec la formule $\sum_{d \mid n} \varphi(d) = n$.}
+\meta{lessons}{AG-104, AG-107}
+\meta{prooflabel}{Dénombrement via $\sum_{d \mid n} \varphi(d) = n$}
+\begin{statement}
+Tout sous-groupe fini $G$ du groupe multiplicatif $(K^\times, \times)$ d'un corps $K$ est cyclique. En particulier, $\F_q^\times$ est cyclique d'ordre $q - 1$.
+\end{statement}
+\begin{proof}
+\begin{step}[Dénombrement des éléments d'ordre $d$]
+Soit $n = |G|$. Pour chaque diviseur $d$ de $n$, notons $\psi(d)$ le nombre d'éléments de $G$ d'ordre exact $d$. On a $\sum_{d \mid n} \psi(d) = n$.
+\end{step}
+\begin{step}[Majoration $\psi(d) \le \varphi(d)$]
+Si $\psi(d) > 0$, il existe $a \in G$ d'ordre $d$. Le sous-groupe cyclique $\langle a \rangle$ contient $d$ racines distinctes du polynôme $X^d - 1 \in K[X]$. Comme un polynôme de degré $d$ sur un corps a au plus $d$ racines, tous les éléments d'ordre divisant $d$ sont dans $\langle a \rangle$, qui contient exactement $\varphi(d)$ éléments d'ordre $d$. Ainsi $\psi(d) \in \{0, \varphi(d)\}$, donc $\psi(d) \le \varphi(d)$ pour tout $d \mid n$.
+\end{step}
+\begin{step}[Conclusion par l'identité $\sum_{d \mid n} \varphi(d) = n$]
+Comme $\sum_{d \mid n} (\varphi(d) - \psi(d)) = n - n = 0$ avec chaque terme $\ge 0$, on a $\psi(d) = \varphi(d)$ pour tout $d \mid n$. En particulier $\psi(n) = \varphi(n) \ge 1$ : $G$ contient un élément d'ordre $n$, donc est cyclique.
+\end{step}
+\end{proof}
+\begin{altproof}[Exposant d'un groupe abélien fini]
+\begin{step}[Existence d'un élément d'ordre égal à l'exposant]
+Dans tout groupe abélien fini $G$, notons $e = \operatorname{ppcm}_{g \in G} \operatorname{ord}(g)$ son exposant. On montre aisément (par décomposition en puissances de premiers) qu'il existe un élément $a \in G$ d'ordre exactement égal à $e$. En particulier $e \le |G|$.
+\end{step}
+\begin{step}[Majoration $|G| \le e$ par le degré de $X^e - 1$]
+Par définition de l'exposant, tout élément $g \in G$ vérifie $g^e = 1$, donc est racine du polynôme $X^e - 1 \in K[X]$. Un polynôme de degré $e$ sur un corps ayant au plus $e$ racines, on obtient $|G| \le e$. Ainsi $e = |G|$ et $G = \langle a \rangle$ est cyclique.
+\end{step}
+\end{altproof}
+\begin{jury}
+\item Les deux preuves reposent sur le même fait clé : dans un corps $K$, $X^d - 1$ a au plus $d$ racines (contrairement à un anneau non intègre comme $\Z/8\Z$ où $X^2 - 1$ a $4$ racines).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Classification des sous-groupes additifs de $(\R, +)$]
+\meta{id}{demo-sous-groupes-additifs-r}
+\meta{concours}{capes,agreg}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{exigibilite}{classique}
+\meta{boardtime}{5 min}
+\meta{keyidea}{Considérer $a = \inf(G \cap ]0, +\infty[)$ : si $a > 0$ alors $G = a\Z$ par division euclidienne ; si $a = 0$ alors $G$ est dense dans $\R$.}
+\meta{lessons}{CAPES-L12, AG-104, AG-201}
+\begin{statement}
+Tout sous-groupe additif $G$ de $(\R, +)$ est soit discret de la forme $a\Z$ ($a \ge 0$), soit dense dans $\R$.
+\end{statement}
+\begin{proof}
+\begin{step}[Définition de la borne inférieure $a$]
+Si $G = \{0\}$, $G = 0\Z$. Sinon $G_+ = G \cap ]0, +\infty[$ est non vide et minorée par $0$, donc admet une borne inférieure $a = \inf G_+ \ge 0$.
+\end{step}
+\begin{step}[Cas $a > 0$ : $G = a\Z$]
+Montrons d'abord $a \in G$. Sinon, par caractérisation de la borne inférieure, il existerait $x, y \in G_+$ tels que $a < x < y < 2a$, d'où $y - x \in G_+$ et $0 < y - x < a$, absurde. Ainsi $a\Z \subset G$.
+Pour tout $g \in G$, posons $k = \lfloor g/a \rfloor$ ; alors $0 \le g - ka < a$ et $g - ka \in G$, donc $g - ka = 0$ par minimalité de $a$, d'où $G = a\Z$.
+\end{step}
+\begin{step}[Cas $a = 0$ : densité de $G$ dans $\R$]
+Soient $x < y$ dans $\R$. Comme $\inf G_+ = 0$, il existe $g \in G_+$ tel que $0 < g < y - x$. En posant $k = \lfloor x/g \rfloor + 1$, on a $x < kg \le x + g < y$ et $kg \in G$. Donc $G$ est dense dans $\R$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Application directe au tableau : $\Z + \alpha\Z$ est dense dans $\R$ ssi $\alpha \notin \Q$, d'où la densité de $\{\cos(n) \mid n \in \N\}$ dans $[-1, 1]$ (via $\Z + 2\pi\Z$)!
+\end{jury}
+\end{demonstration}
+
+\end{document}

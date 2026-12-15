@@ -1,0 +1,62 @@
+\documentclass[11pt,a4paper]{article}
+\input{../preamble}
+
+\title{Révisions L2 (S3--S4) — Séries, suites de fonctions, intégrales impropres et calcul différentiel}
+\concours{agreg}
+\chapterid{licence-l2-analyse-series-diff}
+\domain{Parcours Licence L2}
+\level{L2}
+\order{104}
+\readingtime{40}
+\programref{Exo7 L2 · Bibm@th L2/CPGE · Séries, Fonctions, Intégration à paramètres \& Équa. diff.}
+\sourcelabel{Exo7 L2 \& Bibm@th — Analyse complète L2}
+\sourceurl{https://exo7.emath.fr/}
+\linkedmethods{m-capes-l2-series-int-comp,m-agreg-tcd-parametre}
+\linkedexercises{ex-l2-int-1}
+\linkeddemos{demo-gauss-integrale,demo-interversion-derivee,demo-parseval-fourier,demo-abel-radial}
+
+\begin{document}
+\maketitle
+
+Ce parcours de révision L2 unifie tous les grands outils d'analyse de deuxième année : convergence des séries numériques et intégrales impropres, convergence uniforme et normale des suites/séries de fonctions, séries entières, intégrales à paramètres et calcul différentiel dans $\R^n$.
+
+\begin{objectives}
+\item Choisir instantanément le critère adapté pour une série numérique ou une intégrale généralisée (comparaison, équivalents, Riemann, Bertrand, alternées, comparaison série-intégrale).
+\item Maîtriser les théorèmes d'interversion (continuité, dérivation, intégration sur un segment et convergence dominée).
+\item Calculer le rayon de convergence d'une série entière et utiliser le développement en série entière pour résoudre une équation différentielle ou calculer une intégrale.
+\end{objectives}
+
+\section{Séries numériques et intégrales généralisées : parallélisme complet}
+
+\begin{proposition}[Critères de comparaison et références de Riemann / Bertrand]
+\begin{enumerate}
+\item \textbf{Séries de Riemann :} $\sum \frac{1}{n^\alpha}$ converge $\iff \alpha > 1$. \textbf{Intégrales de Riemann :} $\int_1^{+\infty} \frac{dt}{t^\alpha}$ converge $\iff \alpha > 1$, et $\int_0^1 \frac{dt}{t^\alpha}$ converge $\iff \alpha < 1$.
+\item \textbf{Séries de Bertrand :} $\sum_{n \ge 2} \frac{1}{n^\alpha (\ln n)^\beta}$ converge $\iff (\alpha > 1)$ ou $(\alpha = 1 \text{ et } \beta > 1)$.
+\item \textbf{Comparaison série-intégrale :} si $f : [1, +\infty[ \to \R_+$ est continue décroissante, alors $\sum f(n)$ et $\int_1^{+\infty} f(t)\,dt$ sont de même nature, avec l'encadrement $\int_k^{k+1} f(t)\,dt \le f(k) \le \int_{k-1}^k f(t)\,dt$.
+\item \textbf{Séries alternées (Leibniz) :} si $(a_n)$ est décroissante de limite $0$, alors $\sum (-1)^n a_n$ converge et le reste vérifie $|R_n| \le a_{n+1}$ avec le signe du premier terme négligé.
+\end{enumerate}
+\end{proposition}
+
+\begin{example}[Équivalent de la série harmonique et nature de $\int_0^{+\infty} \frac{\sin t}{t}\,dt$]
+Par comparaison série-intégrale appliquée à $t \mapsto \frac{1}{t}$, on obtient $\ln(n+1) \le H_n = \sum_{k=1}^n \frac{1}{k} \le 1 + \ln n$, d'où $H_n = \ln n + \gamma + o(1)$. L'intégrale de Dirichlet $\int_0^{+\infty} \frac{\sin t}{t}\,dt$ est semi-convergente : convergente en $0$ (prolongement continu par $1$), convergente en $+\infty$ par IPP $\int_1^X \frac{\sin t}{t}\,dt = \left[\frac{-\cos t}{t}\right]_1^X - \int_1^X \frac{\cos t}{t^2}\,dt$, mais non absolument convergente car $\int_{k\pi}^{(k+1)\pi} \frac{|\sin t|}{t}\,dt \ge \frac{2}{(k+1)\pi}$.
+\end{example}
+
+\section{Suites, séries de fonctions, séries entières et intégrales à paramètres}
+
+\begin{theorem}[Interversions fondamentales en analyse L2]
+\begin{enumerate}
+\item \textbf{Continuité :} si $f_n \to f$ uniformément sur tout compact de $I$ (resp. $\sum u_n$ converge normalement sur tout compact), et si les $f_n$ sont continues, alors $f$ est continue sur $I$.
+\item \textbf{Dérivation $\mathcal{C}^1$ :} si $f_n \in \mathcal{C}^1(I)$ converge simplement en un point $x_0 \in I$ et si $(f_n')$ converge uniformément sur tout compact de $I$ vers $g$, alors $(f_n)$ converge uniformément sur tout compact vers une fonction $f \in \mathcal{C}^1(I)$ telle que $f' = g$.
+\item \textbf{Intégrale à paramètre (Leibniz / CVD) :} pour $F(x) = \int_I f(x, t)\,dt$, si $t \mapsto f(x, t)$ est continue par morceaux, $x \mapsto f(x, t)$ est $\mathcal{C}^1$, et s'il existe $\varphi \in L^1(I)$ indépendante de $x$ telle que $\left|\frac{\partial f}{\partial x}(x, t)\right| \le \varphi(t)$, alors $F$ est $\mathcal{C}^1$ et $F'(x) = \int_I \frac{\partial f}{\partial x}(x, t)\,dt$.
+\end{enumerate}
+\end{theorem}
+
+\begin{example}[Intégrale de Dirichlet et transformée de Laplace de $\frac{\sin t}{t}$]
+Pour $x > 0$, posons $F(x) = \int_0^{+\infty} e^{-xt}\frac{\sin t}{t}\,dt$. Sur $[a, +\infty[$ ($a > 0$), $\left|\frac{\partial}{\partial x}\!\left(e^{-xt}\frac{\sin t}{t}\right)\right| = |e^{-xt}\sin t| \le e^{-at} \in L^1(\R_+)$. Donc $F$ est $\mathcal{C}^1$ sur $\R_+^*$ et $F'(x) = -\int_0^{+\infty} e^{-xt}\sin t\,dt = -\frac{1}{1 + x^2}$. Comme $F(x) \to 0$ en $+\infty$, on obtient $F(x) = \frac{\pi}{2} - \arctan x$, puis par continuité en $0^+$ (IPP), $\int_0^{+\infty} \frac{\sin t}{t}\,dt = \frac{\pi}{2}$.
+\end{example}
+
+\begin{jury}[Vigilance du jury en analyse L2]
+Ne jamais appliquer le théorème d'équivalence des séries à termes positifs à une série qui change de signe ! Contre-exemple classique : $u_n = \frac{(-1)^n}{\sqrt{n}} + \frac{1}{n}$ vérifie $u_n \sim \frac{(-1)^n}{\sqrt{n}}$ (série convergente par Leibniz), mais $\sum u_n$ diverge car c'est la somme d'une série convergente et de la série harmonique divergente.
+\end{jury}
+
+\end{document}

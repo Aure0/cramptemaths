@@ -1,0 +1,412 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Fiches Méthodes CAPES Externe — Analyse, Géométrie et Probabilités}
+\concours{capes}
+\domain{Analyse}
+\sourcelabel{Bibm@th — Fiches méthodes CAPES Analyse, Géométrie \& Probabilités}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=capes/index}
+
+\begin{document}
+\maketitle
+
+\section{Suites numériques}
+
+\begin{method}[Étudier une suite récurrente $u_{n+1} = f(u_n)$]
+\meta{id}{m-capes-suite-recurrente}
+\meta{chapterid}{capes-ch-07-suites}
+\meta{domain}{Analyse}
+\meta{whentouse}{Pour prouver la bonne définition, la monotonie et la convergence d'une suite définie par $u_0 \in \R$ et $u_{n+1} = f(u_n)$.}
+\meta{exercises}{ex-capes-suite-1}
+\begin{enumerate}
+\item \textbf{Intervalle stable} : déterminer un intervalle $I$ contenant $u_0$ tel que $f(I) \subset I$ ; en déduire par récurrence que $u_n \in I$ pour tout $n \in \N$.
+\item \textbf{Points fixes} : résoudre $f(\ell) = \ell$ dans $\overline{I}$ pour identifier les limites potentielles (si $f$ est continue).
+\item \textbf{Cas $f$ croissante sur $I$} : la suite $(u_n)$ est monotone, de sens déterminé par le signe de $u_1 - u_0$ (à prouver par récurrence). Conclure par le théorème de la limite monotone.
+\item \textbf{Cas $f$ décroissante sur $I$} : $f \circ f$ est croissante ; étudier séparément les sous-suites $(u_{2n})$ et $(u_{2n+1})$, souvent adjacentes.
+\item \textbf{Cas contractant} : s'il existe $k \in [0,1[$ tel que $|f'(x)| \le k$ sur $I$, appliquer l'inégalité des accroissements finis : $|u_n - \ell| \le k^n |u_0 - \ell| \to 0$.
+\end{enumerate}
+\begin{workedexample}
+Étudier $(u_n)$ définie par $u_0 = 1$ et $u_{n+1} = \sqrt{2 + u_n}$.
+\begin{solution}
+Soit $f(x) = \sqrt{2+x}$ sur $I = [0,2]$. $f$ est continue, croissante et $f([0,2]) = [\sqrt{2}, 2] \subset [0,2]$, donc $\forall n, u_n \in [0,2]$.
+Comme $u_1 = \sqrt{3} > 1 = u_0$ et $f$ est croissante, une récurrence montre que $(u_n)$ est croissante. Majorée par $2$, elle converge vers $\ell \in [1,2]$ vérifiant $\ell = \sqrt{2+\ell}$, soit $\ell^2 - \ell - 2 = 0$, d'où $\ell = 2$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne pas confondre le sens de variation de $f$ avec la monotonie de $(u_n)$ : si $f$ est croissante, $(u_n)$ peut être croissante \emph{ou} décroissante selon le signe de $u_1 - u_0$.
+\end{jury}
+\end{method}
+
+\begin{method}[Utiliser les suites adjacentes ou le théorème de Cesàro]
+\meta{id}{m-capes-cesaro-adjacentes}
+\meta{chapterid}{capes-ch-07-suites}
+\meta{domain}{Analyse}
+\meta{whentouse}{Pour démontrer la convergence d'une somme alternée ou d'un encadrement (constante d'Euler, $\sum \frac{1}{k!}$), ou trouver un équivalent d'une suite récurrente lente via Cesàro.}
+\meta{exercises}{ex-capes-suite-2}
+\begin{enumerate}
+\item \textbf{Suites adjacentes} : vérifier les \emph{trois} conditions : $(u_n)$ croissante ($u_{n+1} - u_n \ge 0$), $(v_n)$ décroissante ($v_{n+1} - v_n \le 0$), et $v_n - u_n \to 0$. En déduire qu'elles convergent vers une même limite $\ell$ avec $u_n \le \ell \le v_n$.
+\item \textbf{Théorème de Cesàro} : si $a_n \to \ell$, alors $\frac{1}{n}\sum_{k=1}^n a_k \to \ell$. Pour une suite vérifiant $u_{n+1} = u_n - u_n^2 + o(u_n^2)$ avec $u_n \to 0^+$, poser $a_n = \frac{1}{u_{n+1}} - \frac{1}{u_n} \to 1$, appliquer Cesàro et en déduire $u_n \sim \frac{1}{n}$.
+\end{enumerate}
+\begin{workedexample}
+Montrer que $u_n = \sum_{k=0}^{n} \frac{1}{k!}$ et $v_n = u_n + \frac{1}{n \cdot n!}$ ($n \ge 1$) sont adjacentes.
+\begin{solution}
+$u_{n+1} - u_n = \frac{1}{(n+1)!} > 0$, donc $(u_n)$ est croissante.
+$v_{n+1} - v_n = \frac{1}{(n+1)!} + \frac{1}{(n+1)(n+1)!} - \frac{1}{n \cdot n!} = \frac{n(n+2) - (n+1)^2}{n(n+1)(n+1)!} = \frac{-1}{n(n+1)(n+1)!} < 0$, donc $(v_n)$ est décroissante.
+Enfin $v_n - u_n = \frac{1}{n \cdot n!} \to 0$. Elles convergent donc vers une limite commune $e$, et cette preuve donne en outre l'irrationalité de $e$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item La réciproque de Cesàro est fausse : la suite $(-1)^n$ a des moyennes de Cesàro tendant vers $0$ mais diverge.
+\end{jury}
+\end{method}
+
+\section{Continuité, dérivabilité, convexité et analyse asymptotique}
+
+\begin{method}[Appliquer le TVI et le théorème de la bijection pour résoudre $f(x) = y$]
+\meta{id}{m-capes-tvi-bijection}
+\meta{chapterid}{capes-ch-08-continuite}
+\meta{domain}{Analyse}
+\meta{whentouse}{Pour prouver l'existence et l'unicité d'une solution à une équation non algébrique $f(x) = 0$ ou étudier une suite implicite $(x_n)$ définie par $f_n(x_n) = 0$.}
+\meta{exercises}{ex-capes-cont-1}
+\begin{enumerate}
+\item Introduire une fonction auxiliaire $g$ telle que l'équation s'écrive $g(x) = 0$ sur un intervalle $I$.
+\item Justifier la \textbf{continuité} de $g$ sur $I$ et sa \textbf{stricte monotonie} (souvent via le signe de $g'$).
+\item Calculer les valeurs ou limites de $g$ aux bornes de $I$ pour montrer que $0 \in g(I)$.
+\item Conclure par le théorème de la bijection (corollaire du TVI) à l'existence et l'unicité de la solution $\alpha \in I$.
+\item Pour étudier une suite implicite $(x_n)$ telle que $f_n(x_n) = 0$, comparer $f_n(x_{n+1})$ à $0 = f_n(x_n)$ pour obtenir la monotonie de $(x_n)$.
+\end{enumerate}
+\begin{workedexample}
+Montrer que pour tout $n \ge 1$, l'équation $x^n + x = 1$ admet une unique solution $x_n \in ]0,1[$ et que $(x_n)$ est croissante.
+\begin{solution}
+$f_n(x) = x^n + x - 1$ est continue et strictement croissante sur $[0,1]$ ($f_n'(x) = nx^{n-1} + 1 > 0$), avec $f_n(0) = -1 < 0$ et $f_n(1) = 1 > 0$. Elle s'annule donc en un unique $x_n \in ]0,1[$.
+De plus $f_{n+1}(x_n) = x_n^{n+1} + x_n - 1 < x_n^n + x_n - 1 = 0 = f_{n+1}(x_{n+1})$. Par stricte croissance de $f_{n+1}$, on a $x_n < x_{n+1}$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne jamais oublier de vérifier que l'ensemble de départ est un \textbf{intervalle} (et non une réunion disjointe d'intervalles) avant d'appliquer le TVI.
+\end{jury}
+\end{method}
+
+\begin{method}[Démontrer une inégalité par étude de fonction ou accroissements finis]
+\meta{id}{m-capes-inegalites-taf}
+\meta{chapterid}{capes-ch-09-derivabilite}
+\meta{domain}{Analyse}
+\meta{whentouse}{Pour établir une inégalité de la forme $f(x) \le g(x)$ sur un intervalle, encadrer un accroissement $f(b) - f(a)$ ou contrôler l'erreur d'une approximation.}
+\meta{exercises}{ex-capes-deriv-1}
+\begin{enumerate}
+\item \textbf{Étude de la différence} : poser $\varphi(x) = g(x) - f(x)$, dériver (parfois deux fois) et dresser le tableau de variations pour prouver $\varphi(x) \ge 0$.
+\item \textbf{Théorème des accroissements finis (TAF)} : pour encadrer $f(b)-f(a)$ avec $a < b$, vérifier que $f$ est continue sur $[a,b]$ et dérivable sur $]a,b[$ ; il existe $c \in ]a,b[$ tel que $f(b)-f(a) = (b-a)f'(c)$, puis encadrer $f'(c)$ sur $]a,b[$.
+\item \textbf{Inégalité des accroissements finis (IAF)} : si $|f'(t)| \le M$ sur $I$, alors $|f(b)-f(a)| \le M|b-a|$ pour tous $a,b \in I$ (ceci reste vrai pour les fonctions à valeurs vectorielles ou complexes).
+\end{enumerate}
+\begin{workedexample}
+Montrer que pour tout $x > 0$, $\frac{1}{x+1} < \ln(x+1) - \ln(x) < \frac{1}{x}$.
+\begin{solution}
+La fonction $t \mapsto \ln t$ est continue sur $[x, x+1]$ et dérivable sur $]x, x+1[$ de dérivée $t \mapsto \frac{1}{t}$.
+Par le TAF, il existe $c \in ]x, x+1[$ tel que $\ln(x+1) - \ln(x) = \frac{1}{c}$. Comme $x < c < x+1$, on obtient $\frac{1}{x+1} < \frac{1}{c} < \frac{1}{x}$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Attention : l'égalité du TAF est fausse pour les fonctions à valeurs complexes (ex. $f(t) = e^{it}$ sur $[0, 2\pi]$), seule l'inégalité des accroissements finis s'étend aux fonctions vectorielles.
+\end{jury}
+\end{method}
+
+\begin{method}[Exploiter la convexité pour démontrer des inégalités (tangentes, cordes, Jensen)]
+\meta{id}{m-capes-convexite}
+\meta{chapterid}{capes-ch-09-derivabilite}
+\meta{domain}{Analyse}
+\meta{whentouse}{Pour établir rapidement des inégalités classiques ($\ln(1+x) \le x$, $\sin x \ge \frac{2}{\pi}x$, inégalité arithmético-géométrique, inégalité de Hölder).}
+\meta{exercises}{ex-capes-conv-1}
+\begin{enumerate}
+\item Identifier une fonction $f$ de classe $\mathcal{C}^2$ telle que $f'' \ge 0$ (convexe) ou $f'' \le 0$ (concave) sur un intervalle $I$.
+\item \textbf{Position par rapport aux tangentes} : si $f$ est convexe dérivable, $\forall x, a \in I,\; f(x) \ge f(a) + f'(a)(x-a)$ (sens inverse si $f$ est concave).
+\item \textbf{Position par rapport aux cordes} : sur $[a,b]$, la courbe d'une fonction convexe est sous la corde reliant $(a,f(a))$ et $(b,f(b))$.
+\item \textbf{Inégalité de Jensen} : pour $x_1,\dots,x_n \in I$ et $\lambda_1,\dots,\lambda_n \ge 0$ de somme $1$, $f\!\left(\sum \lambda_k x_k\right) \le \sum \lambda_k f(x_k)$.
+\end{enumerate}
+\begin{workedexample}
+Démontrer l'inégalité arithmético-géométrique : pour $x_1, \dots, x_n > 0$, $(x_1 \cdots x_n)^{1/n} \le \frac{x_1 + \dots + x_n}{n}$.
+\begin{solution}
+La fonction $\ln$ est concave sur $]0, +\infty[$ car $(\ln)''(x) = -1/x^2 < 0$. Par l'inégalité de Jensen avec les poids $\lambda_k = \frac{1}{n}$ :
+$$\frac{1}{n}\sum_{k=1}^{n} \ln(x_k) \le \ln\!\left(\frac{1}{n}\sum_{k=1}^{n} x_k\right).$$
+En composant par l'exponentielle (croissante), on obtient $(x_1 \cdots x_n)^{1/n} \le \frac{1}{n}\sum_{k=1}^n x_k$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Toujours préciser l'intervalle sur lequel $f$ est convexe ou concave (par exemple $\sin$ est concave sur $[0,\pi]$, mais pas sur $\R$).
+\end{jury}
+\end{method}
+
+\begin{method}[Calculer une limite, un équivalent ou une position asymptotique par développements limités]
+\meta{id}{m-capes-dl-limites}
+\meta{chapterid}{capes-ch-10-asymptotique-dl}
+\meta{domain}{Analyse}
+\meta{whentouse}{Pour lever une forme indéterminée, étudier une tangente et la position locale de la courbe, ou trouver une asymptote oblique en $\pm\infty$.}
+\meta{exercises}{ex-capes-dl-1}
+\begin{enumerate}
+\item \textbf{Se ramener en $0$} : poser $h = x - a$ pour une limite en $a$, ou $h = \frac{1}{x}$ pour une limite en $\pm\infty$.
+\item \textbf{Choisir l'ordre minimal} : pousser le DL jusqu'au premier terme non nul après simplification des termes dominants (quitte à augmenter l'ordre si tout s'annule).
+\item \textbf{Composer et quotienter proprement} : vérifier que l'argument $u(h) \to 0$ avant d'appliquer un DL usuel en $0$, et tronquer systématiquement tous les termes au-delà de l'ordre choisi.
+\item \textbf{Équivalents} : ne jamais additionner ni composer des équivalents à l'aveugle ; passer systématiquement par un DL (avec reste $o(h^n)$) avant de revenir à l'équivalent final.
+\end{enumerate}
+\begin{workedexample}
+Calculer $\lim_{x \to 0} \frac{\sin x - x\cos x}{x^3}$.
+\begin{solution}
+En $0$, à l'ordre $3$ : $\sin x = x - \frac{x^3}{6} + o(x^3)$ et $x\cos x = x\left(1 - \frac{x^2}{2} + o(x^2)\right) = x - \frac{x^3}{2} + o(x^3)$.
+Par soustraction : $\sin x - x\cos x = \left(-\frac{1}{6} + \frac{1}{2}\right)x^3 + o(x^3) = \frac{x^3}{3} + o(x^3)$. La limite vaut donc $\frac{1}{3}$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Interdiction absolue de composer un équivalent par $\exp$ : $u_n \sim v_n$ n'implique pas $e^{u_n} \sim e^{v_n}$ (il faut $u_n - v_n \to 0$).
+\end{jury}
+\end{method}
+
+\section{Intégration, séries numériques et équations différentielles}
+
+\begin{method}[Calculer une intégrale (IPP, changement de variable, fractions rationnelles)]
+\meta{id}{m-capes-calcul-integrale}
+\meta{chapterid}{capes-ch-11-integration}
+\meta{domain}{Analyse}
+\meta{whentouse}{Pour calculer exactement $\int_a^b f(t)\,dt$ ou établir une relation de récurrence sur une suite d'intégrales $I_n$ (intégrales de Wallis).}
+\meta{exercises}{ex-capes-int-1}
+\begin{enumerate}
+\item \textbf{Reconnaître une forme $u' \cdot (f \circ u)$} avant de se lancer dans des calculs lourds.
+\item \textbf{Intégration par parties (IPP)} : vérifier la régularité $\mathcal{C}^1$ des deux fonctions ; choisir $u$ pour que sa dérivée se simplifie (ordre de priorité ALPES : $\arctan/\arcsin$, $\ln$, Polynôme, Exponentielle, $\sin/\cos$).
+\item \textbf{Changement de variable} $u = \varphi(t)$ ($\varphi$ de classe $\mathcal{C}^1$) : transformer simultanément l'intégrande, l'élément différentiel $du = \varphi'(t)\,dt$ et les \textbf{bornes} $\varphi(a)$ et $\varphi(b)$.
+\item \textbf{Fractions rationnelles} : décomposer en éléments simples ; pour $\frac{1}{t^2+pt+q}$ sans racine réelle, mettre sous forme canonique pour faire apparaître $\arctan$.
+\end{enumerate}
+\begin{workedexample}
+Calculer $I = \int_0^1 \arctan(t)\,dt$.
+\begin{solution}
+Intégrons par parties avec $u(t) = \arctan t$ ($u'(t) = \frac{1}{1+t^2}$) et $v'(t) = 1$ ($v(t) = t$), de classe $\mathcal{C}^1$ sur $[0,1]$ :
+$$I = \big[t\arctan t\big]_0^1 - \int_0^1 \frac{t}{1+t^2}\,dt = \frac{\pi}{4} - \left[\frac{1}{2}\ln(1+t^2)\right]_0^1 = \frac{\pi}{4} - \frac{\ln 2}{2}.$$
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Toujours penser aux changements de variable de symétrie ($t \mapsto a+b-t$ ou $t \mapsto -t$) qui permettent souvent d'évaluer une intégrale sans calculer de primitive.
+\end{jury}
+\end{method}
+
+\begin{method}[Calculer la limite d'une somme à l'aide des sommes de Riemann]
+\meta{id}{m-capes-sommes-riemann}
+\meta{chapterid}{capes-ch-11-integration}
+\meta{domain}{Analyse}
+\meta{whentouse}{Pour déterminer la limite d'une somme de $n$ termes faisant apparaître un facteur $\frac{1}{n}$ et une expression fonction de $\frac{k}{n}$.}
+\meta{exercises}{ex-capes-int-2}
+\begin{enumerate}
+\item Factoriser par $\frac{1}{n}$ devant la somme afin de faire apparaître une expression de la forme $\frac{1}{n}\sum_{k=1}^{n} f\!\left(\frac{k}{n}\right)$ (ou de $0$ à $n-1$).
+\item Si l'expression est un produit, passer au logarithme pour transformer le produit en somme de Riemann.
+\item Vérifier que $f$ est \textbf{continue} (ou continue par morceaux) sur le segment $[0,1]$.
+\item Appliquer le théorème des sommes de Riemann : $\frac{1}{n}\sum_{k=1}^n f\!\left(\frac{k}{n}\right) \xrightarrow[n\to\infty]{} \int_0^1 f(t)\,dt$, puis calculer l'intégrale.
+\end{enumerate}
+\begin{workedexample}
+Calculer $\lim_{n\to+\infty} \sum_{k=1}^{n} \frac{n}{n^2 + k^2}$.
+\begin{solution}
+On factorise par $n^2$ au dénominateur : $\sum_{k=1}^{n} \frac{n}{n^2 + k^2} = \frac{1}{n}\sum_{k=1}^{n} \frac{1}{1 + (k/n)^2}$.
+La fonction $f : t \mapsto \frac{1}{1+t^2}$ est continue sur $[0,1]$. Par le théorème des sommes de Riemann, cette suite converge vers $\int_0^1 \frac{dt}{1+t^2} = \big[\arctan t\big]_0^1 = \frac{\pi}{4}$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne pas appliquer les sommes de Riemann directement si $f$ n'est pas bornée sur $[0,1]$ (intégrale impropre) : il faut alors encadrer la somme par des intégrales via la monotonie de $f$.
+\end{jury}
+\end{method}
+
+\begin{method}[Déterminer la nature d'une série numérique $\sum u_n$]
+\meta{id}{m-capes-nature-serie}
+\meta{chapterid}{capes-ch-12-series}
+\meta{domain}{Analyse}
+\meta{whentouse}{Pour déterminer si une série $\sum u_n$ converge absolument, semi-converge ou diverge.}
+\meta{exercises}{ex-capes-serie-1}
+\begin{enumerate}
+\item \textbf{Divergence grossière} : tester d'abord si $u_n \to 0$. Sinon, la série diverge grossièrement.
+\item \textbf{Cas des séries à termes de signe constant} (ou test de convergence absolue avec $|u_n|$) : chercher un équivalent simple $u_n \sim v_n$, ou comparer à une série de Riemann $\sum \frac{1}{n^\alpha}$ (règle $n^\alpha u_n \to 0$), ou utiliser le critère de d'Alembert ($\frac{|u_{n+1}|}{|u_n|} \to \ell$) en présence de factorielles/puissances, ou la comparaison série--intégrale.
+\item \textbf{Cas des séries alternées} $u_n = (-1)^n a_n$ : si $(a_n)$ est positive, décroissante et tend vers $0$, conclure par le critère spécial des séries alternées (CSSA).
+\item \textbf{Cas général à signe variable} : effectuer un développement asymptotique de $u_n$ pour séparer un terme semi-convergent (alterné) et un terme absolument convergent (ex. $O(1/n^2)$).
+\end{enumerate}
+\begin{workedexample}
+Étudier la nature de la série de terme général $u_n = \frac{(-1)^n}{\sqrt{n} + (-1)^n}$ ($n \ge 2$).
+\begin{solution}
+Attention, $u_n$ n'est pas directement justiciable du CSSA sans vérifier la décroissance de $|u_n|$. Effectuons un développement asymptotique :
+$$u_n = \frac{(-1)^n}{\sqrt{n}}\cdot \frac{1}{1 + \frac{(-1)^n}{\sqrt{n}}} = \frac{(-1)^n}{\sqrt{n}} - \frac{1}{n} + O\!\left(\frac{1}{n^{3/2}}\right).$$
+La série $\sum \frac{(-1)^n}{\sqrt{n}}$ converge (CSSA), la série $\sum O(n^{-3/2})$ converge absolument, tandis que la série harmonique $\sum \frac{1}{n}$ diverge. Donc $\sum u_n$ diverge.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Le piège absolu : écrire $u_n \sim \frac{(-1)^n}{\sqrt{n}}$ et conclure à la convergence ! Le critère d'équivalence ne s'applique qu'aux séries à termes de signe constant.
+\end{jury}
+\end{method}
+
+\begin{method}[Étudier la convergence d'une intégrale impropre $\int_a^b f(t)\,dt$]
+\meta{id}{m-capes-integrale-impropre}
+\meta{chapterid}{capes-ch-13-integrales-impropres}
+\meta{domain}{Analyse}
+\meta{whentouse}{Pour montrer la convergence (absolue ou semi-convergence) d'une intégrale généralisée sur un intervalle semi-ouvert ou infini.}
+\meta{exercises}{ex-capes-impropre-1}
+\begin{enumerate}
+\item Identifier \textbf{tous} les problèmes (bornes infinies et points de discontinuité/non-bornitude) et découper l'intégrale par la relation de Chasles pour n'avoir qu'un seul problème par morceau.
+\item Vérifier d'abord si $f$ est prolongeable par continuité en une borne finie (faux problème).
+\item \textbf{Fonction de signe constant} (ou étude de $|f|$) : chercher un équivalent ou une domination au voisinage de la borne critique pour comparer à une intégrale de Riemann ($\int_0^1 \frac{dt}{t^\alpha}$ CV ssi $\alpha < 1$ ; $\int_1^{+\infty} \frac{dt}{t^\alpha}$ CV ssi $\alpha > 1$) ou à $e^{-\lambda t}$.
+\item \textbf{Semi-convergence} (oscillations type $\frac{\sin t}{t}$) : effectuer une intégration par parties sur $[a, X]$ pour faire apparaître une intégrale absolument convergente (en $O(1/t^2)$) puis faire tendre $X \to +\infty$.
+\end{enumerate}
+\begin{workedexample}
+Étudier la convergence de $I = \int_0^{+\infty} \frac{\ln(1+t)}{t^{3/2}}\,dt$.
+\begin{solution}
+$f(t) = \frac{\ln(1+t)}{t^{3/2}}$ est continue et positive sur $]0, +\infty[$.
+En $0^+$ : $f(t) \sim \frac{t}{t^{3/2}} = \frac{1}{t^{1/2}}$, intégrable sur $]0,1]$ car $\frac{1}{2} < 1$.
+En $+\infty$ : $t^{5/4} f(t) = \frac{\ln(1+t)}{t^{1/4}} \to 0$, donc $f(t) = o(t^{-5/4})$, intégrable sur $[1,+\infty[$ car $\frac{5}{4} > 1$.
+Ainsi $I$ converge.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne pas oublier qu'une fonction intégrable sur $[0, +\infty[$ ne tend pas nécessairement vers $0$ en $+\infty$ (penser aux pics triangulaires de hauteur $1$ et de base $1/n^2$).
+\end{jury}
+\end{method}
+
+\begin{method}[Résoudre une équation différentielle linéaire (ordre 1 et ordre 2 à coefficients constants)]
+\meta{id}{m-capes-equadiff-varconst}
+\meta{chapterid}{capes-ch-14-equadiff}
+\meta{domain}{Analyse}
+\meta{whentouse}{Pour résoudre $y' + a(t)y = b(t)$ par variation de la constante ou $ay'' + by' + cy = d(t)$ et résoudre un problème de Cauchy.}
+\meta{exercises}{ex-capes-ed-1}
+\begin{enumerate}
+\item \textbf{Préciser l'intervalle $I$} sur lequel les coefficients sont continus et l'équation est normalisée (attention aux zéros éventuels du coefficient de $y'$).
+\item \textbf{Équation homogène} : pour l'ordre 1, $y_H(t) = C e^{-A(t)}$ où $A$ est une primitive de $a$ ; pour l'ordre 2 à coefficients constants, résoudre l'équation caractéristique $ar^2 + br + c = 0$ (3 cas selon le signe de $\Delta$).
+\item \textbf{Solution particulière} : à l'ordre 1, méthode de la \textbf{variation de la constante} $y_p(t) = C(t) e^{-A(t)}$, ce qui donne $C'(t) = b(t)e^{A(t)}$ (les termes en $C(t)$ doivent s'annuler : excellent contrôle de calcul). À l'ordre 2 avec second membre $P(t)e^{\lambda t}$, chercher $Q(t)e^{\lambda t}$ avec $\deg Q = \deg P + m$ ($m$ multiplicité de $\lambda$ comme racine caractéristique).
+\item \textbf{Superposition et raccordement} : sommer $y = y_H + y_p$, puis déterminer les constantes via les conditions initiales (ou étudier un éventuel raccordement $\mathcal{C}^1$ si le coefficient de $y'$ s'annule).
+\end{enumerate}
+\begin{workedexample}
+Résoudre sur $\R$ : $y' - 2y = e^{2t}$ avec $y(0) = 3$.
+\begin{solution}
+L'équation homogène $y' - 2y = 0$ a pour solutions $y_H(t) = C e^{2t}$.
+Variation de la constante : $y(t) = C(t)e^{2t} \implies C'(t)e^{2t} = e^{2t} \implies C'(t) = 1$, d'où $C(t) = t + K$.
+Les solutions sont $y(t) = (t + K)e^{2t}$. La condition $y(0) = 3$ impose $K = 3$, donc $y(t) = (t+3)e^{2t}$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item En cas d'équation non normalisée $t y' + y = 1$, résoudre séparément sur $]-\infty, 0[$ et $]0, +\infty[$, puis étudier le raccordement en $0$ (existence d'une limite et dérivabilité).
+\end{jury}
+\end{method}
+
+\section{Géométrie, probabilités et graphes}
+
+\begin{method}[Calculer une distance, un projeté orthogonal ou une intersection dans l'espace]
+\meta{id}{m-capes-geom-distance-proj}
+\meta{chapterid}{capes-ch-15-geometrie}
+\meta{domain}{Géométrie}
+\meta{whentouse}{Pour calculer la distance d'un point à un plan ou à une droite, déterminer un projeté orthogonal, ou étudier la position relative de droites et plans dans $\R^3$.}
+\meta{exercises}{ex-capes-geom-1}
+\begin{enumerate}
+\item \textbf{Distance d'un point $A(x_A, y_A, z_A)$ à un plan $\mathcal{P} : ax + by + cz + d = 0$} : lire le vecteur normal $\vec{n} = (a,b,c)$ et appliquer $d(A, \mathcal{P}) = \frac{|ax_A + by_A + cz_A + d|}{\sqrt{a^2 + b^2 + c^2}}$.
+\item \textbf{Projeté orthogonal $H$ de $A$ sur $\mathcal{P}$} : écrire $H = A + t\vec{n}$ et trouver $t$ en substituant dans l'équation de $\mathcal{P}$.
+\item \textbf{Projeté orthogonal $H$ de $A$ sur une droite $\mathcal{D}(B, \vec{u})$} : écrire $H = B + t\vec{u}$ et imposer $\overrightarrow{AH} \cdot \vec{u} = 0$, soit $t = \frac{\overrightarrow{BA}\cdot \vec{u}}{\|\vec{u}\|^2}$, et $d(A, \mathcal{D}) = \frac{\|\overrightarrow{BA} \wedge \vec{u}\|}{\|\vec{u}\|}$.
+\end{enumerate}
+\begin{workedexample}
+Déterminer le projeté orthogonal $H$ de $A(1, 2, 3)$ sur le plan $\mathcal{P} : x + 2y - 2z + 4 = 0$ et la distance $d(A,\mathcal{P})$.
+\begin{solution}
+Un vecteur normal est $\vec{n}(1,2,-2)$ de norme $3$. On pose $H(1+t, 2+2t, 3-2t) \in \mathcal{P}$ :
+$(1+t) + 2(2+2t) - 2(3-2t) + 4 = 0 \iff 9t + 3 = 0 \iff t = -\frac{1}{3}$.
+Ainsi $H\left(\frac{2}{3}, \frac{4}{3}, \frac{11}{3}\right)$ et $d(A,\mathcal{P}) = |t|\|\vec{n}\| = 1$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item À l'oral du CAPES (niveau lycée), savoir présenter à la fois la démarche paramétrique (représentation paramétrique de droite + équation cartésienne de plan) et l'interprétation vectorielle par le produit scalaire.
+\end{jury}
+\end{method}
+
+\begin{method}[Appliquer les probabilités totales et la formule de Bayes]
+\meta{id}{m-capes-bayes-totales}
+\meta{chapterid}{capes-ch-16-probas-discretes}
+\meta{domain}{Probabilités \& Statistiques}
+\meta{whentouse}{Pour modéliser une expérience en plusieurs étapes (urnes, tests médicaux, fiabilité, marche aléatoire) et inverser un conditionnement.}
+\meta{exercises}{ex-capes-proba-1}
+\begin{enumerate}
+\item Nommer clairement les événements et exhiber un \textbf{système complet d'événements} $(A_1, \dots, A_n)$ de probabilités non nulles (partition de $\Omega$).
+\item Traduire l'énoncé en probabilités conditionnelles $\P_{A_i}(B)$ (un arbre pondéré est un excellent outil de brouillon et de pédagogie au lycée).
+\item Appliquer la formule des probabilités totales : $\P(B) = \sum_{i=1}^n \P(A_i)\P_{A_i}(B)$.
+\item Pour inverser le conditionnement, appliquer la formule de Bayes : $\P_B(A_k) = \frac{\P(A_k)\P_{A_k}(B)}{\P(B)}$.
+\end{enumerate}
+\begin{workedexample}
+Un test médical a une sensibilité $\P_M(T) = 0{,}98$ et une spécificité $\P_{\overline{M}}(\overline{T}) = 0{,}95$ pour une maladie de prévalence $\P(M) = 0{,}01$. Calculer $\P_T(M)$.
+\begin{solution}
+$(M, \overline{M})$ forme un système complet d'événements. Par les probabilités totales :
+$$\P(T) = \P(M)\P_M(T) + \P(\overline{M})\P_{\overline{M}}(T) = 0{,}01 \times 0{,}98 + 0{,}99 \times 0{,}05 = 0{,}0593.$$
+Par la formule de Bayes : $\P_T(M) = \frac{0{,}0098}{0{,}0593} \approx 16{,}5\,\%$ (paradoxe du dépistage sur maladie rare, très apprécié à l'oral du CAPES).
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Toujours expliciter le système complet d'événements utilisé avant d'écrire la formule des probabilités totales.
+\end{jury}
+\end{method}
+
+\begin{method}[Déterminer la loi, l'espérance et la variance d'une variable aléatoire discrète]
+\meta{id}{m-capes-va-discrete}
+\meta{chapterid}{capes-ch-16-probas-discretes}
+\meta{domain}{Probabilités \& Statistiques}
+\meta{whentouse}{Pour identifier la loi d'une variable discrète (binomiale, géométrique, hypergéométrique, Poisson), calculer $\E(X)$ et $\V(X)$ par décomposition en indicatrices ou par formule de transfert.}
+\meta{exercises}{ex-capes-proba-1}
+\begin{enumerate}
+\item Déterminer le support $X(\Omega)$ puis reconnaître si possible une loi usuelle (schéma de Bernoulli $\to \mathcal{B}(n,p)$ ; premier succès $\to \mathcal{G}(p)$ ; tirage sans remise $\to$ hypergéométrique).
+\item \textbf{Méthode des indicatrices} : écrire $X = \sum_{i=1}^n \mathbf{1}_{A_i}$ pour calculer immédiatement $\E(X) = \sum \P(A_i)$ par linéarité, même sans indépendance !
+\item Calculer $\V(X) = \E(X^2) - \E(X)^2$ (Koenig--Huygens), ou utiliser $\E(X(X-1))$ pour les lois binomiale, géométrique et de Poisson (dérivation de séries entières).
+\item Pour contrôler une loi calculée à la main, vérifier systématiquement que $\sum_{k \in X(\Omega)} \P(X=k) = 1$.
+\end{enumerate}
+\begin{workedexample}
+On tire simultanément $k$ boules dans une urne contenant $r$ rouges et $N-r$ noires. Calculer l'espérance du nombre $X$ de boules rouges tirées.
+\begin{solution}
+On numérote les $k$ tirages (en rendant les tirages successifs sans remise) et on pose $X_i = 1$ si la $i$-ème boule est rouge, $0$ sinon. Chaque $X_i$ suit $\mathcal{B}(r/N)$ par symétrie (sans être indépendantes).
+Par linéarité de l'espérance : $\E(X) = \sum_{i=1}^k \E(X_i) = k \frac{r}{N}$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Rappeler que la linéarité de l'espérance ne requiert \textbf{aucune} indépendance, contrairement à l'additivité de la variance $\V(X+Y) = \V(X) + \V(Y)$ (qui exige $\operatorname{Cov}(X,Y) = 0$).
+\end{jury}
+\end{method}
+
+\begin{method}[Déterminer la loi d'une fonction de variable aléatoire à densité]
+\meta{id}{m-capes-loi-densite}
+\meta{chapterid}{capes-ch-17-densite-stats}
+\meta{domain}{Probabilités \& Statistiques}
+\meta{whentouse}{Pour trouver la densité de $Y = \varphi(X)$ (ex. $Y = aX+b$, $Y = X^2$, $Y = \min(X_1,X_2)$) à partir de la loi de $X$.}
+\meta{exercises}{ex-capes-dens-1}
+\begin{enumerate}
+\item \textbf{Méthode de la fonction de répartition} : calculer $F_Y(y) = \P(Y \le y) = \P(\varphi(X) \le y)$ pour tout $y \in \R$ en distinguant les valeurs de $y$ selon l'image de $\varphi$.
+\item Vérifier que $F_Y$ est continue sur $\R$ et de classe $\mathcal{C}^1$ sauf éventuellement en un nombre fini de points.
+\item Dériver $F_Y$ aux points de dérivabilité pour obtenir une densité $f_Y = F_Y'$, et vérifier $\int_{-\infty}^{+\infty} f_Y(y)\,dy = 1$.
+\item Pour $Y = \min(X_1, \dots, X_n)$ avec $X_i$ indépendantes, travailler avec la fonction de survie : $\P(Y > y) = \prod_{i=1}^n \P(X_i > y)$.
+\end{enumerate}
+\begin{workedexample}
+Soit $X \sim \mathcal{U}([0,1])$. Déterminer la loi de $Y = -\frac{1}{\lambda}\ln(1-X)$ ($\lambda > 0$).
+\begin{solution}
+$Y$ prend ses valeurs dans $[0, +\infty[$, donc $F_Y(y) = 0$ pour $y < 0$.
+Pour $y \ge 0$ : $F_Y(y) = \P\!\left(-\frac{1}{\lambda}\ln(1-X) \le y\right) = \P\!\left(X \le 1 - e^{-\lambda y}\right) = 1 - e^{-\lambda y}$ car $1 - e^{-\lambda y} \in [0,1]$.
+On reconnaît la fonction de répartition de la loi exponentielle $\mathcal{E}(\lambda)$ (principe de la simulation par inversion de $F$).
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne pas oublier les valeurs de $y$ hors du support de $Y$ (où $F_Y(y)$ vaut $0$ ou $1$, donc $f_Y(y) = 0$).
+\end{jury}
+\end{method}
+
+\begin{method}[Étudier un graphe ou une chaîne de Markov finie (état stable)]
+\meta{id}{m-capes-markov-graphes}
+\meta{chapterid}{capes-ch-18-graphes-algo}
+\meta{domain}{Algorithmique \& Graphes}
+\meta{whentouse}{Pour modéliser une évolution probabiliste à états finis par une matrice de transition $P$, calculer l'état à l'instant $n$ et déterminer la distribution invariante.}
+\meta{exercises}{ex-capes-markov-1}
+\begin{enumerate}
+\item Construire le graphe probabiliste et en déduire la matrice de transition $P = (p_{ij})$ où $p_{ij} = \P(X_{n+1}=j \mid X_n=i)$ (la somme de chaque \textbf{ligne} vaut $1$).
+\item Exprimer la loi ligne $\pi_n = (\P(X_n=1), \dots, \P(X_n=r))$ par $\pi_{n+1} = \pi_n P$, d'où $\pi_n = \pi_0 P^n$.
+\item Pour trouver un état stable $\pi$, résoudre le système linéaire $\pi P = \pi$ complété par la condition de normalisation $\sum_{i=1}^r \pi_i = 1$ (et $\pi_i \ge 0$).
+\item Si $P$ possède une puissance $P^k$ à coefficients strictement positifs (chaîne irréductible apériodique), alors $\pi_n \to \pi$ quelle que soit la loi initiale $\pi_0$.
+\end{enumerate}
+\begin{workedexample}
+Déterminer l'état stable de la chaîne de matrice de transition $P = \begin{pmatrix} 0{,}7 & 0{,}3 \\ 0{,}2 & 0{,}8 \end{pmatrix}$.
+\begin{solution}
+On cherche $\pi = (x, y)$ avec $x+y=1$ tel que $(x,y)P = (x,y)$, soit $0{,}7x + 0{,}2y = x \iff 0{,}3x = 0{,}2y \iff 3x = 2y$.
+Avec $x+y=1$, on obtient $x = \frac{2}{5} = 0{,}4$ et $y = \frac{3}{5} = 0{,}6$. Comme les coefficients de $P$ sont strictement positifs, la chaîne converge vers $\pi = (0{,}4;\; 0{,}6)$ pour toute loi initiale.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Vérifier la convention ligne/colonne : au programme de Terminale Maths Expertes, $\pi_n$ est un vecteur \textbf{ligne} et $\pi_{n+1} = \pi_n P$ (les lignes de $P$ somment à $1$).
+\end{jury}
+\end{method}
+
+\end{document}

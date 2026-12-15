@@ -1,0 +1,201 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Fiches Méthodes Agrégation Interne (Tome 4) — Déterminants, Dualité, Convexité, Exponentielle de matrices \& Markov}
+\concours{agreg}
+\domain{Méthodologie}
+\sourcelabel{Bibm@th — Fiches Méthodes Math Spé / Agrégation interne}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+
+\begin{document}
+\maketitle
+
+\begin{method}[Calculer un déterminant d'ordre $n$ (blocs, Vandermonde, récurrence, polynôme)]
+\meta{id}{agreg-m-vandermonde-blocs}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-determinants-classiques}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{whentouse}{Face à un déterminant de taille générale $n$ possédant une structure symétrique, tridiagonale, par blocs ou dépendant d'un paramètre $x$.}
+\meta{exercises}{agreg-ex-27-1}
+\begin{enumerate}
+  \item Tester les opérations élémentaires simples : additionner toutes les lignes (ou colonnes) sur la première lorsque la somme de chaque ligne est constante, pour factoriser immédiatement.
+  \item Pour un déterminant par blocs $\begin{pmatrix} A & B \\ C & D \end{pmatrix}$, factoriser par blocs triangulaires ou utiliser le complément de Schur $\det(A)\det(D - CA^{-1}B)$ lorsque $A$ est inversible (ou vérifier si deux blocs commutent).
+  \item Pour un déterminant dépendant d'un paramètre $x$ (type Vandermonde ou Cauchy), voir $P(x) = \det M(x)$ comme un polynôme en $x$, identifier ses racines évidentes par égalité de lignes/colonnes et déterminer le coefficient dominant par développement selon la dernière ligne.
+  \item Pour un déterminant tridiagonal $D_n$, développer par rapport à la première ligne puis à la première colonne pour obtenir une relation de récurrence linéaire d'ordre $2$ : $D_n = \alpha D_{n-1} + \beta D_{n-2}$.
+\end{enumerate}
+\begin{workedexample}
+Calculer le déterminant tridiagonal $D_n = \det\begin{pmatrix} 2 & 1 & 0 & \dots \\ 1 & 2 & 1 & \dots \\ 0 & 1 & 2 & \dots \\ \vdots & & & \ddots \end{pmatrix}$ d'ordre $n \ge 1$.
+\begin{solution}
+On a $D_1 = 2$ et $D_2 = 3$. En développant $D_n$ ($n \ge 3$) selon la première ligne, puis le second mineur selon sa première colonne, on obtient $D_n = 2 D_{n-1} - D_{n-2}$. L'équation caractéristique $r^2 - 2r + 1 = 0$ a pour racine double $1$, d'où $D_n = \lambda n + \mu$. Avec $D_1 = 2$ et $D_2 = 3$, il vient $D_n = n + 1$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne jamais appliquer $\det\begin{pmatrix} A & B \\ C & D \end{pmatrix} = \det(AD - BC)$ sans justifier que deux blocs commutent (par exemple $CD = DC$ ou $AC = CA$).
+\end{jury}
+\end{method}
+
+\begin{method}[Exploiter la dualité et les hyperplans en dimension finie]
+\meta{id}{agreg-m-dualite-hyperplans}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-determinants-classiques}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{whentouse}{Pour montrer qu'une famille de formes linéaires est libre ou constitue une base de $E^*$, décrire un sous-espace par équations ou démontrer l'existence d'un polynôme vérifiant des conditions linéaires.}
+\meta{exercises}{agreg-ex-27-2}
+\begin{enumerate}
+  \item Pour montrer que $(\varphi_1, \dots, \varphi_n)$ est une base de $E^*$ ($\dim E = n$), chercher une famille $(e_1, \dots, e_n)$ de $E$ telle que $\varphi_i(e_j) = \delta_{ij}$ (base préduale, comme les polynômes de Lagrange pour les évaluations).
+  \item Alternativement, utiliser la caractérisation par l'intersection des noyaux : $\bigcap_{i=1}^n \Ker \varphi_i = \{0\}$ implique que $(\varphi_1, \dots, \varphi_n)$ est libre, donc une base de $E^*$.
+  \item Pour exprimer qu'une forme linéaire $\psi$ est combinaison linéaire de $\varphi_1, \dots, \varphi_p$, utiliser le lemme de dualité : $\psi \in \Vect(\varphi_1, \dots, \varphi_p) \iff \bigcap_{i=1}^p \Ker \varphi_i \subset \Ker \psi$.
+\end{enumerate}
+\begin{workedexample}
+Montrer que pour toute forme linéaire $\varphi$ sur $\M_n(\K)$ telle que $\varphi(AB) = \varphi(BA)$ pour toutes $A, B$, il existe $\lambda \in \K$ tel que $\varphi = \lambda \tr$.
+\begin{solution}
+L'espace $H = \Ker(\tr)$ est un hyperplan de $\M_n(\K)$ engendré par les commutateurs $AB - BA$ (en effet $E_{i,j} = E_{i,k}E_{k,j} - E_{k,j}E_{i,k}$ pour $i \ne j$ et $E_{i,i} - E_{j,j} = E_{i,j}E_{j,i} - E_{j,i}E_{i,j}$). Comme $\varphi$ s'annule sur tout commutateur, on a $\Ker(\tr) \subset \Ker(\varphi)$, donc $\varphi$ et $\tr$ sont proportionnelles.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Bien retenir l'équivalence clé : $\bigcap_{i=1}^p \Ker \varphi_i \subset \Ker \psi \iff \psi \in \Vect(\varphi_1, \dots, \varphi_p)$, extrêmement efficace à l'écrit comme à l'oral.
+\end{jury}
+\end{method}
+
+\begin{method}[Démontrer une inégalité par convexité (Jensen, Young, Hölder)]
+\meta{id}{agreg-m-convexite-inegalites}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-convexite-fonctions-speciales}
+\meta{domain}{Analyse}
+\meta{whentouse}{Pour établir une inégalité reliant une somme, un produit, une moyenne ou une intégrale sans recourir à une étude de fonction lourde à plusieurs variables.}
+\meta{exercises}{agreg-ex-28-1, agreg-ex-28-2}
+\begin{enumerate}
+  \item Repérer une fonction convexe (ou concave) naturelle : $x \mapsto e^x$, $-\ln x$, $x^p$ ($p \ge 1$), $-\sin x$ sur $[0, \pi]$, $x \ln x$ sur $]0, +\infty[$.
+  \item S'il s'agit d'un produit $\prod x_k^{\lambda_k}$ ($\sum \lambda_k = 1$), passer au logarithme pour transformer le produit en combinaison convexe $\sum \lambda_k \ln x_k$ et appliquer Jensen à $\ln$ (concave).
+  \item Pour une comparaison avec une fonction affine (comme $e^x \ge 1 + x$ ou $\sin x \ge \frac{2}{\pi} x$ sur $[0, \pi/2]$), utiliser la position par rapport à une tangente ou à une corde.
+  \item Pour une intégrale ou une somme de produits $\sum |a_k b_k|$, penser à Cauchy-Schwarz ($p = q = 2$) ou à Hölder ($\frac{1}{p} + \frac{1}{q} = 1$).
+\end{enumerate}
+\begin{workedexample}
+Montrer que pour tous réels $x_1, \dots, x_n > 0$ et tout $p \ge 1$ : $\left(\frac{1}{n}\sum_{k=1}^n x_k\right)^p \le \frac{1}{n}\sum_{k=1}^n x_k^p$.
+\begin{solution}
+La fonction $f : t \mapsto t^p$ vérifie $f''(t) = p(p-1)t^{p-2} \ge 0$ sur $]0, +\infty[$, donc elle est convexe. L'inégalité de Jensen avec les poids égaux $\lambda_k = \frac{1}{n}$ donne immédiatement $f\left(\frac{1}{n}\sum_{k=1}^n x_k\right) \le \frac{1}{n}\sum_{k=1}^n f(x_k)$, soit l'inégalité voulue.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Toujours préciser l'intervalle sur lequel la fonction auxiliaire est convexe/concave et vérifier que les poids sont positifs de somme $1$ avant d'appliquer Jensen.
+\end{jury}
+\end{method}
+
+\begin{method}[Étudier une intégrale à paramètre de type $\Gamma$ ou $\zeta$]
+\meta{id}{agreg-m-gamma-euler-parametres}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-convexite-fonctions-speciales}
+\meta{domain}{Analyse}
+\meta{whentouse}{Pour montrer la régularité $\mathcal{C}^k$, trouver un équivalent aux bornes ou établir une relation fonctionnelle d'une fonction définie par une intégrale impropre ou une série.}
+\meta{exercises}{agreg-ex-28-3}
+\begin{enumerate}
+  \item Déterminer le domaine de définition en étudiant la convergence absolue aux deux bornes (souvent $0^+$ et $+\infty$ via des équivalents de Riemann).
+  \item Pour la continuité ou la classe $\mathcal{C}^k$ sur un ouvert $I$, se placer sur tout segment compact $[a, b] \subset I$ et construire une fonction dominante $\varphi_{a,b}(t)$ intégrable sur l'intervalle d'intégration (en découpant souvent en $\int_0^1 + \int_1^{+\infty}$).
+  \item Pour obtenir une relation fonctionnelle (comme $\Gamma(x+1) = x\Gamma(x)$), intégrer par parties en justifiant soigneusement la nullité du terme tout intégré aux bornes.
+  \item Pour un équivalent en $0^+$ ou $1^+$, utiliser la relation fonctionnelle ($\Gamma(x) = \frac{\Gamma(x+1)}{x} \sim \frac{1}{x}$) ou une comparaison série-intégrale (pour $\zeta(s) \sim \frac{1}{s-1}$).
+\end{enumerate}
+\begin{workedexample}
+Déterminer un équivalent de $\Gamma(x)$ quand $x \to 0^+$.
+\begin{solution}
+Pour tout $x > 0$, la relation fonctionnelle donne $\Gamma(x) = \frac{\Gamma(x+1)}{x}$. Comme $\Gamma$ est continue en $1$ et $\Gamma(1) = \int_0^{+\infty} e^{-t}\,\mathrm{d}t = 1$, on obtient $\Gamma(x) \underset{x \to 0^+}{\sim} \frac{1}{x}$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne jamais oublier de découper la domination sur $]0, 1]$ (où $t^{x-1} \le t^{a-1}$) et sur $[1, +\infty[$ (où $t^{x-1} \le t^{b-1}$) lorsque $x \in [a, b]$.
+\end{jury}
+\end{method}
+
+\begin{method}[Calculer l'exponentielle d'une matrice $\exp(tA)$]
+\meta{id}{agreg-m-calcul-exp-matrice}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-exponentielle-matrices}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{whentouse}{Pour calculer explicitement $e^A$ ou résoudre un système différentiel linéaire $X'(t) = AX(t)$.}
+\meta{exercises}{agreg-ex-29-1, agreg-ex-29-2}
+\begin{enumerate}
+  \item Cas diagonalisable : si $A = P D P^{-1}$ avec $D = \diag(\lambda_1, \dots, \lambda_n)$, alors $\exp(tA) = P \diag(e^{t\lambda_1}, \dots, e^{t\lambda_n}) P^{-1}$.
+  \item Cas nilpotent ou décomposition de Dunford : écrire $A = D + N$ avec $DN = ND$, $D$ diagonalisable et $N^p = 0$. Alors $\exp(tA) = \exp(tD)\sum_{k=0}^{p-1} \frac{t^k}{k!} N^k$.
+  \item Cas polynôme annulateur simple : si $P(A) = 0$ de degré $2$ ou $3$, exprimer $A^k$ dans $\Vect(I_n, A, \dots, A^{d-1})$ par division euclidienne de $X^k$ par $P(X)$ et sommer la série exponentielle.
+  \item Vérification systématique : contrôler que $\exp(0) = I_n$, $\det(\exp A) = e^{\tr A}$ et $\left.\frac{\mathrm{d}}{\mathrm{d}t}\exp(tA)\right|_{t=0} = A$.
+\end{enumerate}
+\begin{workedexample}
+Calculer $\exp(tA)$ pour $A = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}$.
+\begin{solution}
+On décompose $A = 2I_2 + N$ avec $N = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$. Comme $2I_2$ et $N$ commutent et $N^2 = 0$, on obtient $\exp(tA) = \exp(2tI_2)\exp(tN) = e^{2t}(I_2 + tN) = e^{2t}\begin{pmatrix} 1 & t \\ 0 & 1 \end{pmatrix}$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Vérifier systématiquement que les deux matrices de la décomposition commutent avant d'écrire $\exp(D+N) = \exp(D)\exp(N)$.
+\end{jury}
+\end{method}
+
+\begin{method}[Utiliser un argument de densité dans $\M_n(\K)$]
+\meta{id}{agreg-m-densite-matricielle}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-exponentielle-matrices}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{whentouse}{Pour prouver une identité matricielle continue (polynôme caractéristique, déterminant, trace, commutation) en se ramenant d'abord aux matrices inversibles ou diagonalisables sur $\C$.}
+\meta{exercises}{agreg-ex-29-3}
+\begin{enumerate}
+  \item Reformuler l'égalité à prouver sous la forme $F(A) = G(A)$, où $F$ et $G$ sont des fonctions continues (en général polynomiales ou séries entières comme $\exp$) sur $\M_n(\C)$ (quitte à plonger $\M_n(\R) \subset \M_n(\C)$).
+  \item Démontrer l'égalité sur un sous-ensemble dense commode : $\GL_n(\K)$ (pour conjuguer par $A$) ou $\mathcal{D}_n(\C)$ (matrices diagonalisables sur $\C$, sur lesquelles le calcul se fait sur les valeurs propres).
+  \item Conclure par continuité de $F$ et $G$ et densité de $\GL_n(\K)$ dans $\M_n(\K)$ (resp. de $\mathcal{D}_n(\C)$ dans $\M_n(\C)$) : deux fonctions continues coïncidant sur une partie dense sont égales partout.
+\end{enumerate}
+\begin{workedexample}
+Montrer que pour toute $A \in \M_n(\C)$, $\det(\exp A) = e^{\tr A}$.
+\begin{solution}
+Si $A \in \mathcal{D}_n(\C)$ est diagonalisable de valeurs propres $\lambda_1, \dots, \lambda_n$, alors $\exp(A)$ est semblable à $\diag(e^{\lambda_1}, \dots, e^{\lambda_n})$, donc $\det(\exp A) = \prod_{k=1}^n e^{\lambda_k} = e^{\sum \lambda_k} = e^{\tr A}$. Les applications $A \mapsto \det(\exp A)$ et $A \mapsto e^{\tr A}$ étant continues sur $\M_n(\C)$ et égales sur la partie dense $\mathcal{D}_n(\C)$, elles sont égales sur $\M_n(\C)$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Attention : $\mathcal{D}_n(\R)$ n'est pas dense dans $\M_n(\R)$ ! Pour un argument de densité des matrices diagonalisables, il faut impérativement passer dans $\M_n(\C)$.
+\end{jury}
+\end{method}
+
+\begin{method}[Étudier une chaîne de Markov finie et trouver son état stationnaire]
+\meta{id}{agreg-m-markov-invariante}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-chaines-markov}
+\meta{domain}{Probabilités \& Statistiques}
+\meta{whentouse}{Pour analyser l'évolution asymptotique d'un système discret modélisé par une matrice de transition stochastique $P$.}
+\meta{exercises}{agreg-ex-30-1}
+\begin{enumerate}
+  \item Traduire l'énoncé en matrice de transition $P = (p_{i,j})$ où $p_{i,j} = \P(X_{n+1}=j \mid X_n=i)$, et vérifier que chaque ligne somme à $1$.
+  \item Chercher les probabilités invariantes en résolvant le système linéaire $\pi P = \pi$ (équivalent à ${}^t P\,{}^t\pi = {}^t\pi$) complété par la condition de normalisation $\sum_{j=1}^d \pi_j = 1$ et $\pi_j \ge 0$.
+  \item Pour étudier la convergence de $\mu_n = \mu_0 P^n$, vérifier si $P$ (ou une puissance $P^k$) a tous ses coefficients strictement positifs, ou diagonaliser explicitement $P$ (valeurs propres de module $\le 1$).
+\end{enumerate}
+\begin{workedexample}
+Trouver la loi invariante de la matrice stochastique $P = \begin{pmatrix} 0{,}7 & 0{,}3 \\ 0{,}4 & 0{,}6 \end{pmatrix}$.
+\begin{solution}
+La relation $(\pi_1, \pi_2) P = (\pi_1, \pi_2)$ donne $0{,}7\pi_1 + 0{,}4\pi_2 = \pi_1$, soit $0{,}3\pi_1 = 0{,}4\pi_2$. Avec $\pi_1 + \pi_2 = 1$, on trouve $\pi = \left(\frac{4}{7}, \frac{3}{7}\right)$. Comme $P > 0$, $\mu_0 P^n \to \pi$ pour toute loi initiale $\mu_0$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Attention à la convention ligne/colonne : dans la convention probabiliste standard, les lignes de $P$ somment à $1$ et la loi évolue par multiplication à droite ($\mu_{n+1} = \mu_n P$). Préciser explicitement sa convention dès le début.
+\end{jury}
+\end{method}
+
+\begin{method}[Analyser un vecteur aléatoire à l'aide de sa matrice de covariance]
+\meta{id}{agreg-m-vecteurs-aleatoires-covariance}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-chaines-markov}
+\meta{domain}{Probabilités \& Statistiques}
+\meta{whentouse}{Pour calculer la variance d'une combinaison linéaire de variables aléatoires, orthogonaliser un vecteur gaussien ou étudier l'image d'un vecteur aléatoire par une application affine.}
+\meta{exercises}{agreg-ex-30-2}
+\begin{enumerate}
+  \item Calculer la matrice de covariance $\Sigma_X = \bigl(\Cov(X_i, X_j)\bigr)$ et vérifier qu'elle est symétrique positive.
+  \item Pour toute combinaison linéaire $Y = {}^t u X$, utiliser $\Var(Y) = {}^t u \Sigma_X u$ (et plus généralement $\Sigma_{AX+b} = A \Sigma_X {}^t A$).
+  \item Si $X$ est un vecteur gaussien, diagonaliser $\Sigma_X = Q D {}^t Q$ dans une base orthonormée ($Q \in \Orth_d(\R)$) : alors le vecteur $Z = {}^t Q (X - m)$ est gaussien centré à composantes indépendantes de variances égales aux valeurs propres de $\Sigma_X$.
+\end{enumerate}
+\begin{workedexample}
+Soient $X, Y$ deux variables aléatoires gaussiennes indépendantes $\mathcal{N}(0, 1)$. Montrer que $U = X + Y$ et $V = X - Y$ sont indépendantes.
+\begin{solution}
+Le couple $(U, V) = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}\begin{pmatrix} X \\ Y \end{pmatrix}$ est un vecteur gaussien centré. Sa matrice de covariance vaut $\Sigma_{(U,V)} = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix} I_2 \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix} = \begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix}$, qui est diagonale : donc $U$ et $V$ sont indépendantes, chacune de loi $\mathcal{N}(0, 2)$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Rappeler que la nullité de la covariance n'entraîne l'indépendance QUE dans le cadre d'un vecteur gaussien (et jamais pour deux variables marginalement gaussiennes qui ne forment pas un couple gaussien !).
+\end{jury}
+\end{method}
+
+\end{document}

@@ -1,0 +1,62 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Géométrie affine et euclidienne du plan et de l'espace}
+\concours{capes}
+\chapterid{capes-ch-15-geometrie}
+\domain{Géométrie \& Probabilités}
+\order{15}
+\readingtime{30}
+\programref{Bibm@th CAPES · Collège, Lycée \& L1--L3 Géométrie plane et spatiale}
+\sourcelabel{Bibm@th — Géométrie plane et dans l'espace (CAPES)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=capes/index}
+\linkedmethods{m-capes-geom-distance-proj}
+\linkedexercises{ex-capes-geom-1}
+\linkeddemos{demo-capes-alkashi,demo-capes-mediane,demo-angle-inscrit,demo-distance-point-plan}
+
+\begin{document}
+\maketitle
+
+La géométrie élémentaire, vectorielle, analytique et des transformations représente près d'un tiers des leçons d'oral du CAPES externe (Thalès, Pythagore, Al-Kashi, produit scalaire, produit vectoriel, barycentres, isométries, droites et plans de l'espace).
+
+\begin{objectives}
+\item Mobiliser efficacement les outils vectoriels, barycentriques et analytiques pour traiter alignement, concours, parallélisme et orthogonalité.
+\item Maîtriser le produit scalaire (Al-Kashi, théorème de la médiane, distances) et le produit vectoriel dans l'espace orienté $\R^3$ (aires, volumes, distance entre droites).
+\item Classifier les isométries du plan (translations, rotations, réflexions, symétries glissées) et de l'espace.
+\end{objectives}
+
+\section{Produit scalaire, relations métriques et barycentres}
+
+\begin{theorem}[Théorème d'Al-Kashi et théorème de la médiane]
+Dans un triangle $ABC$ de côtés $a = BC$, $b = AC$, $c = AB$ et de milieu $I$ de $[BC]$ :
+$$a^2 = b^2 + c^2 - 2bc\cos\widehat{A}, \qquad AB^2 + AC^2 = 2AI^2 + \frac{BC^2}{2}, \qquad \overrightarrow{AB} \cdot \overrightarrow{AC} = AI^2 - \frac{BC^2}{4}.$$
+\end{theorem}
+
+\begin{proposition}[Barycentre et propriété d'associativité]
+Soit $((A_i, \alpha_i))_{1 \le i \le n}$ un système de points pondérés de masse totale $m = \sum_{i=1}^n \alpha_i \neq 0$. Il existe un unique point $G$ (le \textbf{barycentre}) tel que $\sum_{i=1}^n \alpha_i \overrightarrow{GA_i} = \vec{0}$. Pour tout point $M$ du plan ou de l'espace, $\sum_{i=1}^n \alpha_i \overrightarrow{MA_i} = m\overrightarrow{MG}$.
+\end{proposition}
+
+\section{Géométrie dans l'espace, distances et isométries}
+
+\begin{proposition}[Distance d'un point à une droite ou un plan]
+\begin{enumerate}
+\item Dans l'espace muni d'un repère orthonormé, la distance d'un point $M_0(x_0, y_0, z_0)$ au plan $\mathcal{P} : ax + by + cz + d = 0$ de vecteur normal $\vec{n} = (a, b, c)$ est :
+$$d(M_0, \mathcal{P}) = \frac{|ax_0 + by_0 + cz_0 + d|}{\sqrt{a^2 + b^2 + c^2}}.$$
+\item La distance de $M_0$ à la droite $\mathcal{D}(A, \vec{u})$ est $d(M_0, \mathcal{D}) = \frac{\|\overrightarrow{AM_0} \wedge \vec{u}\|}{\|\vec{u}\|}$.
+\item Le volume du tétraèdre $ABCD$ vaut $\frac{1}{6}\big|\det(\overrightarrow{AB}, \overrightarrow{AC}, \overrightarrow{AD})\big|$.
+\end{enumerate}
+\end{proposition}
+
+\begin{theorem}[Classification des isométries du plan euclidien]
+Toute isométrie du plan est la composée d'au plus $3$ réflexions :
+\begin{itemize}
+\item \textbf{Isométries directes (déplacements) :} translations ($\vec{u} \neq \vec{0}$, 0 point fixe), rotations (1 point fixe), ou identité.
+\item \textbf{Isométries indirectes (antidéplacements) :} réflexions (une droite de points fixes) ou symétries glissées (composée commutative d'une réflexion d'axe $\Delta$ et d'une translation de vecteur non nul colinéaire à $\Delta$, 0 point fixe).
+\end{itemize}
+\end{theorem}
+
+\begin{jury}[Point de vigilance du jury du CAPES]
+À l'oral du CAPES, savoir montrer comment le même résultat (ex. cocourance des médianes ou des hauteurs, Al-Kashi) peut être prouvé à différents niveaux : géométrie synthétique de collège, outil vectoriel/produit scalaire de Première, ou affixes complexes de Terminale Experte.
+\end{jury}
+
+\end{document}

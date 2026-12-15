@@ -1,0 +1,441 @@
+\documentclass[11pt,a4paper]{article}
+\input{../preamble}
+
+\title{Collection de Démonstrations — Logique, Arithmétique et Complexes}
+\concours{capes}
+\domain{Algèbre \& Arithmétique}
+\sourcelabel{Bibm@th \& Programmes officiels — Démonstrations exigibles}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=capes/index}
+
+\begin{document}
+\maketitle
+
+\begin{demonstration}[Irrationalité de $\sqrt{2}$ par l'absurde]
+\meta{id}{demo-capes-absurde-sqrt2}
+\meta{concours}{capes,agreg}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{3 min}
+\meta{keyidea}{Écrire $\sqrt{2} = p/q$ sous forme irréductible, montrer que $p$ puis $q$ sont pairs pour obtenir une contradiction.}
+\meta{lessons}{CAPES-L01, CAPES-L04, AG-105}
+\meta{prooflabel}{Parité et forme irréductible}
+\meta{secondary}{Démonstration exigible au programme de Seconde (généralisable à $\sqrt{p}$ pour tout premier $p$ via le lemme d'Euclide).}
+\begin{statement}
+Le nombre réel $\sqrt{2}$ est irrationnel ($\sqrt{2} \notin \Q$).
+\end{statement}
+\begin{proof}
+\begin{step}[Hypothèse par l'absurde et forme irréductible]
+Supposons $\sqrt{2} \in \Q$. Il existe deux entiers $p, q \in \N^*$ premiers entre eux ($\gcd(p, q) = 1$) tels que $\sqrt{2} = \frac{p}{q}$.
+\end{step}
+\begin{step}[Parité de $p$ puis de $q$]
+En élevant au carré, $p^2 = 2q^2$, donc $p^2$ est pair. Or le carré d'un entier impair est impair, donc $p$ est pair : $p = 2k$ ($k \in \N^*$).
+En substituant, $4k^2 = 2q^2$, d'où $q^2 = 2k^2$, donc $q$ est aussi pair.
+\end{step}
+\begin{step}[Contradiction]
+Ainsi $2$ divise à la fois $p$ et $q$, ce qui contredit $\gcd(p, q) = 1$. Donc $\sqrt{2} \notin \Q$.
+\end{step}
+\end{proof}
+\begin{altproof}[Valuation $2$-adique (arithmétique)]
+\begin{step}[Comparaison des valuations $2$-adiques]
+Si $\sqrt{2} = \frac{p}{q}$ avec $p, q \in \N^*$, alors $p^2 = 2q^2$. En notant $v_2(n)$ l'exposant de $2$ dans la décomposition en facteurs premiers de $n$, la multiplicativité de la valuation donne :
+$$2 v_2(p) = v_2(p^2) = v_2(2 q^2) = 1 + 2 v_2(q).$$
+Le membre de gauche est pair tandis que le membre de droite est impair : contradiction immédiate !
+\end{step}
+\end{altproof}
+\begin{altproof}[Descente infinie (sans unicité de la factorisation)]
+\begin{step}[Plus petit dénominateur]
+Supposons $\sqrt{2} \in \Q$ et considérons le plus petit entier $q \in \N^*$ tel que $q\sqrt{2} \in \N^*$ (noté $p = q\sqrt{2}$). Comme $1 < \sqrt{2} < 2$, on a $q < p < 2q$, donc l'entier $q' = p - q$ vérifie $0 < q' < q$.
+\end{step}
+\begin{step}[Contradiction sur la minimalité de $q$]
+Or $q'\sqrt{2} = (p - q)\sqrt{2} = p\sqrt{2} - q\sqrt{2} = 2q - p \in \N^*$, ce qui contredit la minimalité de $q$.
+\end{step}
+\end{altproof}
+\begin{jury}
+\item La preuve par valuation $2$-adique se généralise en deux lignes à l'irrationalité de $\sqrt[k]{m}$ dès que $m$ n'est pas une puissance $k$-ième.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème de Cantor : non-dénombrabilité de $\mathcal{P}(E)$ et de $\R$]
+\meta{id}{demo-cantor-denomb}
+\meta{concours}{capes,agreg}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{exigibilite}{classique}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Argument diagonal : pour toute application $f : E \to \mathcal{P}(E)$, la partie $A = \{x \in E \mid x \notin f(x)\}$ n'a aucun antécédent.}
+\meta{lessons}{CAPES-L01, CAPES-L12, AG-201}
+\begin{statement}
+Pour tout ensemble $E$, il n'existe aucune surjection de $E$ sur $\mathcal{P}(E)$. En particulier, $\mathcal{P}(\N)$ et $\R$ ne sont pas dénombrables.
+\end{statement}
+\begin{proof}
+\begin{step}[Construction de la partie diagonale]
+Soit $f : E \to \mathcal{P}(E)$ une application quelconque. Définissons $A = \{x \in E \mid x \notin f(x)\} \in \mathcal{P}(E)$.
+\end{step}
+\begin{step}[Absence d'antécédent]
+Supposons qu'il existe $a \in E$ tel que $f(a) = A$. Alors $a \in A \iff a \notin f(a) \iff a \notin A$, contradiction. Donc $A \notin f(E)$ et $f$ n'est pas surjective.
+\end{step}
+\begin{step}[Application à $\R$]
+Pour $\R$, on utilise le procédé diagonal de Cantor sur les développements décimaux propres dans $[0,1]$ (en évitant les chiffres $0$ et $9$ pour empêcher les développements impropres) afin de construire un réel absent d'une suite $(u_n)$ donnée.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Pour la version sur $[0, 1]$, penser impérativement à éviter les chiffres $0$ et $9$ (choisir par exemple $d_n = 5$ si $a_{n,n} \neq 5$, sinon $4$) afin d'écarter l'ambiguïté $0{,}999\dots = 1$.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Infinité des nombres premiers (Euclide)]
+\meta{id}{demo-capes-euclide-premiers}
+\meta{concours}{capes,agreg}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{3 min}
+\meta{keyidea}{Considérer $N = p_1 p_2 \cdots p_r + 1$ et un diviseur premier $q$ de $N$.}
+\meta{lessons}{CAPES-L02, AG-105}
+\meta{prooflabel}{Preuve d'Euclide ($p_1 \cdots p_r + 1$)}
+\meta{secondary}{Démonstration au programme de Terminale Maths Expertes.}
+\begin{statement}
+L'ensemble $\mathcal{P}$ des nombres premiers est infini.
+\end{statement}
+\begin{proof}
+\begin{step}[Construction de l'entier $N$]
+Supposons par l'absurde que $\mathcal{P} = \{p_1, \dots, p_r\}$ soit fini. Posons $N = p_1 p_2 \cdots p_r + 1 \ge 2$.
+\end{step}
+\begin{step}[Existence d'un diviseur premier inédit]
+Comme $N \ge 2$, son plus petit diviseur strictement supérieur à $1$ est un nombre premier $q$. Or $q$ ne peut être égal à aucun $p_i$, car sinon $q \mid N$ et $q \mid p_1\cdots p_r$, d'où $q \mid (N - p_1\cdots p_r) = 1$, impossible. Contradiction.
+\end{step}
+\end{proof}
+\begin{altproof}[Nombres de Fermat (Pólya)]
+\begin{step}[Identité de récurrence sur $F_n = 2^{2^n} + 1$]
+Pour $n \in \N$, posons $F_n = 2^{2^n} + 1$. Par récurrence immédiate, $\prod_{k=0}^{n-1} F_k = F_n - 2$ (car $(F_n - 2)F_n = (2^{2^n} - 1)(2^{2^n} + 1) = 2^{2^{n+1}} - 1 = F_{n+1} - 2$).
+\end{step}
+\begin{step}[Primalité deux à deux]
+Soient $0 \le k < n$ et $d = \gcd(F_k, F_n)$. Alors $d \mid F_n$ et $d \mid \prod_{j=0}^{n-1} F_j = F_n - 2$, donc $d \mid 2$. Comme $F_n$ est impair, $d = 1$. En choisissant un diviseur premier $p_n$ de chaque $F_n$, on obtient une suite infinie de nombres premiers deux à deux distincts.
+\end{step}
+\end{altproof}
+\begin{altproof}[Preuve analytique d'Euler (série harmonique)]
+\begin{step}[Majoration par un produit fini]
+Supposons $\mathcal{P} = \{p_1, \dots, p_r\}$ fini. Tout entier $n \in \{1, \dots, N\}$ se décompose uniquement en $n = p_1^{\alpha_1}\cdots p_r^{\alpha_r}$ avec $\alpha_j \ge 0$, donc le développement du produit de séries géométriques fournit :
+$$\sum_{n=1}^{N} \frac{1}{n} \le \prod_{j=1}^{r} \left(\sum_{k=0}^{+\infty} \frac{1}{p_j^k}\right) = \prod_{j=1}^{r} \frac{1}{1 - 1/p_j} < +\infty.$$
+\end{step}
+\begin{step}[Contradiction par divergence de la série harmonique]
+Le majorant est indépendant de $N$, ce qui contredit la divergence de la série harmonique $\sum_{n=1}^{N} \frac{1}{n} \to +\infty$.
+\end{step}
+\end{altproof}
+\begin{jury}
+\item Attention au piège classique : $N = p_1 \cdots p_r + 1$ n'est PAS nécessairement premier lui-même ($2\cdot 3\cdot 5\cdot 7\cdot 11\cdot 13 + 1 = 30031 = 59 \times 509$) ; on invoque un diviseur premier $q$ de $N$.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème de Bézout et lemme de Gauss dans $\Z$]
+\meta{id}{demo-capes-bezout}
+\meta{concours}{capes,agreg}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{5 min}
+\meta{keyidea}{Considérer le plus petit entier strictement positif $d$ de l'ensemble $I = \{au + bv \mid u, v \in \Z\}$ et montrer $I = d\Z$ par division euclidienne.}
+\meta{lessons}{CAPES-L02, AG-105}
+\meta{secondary}{Exigible en Terminale Maths Expertes.}
+\begin{statement}
+Pour tous $a, b \in \Z$ non tous deux nuls, il existe $u, v \in \Z$ tels que $au + bv = \gcd(a, b)$. En particulier, $\gcd(a, b) = 1 \iff \exists u, v \in \Z,\; au + bv = 1$, et si $a \mid bc$ avec $\gcd(a, b) = 1$ alors $a \mid c$.
+\end{statement}
+\begin{proof}
+\begin{step}[Existence du minimum positif]
+L'ensemble $I_+ = \{au + bv > 0 \mid u, v \in \Z\}$ est une partie non vide de $\N^*$ (elle contient $|a|$ ou $|b|$). Elle possède donc un plus petit élément $d = au_0 + bv_0 > 0$.
+\end{step}
+\begin{step}[Division euclidienne et identification $d = \gcd(a, b)$]
+Pour tout $x \in I = a\Z + b\Z$, la division euclidienne $x = dq + r$ ($0 \le r < d$) donne $r = x - dq \in I$. Par minimalité de $d$, $r = 0$, donc $d \mid x$. En particulier $d \mid a$ et $d \mid b$.
+Réciproquement, tout diviseur commun $c$ de $a$ et $b$ divise $d = au_0 + bv_0$. Ainsi $d = \gcd(a, b)$.
+\end{step}
+\begin{step}[Déduction du lemme de Gauss]
+Si $\gcd(a, b) = 1$ et $a \mid bc$, on écrit $au + bv = 1$, puis $c = acu + bcv$. Comme $a \mid acu$ et $a \mid bc$, $a$ divise $c$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Cette preuve s'identifie à la démonstration que $\Z$ est principal parce qu'il est euclidien.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Petit théorème de Fermat]
+\meta{id}{demo-capes-fermat}
+\meta{concours}{capes,agreg}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Récurrence sur $a \in \N$ via la formule du binôme et la divisibilité de $\binom{p}{k}$ par $p$ pour $1 \le k \le p-1$ (ou théorème de Lagrange dans $(\Z/p\Z)^\times$).}
+\meta{lessons}{CAPES-L02, AG-105}
+\meta{prooflabel}{Récurrence et binôme de Newton}
+\meta{secondary}{Exigible en Terminale Maths Expertes.}
+\begin{statement}
+Soit $p$ un nombre premier. Pour tout entier $a \in \Z$, $a^p \equiv a \pmod p$. Si de plus $p \nmid a$, alors $a^{p-1} \equiv 1 \pmod p$.
+\end{statement}
+\begin{proof}
+\begin{step}[Lemme binomial]
+Pour $1 \le k \le p-1$, $k\binom{p}{k} = p\binom{p-1}{k-1}$, donc $p \mid k\binom{p}{k}$. Comme $p$ est premier et $1 \le k < p$, $\gcd(p, k) = 1$, donc $p \mid \binom{p}{k}$ par le lemme de Gauss.
+\end{step}
+\begin{step}[Récurrence sur $a \in \N$]
+Pour $a = 0$, $0^p \equiv 0 \pmod p$. Si $a^p \equiv a \pmod p$, alors $(a+1)^p = a^p + \sum_{k=1}^{p-1} \binom{p}{k} a^k + 1 \equiv a^p + 1 \equiv a + 1 \pmod p$.
+Pour $a < 0$, on conclut en choisissant un représentant positif modulo $p$.
+\end{step}
+\begin{step}[Forme inversible]
+Si $p \nmid a$, $p$ divise $a(a^{p-1} - 1)$ et $\gcd(p, a) = 1$, donc $p \mid (a^{p-1} - 1)$ par le lemme de Gauss.
+\end{step}
+\end{proof}
+\begin{altproof}[Théorème de Lagrange dans $(\Z/p\Z)^\times$]
+\begin{step}[Structure de groupe multiplicatif]
+Comme $p$ est premier, $\Z/p\Z$ est un corps, donc $(\Z/p\Z)^\times$ est un groupe multiplicatif fini d'ordre $p - 1$.
+\end{step}
+\begin{step}[Application de Lagrange]
+Si $p \nmid a$, alors $\overline{a} \in (\Z/p\Z)^\times$. Par le théorème de Lagrange, l'ordre de $\overline{a}$ divise $p - 1$, d'où $\overline{a}^{p-1} = \overline{1}$, soit $a^{p-1} \equiv 1 \pmod p$. En multipliant par $a$ (et en notant que le cas $p \mid a$ est trivial), $a^p \equiv a \pmod p$ pour tout $a \in \Z$.
+\end{step}
+\end{altproof}
+\begin{altproof}[Bijection des multiples modulo $p$ (Ivory)]
+\begin{step}[Permutation des classes non nulles]
+Supposons $p \nmid a$. Les $p - 1$ entiers $a, 2a, \dots, (p-1)a$ sont non nuls et deux à deux distincts modulo $p$ (car $p \mid (ja - ka) \implies p \mid (j - k)$ par Gauss). Ils forment donc une permutation de $\{1, 2, \dots, p-1\}$ modulo $p$.
+\end{step}
+\begin{step}[Produit et simplification]
+En formant le produit :
+$$(p-1)! \, a^{p-1} = \prod_{k=1}^{p-1} (ka) \equiv \prod_{k=1}^{p-1} k = (p-1)! \pmod p.$$
+Comme $\gcd((p-1)!, p) = 1$, le lemme de Gauss donne $a^{p-1} \equiv 1 \pmod p$.
+\end{step}
+\end{altproof}
+\begin{jury}
+\item Présenter la preuve par récurrence au niveau Terminale et la preuve par Lagrange (ou bijection des multiples) en L1/Agrégation montre une parfaite maîtrise des deux niveaux.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème fondamental de l'arithmétique]
+\meta{id}{demo-capes-fta}
+\meta{concours}{capes,agreg}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{5 min}
+\meta{keyidea}{Existence par récurrence forte ; unicité par récurrence forte en utilisant le lemme d'Euclide ($p \mid ab \implies p \mid a$ ou $p \mid b$).}
+\meta{lessons}{CAPES-L02, AG-105}
+\begin{statement}
+Tout entier $n \ge 2$ se décompose de manière unique (à l'ordre des facteurs près) en produit de nombres premiers.
+\end{statement}
+\begin{proof}
+\begin{step}[Existence par récurrence forte]
+Pour $n = 2$, $2$ est premier. Si la propriété vaut pour tout $k \in \{2, \dots, n-1\}$ : ou bien $n$ est premier, ou bien $n = ab$ avec $2 \le a, b \le n-1$, et on multiplie les décompositions de $a$ et $b$.
+\end{step}
+\begin{step}[Unicité par récurrence forte et lemme d'Euclide]
+Si $n = p_1 \cdots p_r = q_1 \cdots q_s$ avec $p_i, q_j$ premiers, alors $p_1$ divise $q_1 \cdots q_s$. Par le lemme d'Euclide (conséquence de Gauss), $p_1$ divise l'un des $q_j$, disons $q_1$ quitte à réordonner. Comme $q_1$ est premier, $p_1 = q_1$. En divisant par $p_1$, l'entier $n/p_1 < n$ admet deux décompositions qui coïncident par hypothèse de récurrence forte.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Souligner que c'est le lemme d'Euclide (et donc Bézout) qui assure l'unicité — dans l'anneau $\Z[i\sqrt{5}]$, $6 = 2 \times 3 = (1+i\sqrt{5})(1-i\sqrt{5})$ a deux décompositions en irréductibles !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Inégalité triangulaire dans $\C$ et cas d'égalité]
+\meta{id}{demo-capes-ineg-triangulaire}
+\meta{concours}{capes,agreg}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{3 min}
+\meta{keyidea}{Développer $|z + z'|^2 = (z + z')(\overline{z} + \overline{z'})$ et majorer $\operatorname{Re}(z\overline{z'}) \le |z\overline{z'}| = |z||z'|$.}
+\meta{lessons}{CAPES-L03}
+\meta{secondary}{Exigible en Terminale Maths Expertes.}
+\begin{statement}
+Pour tous $z, z' \in \C$, $|z + z'| \le |z| + |z'|$, avec égalité ssi $z = 0$ ou il existe $\lambda \in \R_+$ tel que $z' = \lambda z$.
+\end{statement}
+\begin{proof}
+\begin{step}[Développement du carré]
+$$|z + z'|^2 = (z + z')(\overline{z} + \overline{z'}) = |z|^2 + 2\operatorname{Re}(z\overline{z'}) + |z'|^2.$$
+\end{step}
+\begin{step}[Majoration et cas d'égalité]
+Or $\operatorname{Re}(z\overline{z'}) \le |z\overline{z'}| = |z||z'|$, d'où $|z + z'|^2 \le (|z| + |z'|)^2$, et donc $|z + z'| \le |z| + |z'|$.
+L'égalité a lieu ssi $\operatorname{Re}(z\overline{z'}) = |z\overline{z'}|$, c'est-à-dire ssi $z\overline{z'} \in \R_+$. Si $z \neq 0$, en divisant par $|z|^2$, cela équivaut à $\overline{z'}/z \in \R_+$, soit $z' = \lambda z$ avec $\lambda \in \R_+$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item En déduire immédiatement la seconde inégalité triangulaire $||z| - |z'|| \le |z - z'|$.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Structure du groupe $\mathbb{U}_n$ des racines $n$-ièmes de l'unité]
+\meta{id}{demo-capes-racines-unite}
+\meta{concours}{capes,agreg}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Passer à la forme exponentielle $z = r e^{i\theta}$ pour trouver les $n$ racines $e^{2ik\pi/n}$, puis montrer que $\mathbb{U}_n$ est cyclique engendré par $e^{2i\pi/n}$.}
+\meta{lessons}{CAPES-L03, AG-104}
+\begin{statement}
+Pour $n \in \N^*$, $\mathbb{U}_n = \{z \in \C \mid z^n = 1\} = \{e^{2ik\pi/n} \mid 0 \le k \le n-1\}$ est un sous-groupe cyclique d'ordre $n$ de $(\C^*, \times)$, et $\sum_{\omega \in \mathbb{U}_n} \omega = 0$ pour $n \ge 2$.
+\end{statement}
+\begin{proof}
+\begin{step}[Résolution de $z^n = 1$]
+Si $z = r e^{i\theta}$ ($r > 0$), $z^n = 1 \iff r^n = 1$ et $n\theta \equiv 0 \pmod{2\pi} \iff r = 1$ et $\theta = \frac{2k\pi}{n}$ ($k \in \Z$). On obtient exactement $n$ complexes distincts pour $k \in \{0, \dots, n-1\}$.
+\end{step}
+\begin{step}[Structure cyclique et somme nulle]
+L'application $\varphi : (\Z/n\Z, +) \to (\mathbb{U}_n, \times)$, $\overline{k} \mapsto e^{2ik\pi/n}$ est un isomorphisme de groupes. Pour $n \ge 2$, $\omega = e^{2i\pi/n} \neq 1$, donc $\sum_{k=0}^{n-1} \omega^k = \frac{1 - \omega^n}{1 - \omega} = 0$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Interprétation géométrique à dessiner au tableau : sommets du polygone régulier à $n$ côtés inscrit dans le cercle unité, d'isobarycentre $O$.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Formule de Taylor pour les polynômes et caractérisation des racines multiples]
+\meta{id}{demo-capes-taylor-poly}
+\meta{concours}{capes,agreg}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{5 min}
+\meta{keyidea}{Démontrer la formule de Taylor par linéarité sur les monômes $(X - a)^k$ (ou par la formule du binôme), puis lire la valuation en $(X - a)$.}
+\meta{lessons}{CAPES-L04, AG-110}
+\begin{statement}
+Soit $P \in \K[X]$ ($\K = \R$ ou $\C$) de degré $d$ et $a \in \K$. Alors $P(X) = \sum_{k=0}^{d} \frac{P^{(k)}(a)}{k!}(X - a)^k$. Par conséquent, $a$ est racine d'ordre $m$ de $P$ ssi $P(a) = P'(a) = \dots = P^{(m-1)}(a) = 0$ et $P^{(m)}(a) \neq 0$.
+\end{statement}
+\begin{proof}
+\begin{step}[Preuve sur la base $((X-a)^j)_{0 \le j \le d}$]
+Les polynômes $((X-a)^j)_{0 \le j \le d}$ forment une base de $\K_d[X]$ (degrés échelonnés). Pour $Q_j(X) = (X-a)^j$, $Q_j^{(k)}(a) = j! \delta_{j,k}$, donc la formule est vraie pour $Q_j$, et donc pour tout $P \in \K_d[X]$ par linéarité.
+\end{step}
+\begin{step}[Caractérisation de la multiplicité]
+D'après la formule de Taylor, $(X - a)^m$ divise $P(X)$ ssi les coefficients de $1, (X-a), \dots, (X-a)^{m-1}$ sont nuls, c'est-à-dire $P(a) = \dots = P^{(m-1)}(a) = 0$, et $(X-a)^{m+1} \nmid P(X)$ ssi $P^{(m)}(a) \neq 0$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Attention : cette caractérisation tombe en défaut en caractéristique finie $p > 0$ (ex. $X^p - 1 = (X-1)^p$ dans $\F_p[X]$ a une dérivée identiquement nulle).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Existence et unicité du polynôme d'interpolation de Lagrange]
+\meta{id}{demo-capes-lagrange-interp}
+\meta{concours}{capes,agreg}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Construire explicitement la base $(L_0, \dots, L_n)$ telle que $L_i(x_j) = \delta_{ij}$ et prouver l'unicité par le nombre maximal de racines d'un polynôme de degré $\le n$.}
+\meta{lessons}{CAPES-L04, AG-110}
+\begin{statement}
+Étant donnés $n+1$ scalaires distincts $x_0, \dots, x_n \in \K$ et $y_0, \dots, y_n \in \K$, il existe un unique polynôme $P \in \K_n[X]$ tel que $P(x_i) = y_i$ pour tout $i \in \{0, \dots, n\}$, donné par $P = \sum_{i=0}^{n} y_i L_i$ où $L_i(X) = \prod_{j \neq i} \frac{X - x_j}{x_i - x_j}$.
+\end{statement}
+\begin{proof}
+\begin{step}[Existence]
+Chaque $L_i$ est de degré $n$ et vérifie $L_i(x_i) = 1$ et $L_i(x_j) = 0$ pour $j \neq i$. Donc $P = \sum_{i=0}^n y_i L_i \in \K_n[X]$ vérifie $P(x_k) = \sum_{i=0}^n y_i \delta_{ik} = y_k$.
+\end{step}
+\begin{step}[Unicité]
+Si $P, Q \in \K_n[X]$ conviennent, alors $P - Q \in \K_n[X]$ admet au moins $n+1$ racines distinctes $x_0, \dots, x_n$ : il est donc nul, soit $P = Q$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Lien algèbre linéaire : l'application d'évaluation $\Phi : \K_n[X] \to \K^{n+1}$, $P \mapsto (P(x_0),\dots,P(x_n))$ est un isomorphisme dont la matrice dans la base canonique est la matrice de Vandermonde !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème des restes chinois]
+\meta{id}{demo-chinois}
+\meta{concours}{capes,agreg}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{5 min}
+\meta{keyidea}{Considérer le morphisme canonique $\varphi : \Z/(mn)\Z \to \Z/m\Z \times \Z/n\Z$ et montrer son injectivité (donc sa bijectivité par égalité des cardinaux finis).}
+\meta{lessons}{CAPES-L02, AG-105}
+\begin{statement}
+Si $m, n \in \N^*$ vérifient $\gcd(m, n) = 1$, alors le morphisme d'anneaux $\varphi : \Z/(mn)\Z \to \Z/m\Z \times \Z/n\Z$, $\overline{x} \mapsto (x \bmod m,\; x \bmod n)$ est un isomorphisme, et $(\Z/(mn)\Z)^\times \simeq (\Z/m\Z)^\times \times (\Z/n\Z)^\times$.
+\end{statement}
+\begin{proof}
+\begin{step}[Bonne définition et morphisme d'anneaux]
+Si $x \equiv y \pmod{mn}$, alors $x \equiv y \pmod m$ et $x \equiv y \pmod n$, donc $\varphi$ est bien défini et c'est un morphisme d'anneaux.
+\end{step}
+\begin{step}[Injectivité et bijectivité]
+Si $\varphi(\overline{x}) = (0, 0)$, alors $m \mid x$ et $n \mid x$. Comme $\gcd(m, n) = 1$, le lemme de Gauss implique $mn \mid x$, donc $\overline{x} = \overline{0}$. Ainsi $\varphi$ est injectif. Les deux ensembles étant finis de même cardinal $mn$, $\varphi$ est un isomorphisme d'anneaux.
+\end{step}
+\begin{step}[Inverse explicite par Bézout et indicatrice d'Euler]
+Avec $um + vn = 1$, $\varphi^{-1}(a, b) = \overline{a v n + b u m}$. Par restriction aux groupes des inversibles, $(\Z/(mn)\Z)^\times \simeq (\Z/m\Z)^\times \times (\Z/n\Z)^\times$, d'où $\varphi(mn) = \varphi(m)\varphi(n)$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Penser à la généralisation immédiate dans un anneau commutatif $A$ avec deux idéaux comaximaux $I + J = A$ : $A/(I \cap J) \simeq A/I \times A/J$.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème de Wilson]
+\meta{id}{demo-wilson}
+\meta{concours}{capes,agreg}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{exigibilite}{classique}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Dans le corps $\Z/p\Z$, apparier chaque élément inversible avec son inverse ; seuls $\overline{1}$ et $\overline{-1}$ sont leurs propres inverses.}
+\meta{lessons}{CAPES-L02, AG-105}
+\meta{prooflabel}{Appariement des inverses dans $\F_p^\times$}
+\begin{statement}
+Un entier $n \ge 2$ est premier si et seulement si $(n - 1)! \equiv -1 \pmod n$.
+\end{statement}
+\begin{proof}
+\begin{step}[Sens direct ($n = p$ premier)]
+Le cas $p = 2$ donne $1! \equiv -1 \pmod 2$. Si $p \ge 3$ est premier, dans le corps $\F_p = \Z/p\Z$, l'équation $x^2 = 1$ a exactement deux solutions : $\overline{1}$ et $\overline{-1}$. Les $p - 3$ autres éléments de $\F_p^\times$ se regroupent par paires $\{x, x^{-1}\}$ de produit $\overline{1}$. Donc $\overline{(p-1)!} = \prod_{x \in \F_p^\times} x = \overline{1} \cdot \overline{-1} = \overline{-1}$.
+\end{step}
+\begin{step}[Réciproque]
+Si $n \ge 2$ n'est pas premier, il admet un diviseur $d$ avec $1 < d < n$. Alors $d \mid (n-1)!$. Si $n \mid ((n-1)! + 1)$, alors $d \mid ((n-1)! + 1)$ donc $d \mid 1$, impossible.
+\end{step}
+\end{proof}
+\begin{altproof}[Factorisation de $X^{p-1} - 1$ dans $\F_p[X]$]
+\begin{step}[Identité polynomiale dans $\F_p[X]$]
+Si $p$ est premier, d'après le petit théorème de Fermat les $p - 1$ éléments distincts $\overline{1}, \dots, \overline{p-1}$ de $\F_p^\times$ sont tous racines du polynôme unitaire $X^{p-1} - 1 \in \F_p[X]$ de degré $p - 1$. Donc dans $\F_p[X]$ :
+$$X^{p-1} - 1 = \prod_{k=1}^{p-1} (X - \overline{k}).$$
+\end{step}
+\begin{step}[Évaluation en $X = 0$]
+En évaluant en $X = 0$ : $-\overline{1} = (-1)^{p-1} \overline{(p-1)!}$. Pour $p \ge 3$, $p - 1$ est pair donc $\overline{(p-1)!} = -\overline{1}$ (et pour $p = 2$, $\overline{1} = -\overline{1}$). La réciproque est identique.
+\end{step}
+\end{altproof}
+\begin{jury}
+\item Application immédiate : pour $p$ premier impair, $-1$ est un carré dans $\F_p$ ssi $p \equiv 1 \pmod 4$ (en écrivant $-1 \equiv \left(\left(\frac{p-1}{2}\right)!\right)^2 (-1)^{(p-1)/2} \pmod p$).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème des deux carrés de Fermat (via $\Z[i]$)]
+\meta{id}{demo-deux-carres}
+\meta{concours}{agreg}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{exigibilite}{classique}
+\meta{boardtime}{10 min}
+\meta{keyidea}{Utiliser le caractère euclidien (donc factoriel) de l'anneau des entiers de Gauss $\Z[i]$ et le fait que $-1$ est un carré mod $p$ ssi $p \equiv 1 \pmod 4$.}
+\meta{lessons}{AG-105, AG-107}
+\begin{statement}
+Un nombre premier impair $p$ est somme de deux carrés d'entiers ($p = a^2 + b^2$) si et seulement si $p \equiv 1 \pmod 4$.
+\end{statement}
+\begin{proof}
+\begin{step}[Condition nécessaire]
+Tout carré d'entier est congru à $0$ ou $1$ modulo $4$, donc $a^2 + b^2 \equiv 0, 1 \text{ ou } 2 \pmod 4$. Comme $p$ est impair, $p \equiv 1 \pmod 4$.
+\end{step}
+\begin{step}[Caractère euclidien de $\Z[i]$]
+Muni de la norme $N(a + ib) = a^2 + b^2 = |a+ib|^2$, $\Z[i]$ est euclidien : pour $z, w \in \Z[i]$ ($w \neq 0$), choisir $q \in \Z[i]$ le point du réseau le plus proche de $z/w \in \C$, de sorte que $|z/w - q|^2 \le (1/2)^2 + (1/2)^2 = 1/2 < 1$, d'où $N(z - qw) < N(w)$. Ainsi $\Z[i]$ est principal et factoriel.
+\end{step}
+\begin{step}[Factorisation de $p$ dans $\Z[i]$]
+Si $p \equiv 1 \pmod 4$, $\F_p^\times$ est cyclique d'ordre $p - 1$ multiple de $4$, donc contient un élément $x$ d'ordre $4$ vérifiant $x^2 \equiv -1 \pmod p$. Ainsi $p \mid (x^2 + 1) = (x+i)(x-i)$ dans $\Z[i]$.
+Or $p$ ne divise ni $x+i$ ni $x-i$ dans $\Z[i]$ (car $1/p \notin \Z$). Donc $p$ n'est pas premier dans l'anneau factoriel $\Z[i]$, donc n'y est pas irréductible : $p = \alpha \beta$ avec $N(\alpha) > 1$ et $N(\beta) > 1$.
+En prenant la norme : $p^2 = N(\alpha)N(\beta)$, donc $N(\alpha) = p$, ce qui s'écrit $a^2 + b^2 = p$ avec $\alpha = a + ib$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Développement roi de l'oral 1 d'agrégation interne (leçons 105 et 107). Penser à conclure en énonçant le cas général pour $n \in \N^*$.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Tout anneau euclidien est principal]
+\meta{id}{demo-anneau-principal-euclidien}
+\meta{concours}{agreg}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Pour un idéal non nul $I$, choisir un élément non nul $a \in I$ de stathme minimal et montrer $I = (a)$ par division euclidienne.}
+\meta{lessons}{AG-107, AG-110}
+\begin{statement}
+Soit $(A, \nu)$ un anneau intègre euclidien. Alors $A$ est principal (tout idéal de $A$ est engendré par un seul élément). En particulier, $\Z$, $\K[X]$ et $\Z[i]$ sont principaux.
+\end{statement}
+\begin{proof}
+\begin{step}[Choix d'un élément de stathme minimal]
+Soit $I$ un idéal de $A$. Si $I = \{0\}$, alors $I = (0)$. Sinon, l'ensemble $\{\nu(x) \mid x \in I \setminus \{0\}\}$ est une partie non vide de $\N$, donc admet un plus petit élément atteint en un $a \in I \setminus \{0\}$.
+\end{step}
+\begin{step}[Preuve de $I = (a)$]
+On a $(a) \subset I$. Réciproquement, pour tout $x \in I$, la division euclidienne donne $x = aq + r$ avec $r = 0$ ou $\nu(r) < \nu(a)$. Comme $r = x - aq \in I$, la minimalité de $\nu(a)$ interdit $\nu(r) < \nu(a)$ avec $r \neq 0$. Donc $r = 0$, soit $x = aq \in (a)$. Ainsi $I = (a)$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Exemple d'anneau principal non euclidien (culture orale) : $\Z\!\left[\frac{1 + i\sqrt{19}}{2}\right]$ ; exemple d'anneau factoriel non principal : $\Z[X]$ (l'idéal $(2, X)$ n'est pas principal).
+\end{jury}
+\end{demonstration}
+
+\end{document}

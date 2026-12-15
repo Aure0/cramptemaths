@@ -1,0 +1,396 @@
+\documentclass[11pt,a4paper]{article}
+\input{../preamble}
+
+\title{Collection de Démonstrations — Algèbre Linéaire et Réduction}
+\concours{capes}
+\domain{Algèbre \& Géométrie}
+\sourcelabel{Bibm@th \& Programmes officiels — Algèbre linéaire et réduction}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+
+\begin{document}
+\maketitle
+
+\begin{demonstration}[Théorème du rang]
+\meta{id}{demo-capes-rang}
+\meta{concours}{capes,agreg}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Choisir un supplémentaire $S$ de $\Ker(u)$ dans $E$ et montrer que la restriction $u|_S : S \to \Im(u)$ est un isomorphisme.}
+\meta{lessons}{CAPES-L05, AG-150}
+\meta{prooflabel}{Supplémentaire de $\Ker(u)$}
+\begin{statement}
+Soit $E$ un $\K$-espace vectoriel de dimension finie et $u \in \mathcal{L}(E, F)$. Alors $\Im(u)$ est de dimension finie et $\dim E = \dim \Ker(u) + \rg(u)$.
+\end{statement}
+\begin{proof}
+\begin{step}[Choix d'un supplémentaire]
+$\Ker(u)$ est un sous-espace de $E$ (de dimension finie), donc possède un supplémentaire $S$ : $E = \Ker(u) \oplus S$, d'où $\dim E = \dim \Ker(u) + \dim S$.
+\end{step}
+\begin{step}[Isomorphisme $u|_S : S \to \Im(u)$]
+Posons $v : S \to \Im(u)$, $x \mapsto u(x)$.
+- \emph{Injectivité} : $\Ker(v) = S \cap \Ker(u) = \{0\}$.
+- \emph{Surjectivité} : si $y = u(x) \in \Im(u)$, écrivons $x = x_1 + x_2 \in \Ker(u) \oplus S$ ; alors $y = u(x_2) = v(x_2)$.
+Ainsi $v$ est un isomorphisme, donc $\dim \Im(u) = \dim S = \dim E - \dim \Ker(u)$.
+\end{step}
+\end{proof}
+\begin{altproof}[Théorème de la base incomplète (constructive)]
+\begin{step}[Base adaptée de $E$]
+Soit $(e_1, \dots, e_k)$ une base de $\Ker(u)$, que l'on complète en une base $(e_1, \dots, e_k, e_{k+1}, \dots, e_n)$ de $E$.
+\end{step}
+\begin{step}[Preuve que $(u(e_{k+1}), \dots, u(e_n))$ est une base de $\Im(u)$]
+- \emph{Génératrice :} tout $u(x) = \sum_{i=1}^n x_i u(e_i) = \sum_{i=k+1}^n x_i u(e_i)$ puisque $u(e_1) = \dots = u(e_k) = 0$.
+- \emph{Libre :} si $\sum_{i=k+1}^n \lambda_i u(e_i) = 0$, alors $\sum_{i=k+1}^n \lambda_i e_i \in \Ker(u) = \Vect(e_1, \dots, e_k)$ ; par liberté de la base complète, tous les $\lambda_i$ sont nuls.
+Donc $\dim \Im(u) = n - k = \dim E - \dim \Ker(u)$.
+\end{step}
+\end{altproof}
+\begin{jury}
+\item La preuve par supplémentaire est géométrique et rapide ; la preuve par base incomplète fournit directement une base explicite de $\Im(u)$ !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Formule de Grassmann]
+\meta{id}{demo-grassmann}
+\meta{concours}{capes,agreg}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{3 min}
+\meta{keyidea}{Appliquer le théorème du rang à l'application linéaire $\Phi : F \times G \to F + G$, $(x, y) \mapsto x + y$, dont le noyau est isomorphe à $F \cap G$.}
+\meta{lessons}{CAPES-L05, AG-150}
+\begin{statement}
+Pour deux sous-espaces de dimension finie $F$ et $G$ d'un $\K$-espace vectoriel $E$, $\dim(F + G) = \dim F + \dim G - \dim(F \cap G)$.
+\end{statement}
+\begin{proof}
+\begin{step}[Application somme]
+Considérons $\Phi : F \times G \to E$, $(x, y) \mapsto x + y$. Elle est linéaire et d'image $\Im(\Phi) = F + G$.
+\end{step}
+\begin{step}[Identification du noyau et théorème du rang]
+$\Ker(\Phi) = \{(x, y) \in F \times G \mid x = -y\} = \{(x, -x) \mid x \in F \cap G\}$, qui est isomorphe à $F \cap G$ via $x \mapsto (x, -x)$.
+Le théorème du rang donne $\dim F + \dim G = \dim(F \times G) = \dim \Ker(\Phi) + \dim \Im(\Phi) = \dim(F \cap G) + \dim(F + G)$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Variante également classique : partir d'une base de $F \cap G$ et la compléter en une base de $F$ et en une base de $G$.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Caractérisation de l'inversibilité par le déterminant et $\det(AB) = \det(A)\det(B)$]
+\meta{id}{demo-det-inversible}
+\meta{concours}{capes,agreg}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{5 min}
+\meta{keyidea}{Pour $A \in \M_n(\K)$ fixée, l'application $B \mapsto \det(AB)$ est une forme $n$-linéaire alternée des colonnes de $B$, donc proportionnelle à $\det(B)$ avec facteur $\det(A I_n) = \det(A)$.}
+\meta{lessons}{CAPES-L05, AG-151}
+\begin{statement}
+Pour toutes matrices $A, B \in \M_n(\K)$, $\det(AB) = \det(A)\det(B)$, et $A \in \GL_n(\K) \iff \det(A) \neq 0$.
+\end{statement}
+\begin{proof}
+\begin{step}[Multiplicativité par unicité de la forme $n$-linéaire alternée]
+Fixons $A \in \M_n(\K)$. Les colonnes de $AB$ sont $A C_1, \dots, A C_n$ où $C_1, \dots, C_n$ sont les colonnes de $B$.
+L'application $\varphi_A : (C_1, \dots, C_n) \mapsto \det(A C_1, \dots, A C_n)$ est $n$-linéaire alternée. L'espace des formes $n$-linéaires alternées sur $\K^n$ étant de dimension $1$ engendré par $\det$, il existe $\lambda \in \K$ tel que $\varphi_A(B) = \lambda \det(B)$. En évaluant en $B = I_n$, $\lambda = \det(A I_n) = \det(A)$.
+\end{step}
+\begin{step}[Critère d'inversibilité]
+Si $A \in \GL_n(\K)$, $\det(A)\det(A^{-1}) = \det(I_n) = 1$, donc $\det(A) \neq 0$.
+Réciproquement, si $A \notin \GL_n(\K)$, les colonnes de $A$ sont liées : l'une est combinaison linéaire des autres, et par multilinéarité alternée $\det(A) = 0$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Retenir la méthode : la dimension $1$ de $\Lambda^n(E^*)$ donne $\det(u \circ v) = \det(u)\det(v)$ en trois lignes sans aucun calcul de permutations !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Indépendance des sous-espaces propres]
+\meta{id}{demo-somme-directe-propres}
+\meta{concours}{capes,agreg}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Récurrence sur le nombre $p$ de valeurs propres distinctes en appliquant $(u - \lambda_p \id)$ à la relation $\sum_{i=1}^p x_i = 0$.}
+\meta{lessons}{CAPES-L06, AG-153}
+\meta{prooflabel}{Récurrence via $u - \lambda_p \id$}
+\begin{statement}
+Si $\lambda_1, \dots, \lambda_p$ sont des valeurs propres deux à deux distinctes de $u \in \mathcal{L}(E)$, alors la somme des sous-espaces propres $E_{\lambda_1} + \dots + E_{\lambda_p}$ est directe.
+\end{statement}
+\begin{proof}
+\begin{step}[Initialisation et hypothèse de récurrence]
+Pour $p = 1$, c'est évident. Supposons la somme directe pour $p - 1$ valeurs propres distinctes.
+\end{step}
+\begin{step}[Hérédité]
+Soit $x_1 + \dots + x_p = 0$ avec $x_i \in E_{\lambda_i}$. En appliquant $u - \lambda_p \id$, on obtient :
+$$\sum_{i=1}^{p-1} (\lambda_i - \lambda_p) x_i = 0.$$
+Par hypothèse de récurrence, $(\lambda_i - \lambda_p) x_i = 0$ pour tout $i \le p-1$. Comme $\lambda_i \neq \lambda_p$, on a $x_i = 0$ pour tout $i \le p-1$, puis $x_p = 0$. La somme est donc directe.
+\end{step}
+\end{proof}
+\begin{altproof}[Polynômes d'interpolation de Lagrange (sans récurrence)]
+\begin{step}[Action des polynômes de Lagrange $L_k(u)$]
+Pour chaque $k \in \{1, \dots, p\}$, posons $L_k(X) = \prod_{j \neq k} \frac{X - \lambda_j}{\lambda_k - \lambda_j}$, qui vérifie $L_k(\lambda_i) = \delta_{i,k}$.
+Pour tout vecteur propre $x_i \in E_{\lambda_i}$, on a $L_k(u)(x_i) = L_k(\lambda_i) x_i = \delta_{i,k} x_i$.
+En appliquant $L_k(u)$ à une relation $\sum_{i=1}^p x_i = 0$, il vient immédiatement $x_k = L_k(u)(0) = 0$ pour tout $k$.
+\end{step}
+\end{altproof}
+\begin{jury}
+\item La preuve par les polynômes de Lagrange est valable en dimension quelconque et exhibe directement les projecteurs spectraux !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème spectral pour les endomorphismes symétriques réels]
+\meta{id}{demo-spectral-symetrique}
+\meta{concours}{capes,agreg}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{8 min}
+\meta{keyidea}{Prouver que le spectre complexe de la matrice symétrique réelle $A$ est réel (via $\langle Az, z \rangle$), puis procéder par récurrence sur $n$ en utilisant la stabilité de $E_\lambda^\perp$.}
+\meta{lessons}{CAPES-L06, AG-157, AG-158}
+\meta{prooflabel}{Passage par $\C$ et stabilité de l'orthogonal}
+\begin{statement}
+Tout endomorphisme symétrique $u$ d'un espace euclidien $E$ est diagonalisable dans une base orthonormée de $E$.
+\end{statement}
+\begin{proof}
+\begin{step}[Existence d'une valeur propre réelle]
+Soit $A \in S_n(\R)$ la matrice de $u$ dans une base orthonormée. Comme $\C$ est algébriquement clos, il existe $\lambda \in \C$ et $X \in \C^n \setminus \{0\}$ tels que $AX = \lambda X$.
+Calculons $\overline{X}^\top A X$ de deux manières : d'une part $\overline{X}^\top (AX) = \lambda \|X\|_2^2$, et d'autre part comme $A^\top = A$ et $\overline{A} = A$, $\overline{X}^\top A X = (\overline{AX})^\top X = \overline{\lambda} \|X\|_2^2$.
+Comme $\|X\|_2^2 > 0$, on a $\lambda = \overline{\lambda} \in \R$. Alors $\operatorname{Re}(X)$ ou $\operatorname{Im}(X)$ est un vecteur propre réel non nul de $A$.
+\end{step}
+\begin{step}[Stabilité de l'orthogonal et récurrence sur $n = \dim E$]
+Pour $n = 1$, c'est évident. Supposons le résultat vrai en dimension $n - 1$. Soit $e_1 \in E$ un vecteur propre unitaire de $u$ pour une valeur propre réelle $\lambda_1$.
+Montrons que $H = (\R e_1)^\perp$ est stable par $u$ : pour $x \in H$, $\langle u(x), e_1 \rangle = \langle x, u(e_1) \rangle = \lambda_1 \langle x, e_1 \rangle = 0$, donc $u(x) \in H$.
+L'endomorphisme induit $u|_H$ est symétrique sur l'espace euclidien $H$ de dimension $n - 1$ : par hypothèse de récurrence, $H$ possède une base orthonormée $(e_2, \dots, e_n)$ de vecteurs propres de $u$. Alors $(e_1, \dots, e_n)$ convient.
+\end{step}
+\end{proof}
+\begin{altproof}[Approche variationnelle sur $\R$ (quotient de Rayleigh, sans $\C$)]
+\begin{step}[Maximum sur la sphère unité compacte]
+Considérons la fonction continue $f(x) = \langle u(x), x \rangle$ sur la sphère unité $S = \{x \in E \mid \|x\| = 1\}$, qui est compacte en dimension finie. Elle atteint son maximum $M$ en un point $e_1 \in S$.
+\end{step}
+\begin{step}[Preuve que $e_1$ est vecteur propre]
+Pour tout $h \in (\R e_1)^\perp$, la fonction $g(t) = \frac{\langle u(e_1 + th), e_1 + th \rangle}{\|e_1 + th\|^2} = \frac{M + 2t \langle u(e_1), h \rangle + t^2 \langle u(h), h \rangle}{1 + t^2 \|h\|^2}$ admet un maximum global en $t = 0$.
+Sa dérivée en $0$ vaut $g'(0) = 2\langle u(e_1), h \rangle = 0$. Ceci valant pour tout $h \in (\R e_1)^\perp$, on a $u(e_1) \in ((\R e_1)^\perp)^\perp = \R e_1$, donc $u(e_1) = M e_1$ ! On conclut ensuite par la même récurrence sur $(\R e_1)^\perp$.
+\end{step}
+\end{altproof}
+\begin{jury}
+\item La preuve variationnelle par le quotient de Rayleigh évite totalement $\C$ (et d'Alembert--Gauss) et relie brillamment algèbre bilinéaire, topologie (compacité) et calcul différentiel !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Caractérisation de l'équivalence des matrices par le rang]
+\meta{id}{demo-rang-equivalence}
+\meta{concours}{capes,agreg}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Prouver que toute matrice de rang $r$ est équivalente à $J_r = \begin{pmatrix} I_r & 0 \\ 0 & 0 \end{pmatrix}$ en choisissant une base adaptée à un supplémentaire de $\Ker(u)$ et à $\Im(u)$.}
+\meta{lessons}{CAPES-L05, AG-150}
+\begin{statement}
+Deux matrices $A, B \in \M_{n,p}(\K)$ sont équivalentes ($\exists P \in \GL_n(\K), Q \in \GL_p(\K),\; B = PAQ$) si et seulement si $\rg(A) = \rg(B)$.
+\end{statement}
+\begin{proof}
+\begin{step}[Invariance du rang]
+La multiplication à gauche ou à droite par une matrice inversible correspond à un changement de bases et conserve le rang : si $B = PAQ$, alors $\rg(B) = \rg(A)$.
+\end{step}
+\begin{step}[Forme canonique $J_r$]
+Soit $u : \K^p \to \K^n$ associée à $A$ de rang $r$. Choisissons une base $(e_{r+1}, \dots, e_p)$ de $\Ker(u)$, complétée en une base $\mathcal{B} = (e_1, \dots, e_r, e_{r+1}, \dots, e_p)$ de $\K^p$.
+Alors $(u(e_1), \dots, u(e_r))$ est une base de $\Im(u)$, que l'on complète en une base $\mathcal{B}'$ de $\K^n$. La matrice de $u$ dans $(\mathcal{B}, \mathcal{B}')$ est $J_r$, donc $A$ est équivalente à $J_r$. Par transitivité, deux matrices de même rang $r$ sont équivalentes entre elles.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Conséquence utile : $\rg(A^\top) = \rg(A)$ immédiatement car $(P A Q)^\top = Q^\top A^\top P^\top$ et $J_r^\top = J_r$ !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Calcul du déterminant de Vandermonde]
+\meta{id}{demo-vandermonde}
+\meta{concours}{capes,agreg}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Considérer le déterminant comme un polynôme $P(X)$ en la dernière variable $x_n$ de degré $n-1$ s'annulant en $x_1, \dots, x_{n-1}$, et identifier le coefficient dominant par récurrence.}
+\meta{lessons}{CAPES-L05, AG-151}
+\meta{prooflabel}{Polynôme en la dernière variable $x_n$}
+\begin{statement}
+Pour tous $x_1, \dots, x_n \in \K$, $V(x_1, \dots, x_n) = \det\big(x_j^{i-1}\big)_{1 \le i,j \le n} = \prod_{1 \le i < j \le n} (x_j - x_i)$.
+\end{statement}
+\begin{proof}
+\begin{step}[Récurrence et interprétation polynomiale]
+Pour $n = 2$, $V(x_1, x_2) = x_2 - x_1$. Supposons la formule vraie au rang $n - 1$. Si les $x_1, \dots, x_{n-1}$ ne sont pas distincts, deux colonnes sont égales donc les deux membres valent $0$.
+Sinon, considérons $P(X) = V(x_1, \dots, x_{n-1}, X)$. En développant par rapport à la dernière colonne, $P$ est un polynôme de degré au plus $n-1$, de coefficient de $X^{n-1}$ égal à $V(x_1, \dots, x_{n-1})$.
+\end{step}
+\begin{step}[Factorisation]
+Pour chaque $i \in \{1, \dots, n-1\}$, $P(x_i) = 0$ (deux colonnes identiques). Comme $x_1, \dots, x_{n-1}$ sont distincts :
+$$P(X) = V(x_1, \dots, x_{n-1}) \prod_{i=1}^{n-1} (X - x_i).$$
+En évaluant en $X = x_n$ et en utilisant l'hypothèse de récurrence, on obtient $\prod_{1 \le i < j \le n} (x_j - x_i)$.
+\end{step}
+\end{proof}
+\begin{altproof}[Opérations élémentaires sur les lignes (valable sur tout anneau)]
+\begin{step}[Élimination de la première colonne]
+En effectuant successivement (du bas vers le haut, de $i = n$ jusqu'à $i = 2$) les opérations $L_i \leftarrow L_i - x_1 L_{i-1}$, la première colonne devient $(1, 0, \dots, 0)^\top$ et le coefficient $(i, j)$ ($i, j \ge 2$) devient $x_j^{i-1} - x_1 x_j^{i-2} = (x_j - x_1) x_j^{i-2}$.
+\end{step}
+\begin{step}[Factorisation par colonnes et récurrence]
+En développant par rapport à la première colonne puis en factorisant $(x_j - x_1)$ dans chaque colonne $j \ge 2$ :
+$$V(x_1, \dots, x_n) = \left(\prod_{j=2}^{n} (x_j - x_1)\right) V(x_2, \dots, x_n),$$
+d'où le résultat par récurrence sur $n$.
+\end{step}
+\end{altproof}
+\begin{jury}
+\item La preuve par opérations élémentaires fonctionne sur tout anneau commutatif (sans invoquer le nombre de racines d'un polynôme sur un corps) !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Formule de la comatrice $A \cdot \operatorname{com}(A)^\top = \det(A) I_n$]
+\meta{id}{demo-comatrice}
+\meta{concours}{capes,agreg}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Identifier le coefficient $(i, j)$ du produit $A \cdot \operatorname{com}(A)^\top$ comme le développement selon la ligne $j$ du déterminant de la matrice où la ligne $j$ est remplacée par la ligne $i$.}
+\meta{lessons}{CAPES-L05, AG-151}
+\begin{statement}
+Pour toute matrice $A \in \M_n(\K)$, $A \, \operatorname{com}(A)^\top = \operatorname{com}(A)^\top A = \det(A) I_n$. En particulier, si $A \in \GL_n(\K)$, $A^{-1} = \frac{1}{\det A}\operatorname{com}(A)^\top$.
+\end{statement}
+\begin{proof}
+\begin{step}[Calcul du coefficient $(i, j)$]
+Notons $\Delta_{j,k}$ le cofacteur d'indice $(j, k)$. Le coefficient $(i, j)$ de $A \, \operatorname{com}(A)^\top$ vaut :
+$$(A \, \operatorname{com}(A)^\top)_{i,j} = \sum_{k=1}^{n} a_{i,k} \Delta_{j,k}.$$
+\end{step}
+\begin{step}[Cas $i = j$ et cas $i \neq j$]
+- Si $i = j$, on reconnaît le développement de $\det(A)$ suivant la $i$-ème ligne, donc la somme vaut $\det(A)$.
+- Si $i \neq j$, c'est le développement suivant la $j$-ème ligne du déterminant de la matrice $A'$ obtenue à partir de $A$ en remplaçant sa $j$-ème ligne par sa $i$-ème ligne. Comme $A'$ possède deux lignes identiques, $\det(A') = 0$.
+Ainsi $A \, \operatorname{com}(A)^\top = \det(A) I_n$, et l'autre produit s'obtient par transposition.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Application classique : calcul de $\det(\operatorname{com}(A)) = (\det A)^{n-1}$ (d'abord pour $A \in \GL_n(\K)$, puis par densité de $\GL_n(\K)$ dans $\M_n(\K)$) et du rang de $\operatorname{com}(A)$ selon $\rg(A) \in \{n, n-1, \le n-2\}$.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Lemme des noyaux]
+\meta{id}{demo-lem-noyaux}
+\meta{concours}{agreg}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{5 min}
+\meta{keyidea}{Appliquer l'identité de Bézout $U P + V Q = 1$ dans $\K[X]$ à l'endomorphisme $u$ : $x = (UP)(u)(x) + (VQ)(u)(x)$.}
+\meta{lessons}{AG-152, AG-153}
+\begin{statement}
+Soient $P_1, \dots, P_r \in \K[X]$ deux à deux premiers entre eux et $u \in \mathcal{L}(E)$. Alors :
+$$\Ker\!\left((P_1 \cdots P_r)(u)\right) = \bigoplus_{i=1}^{r} \Ker(P_i(u)),$$
+et les projections associées sont des polynômes en $u$.
+\end{statement}
+\begin{proof}
+\begin{step}[Cas $r = 2$ via Bézout]
+Soient $P, Q \in \K[X]$ premiers entre eux. Il existe $U, V \in \K[X]$ tels que $UP + VQ = 1$, d'où $U(u)P(u) + V(u)Q(u) = \id_E$.
+- Inclusion $\Ker P(u) + \Ker Q(u) \subset \Ker(PQ)(u)$ : immédiate car $P(u)$ et $Q(u)$ commutent.
+- Somme directe : si $x \in \Ker P(u) \cap \Ker Q(u)$, alors $x = U(u)P(u)(x) + V(u)Q(u)(x) = 0$.
+- Inclusion réciproque : si $x \in \Ker(PQ)(u)$, posons $x_1 = V(u)Q(u)(x)$ et $x_2 = U(u)P(u)(x)$. Alors $x = x_1 + x_2$, $P(u)(x_1) = V(u)(PQ)(u)(x) = 0$ donc $x_1 \in \Ker P(u)$, et de même $x_2 \in \Ker Q(u)$.
+\end{step}
+\begin{step}[Récurrence sur $r$]
+On conclut par récurrence sur $r$ en notant que $P_r$ est premier avec $P_1 \cdots P_{r-1}$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Souligner que le lemme des noyaux est valable en dimension \textbf{quelconque} (même infinie) et que les projecteurs sont des polynômes en $u$ (clé de la décomposition de Dunford) !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème de Cayley--Hamilton]
+\meta{id}{demo-cayley-hamilton}
+\meta{concours}{agreg}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{7 min}
+\meta{keyidea}{Preuve algébrique valable sur tout corps via le sous-espace cyclique $E_x = \Vect(x, u(x), \dots, u^{p-1}(x))$, ou preuve topologique par densité des matrices diagonalisables dans $\M_n(\C)$.}
+\meta{lessons}{AG-152, AG-153}
+\meta{prooflabel}{Algébrique (sous-espaces cycliques)}
+\begin{statement}
+Pour tout endomorphisme $u$ d'un $\K$-espace vectoriel $E$ de dimension finie $n$, $\chi_u(u) = 0$.
+\end{statement}
+\begin{proof}
+\begin{step}[Sous-espace cyclique engendré par $x \neq 0$]
+Soit $x \in E \setminus \{0\}$. Comme $\dim E = n$, il existe un plus grand entier $p \ge 1$ tel que la famille $\mathcal{F} = (x, u(x), \dots, u^{p-1}(x))$ soit libre. Alors $F = \Vect(\mathcal{F})$ est stable par $u$, et $u^p(x) = -\sum_{k=0}^{p-1} a_k u^k(x)$.
+\end{step}
+\begin{step}[Matrice compagnon et divisibilité du polynôme caractéristique]
+La matrice de $u|_F$ dans la base $\mathcal{F}$ est une matrice compagnon de polynôme caractéristique $P(X) = X^p + \sum_{k=0}^{p-1} a_k X^k$, qui vérifie par construction $P(u)(x) = 0$.
+En complétant $\mathcal{F}$ en une base de $E$, la matrice de $u$ est triangulaire supérieure par blocs avec $u|_F$ en haut à gauche, donc $\chi_u(X) = P(X) Q(X)$.
+\end{step}
+\begin{step}[Conclusion]
+Ainsi $\chi_u(u)(x) = Q(u)(P(u)(x)) = Q(u)(0) = 0$. Ceci valant pour tout $x \in E$, $\chi_u(u) = 0$.
+\end{step}
+\end{proof}
+\begin{altproof}[Topologique par densité de $\mathcal{D}_n(\C)$ dans $\M_n(\C)$]
+\begin{step}[Vérification sur les matrices diagonalisables]
+Si $A = P D P^{-1}$ est diagonalisable avec $D = \diag(\lambda_1, \dots, \lambda_n)$, alors $\chi_A(A) = P \chi_A(D) P^{-1} = P \diag(\chi_A(\lambda_1), \dots, \chi_A(\lambda_n)) P^{-1} = 0$.
+\end{step}
+\begin{step}[Passage à la limite par densité]
+Pour toute $A \in \M_n(\C)$, on trigonalise $A = P T P^{-1}$ ; en perturbant légèrement les coefficients diagonaux de $T$ par $\varepsilon_k \to 0$ pour les rendre deux à deux distincts, on obtient une suite de matrices diagonalisables $A_k \to A$.
+Comme l'application $M \mapsto \chi_M(M)$ est polynomiale (donc continue) sur $\M_n(\C)$ et nulle sur les $A_k$, on obtient $\chi_A(A) = \lim_{k \to \infty} \chi_{A_k}(A_k) = 0$.
+\end{step}
+\end{altproof}
+\begin{altproof}[Algébrique universelle par la comatrice dans $\M_n(A)[X]$]
+\begin{step}[Identité de la comatrice dans $\M_n(A[X])$]
+Soit $A$ un anneau commutatif et $M \in \M_n(A)$. Dans $\M_n(A[X])$, la formule de la comatrice appliquée à $X I_n - M$ donne :
+$$(X I_n - M) \, \operatorname{com}(X I_n - M)^\top = \chi_M(X) \, I_n.$$
+En identifiant $\M_n(A[X])$ à $\M_n(A)[X]$, écrivons $\operatorname{com}(X I_n - M)^\top = \sum_{k=0}^{n-1} B_k X^k$ ($B_k \in \M_n(A)$) et $\chi_M(X) = \sum_{k=0}^{n} c_k X^k$.
+\end{step}
+\begin{step}[Identification des coefficients et télescopage]
+En identifiant les coefficients des puissances de $X$ dans $(X I_n - M)\sum_{k=0}^{n-1} B_k X^k = \sum_{k=0}^n c_k I_n X^k$, on obtient $B_{k-1} - M B_k = c_k I_n$ (avec $B_{-1} = B_n = 0$).
+En multipliant à gauche par $M^k$ et en sommant de $k = 0$ à $n$ :
+$$\chi_M(M) = \sum_{k=0}^{n} c_k M^k = \sum_{k=0}^{n} (M^k B_{k-1} - M^{k+1} B_k) = 0$$
+par somme télescopique ! (Éviter soigneusement de « substituer $X = M$ » sans précaution car $\M_n(A)$ n'est pas commutatif.)
+\end{step}
+\end{altproof}
+\begin{jury}
+\item Trois angles complémentaires : cyclique (corps quelconque), densité (MP/topologie) et comatrice par télescopage (valable sur tout anneau commutatif, attention au piège de non-commutativité !).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Décomposition de Dunford]
+\meta{id}{demo-dunford}
+\meta{concours}{agreg}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{exigibilite}{classique}
+\meta{boardtime}{9 min}
+\meta{keyidea}{Appliquer le lemme des noyaux à $\chi_u(X) = \prod (X - \lambda_i)^{m_i}$ pour obtenir les projecteurs spectraux $p_i \in \K[u]$, poser $d = \sum \lambda_i p_i$ et $n = u - d$.}
+\meta{lessons}{AG-152, AG-153}
+\begin{statement}
+Soit $u \in \mathcal{L}(E)$ ($\dim E < +\infty$) dont le polynôme caractéristique $\chi_u$ est scindé sur $\K$. Il existe un unique couple $(d, n) \in \mathcal{L}(E)^2$ tel que $u = d + n$, $d$ diagonalisable, $n$ nilpotent et $dn = nd$. De plus, $d, n \in \K[u]$.
+\end{statement}
+\begin{proof}
+\begin{step}[Existence via le lemme des noyaux]
+Écrivons $\chi_u(X) = \prod_{i=1}^r (X - \lambda_i)^{m_i}$ avec $\lambda_i$ distincts. Par Cayley--Hamilton et le lemme des noyaux, $E = \bigoplus_{i=1}^r N_i$ où $N_i = \Ker(u - \lambda_i \id)^{m_i}$, et les projections $p_i$ sur $N_i$ parallèlement à $\bigoplus_{j \neq i} N_j$ sont des polynômes en $u$.
+Posons $d = \sum_{i=1}^r \lambda_i p_i \in \K[u]$ et $n = u - d \in \K[u]$. Alors $d$ et $n$ commutent (polynômes en $u$), $d$ est diagonalisable (valant $\lambda_i \id$ sur $N_i$), et sur chaque $N_i$, $n|_{N_i} = (u - \lambda_i \id)|_{N_i}$ vérifie $n^{m_i}|_{N_i} = 0$, donc $n^{\max m_i} = 0$ : $n$ est nilpotent.
+\end{step}
+\begin{step}[Unicité]
+Soit $u = d' + n'$ une autre décomposition. Comme $d'$ et $n'$ commutent avec $u$, ils commutent avec tout polynôme en $u$, donc avec $d$ et $n$.
+Ainsi $d - d' = n' - n$. D'une part, $d$ et $d'$ sont diagonalisables et commutent, donc sont codiagonalisables : $d - d'$ est diagonalisable. D'autre part, $n$ et $n'$ sont nilpotents et commutent, donc $(n' - n)^k = 0$ par la formule du binôme : $n' - n$ est nilpotent.
+Le seul endomorphisme à la fois diagonalisable et nilpotent est $0$, donc $d = d'$ et $n = n'$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Piège fatal à éviter : pour justifier que $d - d'$ est diagonalisable, il FAUT prouver que $d$ et $d'$ commutent (en passant par $d \in \K[u]$) !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Codiagonalisation et cotrigonalisation d'endomorphismes qui commutent]
+\meta{id}{demo-cotrigonalisation}
+\meta{concours}{agreg}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{exigibilite}{classique}
+\meta{boardtime}{7 min}
+\meta{keyidea}{Si $uv = vu$, chaque sous-espace propre de $u$ est stable par $v$, et la restriction d'un endomorphisme diagonalisable (ou trigonalisable) à un sous-espace stable reste diagonalisable (ou trigonalisable).}
+\meta{lessons}{AG-152, AG-153}
+\begin{statement}
+Soit $\mathcal{F} \subset \mathcal{L}(E)$ une famille d'endomorphismes diagonalisables (resp. trigonalisables) qui commutent deux à deux ($\dim E < +\infty$). Il existe une base commune de $E$ dans laquelle tous les éléments de $\mathcal{F}$ sont diagonaux (resp. triangulaires supérieurs).
+\end{statement}
+\begin{proof}
+\begin{step}[Cas diagonalisable par récurrence sur $n = \dim E$]
+Si tous les éléments de $\mathcal{F}$ sont des homothéties, toute base convient. Sinon, il existe $u \in \mathcal{F}$ non homothétique, donc possédant au moins deux valeurs propres distinctes $\lambda_1, \dots, \lambda_r$ ($r \ge 2$), et $E = \bigoplus_{i=1}^r E_{\lambda_i}(u)$ avec $\dim E_{\lambda_i}(u) < n$.
+Pour tout $v \in \mathcal{F}$, comme $uv = vu$, chaque $E_{\lambda_i}(u)$ est stable par $v$. L'endomorphisme induit $v|_{E_{\lambda_i}(u)}$ est encore diagonalisable (son polynôme minimal divise $\mu_v$, scindé à racines simples). Par hypothèse de récurrence sur chaque $E_{\lambda_i}(u)$, la concaténation des bases obtenues codiagonalise $\mathcal{F}$.
+\end{step}
+\begin{step}[Cas trigonalisable (existence d'un vecteur propre commun)]
+De même par récurrence sur $n$ : si $\mathcal{F}$ contient un élément non homothétique $u$, choisir une valeur propre $\lambda$ de $u$ ; l'espace propre $E_\lambda(u)$ (de dimension $1 \le d < n$) est stable par toute la famille $\mathcal{F}$, et les induits restent trigonalisables. Par récurrence sur $E_\lambda(u)$, ils admettent un vecteur propre commun $e_1$. En passant au quotient $E/\K e_1$ (ou par récurrence directe), on obtient une base de cotrigonalisation.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Application directe : si $u$ et $v$ commutent et sont diagonalisables, alors $u + v$ et $uv$ sont diagonalisables.
+\end{jury}
+\end{demonstration}
+
+\end{document}

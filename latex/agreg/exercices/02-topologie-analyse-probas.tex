@@ -1,0 +1,390 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Exercices Corrigés Agrégation Interne — Topologie, Analyse et Probabilités}
+\concours{agreg}
+\domain{Analyse \& Topologie}
+\sourcelabel{Bibm@th — Feuilles d'exercices Agrégation interne Analyse, Topologie \& Probabilités}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+
+\begin{document}
+\maketitle
+
+\begin{exercise}[Non-équivalence de normes et continuité de formes linéaires]
+\meta{id}{ex-agreg-topo-1}
+\meta{chapterid}{agreg-ch-11-topologie-evn}
+\meta{domain}{Analyse \& Topologie}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-continuite-app-lineaire, m-agreg-densite-evn}
+Sur $E = \mathcal{C}([0, 1], \R)$, on considère $\|f\|_1 = \int_0^1 |f(t)|\,dt$ et $\|f\|_\infty = \sup_{[0,1]} |f|$.
+1) Étudier la continuité de la forme linéaire $\delta_0 : f \mapsto f(0)$ pour $\|\cdot\|_\infty$ puis pour $\|\cdot\|_1$.
+2) Montrer que $\Ker(\delta_0)$ est fermé pour $\|\cdot\|_\infty$, mais dense dans $(E, \|\cdot\|_1)$.
+\begin{hint}
+Pour 2), approcher toute $f \in E$ en norme $L^1$ par une suite $(f_n)$ de fonctions continues nulles en $0$ qui coïncident avec $f$ sur $[1/n, 1]$.
+\end{hint}
+\begin{solution}
+1) $|\delta_0(f)| = |f(0)| \le \|f\|_\infty$ (avec égalité pour $f \equiv 1$), donc $\delta_0$ est continue pour $\|\cdot\|_\infty$ de norme $1$.
+En revanche, pour $f_n(t) = (1 - t)^n$, $\|f_n\|_1 = \frac{1}{n+1} \to 0$ tandis que $\delta_0(f_n) = 1 \not\to 0$, donc $\delta_0$ est discontinue pour $\|\cdot\|_1$ (ce qui prouve que $\|\cdot\|_1$ et $\|\cdot\|_\infty$ ne sont pas équivalentes).
+2) $\Ker(\delta_0) = \delta_0^{-1}(\{0\})$ est fermé pour $\|\cdot\|_\infty$ par continuité de $\delta_0$.
+Pour $\|\cdot\|_1$, un hyperplan noyau d'une forme linéaire discontinue est nécessairement dense ! Explicitement, pour $f \in E$, posons $f_n(t) = f(t)$ sur $[1/n, 1]$ et $f_n(t) = n t f(1/n)$ sur $[0, 1/n]$. Alors $f_n \in \Ker(\delta_0)$ et $\|f - f_n\|_1 = \int_0^{1/n} |f(t) - f_n(t)|\,dt \le \frac{2\|f\|_\infty}{n} \to 0$.
+\end{solution}
+\begin{jury}
+\item Contre-exemple fondamental de topologie en dimension infinie : un hyperplan est soit fermé (forme continue), soit dense (forme discontinue).
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Théorème de Riesz : la boule unité est compacte ssi $\dim E < +\infty$]
+\meta{id}{ex-agreg-comp-1}
+\meta{chapterid}{agreg-ch-12-compacite-completude}
+\meta{domain}{Analyse \& Topologie}
+\meta{difficulty}{3}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-compacite-banach}
+Soit $(E, \|\cdot\|)$ un $\R$-espace vectoriel normé.
+1) \textbf{Lemme de Riesz} : soit $F \subsetneq E$ un sous-espace fermé strict. Montrer que pour tout $\varepsilon \in ]0, 1[$, il existe $u \in E$ tel que $\|u\| = 1$ et $d(u, F) \ge 1 - \varepsilon$.
+2) En déduire que si la boule unité fermée $B_f(0, 1)$ est compacte, alors $E$ est de dimension finie.
+\begin{hint}
+Pour 1), prendre $x \in E \setminus F$ (donc $d = d(x, F) > 0$), choisir $y_0 \in F$ tel que $\|x - y_0\| \le \frac{d}{1-\varepsilon}$, et poser $u = \frac{x - y_0}{\|x - y_0\|}$.
+\end{hint}
+\begin{solution}
+1) Comme $F$ est fermé et $F \neq E$, choisissons $x \in E \setminus F$. Alors $d = d(x, F) > 0$. Comme $\frac{d}{1-\varepsilon} > d$, il existe $y_0 \in F$ tel que $\|x - y_0\| \le \frac{d}{1-\varepsilon}$.
+Posons $u = \frac{x - y_0}{\|x - y_0\|}$, de norme $1$. Pour tout $y \in F$, $y_0 + \|x - y_0\| y \in F$, donc :
+$$\|u - y\| = \frac{\|x - (y_0 + \|x-y_0\| y)\|}{\|x - y_0\|} \ge \frac{d}{d/(1-\varepsilon)} = 1 - \varepsilon.$$
+2) Supposons $\dim E = +\infty$. Construisons par récurrence une suite $(u_n)$ dans la sphère unité telle que $\forall n \neq m,\; \|u_n - u_m\| \ge \frac{1}{2}$ : ayant choisi $u_1, \dots, u_n$, le sous-espace $F_n = \Vect(u_1, \dots, u_n)$ est de dimension finie donc fermé et strict dans $E$. Le lemme de Riesz avec $\varepsilon = 1/2$ fournit $u_{n+1}$ de norme $1$ tel que $d(u_{n+1}, F_n) \ge 1/2$.
+La suite $(u_n)$ de $B_f(0, 1)$ n'admet aucune sous-suite de Cauchy, donc aucune sous-suite convergente : $B_f(0, 1)$ n'est pas compacte.
+\end{solution}
+\begin{jury}
+\item Démonstration incontournable de la leçon sur la compacité (ne pas oublier de justifier pourquoi $F_n$ de dimension finie est fermé dans $E$ !).
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Point fixe pour une itérée contractante et équation intégrale de Volterra]
+\meta{id}{ex-agreg-comp-2}
+\meta{chapterid}{agreg-ch-12-compacite-completude}
+\meta{domain}{Analyse \& Topologie}
+\meta{difficulty}{3}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-compacite-banach, m-agreg-connexite-arcs}
+Soit $g \in \mathcal{C}([0, 1], \R)$ et $K \in \mathcal{C}([0, 1]^2, \R)$. Montrer qu'il existe une unique fonction $f \in \mathcal{C}([0, 1], \R)$ telle que pour tout $x \in [0, 1]$ :
+$$f(x) = g(x) + \int_0^x K(x, t) f(t)\,dt.$$
+\begin{hint}
+Définir l'opérateur $T(f)(x) = g(x) + \int_0^x K(x,t)f(t)\,dt$ sur l'espace de Banach $(\mathcal{C}([0,1]), \|\cdot\|_\infty)$ et montrer par récurrence que $|T^n(f_1)(x) - T^n(f_2)(x)| \le \frac{(Mx)^n}{n!}\|f_1 - f_2\|_\infty$ où $M = \|K\|_\infty$.
+\end{hint}
+\begin{solution}
+$E = (\mathcal{C}([0, 1], \R), \|\cdot\|_\infty)$ est complet et $T : E \to E$ est bien défini. Posons $M = \sup_{[0,1]^2} |K(x, t)|$.
+Montrons par récurrence sur $n \ge 1$ que pour tous $f_1, f_2 \in E$ et tout $x \in [0, 1]$ :
+$$|T^n(f_1)(x) - T^n(f_2)(x)| \le \frac{(Mx)^n}{n!} \|f_1 - f_2\|_\infty.$$
+Pour $n = 1$ : $|T(f_1)(x) - T(f_2)(x)| \le \int_0^x M \|f_1 - f_2\|_\infty\,dt = Mx \|f_1 - f_2\|_\infty$.
+Hérédité : $|T^{n+1}(f_1)(x) - T^{n+1}(f_2)(x)| \le \int_0^x M \frac{(Mt)^n}{n!} \|f_1 - f_2\|_\infty\,dt = \frac{(Mx)^{n+1}}{(n+1)!} \|f_1 - f_2\|_\infty$.
+Ainsi $\|T^n(f_1) - T^n(f_2)\|_\infty \le \frac{M^n}{n!} \|f_1 - f_2\|_\infty$. Comme $\frac{M^n}{n!} \to 0$, il existe $p \ge 1$ tel que $T^p$ soit contractante. Par le théorème du point fixe pour une itérée, $T$ admet un unique point fixe $f \in E$.
+\end{solution}
+\begin{jury}
+\item Variante élégante : utiliser la norme pondérée équivalente $\|f\|_\alpha = \sup_{[0,1]} e^{-\alpha x}|f(x)|$ (avec $\alpha > M$), qui rend $T$ directement contractante !
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Équivalent d'une suite récurrente lente et série associée]
+\meta{id}{ex-agreg-ser-1}
+\meta{chapterid}{agreg-ch-13-suites-series}
+\meta{domain}{Analyse \& Topologie}
+\meta{difficulty}{3}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-equiv-suite-lente}
+Soit $(u_n)$ définie par $u_0 > 0$ et $u_{n+1} = \ln(1 + u_n)$ pour tout $n \in \N$.
+1) Montrer que $(u_n)$ décroît vers $0$.
+2) Déterminer un équivalent simple de $u_n$, puis étudier la nature de la série $\sum u_n^\alpha$ selon $\alpha \in \R$.
+\begin{hint}
+Comme $u_{n+1} = u_n - \frac{u_n^2}{2} + o(u_n^2)$, étudier la limite de $\frac{1}{u_{n+1}} - \frac{1}{u_n}$ et appliquer Cesàro.
+\end{hint}
+\begin{solution}
+1) Par récurrence $u_n > 0$, et comme $\ln(1+x) < x$ pour $x > 0$, $u_{n+1} < u_n$. La suite décroissante minorée par $0$ converge vers $\ell \ge 0$ vérifiant $\ln(1+\ell) = \ell$, d'où $\ell = 0$.
+2) En $0$, $\ln(1+u_n) = u_n - \frac{u_n^2}{2} + o(u_n^2)$, donc :
+$$\frac{1}{u_{n+1}} - \frac{1}{u_n} = \frac{u_n - u_{n+1}}{u_n u_{n+1}} = \frac{\frac{1}{2}u_n^2 + o(u_n^2)}{u_n^2 + o(u_n^2)} \xrightarrow[n\to\infty]{} \frac{1}{2}.$$
+Par le théorème de Cesàro, $\frac{1}{n}\left(\frac{1}{u_n} - \frac{1}{u_0}\right) \to \frac{1}{2}$, donc $\frac{1}{u_n} \sim \frac{n}{2}$, c'est-à-dire $u_n \sim \frac{2}{n}$.
+Par équivalence des séries à termes positifs, $u_n^\alpha \sim \frac{2^\alpha}{n^\alpha}$, donc $\sum u_n^\alpha$ converge ssi $\alpha > 1$.
+\end{solution}
+\begin{jury}
+\item On peut même pousser le développement asymptotique d'un cran en étudiant $\frac{1}{u_{n+1}} - \frac{1}{u_n} - \frac{1}{2} \sim \frac{u_n}{12} \sim \frac{1}{6n}$, qui donne un terme logarithmique !
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Critère d'Abel et divergence de la série $\sum \frac{\sin(\ln n)}{n}$]
+\meta{id}{ex-agreg-ser-2}
+\meta{chapterid}{agreg-ch-13-suites-series}
+\meta{domain}{Analyse \& Topologie}
+\meta{difficulty}{3}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-transformation-abel}
+1) Soit $\theta \in \R \setminus 2\pi\Z$ et $\alpha > 0$. Montrer que la série $\sum_{n \ge 1} \frac{\cos(n\theta)}{n^\alpha}$ converge (et qu'elle converge uniformément en $\theta$ sur $[\delta, 2\pi-\delta]$ pour tout $\delta \in ]0, \pi[$).
+2) Montrer que la série $\sum_{n \ge 1} \frac{\sin(\ln n)}{n}$ diverge.
+\begin{hint}
+Pour 2), comparer la série à l'intégrale $\int_1^N \frac{\sin(\ln t)}{t}\,dt = 1 - \cos(\ln N)$ en majorant $|f(t) - f(n)|$ par l'IAF sur $[n, n+1]$.
+\end{hint}
+\begin{solution}
+1) Les sommes partielles $B_n(\theta) = \sum_{k=1}^n \cos(k\theta)$ vérifient $|B_n(\theta)| \le \frac{1}{|\sin(\theta/2)|} \le \frac{1}{\sin(\delta/2)} = M$ sur $[\delta, 2\pi-\delta]$.
+Par transformation d'Abel, le reste d'ordre $N$ vérifie $\left|\sum_{k=N+1}^P \frac{\cos(k\theta)}{k^\alpha}\right| \le \frac{2M}{(N+1)^\alpha} \to 0$ uniformément sur $[\delta, 2\pi-\delta]$, ce qui établit la convergence uniforme (critère de Cauchy uniforme).
+2) Posons $f(t) = \frac{\sin(\ln t)}{t}$ sur $[1, +\infty[$. On a $|f'(t)| = \left|\frac{\cos(\ln t) - \sin(\ln t)}{t^2}\right| \le \frac{2}{t^2}$.
+Par l'IAF, $w_n = f(n) - \int_n^{n+1} f(t)\,dt$ vérifie $|w_n| \le \int_n^{n+1} |f(n) - f(t)|\,dt \le \frac{2}{n^2}$, donc la série $\sum w_n$ converge absolument.
+Or $\sum_{k=1}^{N-1} \int_k^{k+1} f(t)\,dt = \int_1^N \frac{\sin(\ln t)}{t}\,dt = \big[-\cos(\ln t)\big]_1^N = 1 - \cos(\ln N)$, qui n'a pas de limite quand $N \to +\infty$. Donc $\sum f(n)$ diverge.
+\end{solution}
+\begin{jury}
+\item La technique de comparaison série--intégrale via l'IAF sur $w_n = f(n) - \int_n^{n+1} f(t)\,dt$ fonctionne même lorsque $f$ n'est pas monotone !
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Fonction $\zeta$ de Riemann : régularité $\mathcal{C}^\infty$ et équivalent en $1^+$]
+\meta{id}{ex-agreg-sf-1}
+\meta{chapterid}{agreg-ch-14-suites-fonctions}
+\meta{domain}{Analyse \& Topologie}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-cvu-interversion}
+On définit $\zeta(x) = \sum_{n=1}^{+\infty} \frac{1}{n^x}$ pour $x > 1$.
+1) Montrer que $\zeta$ est de classe $\mathcal{C}^\infty$ sur $]1, +\infty[$ et convexe.
+2) Montrer que $\zeta(x) \sim_{x \to 1^+} \frac{1}{x-1}$ et calculer $\lim_{x \to +\infty} \zeta(x)$.
+\begin{hint}
+Pour 2), encadrer $\sum_{n=1}^{+\infty} \frac{1}{n^x}$ par des intégrales grâce à la décroissance de $t \mapsto t^{-x}$ sur $[1, +\infty[$.
+\end{hint}
+\begin{solution}
+1) Sur tout $[a, +\infty[$ avec $a > 1$, $|(n^{-x})^{(k)}| = \frac{(\ln n)^k}{n^x} \le \frac{(\ln n)^k}{n^a}$, terme général d'une série convergente. Par convergence normale sur tout $[a, +\infty[$, $\zeta \in \mathcal{C}^\infty(]1, +\infty[)$ et $\zeta''(x) = \sum_{n=1}^\infty \frac{(\ln n)^2}{n^x} > 0$, donc $\zeta$ est strictement convexe.
+2) La fonction $t \mapsto t^{-x}$ étant décroissante sur $[1, +\infty[$, on a pour tout $n \ge 1$ :
+$$\int_n^{n+1} \frac{dt}{t^x} \le \frac{1}{n^x} \le \int_{n-1}^n \frac{dt}{t^x} \quad (n \ge 2).$$
+En sommant : $\frac{1}{x-1} = \int_1^{+\infty} t^{-x}\,dt \le \zeta(x) \le 1 + \int_1^{+\infty} t^{-x}\,dt = 1 + \frac{1}{x-1}$.
+En multipliant par $x - 1 > 0$ : $1 \le (x-1)\zeta(x) \le x \to 1$, donc $\zeta(x) \sim_{1^+} \frac{1}{x-1}$.
+En $+\infty$, la convergence normale sur $[2, +\infty[$ autorise l'interversion limite--somme : $\lim_{x\to+\infty} \zeta(x) = 1 + \sum_{n=2}^\infty 0 = 1$.
+\end{solution}
+\begin{jury}
+\item Exercice modèle d'étude complète d'une somme de série de fonctions (domaine, régularité, variations, limites et équivalents aux bornes).
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Série entière solution d'EDO et calcul de $\sum \frac{1}{n^2 2^n}$]
+\meta{id}{ex-agreg-se-1}
+\meta{chapterid}{agreg-ch-15-series-entieres}
+\meta{domain}{Analyse \& Topologie}
+\meta{difficulty}{3}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-rayon-convergence, m-agreg-dse-equadiff}
+1) Développer en série entière au voisinage de $0$ la fonction $f(x) = \frac{\arcsin x}{\sqrt{1-x^2}}$ en formant une équation différentielle simple vérifiée par $f$.
+2) En intégrant terme à terme, en déduire le DSE de $(\arcsin x)^2$ puis la valeur de $\sum_{n=1}^{+\infty} \frac{2^{2n}}{n^2 \binom{2n}{n}} \cdot \frac{1}{4^n}$.
+\begin{hint}
+Montrer que $(1 - x^2)f'(x) - x f(x) = 1$ avec $f(0) = 0$, et remarquer que $f(x) = \frac{1}{2}\big((\arcsin x)^2\big)'$.
+\end{hint}
+\begin{solution}
+1) Sur $]-1, 1[$, $f'(x) = \frac{1}{1-x^2} + \frac{x \arcsin x}{(1-x^2)^{3/2}}$, donc $(1-x^2)f'(x) - x f(x) = 1$ et $f(0) = 0$.
+En cherchant $y(x) = \sum_{n=0}^{+\infty} a_n x^n$, on obtient $a_0 = 0$, $a_1 = 1$, et $(n+1)a_{n+1} = n a_{n-1}$ pour $n \ge 1$.
+Ainsi $a_{2p} = 0$ et $a_{2p+1} = \frac{2p}{2p+1} a_{2p-1} = \frac{2^{2p} (p!)^2}{(2p+1)!} = \frac{2^{2p}}{(2p+1)\binom{2p}{p}}$.
+Synthèse : $\frac{a_{2p+1}}{a_{2p-1}} = \frac{2p}{2p+1} \to 1$, donc le rayon vaut $R = 1$. Par unicité de Cauchy--Lipschitz sur $]-1, 1[$, $f(x) = \sum_{p=0}^{+\infty} \frac{2^{2p}}{(2p+1)\binom{2p}{p}} x^{2p+1}$.
+2) En intégrant terme à terme sur $[0, x]$ ($|x| < 1$) :
+$$\frac{1}{2}(\arcsin x)^2 = \sum_{p=0}^{+\infty} \frac{2^{2p}}{(2p+1)(2p+2)\binom{2p}{p}} x^{2p+2} = \frac{1}{2}\sum_{n=1}^{+\infty} \frac{2^{2n}}{n^2 \binom{2n}{n}} \left(\frac{x}{2}\right)^{2n} \cdot 2 \dots$$
+Vérifions le coefficient pour $n = p+1$ : $\frac{2^{2p}}{(2p+1)(2p+2)\binom{2p}{p}} = \frac{2^{2(n-1)} ((n-1)!)^2}{(2n)!} = \frac{2^{2n}}{4 n^2 \binom{2n}{n}}$.
+Donc $(\arcsin x)^2 = \frac{1}{2}\sum_{n=1}^{+\infty} \frac{(2x)^{2n}}{n^2 \binom{2n}{n}}$ sur $]-1, 1[$ (et encore en $x=1/2$!). En $x = 1/2$, $\arcsin(1/2) = \frac{\pi}{6}$, donc $\sum_{n=1}^{+\infty} \frac{1}{n^2 \binom{2n}{n}} = 2\left(\frac{\pi}{6}\right)^2 = \frac{\pi^2}{18}$.
+\end{solution}
+\begin{jury}
+\item En posant $x = 1$ (valable par Abel radial car la série converge par Stirling : $\binom{2n}{n} \sim \frac{4^n}{\sqrt{\pi n}}$), on retrouve aussi $\sum_{n=1}^{+\infty} \frac{4^n}{n^2 \binom{2n}{n}} = \frac{\pi^2}{2}$ !
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Inégalité de Wirtinger par la formule de Parseval]
+\meta{id}{ex-agreg-four-1}
+\meta{chapterid}{agreg-ch-16-fourier-hilbert}
+\meta{domain}{Analyse \& Topologie}
+\meta{difficulty}{3}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-fourier-parseval}
+Soit $f : \R \to \C$ une fonction de classe $\mathcal{C}^1$, $2\pi$-périodique, de valeur moyenne nulle ($\int_0^{2\pi} f(t)\,dt = 0$).
+Montrer l'inégalité de Wirtinger :
+$$\int_0^{2\pi} |f(t)|^2\,dt \le \int_0^{2\pi} |f'(t)|^2\,dt,$$
+et déterminer les cas d'égalité.
+\begin{hint}
+Relier les coefficients de Fourier exponentiels $c_n(f')$ et $c_n(f)$ par une intégration par parties, puis appliquer l'identité de Parseval à $f$ et à $f'$.
+\end{hint}
+\begin{solution}
+Par intégration par parties (les termes de bord s'annulent par $2\pi$-périodicité), on a $c_n(f') = i n c_n(f)$ pour tout $n \in \Z$, et par hypothèse $c_0(f) = 0$.
+En appliquant la formule de Parseval aux fonctions continues $f$ et $f'$ :
+$$\frac{1}{2\pi}\int_0^{2\pi} |f(t)|^2\,dt = \sum_{n \in \Z^*} |c_n(f)|^2 \le \sum_{n \in \Z^*} n^2 |c_n(f)|^2 = \sum_{n \in \Z} |c_n(f')|^2 = \frac{1}{2\pi}\int_0^{2\pi} |f'(t)|^2\,dt.$$
+Il y a égalité ssi $\sum_{|n| \ge 2} (n^2 - 1)|c_n(f)|^2 = 0$, soit $c_n(f) = 0$ pour tout $|n| \ge 2$. Comme $f$ est continue de série de Fourier convergente (Dirichlet), $f(t) = c_1 e^{it} + c_{-1} e^{-it} = a\cos t + b\sin t$.
+\end{solution}
+\begin{jury}
+\item Démonstration directe (5 minutes) qui est aussi la clé de la preuve de l'inégalité isopérimétrique par séries de Fourier !
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Fonction $\Gamma$ d'Euler et formule des compléments / convexité]
+\meta{id}{ex-agreg-int-1}
+\meta{chapterid}{agreg-ch-17-integration-parametres}
+\meta{domain}{Analyse \& Topologie}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-tcd-parametre}
+On définit $\Gamma(x) = \int_0^{+\infty} t^{x-1} e^{-t}\,dt$.
+1) Déterminer le domaine de définition de $\Gamma$, prouver qu'elle est de classe $\mathcal{C}^\infty$ sur $]0, +\infty[$ et log-convexe.
+2) Établir $\Gamma(x+1) = x\Gamma(x)$, $\Gamma(n+1) = n!$ et $\Gamma(1/2) = \sqrt{\pi}$.
+\begin{hint}
+Pour la log-convexité, appliquer Cauchy--Schwarz à $\Gamma\left(\frac{x+y}{2}\right)$ ou vérifier $(\ln \Gamma)'' = \frac{\Gamma''\Gamma - (\Gamma')^2}{\Gamma^2} \ge 0$ par Cauchy--Schwarz !
+\end{hint}
+\begin{solution}
+1) En $0^+$, $t^{x-1} e^{-t} \sim t^{x-1}$ est intégrable ssi $x > 0$. En $+\infty$, $t^2 \cdot t^{x-1} e^{-t} \to 0$ pour tout $x \in \R$. Donc $\Gamma$ est définie sur $]0, +\infty[$.
+Sur tout segment $[a, b] \subset ]0, +\infty[$, la dérivée $k$-ième en $x$ vaut $(\ln t)^k t^{x-1} e^{-t}$, dominée par $|\ln t|^k (t^{a-1} + t^{b-1}) e^{-t} \in L^1(]0, +\infty[)$. Donc $\Gamma \in \mathcal{C}^\infty(]0, +\infty[)$ et $\Gamma^{(k)}(x) = \int_0^{+\infty} (\ln t)^k t^{x-1} e^{-t}\,dt$.
+Par Cauchy--Schwarz, $(\Gamma'(x))^2 = \left(\int_0^\infty (\ln t t^{(x-1)/2} e^{-t/2})(t^{(x-1)/2} e^{-t/2})\,dt\right)^2 \le \Gamma''(x)\Gamma(x)$, donc $(\ln \Gamma)''(x) \ge 0$ : $\Gamma$ est log-convexe.
+2) Une IPP sur $[\varepsilon, A]$ puis passage à la limite donne $\Gamma(x+1) = x\Gamma(x)$, et $\Gamma(1) = 1$ entraîne $\Gamma(n+1) = n!$. Enfin, avec $t = u^2$ : $\Gamma(1/2) = \int_0^{+\infty} u^{-1} e^{-u^2} 2u\,du = 2\int_0^{+\infty} e^{-u^2}\,du = \sqrt{\pi}$.
+\end{solution}
+\begin{jury}
+\item Démonstration incontournable de la leçon sur les intégrales à paramètres (penser aussi au théorème de Bohr--Mollerup qui caractérise $\Gamma$ par ces trois propriétés).
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Calcul de l'intégrale de Dirichlet via un paramètre exponentiel]
+\meta{id}{ex-agreg-int-2}
+\meta{chapterid}{agreg-ch-17-integration-parametres}
+\meta{domain}{Analyse \& Topologie}
+\meta{difficulty}{3}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-tcd-parametre}
+On pose $F(x) = \int_0^{+\infty} e^{-xt} \frac{\sin t}{t}\,dt$ pour $x > 0$.
+1) Montrer que $F$ est de classe $\mathcal{C}^1$ sur $]0, +\infty[$, calculer $F'(x)$ et en déduire $F(x) = \frac{\pi}{2} - \arctan(x)$.
+2) En justifiant la continuité en $x = 0^+$ (par IPP et TCD), conclure que $\int_0^{+\infty} \frac{\sin t}{t}\,dt = \frac{\pi}{2}$.
+\begin{hint}
+Pour 2), écrire sur $[0, +\infty[$ : $F(x) = \int_0^1 e^{-xt}\frac{\sin t}{t}\,dt + \left[e^{-xt}\frac{1-\cos t}{t}\right]_1^\infty + \int_1^\infty \dots$ ou intégrer par parties avec $v'(t) = \sin t$ sur $[1, +\infty[$ pour obtenir une domination uniforme en $x \ge 0$ !
+\end{hint}
+\begin{solution}
+1) Sur $[a, +\infty[$ ($a > 0$), $\left|\frac{\partial}{\partial x}\left(e^{-xt}\frac{\sin t}{t}\right)\right| = |e^{-xt}\sin t| \le e^{-at} \in L^1(\R_+)$.
+Donc $F$ est $\mathcal{C}^1$ sur $]0, +\infty[$ et $F'(x) = -\int_0^{+\infty} e^{-xt}\sin t\,dt = -\operatorname{Im}\!\left(\int_0^{+\infty} e^{-(x-i)t}\,dt\right) = -\frac{1}{1+x^2}$.
+Comme $|F(x)| \le \int_0^{+\infty} e^{-xt}\,dt = \frac{1}{x} \to 0$ quand $x \to +\infty$, on obtient $F(x) = \frac{\pi}{2} - \arctan x$.
+2) Découpons $F(x) = \int_0^1 e^{-xt}\frac{\sin t}{t}\,dt + \int_1^{+\infty} e^{-xt}\frac{\sin t}{t}\,dt$. Le premier morceau tend vers $\int_0^1 \frac{\sin t}{t}\,dt$ (TCD trivial, dominé par $1$).
+Pour le second, une IPP (avec $v(t) = -\cos t$) donne pour tout $x \ge 0$ :
+$$\int_1^{+\infty} e^{-xt}\frac{\sin t}{t}\,dt = e^{-x}\cos 1 - \int_1^{+\infty} \cos t \cdot e^{-xt}\left(\frac{x}{t} + \frac{1}{t^2}\right) dt.$$
+Le terme $\int_1^{+\infty} \cos t \frac{e^{-xt}}{t^2}\,dt$ converge par TCD (dominé par $1/t^2$), et $\left|x\int_1^{+\infty} \frac{\cos t}{t}e^{-xt}\,dt\right| \le x \int_1^{+\infty} e^{-xt}\,dt = e^{-x}$... attention, cette majoration ne tend pas vers $0$ ! Mieux : écrire $\int_1^{+\infty} \frac{x e^{-xt}}{t}\cos t\,dt$ : avec une seconde IPP (ou en majorant $\int_1^\infty \frac{x e^{-xt}}{t}\,dt = \int_x^\infty \frac{e^{-u}}{u}\,du$? Non, $x \ln(1/x) \to 0$ ! En effet : $\int_1^{1/x} \frac{x}{t}\,dt + \int_{1/x}^\infty x^2 e^{-xt}\,dt = x\ln(1/x) + x e^{-1} \to 0$ !).
+Ainsi $\lim_{x \to 0^+} F(x) = \int_0^1 \frac{\sin t}{t}\,dt + \cos 1 - \int_1^{+\infty} \frac{\cos t}{t^2}\,dt = \int_0^{+\infty} \frac{\sin t}{t}\,dt = \frac{\pi}{2}$.
+\end{solution}
+\begin{jury}
+\item Subtilité décisive que le jury adore tester : la domination en $x = 0$ échoue sur $\int_1^\infty e^{-xt}\frac{\sin t}{t}\,dt$, il faut obligatoirement l'IPP et le contrôle soigneux de $x \int_1^\infty \frac{e^{-xt}}{t}\,dt = O(x|\ln x|) \to 0$ !
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Extrema liés et théorème spectral par le quotient de Rayleigh]
+\meta{id}{ex-agreg-diff-1}
+\meta{chapterid}{agreg-ch-18-calcul-diff}
+\meta{domain}{Analyse \& Topologie}
+\meta{difficulty}{3}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-extrema-hessienne, m-agreg-extrema-lies}
+Soit $A \in S_n(\R)$. En étudiant les extrema de $f(x) = \langle Ax, x \rangle$ sur la sphère unité $S^{n-1} = \{x \in \R^n \mid \|x\|_2^2 = 1\}$ par les multiplicateurs de Lagrange, redémontrer que $A$ possède au moins une valeur propre réelle, puis le théorème spectral.
+\begin{hint}
+La contrainte $g(x) = \|x\|_2^2 - 1$ a pour gradient $\nabla g(x) = 2x \neq 0$ sur $S^{n-1}$, et $\nabla f(x) = 2Ax$ par symétrie de $A$.
+\end{hint}
+\begin{solution}
+La sphère $S^{n-1}$ est fermée bornée dans $\R^n$ donc compacte, et $f$ est continue : $f$ atteint son maximum global en un point $u_1 \in S^{n-1}$.
+Comme $f$ et $g(x) = \|x\|^2 - 1$ sont de classe $\mathcal{C}^1$ et $\nabla g(u_1) = 2u_1 \neq 0$, le théorème des extrema liés assure l'existence de $\lambda_1 \in \R$ tel que $\nabla f(u_1) = \lambda_1 \nabla g(u_1)$.
+Or $f(x+h) = f(x) + 2\langle Ax, h \rangle + \langle Ah, h \rangle$ par symétrie de $A$, donc $\nabla f(x) = 2Ax$.
+On obtient $2Au_1 = 2\lambda_1 u_1$, soit $Au_1 = \lambda_1 u_1$ : $u_1$ est vecteur propre unitaire de $A$.
+L'hyperplan $H = u_1^\perp$ est stable par $A$ (car $A^\top = A$), et une récurrence immédiate sur $n$ fournit une base orthonormée de vecteurs propres de $A$.
+\end{solution}
+\begin{jury}
+\item Démonstration analytique du théorème spectral : pont spectaculaire entre calcul différentiel et algèbre bilinéaire, très apprécié à l'oral 1.
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Lemme de Gronwall et explosion / existence globale d'une EDO]
+\meta{id}{ex-agreg-ed-1}
+\meta{chapterid}{agreg-ch-19-equadiff}
+\meta{domain}{Analyse \& Topologie}
+\meta{difficulty}{3}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-systeme-diff-exp}
+1) Démontrer le lemme de Gronwall : si $\varphi, a \in \mathcal{C}([t_0, T], \R_+)$ et $C \ge 0$ vérifient $\varphi(t) \le C + \int_{t_0}^t a(s)\varphi(s)\,ds$, alors $\varphi(t) \le C \exp\!\left(\int_{t_0}^t a(s)\,ds\right)$.
+2) Application : montrer que toute solution maximale de $y' = \sin(ty) + y$ est définie sur $\R$ tout entier.
+\begin{hint}
+Pour 1), poser $\Phi(t) = C + \int_{t_0}^t a(s)\varphi(s)\,ds$ et dériver $t \mapsto \Phi(t)\exp\left(-\int_{t_0}^t a(s)\,ds\right)$. Pour 2), majorer $|y(t)|$ sur $[t_0, b[$ via Gronwall et appliquer le théorème d'explosion en temps fini.
+\end{hint}
+\begin{solution}
+1) La fonction $\Phi(t) = C + \int_{t_0}^t a(s)\varphi(s)\,ds$ est de classe $\mathcal{C}^1$ et vérifie $\Phi'(t) = a(t)\varphi(t) \le a(t)\Phi(t)$ (car $a(t) \ge 0$).
+En posant $A(t) = \int_{t_0}^t a(s)\,ds$, la dérivée de $\Phi(t) e^{-A(t)}$ vaut $(\Phi'(t) - a(t)\Phi(t))e^{-A(t)} \le 0$.
+Ainsi $\Phi(t) e^{-A(t)} \le \Phi(t_0) = C$, d'où $\varphi(t) \le \Phi(t) \le C e^{A(t)}$.
+2) Soit $y$ une solution maximale sur $]a, b[$ contenant $t_0$. Pour $t \in [t_0, b[$,
+$$|y(t)| \le |y(t_0)| + \int_{t_0}^t (|\sin(sy(s))| + |y(s)|)\,ds \le (|y(t_0)| + |t - t_0|) + \int_{t_0}^t |y(s)|\,ds.$$
+Si $b < +\infty$, en remplaçant $|t - t_0|$ par $b - t_0$, Gronwall donne $|y(t)| \le (|y(t_0)| + b - t_0) e^{b - t_0}$ : $y$ reste bornée au voisinage de $b^-$, ce qui contredit le théorème de sortie de tout compact (explosion en temps fini). Donc $b = +\infty$, et de même $a = -\infty$.
+\end{solution}
+\begin{jury}
+\item Outil universel pour prouver l'existence globale des solutions d'une EDO à croissance au plus linéaire $|f(t, y)| \le \alpha(t)|y| + \beta(t)$.
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Borel--Cantelli et maximum d'une suite de variables exponentielles]
+\meta{id}{ex-agreg-prob-1}
+\meta{chapterid}{agreg-ch-20-probas-discretes}
+\meta{domain}{Probabilités \& Statistiques}
+\meta{difficulty}{3}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-borel-cantelli-fg}
+Soit $(X_n)_{n \ge 1}$ une suite de variables aléatoires i.i.d. suivant la loi exponentielle $\mathcal{E}(1)$.
+1) Montrer que presque sûrement, $\limsup_{n\to+\infty} \frac{X_n}{\ln n} = 1$.
+2) En déduire que $\frac{\max(X_1, \dots, X_n)}{\ln n} \xrightarrow[n\to\infty]{\text{p.s.}} 1$.
+\begin{hint}
+Pour tout $\varepsilon > 0$, calculer $\P(X_n > (1+\varepsilon)\ln n) = n^{-(1+\varepsilon)}$ et $\P(X_n > (1-\varepsilon)\ln n) = n^{-(1-\varepsilon)}$, puis appliquer les deux lemmes de Borel--Cantelli !
+\end{hint}
+\begin{solution}
+1) Pour tout $\alpha > 0$, $\P(X_n > \alpha \ln n) = e^{-\alpha \ln n} = \frac{1}{n^\alpha}$.
+- Si $\alpha > 1$, $\sum \frac{1}{n^\alpha} < +\infty$, donc par le 1er lemme de Borel--Cantelli, p.s. $X_n \le \alpha \ln n$ à partir d'un certain rang, d'où $\limsup \frac{X_n}{\ln n} \le \alpha$. En intersectant sur $\alpha \in \Q \cap ]1, +\infty[$, p.s. $\limsup \frac{X_n}{\ln n} \le 1$.
+- Si $\alpha = 1$, $\sum \frac{1}{n} = +\infty$ et les événements $\{X_n > \ln n\}$ sont mutuellement indépendants. Par le 2nd lemme de Borel--Cantelli, p.s. $X_n > \ln n$ pour une infinité de $n$, donc $\limsup \frac{X_n}{\ln n} \ge 1$. D'où p.s. $\limsup \frac{X_n}{\ln n} = 1$.
+2) Posons $M_n = \max_{1 \le k \le n} X_k$. On a immédiatement $\liminf \frac{M_n}{\ln n} \ge \dots$ Pour $n$ grand, $\frac{M_n}{\ln n} \ge \frac{X_n}{\ln n}$ ne donne que $\limsup \ge 1$. Montrons directement $\liminf \frac{M_n}{\ln n} \ge 1$ : pour $0 < \beta < 1$, $\P(M_n \le \beta \ln n) = (1 - n^{-\beta})^n \le \exp(-n^{1-\beta})$, terme général d'une série convergente ! Par Borel--Cantelli, p.s. $M_n > \beta \ln n$ à partir d'un certain rang. De plus $X_k \le (1+\varepsilon)\ln k \le (1+\varepsilon)\ln n$ pour $k \ge N(\omega)$ donne $\limsup \frac{M_n}{\ln n} \le 1$. Donc $\frac{M_n}{\ln n} \xrightarrow{\text{p.s.}} 1$.
+\end{solution}
+\begin{jury}
+\item Exercice de concours incontournable illustrant les deux lemmes de Borel--Cantelli et le passage par une intersection dénombrable de rationnels $\alpha \in \Q$.
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Méthode de Box--Muller et indépendance en coordonnées polaires]
+\meta{id}{ex-agreg-gauss-1}
+\meta{chapterid}{agreg-ch-21-densite-gaussiens}
+\meta{domain}{Probabilités \& Statistiques}
+\meta{difficulty}{3}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-changement-variable-densite}
+Soient $U, V$ deux variables aléatoires indépendantes de loi $\mathcal{U}(]0, 1[)$. On pose :
+$$X = \sqrt{-2\ln U}\cos(2\pi V), \qquad Y = \sqrt{-2\ln U}\sin(2\pi V).$$
+Montrer que $X$ et $Y$ sont indépendantes et suivent toutes deux la loi normale centrée réduite $\mathcal{N}(0, 1)$.
+\begin{hint}
+Passer par la méthode de la fonction test $h(X, Y)$ en effectuant le changement de variable polaire $(x, y) = (r\cos\theta, r\sin\theta)$ avec $r = \sqrt{-2\ln u}$ et $\theta = 2\pi v$.
+\end{hint}
+\begin{solution}
+Soit $h : \R^2 \to \R_+$ mesurable. Comme $(U, V)$ a pour densité $1$ sur $]0, 1[^2$ :
+$$\E[h(X, Y)] = \int_0^1 \int_0^1 h\!\left(\sqrt{-2\ln u}\cos(2\pi v),\, \sqrt{-2\ln u}\sin(2\pi v)\right) du\,dv.$$
+Effectuons le changement de variable $\mathcal{C}^1$-difféomorphique $r = \sqrt{-2\ln u} \in ]0, +\infty[$ (donc $u = e^{-r^2/2}$, $|du| = r e^{-r^2/2}\,dr$) et $\theta = 2\pi v \in ]0, 2\pi[$ ($dv = \frac{d\theta}{2\pi}$) :
+$$\E[h(X, Y)] = \int_0^{+\infty} \int_0^{2\pi} h(r\cos\theta, r\sin\theta) \frac{1}{2\pi} e^{-r^2/2} r\,dr\,d\theta.$$
+En repassant en coordonnées cartésiennes ($dx\,dy = r\,dr\,d\theta$, $r^2 = x^2+y^2$) :
+$$\E[h(X, Y)] = \iint_{\R^2} h(x, y) \left(\frac{1}{\sqrt{2\pi}} e^{-x^2/2}\right)\left(\frac{1}{\sqrt{2\pi}} e^{-y^2/2}\right) dx\,dy.$$
+La densité jointe de $(X, Y)$ se factorise en le produit de deux densités $\mathcal{N}(0, 1)$, donc $X, Y \sim \mathcal{N}(0, 1)$ sont indépendantes.
+\end{solution}
+\begin{jury}
+\item Développement classique d'oral 1 d'agrégation interne, alliant changement de variable en dimension 2, loi normale et algorithme de simulation.
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Approximation par le TCL et calcul de $\lim_{n\to\infty} e^{-n} \sum_{k=0}^{n} \frac{n^k}{k!}$]
+\meta{id}{ex-agreg-tcl-1}
+\meta{chapterid}{agreg-ch-22-convergences-limites}
+\meta{domain}{Probabilités \& Statistiques}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-convergences-probas}
+Démontrer à l'aide du théorème central limite que :
+$$\lim_{n\to+\infty} e^{-n} \sum_{k=0}^{n} \frac{n^k}{k!} = \frac{1}{2}.$$
+\begin{hint}
+Reconnaître $\P(S_n \le n)$ où $S_n = X_1 + \dots + X_n$ est une somme de variables i.i.d. suivant la loi de Poisson $\mathcal{P}(1)$ !
+\end{hint}
+\begin{solution}
+Soit $(X_k)_{k \ge 1}$ une suite de variables aléatoires i.i.d. suivant la loi de Poisson $\mathcal{P}(1)$ (d'espérance $\mu = 1$ et de variance $\sigma^2 = 1$).
+Par stabilité de la loi de Poisson, $S_n = \sum_{k=1}^n X_k \sim \mathcal{P}(n)$, donc :
+$$e^{-n} \sum_{k=0}^{n} \frac{n^k}{k!} = \P(S_n \le n) = \P\!\left(\frac{S_n - n}{\sqrt{n}} \le 0\right).$$
+Par le théorème central limite, $\frac{S_n - n}{\sqrt{n}} \xrightarrow{\mathcal{L}} Z \sim \mathcal{N}(0, 1)$.
+La fonction de répartition $\Phi$ de $\mathcal{N}(0, 1)$ étant continue en $0$, on conclut :
+$$\lim_{n\to+\infty} e^{-n} \sum_{k=0}^{n} \frac{n^k}{k!} = \P(Z \le 0) = \frac{1}{2}.$$
+\end{solution}
+\begin{jury}
+\item Exemple spectaculaire d'application des probabilités à l'analyse asymptotique : indispensable dans toute leçon sur le TCL ou les lois discrètes.
+\end{jury}
+\end{exercise}
+
+\end{document}

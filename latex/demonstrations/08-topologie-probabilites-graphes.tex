@@ -1,0 +1,610 @@
+\documentclass[11pt,a4paper]{article}
+\input{../preamble}
+
+\title{Collection de Démonstrations — Topologie, Probabilités et Graphes}
+\concours{agreg}
+\domain{Probabilités \& Statistiques}
+\sourcelabel{Bibm@th \& Programmes officiels — Topologie, Probabilités \& Graphes}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+
+\begin{document}
+\maketitle
+
+\section{Topologie et espaces vectoriels normés}
+
+\begin{demonstration}[Équivalence des normes en dimension finie]
+\meta{id}{demo-equiv-normes-dim-finie}
+\meta{concours}{agreg}
+\meta{domain}{Analyse \& Topologie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{5 min}
+\meta{keyidea}{Comparer toute norme $N$ à la norme $\|\cdot\|_\infty$ dans une base : la continuité de $N$ pour $\|\cdot\|_\infty$ et la compacité de la sphère unité $S_\infty$ donnent les bornes $m > 0$ et $M$.}
+\meta{lessons}{AG-203, AG-204}
+\meta{prooflabel}{Compacité de la sphère unité $\|\cdot\|_\infty$}
+\begin{statement}
+Sur un $\K$-espace vectoriel $E$ de dimension finie ($\K = \R$ ou $\C$), toutes les normes sont équivalentes.
+\end{statement}
+\begin{proof}
+\begin{step}[Continuité de $N$ par rapport à $\|\cdot\|_\infty$]
+Soit $(e_1, \dots, e_n)$ une base de $E$ et $\|x\|_\infty = \max_i |x_i|$. Pour toute norme $N$ sur $E$ et tout $x = \sum x_i e_i$ :
+$$N(x) \le \sum_{i=1}^{n} |x_i| N(e_i) \le M \|x\|_\infty, \qquad M = \sum_{i=1}^{n} N(e_i).$$
+Par la seconde inégalité triangulaire, $|N(x) - N(y)| \le N(x - y) \le M\|x - y\|_\infty$, donc $N$ est $M$-lipschitzienne (donc continue) sur $(E, \|\cdot\|_\infty)$.
+\end{step}
+\begin{step}[Minoration par compacité de la sphère unité]
+La sphère $S = \{x \in E \mid \|x\|_\infty = 1\}$ est fermée bornée dans $(\K^n, \|\cdot\|_\infty)$, donc compacte (Bolzano--Weierstrass coordonnée par coordonnée).
+$N$ étant continue sur le compact $S$, elle y atteint son minimum $m = N(x_0)$ en un point $x_0 \in S$. Comme $x_0 \neq 0$, $m = N(x_0) > 0$.
+Par homogénéité, pour tout $x \neq 0$, $N(x / \|x\|_\infty) \ge m$, soit $m \|x\|_\infty \le N(x) \le M \|x\|_\infty$.
+\end{step}
+\end{proof}
+\begin{altproof}[Récurrence sur la dimension (sans compacité, via complétude)]
+\begin{step}[Initialisation et hypothèse de récurrence]
+Pour $n = 1$, $N(x e_1) = |x| N(e_1)$ donc toutes les normes sont proportionnelles. Supposons que sur tout espace de dimension $n - 1$, toutes les normes soient équivalentes (en particulier, tout tel espace est complet).
+\end{step}
+\begin{step}[Continuité des formes coordonnées via fermeture des hyperplans]
+Soit $E$ de dimension $n$ muni d'une base $(e_1, \dots, e_n)$ et d'une norme $N$. On a toujours $N(x) \le M \|x\|_1$ avec $M = \max_i N(e_i)$.
+Pour chaque $k \in \{1, \dots, n\}$, l'hyperplan $H_k = \Vect(e_j)_{j \neq k}$ est de dimension $n - 1$, donc complet pour $N$ par hypothèse de récurrence, et par conséquent \textbf{fermé} dans $(E, N)$.
+Comme $e_k \notin H_k$, on a $d_k = d_N(e_k, H_k) > 0$. Pour tout $x = \sum x_j e_j$ avec $x_k \neq 0$ :
+$$N(x) = |x_k| \, N\!\left(e_k + \sum_{j \neq k} \frac{x_j}{x_k} e_j\right) \ge |x_k| \, d_k.$$
+En sommant sur $k = 1, \dots, n$, on obtient $\left(\min_k d_k\right) \|x\|_1 \le n N(x)$ : $N$ est équivalente à $\|\cdot\|_1$.
+\end{step}
+\end{altproof}
+\begin{jury}
+\item La preuve par récurrence sur la dimension fonctionne même sur tout corps valué complet non discret (comme $\Q_p$, où la sphère n'est pas forcément compacte) !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Caractérisation de la continuité d'une application linéaire entre EVN]
+\meta{id}{demo-caracterisation-lineaire-continue}
+\meta{concours}{agreg}
+\meta{domain}{Analyse \& Topologie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Utiliser la linéarité et l'homogénéité : continuité en $0$ $\implies$ bornitude sur une boule $\implies$ existence de $C$ tel que $\|u(x)\| \le C\|x\|$ $\implies$ $C$-lipschitzienne.}
+\meta{lessons}{AG-203}
+\begin{statement}
+Soit $u : (E, \|\cdot\|_E) \to (F, \|\cdot\|_F)$ linéaire. Sont équivalentes : (1) $u$ est continue sur $E$ ; (2) $u$ est continue en $0$ ; (3) $\exists C \ge 0,\; \forall x \in E,\; \|u(x)\|_F \le C\|x\|_E$ ; (4) $u$ est lipschitzienne.
+\end{statement}
+\begin{proof}
+\begin{step}[Cycle d'implications]
+$(4) \implies (1) \implies (2)$ est trivial.
+$(2) \implies (3)$ : par continuité en $0$ avec $\varepsilon = 1$, il existe $\eta > 0$ tel que $\|h\|_E \le \eta \implies \|u(h)\|_F \le 1$. Pour tout $x \in E \setminus \{0\}$, $h = \frac{\eta}{\|x\|_E} x$ a pour norme $\eta$, donc $\|u(h)\|_F \le 1$, soit $\|u(x)\|_F \le \frac{1}{\eta}\|x\|_E$.
+$(3) \implies (4)$ : par linéarité, $\|u(x) - u(y)\|_F = \|u(x - y)\|_F \le C\|x - y\|_E$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Même principe exactement pour les applications bilinéaires continues ($\|B(x, y)\| \le C\|x\|\|y\|$).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Un hyperplan est soit fermé, soit dense]
+\meta{id}{demo-hyperplan-dense}
+\meta{concours}{agreg}
+\meta{domain}{Analyse \& Topologie}
+\meta{exigibilite}{classique}
+\meta{boardtime}{4 min}
+\meta{keyidea}{L'adhérence $\overline{H}$ d'un sous-espace $H$ est un sous-espace contenant $H$ ; par maximalité d'un hyperplan, $\overline{H} = H$ ou $\overline{H} = E$.}
+\meta{lessons}{AG-203}
+\begin{statement}
+Soit $H = \Ker(\varphi)$ un hyperplan d'un EVN $E$ ($\varphi \in E^* \setminus \{0\}$). Alors $\varphi$ est continue si et seulement si $H$ est fermé ; sinon $H$ est dense dans $E$.
+\end{statement}
+\begin{proof}
+\begin{step}[Alternative fermé ou dense]
+L'adhérence $\overline{H}$ est un sous-espace vectoriel contenant l'hyperplan $H$ (de codimension $1$). Donc $\overline{H} = H$ (fermé) ou $\overline{H} = E$ (dense).
+\end{step}
+\begin{step}[Lien avec la continuité de $\varphi$]
+Si $\varphi$ est continue, $H = \varphi^{-1}(\{0\})$ est fermé. Réciproquement, supposons $H$ fermé et choisissons $a \in E \setminus H$ tel que $\varphi(a) = 1$. Comme $H$ est fermé, il existe $r > 0$ tel que $B(a, r) \cap H = \emptyset$.
+Montrons que $|\varphi(x)| \le \frac{1}{r}\|x\|$ pour tout $x \in E$ : sinon il existerait $x \in E$ tel que $\|x\| < r$ et $|\varphi(x)| \ge 1$ ; alors $y = a - \frac{x}{\varphi(x)}$ vérifierait $\varphi(y) = 0$ (donc $y \in H$) et $\|y - a\| = \frac{\|x\|}{|\varphi(x)|} < r$, contredisant $B(a, r) \cap H = \emptyset$. Donc $\varphi$ est continue.
+\end{step}
+\end{proof}
+\begin{jury}
+\item En dimension infinie, comme tout EVN admet des formes linéaires discontinues (via une base algébrique), il existe toujours des hyperplans denses !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème de Riesz (compacité de la boule unité)]
+\meta{id}{demo-riesz-compacite}
+\meta{concours}{agreg}
+\meta{domain}{Analyse \& Topologie}
+\meta{exigibilite}{classique}
+\meta{boardtime}{6 min}
+\meta{keyidea}{Lemme de Riesz : si $F \subsetneq E$ est fermé strict, il existe $u \in S(0, 1)$ tel que $d(u, F) \ge 1/2$. En dimension infinie, construire une suite $(u_n)$ de la sphère vérifiant $\|u_n - u_m\| \ge 1/2$.}
+\meta{lessons}{AG-203, AG-204}
+\begin{statement}
+La boule unité fermée $B_f(0, 1)$ d'un espace vectoriel normé $E$ est compacte si et seulement si $\dim E < +\infty$.
+\end{statement}
+\begin{proof}
+\begin{step}[Lemme de Riesz]
+Si $F$ est un sous-espace fermé strict de $E$ et $x \in E \setminus F$, alors $d = d(x, F) > 0$. Il existe $y_0 \in F$ tel que $\|x - y_0\| \le 2d$. En posant $u = \frac{x - y_0}{\|x - y_0\|}$, on a $\|u\| = 1$ et pour tout $y \in F$, $\|u - y\| = \frac{\|x - (y_0 + \|x-y_0\| y)\|}{\|x - y_0\|} \ge \frac{d}{2d} = \frac{1}{2}$.
+\end{step}
+\begin{step}[Preuve de la caractérisation]
+Si $\dim E < +\infty$, $B_f(0, 1)$ est fermée bornée donc compacte.
+Si $\dim E = +\infty$, on construit par récurrence une suite $(u_n)$ de $S(0, 1)$ telle que $d(u_{n+1}, \Vect(u_1, \dots, u_n)) \ge \frac{1}{2}$ (possible car $F_n = \Vect(u_1, \dots, u_n)$ est de dimension finie donc fermé strict). Alors $\forall m \neq n,\; \|u_m - u_n\| \ge \frac{1}{2}$, donc $(u_n)$ n'a aucune sous-suite convergente : $B_f(0, 1)$ n'est pas compacte.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Démonstration indispensable de la leçon 204 : ne pas oublier de justifier la fermeture de $F_n$ (car $\dim F_n < +\infty$, donc complet dans $E$).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème du point fixe de Banach--Picard]
+\meta{id}{demo-banach-point-fixe}
+\meta{concours}{agreg}
+\meta{domain}{Analyse \& Topologie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{5 min}
+\meta{keyidea}{Montrer par inégalité triangulaire que la suite récurrente $x_{n+1} = f(x_n)$ est de Cauchy grâce à la série géométrique $\sum k^n$, puis passer à la limite dans $x_{n+1} = f(x_n)$.}
+\meta{lessons}{AG-204, AG-223}
+\begin{statement}
+Soit $(E, d)$ un espace métrique complet non vide et $f : E \to E$ $k$-contractante ($k \in [0, 1[$). Alors $f$ admet un unique point fixe $\ell \in E$, et pour tout $x_0 \in E$, la suite $x_{n+1} = f(x_n)$ converge vers $\ell$ avec $d(x_n, \ell) \le \frac{k^n}{1-k} d(x_1, x_0)$.
+\end{statement}
+\begin{proof}
+\begin{step}[Unicité]
+Si $f(\ell) = \ell$ et $f(\ell') = \ell'$, alors $d(\ell, \ell') = d(f(\ell), f(\ell')) \le k d(\ell, \ell')$. Comme $k < 1$, $d(\ell, \ell') = 0$, soit $\ell = \ell'$.
+\end{step}
+\begin{step}[Suite de Cauchy et existence]
+Fixons $x_0 \in E$ et $x_{n+1} = f(x_n)$. Par récurrence, $d(x_{n+1}, x_n) \le k^n d(x_1, x_0)$. Pour $q > p$ :
+$$d(x_q, x_p) \le \sum_{j=p}^{q-1} d(x_{j+1}, x_j) \le \frac{k^p}{1 - k} d(x_1, x_0) \xrightarrow[p\to\infty]{} 0.$$
+$(x_n)$ est donc de Cauchy dans l'espace complet $E$, donc converge vers $\ell \in E$. Par continuité de $f$, $f(\ell) = \lim f(x_n) = \lim x_{n+1} = \ell$, et en faisant $q \to +\infty$ ci-dessus, $d(\ell, x_p) \le \frac{k^p}{1-k} d(x_1, x_0)$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Corollaire utile : si une itérée $f^p$ est contractante, $f$ possède aussi un unique point fixe (si $f^p(\ell) = \ell$, alors $f^p(f(\ell)) = f(\ell)$, donc $f(\ell) = \ell$ par unicité !).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème de Heine dans les espaces métriques compacts]
+\meta{id}{demo-heine-metrique}
+\meta{concours}{agreg}
+\meta{domain}{Analyse \& Topologie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Même argument séquentiel par l'absurde que sur un segment, en utilisant la compacité séquentielle (Bolzano--Weierstrass métrique).}
+\meta{lessons}{AG-204}
+\begin{statement}
+Toute application continue $f : (K, d) \to (F, \delta)$ d'un espace métrique compact dans un espace métrique est uniformément continue.
+\end{statement}
+\begin{proof}
+\begin{step}[Preuve séquentielle par l'absurde]
+Supposons qu'il existe $\varepsilon_0 > 0$ et deux suites $(x_n), (y_n)$ de $K$ telles que $d(x_n, y_n) < \frac{1}{n}$ et $\delta(f(x_n), f(y_n)) \ge \varepsilon_0$.
+Par compacité séquentielle de $K$, il existe une sous-suite $x_{\varphi(n)} \to a \in K$. Comme $d(y_{\varphi(n)}, a) \le d(y_{\varphi(n)}, x_{\varphi(n)}) + d(x_{\varphi(n)}, a) \to 0$, on a aussi $y_{\varphi(n)} \to a$.
+Par continuité de $f$ en $a$, $\delta(f(x_{\varphi(n)}), f(y_{\varphi(n)})) \to \delta(f(a), f(a)) = 0$, contradiction !
+\end{step}
+\end{proof}
+\begin{jury}
+\item Note : en topologie générale, une bijection continue d'un compact dans un séparé est aussi un homéomorphisme (image d'un fermé = compact donc fermé).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème de Baire dans les espaces métriques complets]
+\meta{id}{demo-baire}
+\meta{concours}{agreg}
+\meta{domain}{Analyse \& Topologie}
+\meta{exigibilite}{approfondissement}
+\meta{boardtime}{6 min}
+\meta{keyidea}{Construire par récurrence une suite emboîtée de boules fermées $\overline{B}(x_n, r_n) \subset \Omega_n$ de rayons $r_n \to 0$, et appliquer le théorème des fermés emboîtés dans l'espace complet.}
+\meta{lessons}{AG-204}
+\begin{statement}
+Dans un espace métrique complet $(E, d)$, toute intersection dénombrable $\bigcap_{n=1}^{+\infty} \Omega_n$ d'ouverts denses est dense dans $E$.
+\end{statement}
+\begin{proof}
+\begin{step}[Construction de boules fermées emboîtées]
+Soit $U$ un ouvert non vide de $E$. Montrons que $U \cap \bigcap_{n \ge 1} \Omega_n \neq \emptyset$.
+Comme $\Omega_1$ est ouvert dense, $U \cap \Omega_1$ est un ouvert non vide : il contient une boule fermée $B_1 = \overline{B}(x_1, r_1)$ avec $0 < r_1 \le 1$ et $B_1 \subset U \cap \Omega_1$.
+Par récurrence, $B(x_n, r_n) \cap \Omega_{n+1}$ est un ouvert non vide, donc contient une boule fermée $B_{n+1} = \overline{B}(x_{n+1}, r_{n+1})$ avec $0 < r_{n+1} \le \frac{1}{n+1}$ et $B_{n+1} \subset B(x_n, r_n) \cap \Omega_{n+1}$.
+\end{step}
+\begin{step}[Théorème des fermés emboîtés]
+La suite $(B_n)$ est une suite décroissante de fermés non vides dont le diamètre $\le 2r_n \to 0$ dans l'espace complet $E$ : $(x_n)$ est de Cauchy (pour $q \ge p$, $x_q \in B_p$, donc $d(x_p, x_q) \le r_p \to 0$), donc converge vers $x \in \bigcap_{n \ge 1} B_n \subset U \cap \bigcap_{n \ge 1} \Omega_n$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Applications spectaculaires à citer à l'oral : aucun espace de Banach de dimension infinie n'a de base algébrique dénombrable ; existence de fonctions continues nulle part dérivables ; Banach--Steinhaus.
+\end{jury}
+\end{demonstration}
+
+\section{Probabilités, statistiques et graphes}
+
+\begin{demonstration}[Formule des probabilités totales et formule de Bayes]
+\meta{id}{demo-capes-bayes}
+\meta{concours}{capes,agreg}
+\meta{domain}{Probabilités \& Statistiques}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{3 min}
+\meta{keyidea}{Écrire $B = \bigsqcup_{i=1}^n (B \cap A_i)$ pour un système complet d'événements $(A_i)$ et appliquer l'additivité de $\P$ puis $\P(B \cap A_i) = \P(A_i)\P_{A_i}(B)$.}
+\meta{lessons}{CAPES-L20, AG-260}
+\meta{secondary}{Exigible en Première et Terminale Spécialité.}
+\begin{statement}
+Si $(A_i)_{i \in I}$ est un système complet d'événements de probabilités non nulles et $B$ un événement, alors $\P(B) = \sum_{i \in I} \P(A_i)\P_{A_i}(B)$. Si de plus $\P(B) > 0$, $\P_B(A_k) = \frac{\P(A_k)\P_{A_k}(B)}{\sum_{i \in I} \P(A_i)\P_{A_i}(B)}$.
+\end{statement}
+\begin{proof}
+\begin{step}[Partition de $B$ et définition du conditionnement]
+Comme $(A_i)_{i \in I}$ partitionne $\Omega$, les événements $(B \cap A_i)_{i \in I}$ sont deux à deux incompatibles et de réunion $B$.
+Par $\sigma$-additivité de $\P$, $\P(B) = \sum_{i \in I} \P(B \cap A_i) = \sum_{i \in I} \P(A_i)\P_{A_i}(B)$.
+Si $\P(B) > 0$, par symétrie de $A_k \cap B$, $\P_B(A_k) = \frac{\P(A_k \cap B)}{\P(B)} = \frac{\P(A_k)\P_{A_k}(B)}{\sum_{i \in I} \P(A_i)\P_{A_i}(B)}$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item À l'oral du CAPES, toujours mentionner explicitement l'hypothèse $\P(A_i) > 0$ (et $\P(B) > 0$ pour Bayes).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Inégalités de Markov et de Bienaymé--Tchebychev]
+\meta{id}{demo-capes-bienayme-tchebychev}
+\meta{concours}{capes,agreg}
+\meta{domain}{Probabilités \& Statistiques}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{3 min}
+\meta{keyidea}{Minorer $X \ge a \mathbf{1}_{\{X \ge a\}}$ puis prendre l'espérance (Markov), et appliquer Markov à $(X - \E[X])^2$ avec $a = \varepsilon^2$.}
+\meta{lessons}{CAPES-L21, AG-260}
+\meta{secondary}{Bienaymé--Tchebychev et la loi faible des grands nombres sont exigibles en Terminale Spécialité.}
+\begin{statement}
+1) Si $X \ge 0$ est intégrable et $a > 0$, $\P(X \ge a) \le \frac{\E[X]}{a}$.
+2) Si $X \in L^2$ et $\varepsilon > 0$, $\P(|X - \E[X]| \ge \varepsilon) \le \frac{\V(X)}{\varepsilon^2}$.
+\end{statement}
+\begin{proof}
+\begin{step}[Inégalité de Markov]
+Pour tout $\omega \in \Omega$, comme $X(\omega) \ge 0$, on a $a \mathbf{1}_{\{X \ge a\}}(\omega) \le X(\omega)$ (évident si $X(\omega) < a$, et vrai par définition si $X(\omega) \ge a$).
+Par croissance et linéarité de l'espérance : $a \P(X \ge a) = \E[a \mathbf{1}_{\{X \ge a\}}] \le \E[X]$, d'où $\P(X \ge a) \le \frac{\E[X]}{a}$.
+\end{step}
+\begin{step}[Bienaymé--Tchebychev et loi faible des grands nombres]
+En appliquant Markov à $Y = (X - \E[X])^2 \ge 0$ et $a = \varepsilon^2 > 0$, on obtient $\P(|X - \E[X]| \ge \varepsilon) = \P(Y \ge \varepsilon^2) \le \frac{\E[Y]}{\varepsilon^2} = \frac{\V(X)}{\varepsilon^2}$.
+Pour la moyenne empirique $\overline{X}_n$ de variables i.i.d. dans $L^2$, $\V(\overline{X}_n) = \frac{\sigma^2}{n}$, d'où $\P(|\overline{X}_n - \mu| \ge \varepsilon) \le \frac{\sigma^2}{n\varepsilon^2} \to 0$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Démonstration exigible au lycée (Terminale) : maîtriser parfaitement la version discrète finie avec sommes $\sum_{x_i \ge a} x_i \P(X=x_i)$ autant que la version indicatrice !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Approximation de la loi binomiale par la loi de Poisson]
+\meta{id}{demo-lois-binomiale-poisson}
+\meta{concours}{capes,agreg}
+\meta{domain}{Probabilités \& Statistiques}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Fixer $k \in \N$, réécrire $\binom{n}{k} p_n^k (1 - p_n)^{n-k}$ avec $p_n = \lambda_n / n$ ($\lambda_n \to \lambda$) et passer à la limite dans chaque facteur.}
+\meta{lessons}{CAPES-L21, AG-260, AG-262}
+\meta{prooflabel}{Calcul direct sur les probabilités}
+\begin{statement}
+Soit $(p_n)$ une suite dans $]0, 1[$ telle que $n p_n \to \lambda > 0$, et $X_n \sim \mathcal{B}(n, p_n)$. Alors pour tout $k \in \N$, $\lim_{n\to+\infty} \P(X_n = k) = e^{-\lambda} \frac{\lambda^k}{k!}$ (loi de Poisson $\mathcal{P}(\lambda)$).
+\end{statement}
+\begin{proof}
+\begin{step}[Factorisation pour $k$ fixé et $n \ge k$]
+$$\P(X_n = k) = \frac{n(n-1)\cdots(n-k+1)}{k!} p_n^k (1 - p_n)^{n-k} = \frac{(n p_n)^k}{k!} \left[\prod_{j=0}^{k-1}\left(1 - \frac{j}{n}\right)\right] (1 - p_n)^{-k} (1 - p_n)^n.$$
+\end{step}
+\begin{step}[Passage à la limite]
+Quand $n \to +\infty$ ($k$ fixé) : $(np_n)^k \to \lambda^k$, le produit fini de $k$ termes tend vers $1$, $(1 - p_n)^{-k} \to 1$, et $n \ln(1 - p_n) = n(-p_n + o(p_n)) \to -\lambda$, donc $(1 - p_n)^n \to e^{-\lambda}$.
+Finalement $\P(X_n = k) \to e^{-\lambda} \frac{\lambda^k}{k!}$.
+\end{step}
+\end{proof}
+\begin{altproof}[Fonctions génératrices (convergence en loi)]
+\begin{step}[Convergence de $G_{X_n}(s)$]
+Pour tout $s \in [0, 1]$, la fonction génératrice de $X_n \sim \mathcal{B}(n, p_n)$ vaut :
+$$G_{X_n}(s) = (1 - p_n + p_n s)^n = \left(1 + \frac{n p_n (s - 1)}{n}\right)^n \xrightarrow[n\to+\infty]{} e^{\lambda(s - 1)} = G_X(s),$$
+où $X \sim \mathcal{P}(\lambda)$.
+\end{step}
+\begin{step}[Identification des coefficients]
+La convergence simple des fonctions génératrices sur $[0, 1]$ entraîne la convergence en loi, donc $\P(X_n = k) \to \P(X = k) = e^{-\lambda}\frac{\lambda^k}{k!}$ pour tout $k \in \N$ (on peut aussi le déduire directement par récurrence sur $k$ en divisant $G_{X_n}(s)$ par $s^k$).
+\end{step}
+\end{altproof}
+\begin{jury}
+\item La preuve par calcul direct est accessible dès la L1/MPSI ; celle par fonctions génératrices (ou fonctions caractéristiques) illustre la puissance des outils transformés en MP/Agrégation.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Caractérisation de la loi exponentielle par l'absence de mémoire]
+\meta{id}{demo-capes-exp-sans-memoire}
+\meta{concours}{capes,agreg}
+\meta{domain}{Probabilités \& Statistiques}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Traduire l'absence de mémoire par l'équation fonctionnelle de Cauchy $S(t + s) = S(t)S(s)$ sur la fonction de survie $S(t) = \P(X > t)$, monotone décroissante.}
+\meta{lessons}{CAPES-L22, AG-261}
+\begin{statement}
+Soit $X$ une variable aléatoire à valeurs dans $\R_+$ non p.s. nulle. $X$ vérifie la propriété sans mémoire $\forall s, t \ge 0,\; \P(X > t + s) = \P(X > t)\P(X > s)$ (avec $\P(X > 0) = 1$) si et seulement si $X \sim \mathcal{E}(\lambda)$ pour un $\lambda > 0$.
+\end{statement}
+\begin{proof}
+\begin{step}[Sens direct]
+Si $X \sim \mathcal{E}(\lambda)$, $S(t) = e^{-\lambda t}$ vérifie évidemment $S(t+s) = S(t)S(s)$.
+\end{step}
+\begin{step}[Réciproque via les rationnels]
+Posons $S(t) = \P(X > t)$ ($S$ décroissante sur $\R_+$). Comme $S(t+s) = S(t)S(s)$ et $S(1) \in ]0, 1[$ (sinon $S \equiv 0$ ou $S \equiv 1$, exclu pour une v.a. réelle non nulle), écrivons $S(1) = e^{-\lambda}$ avec $\lambda > 0$.
+Par récurrence, $S(n) = e^{-\lambda n}$ pour $n \in \N$, puis $S(1/q)^q = S(1) \implies S(1/q) = e^{-\lambda/q}$, et donc $S(r) = e^{-\lambda r}$ pour tout $r \in \Q_+$.
+Par encadrement de tout $t \in \R_+$ entre deux suites de rationnels et décroissance de $S$, on obtient $S(t) = e^{-\lambda t}$ pour tout $t \ge 0$, donc $X \sim \mathcal{E}(\lambda)$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Souligner l'analogue discret : la loi géométrique est l'unique loi discrète sur $\N^*$ sans mémoire !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Droite de régression linéaire par moindres carrés]
+\meta{id}{demo-moindres-carres-reg}
+\meta{concours}{capes,agreg}
+\meta{domain}{Probabilités \& Statistiques}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Minimiser la forme quadratique $Q(a, b) = \frac{1}{n}\sum_{i=1}^n (y_i - ax_i - b)^2$ en centrant autour du point moyen $(\bar{x}, \bar{y})$.}
+\meta{lessons}{CAPES-L22, AG-157}
+\begin{statement}
+Soit un nuage de points $(x_i, y_i)_{1 \le i \le n}$ tel que $\V(x) > 0$. L'unique droite $y = ax + b$ minimisant $\sum_{i=1}^n (y_i - ax_i - b)^2$ passe par le point moyen $(\bar{x}, \bar{y})$ et a pour pente $a = \frac{\operatorname{Cov}(x, y)}{\V(x)}$.
+\end{statement}
+\begin{proof}
+\begin{step}[Centrage par rapport au point moyen]
+En posant $c = b + a\bar{x} - \bar{y}$ et en utilisant $\sum (x_i - \bar{x}) = \sum (y_i - \bar{y}) = 0$, on obtient :
+$$\frac{1}{n}\sum_{i=1}^{n} (y_i - ax_i - b)^2 = \frac{1}{n}\sum_{i=1}^{n} \big((y_i - \bar{y}) - a(x_i - \bar{x}) - c\big)^2 = c^2 + \V(y) - 2a\operatorname{Cov}(x,y) + a^2\V(x).$$
+\end{step}
+\begin{step}[Forme canonique]
+En complétant le carré en $a$ :
+$$Q(a, b) = c^2 + \V(x)\left(a - \frac{\operatorname{Cov}(x,y)}{\V(x)}\right)^2 + \V(y)\left(1 - r^2\right).$$
+Le minimum est atteint de façon unique pour $c = 0$ (donc $b = \bar{y} - a\bar{x}$) et $a = \frac{\operatorname{Cov}(x,y)}{\V(x)}$, et la variance résiduelle vaut $\V(y)(1 - r^2)$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Interprétation euclidienne bonus : dans $\R^n$, c'est la projection orthogonale du vecteur $Y$ sur le plan $\Vect(\mathbf{1}, X)$ !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Lemme des poignées de mains dans un graphe fini]
+\meta{id}{demo-capes-poignees-mains}
+\meta{concours}{capes}
+\meta{domain}{Algorithmique \& Graphes}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{2 min}
+\meta{keyidea}{Double comptage des couples $(s, e)$ où le sommet $s$ est extrémité de l'arête $e$ : chaque arête contribue exactement pour $2$.}
+\meta{lessons}{CAPES-L24}
+\meta{secondary}{Exigible en Terminale Maths Expertes.}
+\begin{statement}
+Dans tout graphe simple non orienté $G = (V, E)$, $\sum_{v \in V} \deg(v) = 2|E|$. En particulier, le nombre de sommets de degré impair est pair.
+\end{statement}
+\begin{proof}
+\begin{step}[Double comptage des incidences]
+Comptons le nombre de couples $(v, e) \in V \times E$ tels que $v$ soit une extrémité de $e$. En sommant sur les sommets $v \in V$, on obtient $\sum_{v \in V} \deg(v)$ ; en sommant sur les arêtes $e \in E$ (chacune ayant exactement $2$ extrémités), on obtient $2|E|$.
+Réduite modulo $2$, l'égalité montre que le nombre de sommets de degré impair est pair.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Base directe du théorème d'Euler sur les graphes eulériens (connexe + tous les degrés pairs).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Existence et unicité de l'état stable d'une chaîne de Markov à 2 états]
+\meta{id}{demo-markov-stationnaire}
+\meta{concours}{capes}
+\meta{domain}{Algorithmique \& Graphes}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Exprimer $p_{n+1} = (1-a)p_n + b(1-p_n) = (1-a-b)p_n + b$ comme une suite arithmético-géométrique de raison $|1-a-b| < 1$.}
+\meta{lessons}{CAPES-L24}
+\meta{secondary}{Exigible en Terminale Maths Expertes.}
+\begin{statement}
+Pour une chaîne de Markov à deux états de matrice $P = \begin{pmatrix} 1-a & a \\ b & 1-b \end{pmatrix}$ ($a, b \in ]0, 1[$), la suite des lois $\pi_n = (p_n, 1-p_n)$ converge vers l'unique état stable $\pi = \left(\frac{b}{a+b}, \frac{a}{a+b}\right)$.
+\end{statement}
+\begin{proof}
+\begin{step}[Suite arithmético-géométrique]
+De $\pi_{n+1} = \pi_n P$ on tire $p_{n+1} = (1-a)p_n + b(1 - p_n) = (1 - a - b)p_n + b$.
+Le point fixe vérifie $\ell = (1-a-b)\ell + b \iff \ell = \frac{b}{a+b}$.
+\end{step}
+\begin{step}[Convergence géométrique]
+En soustrayant : $p_{n+1} - \ell = (1 - a - b)(p_n - \ell)$, d'où $p_n - \ell = (1 - a - b)^n (p_0 - \ell)$.
+Comme $0 < a, b < 1$, on a $-1 < 1 - a - b < 1$, donc $(1 - a - b)^n \to 0$ et $p_n \to \frac{b}{a+b}$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item En Terminale, l'approche par suite arithmético-géométrique évite la diagonalisation ; au CAPES, savoir présenter les deux points de vue !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Lemmes de Borel--Cantelli (premier et second)]
+\meta{id}{demo-borel-cantelli}
+\meta{concours}{agreg}
+\meta{domain}{Probabilités \& Statistiques}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{6 min}
+\meta{keyidea}{Pour (1), $\P(\limsup A_n) = \lim_n \P(\bigcup_{k \ge n} A_k) \le \lim_n \sum_{k \ge n} \P(A_k) = 0$. Pour (2), passer au complémentaire et utiliser $1 - x \le e^{-x}$ avec l'indépendance.}
+\meta{lessons}{AG-260, AG-262}
+\begin{statement}
+Soit $(A_n)_{n \ge 1}$ une suite d'événements et $A = \limsup A_n = \bigcap_{n \ge 1} \bigcup_{k \ge n} A_k$.
+1) Si $\sum \P(A_n) < +\infty$, alors $\P(A) = 0$.
+2) Si les $(A_n)$ sont mutuellement indépendantes et $\sum \P(A_n) = +\infty$, alors $\P(A) = 1$.
+\end{statement}
+\begin{proof}
+\begin{step}[Premier lemme (sans indépendance)]
+Les événements $B_n = \bigcup_{k \ge n} A_k$ forment une suite décroissante d'intersection $A$. Par continuité décroissante et $\sigma$-sous-additivité :
+$$\P(A) = \lim_{n\to\infty} \P(B_n) \le \lim_{n\to\infty} \sum_{k=n}^{+\infty} \P(A_k) = 0$$
+(reste d'une série convergente).
+\end{step}
+\begin{step}[Second lemme (avec indépendance mutuelle)]
+Il suffit de prouver $\P(\overline{A}) = \P\!\left(\bigcup_{n \ge 1} \bigcap_{k \ge n} \overline{A_k}\right) = 0$, soit $\P\!\left(\bigcap_{k \ge n} \overline{A_k}\right) = 0$ pour tout $n \ge 1$.
+Pour $N \ge n$, par indépendance mutuelle des $\overline{A_k}$ et l'inégalité $1 - u \le e^{-u}$ :
+$$\P\!\left(\bigcap_{k=n}^{N} \overline{A_k}\right) = \prod_{k=n}^{N} (1 - \P(A_k)) \le \exp\!\left(-\sum_{k=n}^{N} \P(A_k)\right) \xrightarrow[N\to\infty]{} 0$$
+car $\sum \P(A_k) = +\infty$. Par continuité décroissante, $\P(\bigcap_{k \ge n} \overline{A_k}) = 0$, donc $\P(\overline{A}) = 0$ et $\P(A) = 1$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Outil indispensable des probabilités à l'agrégation interne (permet de prouver la LFGN sous moment d'ordre 4 et le comportement asymptotique du maximum de v.a. i.i.d.).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Fonction génératrice d'une somme de variables indépendantes]
+\meta{id}{demo-fonction-generatrice-somme}
+\meta{concours}{agreg}
+\meta{domain}{Probabilités \& Statistiques}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Utiliser $G_X(s) = \E[s^X]$, la factorisation $\E[s^{X+Y}] = \E[s^X]\E[s^Y]$ par indépendance, et le théorème d'Abel radial pour $\E[X] = G_X'(1^-)$.}
+\meta{lessons}{AG-260, AG-243}
+\begin{statement}
+Soient $X, Y$ deux v.a. indépendantes à valeurs dans $\N$. Alors pour tout $s \in [-1, 1]$, $G_{X+Y}(s) = G_X(s) G_Y(s)$, et $X$ est intégrable ssi $G_X'$ a une limite finie en $1^-$, auquel cas $\E[X] = G_X'(1^-)$.
+\end{statement}
+\begin{proof}
+\begin{step}[Multiplicativité]
+Pour tout $s \in [-1, 1]$, $|s^X| \le 1$ et $|s^Y| \le 1$, donc $s^X$ et $s^Y$ sont bornées et indépendantes, d'où $G_{X+Y}(s) = \E[s^X s^Y] = \E[s^X]\E[s^Y] = G_X(s)G_Y(s)$.
+\end{step}
+\begin{step}[Espérance en $1^-$]
+Sur $]-1, 1[$, la série entière $G_X(s) = \sum_{k=0}^{+\infty} \P(X=k)s^k$ (rayon $\ge 1$) se dérive terme à terme : $G_X'(s) = \sum_{k=1}^{+\infty} k\P(X=k)s^{k-1}$.
+Comme les termes sont positifs, par convergence monotone (ou Abel radial), $\lim_{s \to 1^-} G_X'(s) = \sum_{k=1}^{+\infty} k\P(X=k) = \E[X] \in [0, +\infty]$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Application immédiate : stabilité par somme des lois binomiale, Poisson et binomiale négative, et étude de l'extinction des processus de Galton--Watson !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Densité d'une somme de variables indépendantes (produit de convolution)]
+\meta{id}{demo-convolution-densites}
+\meta{concours}{agreg}
+\meta{domain}{Probabilités \& Statistiques}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Appliquer Fubini--Tonelli et le changement de variable affine $z = x + y$ dans $\E[h(X + Y)] = \iint h(x+y) f_X(x) f_Y(y)\,dx\,dy$.}
+\meta{lessons}{AG-261, AG-239}
+\begin{statement}
+Si $X$ et $Y$ sont indépendantes de densités $f_X$ et $f_Y$, alors $X + Y$ admet pour densité le produit de convolution $(f_X * f_Y)(z) = \int_{\R} f_X(x) f_Y(z - x)\,dx$.
+\end{statement}
+\begin{proof}
+\begin{step}[Méthode de la fonction test et changement de variable]
+Soit $h : \R \to \R_+$ borélienne. Par indépendance et Fubini--Tonelli :
+$$\E[h(X + Y)] = \int_{\R} f_X(x) \left(\int_{\R} h(x + y) f_Y(y)\,dy\right) dx.$$
+À $x$ fixé, le changement de variable $z = x + y$ ($dy = dz$) donne :
+$$\E[h(X + Y)] = \int_{\R} f_X(x) \left(\int_{\R} h(z) f_Y(z - x)\,dz\right) dx = \int_{\R} h(z) \left(\int_{\R} f_X(x) f_Y(z - x)\,dx\right) dz$$
+par une seconde application de Tonelli. Donc $X + Y$ a pour densité $f_X * f_Y$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Penser à citer la stabilité des lois normales, de Cauchy et Gamma comme illustrations directes de la convolution.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Méthode de Box--Muller (simulation de la loi normale)]
+\meta{id}{demo-box-muller}
+\meta{concours}{agreg}
+\meta{domain}{Probabilités \& Statistiques}
+\meta{exigibilite}{classique}
+\meta{boardtime}{5 min}
+\meta{keyidea}{Effectuer le changement de variable polaire dans la fonction test $\E[h(\sqrt{-2\ln U}\cos(2\pi V),\, \sqrt{-2\ln U}\sin(2\pi V))]$ et factoriser la densité gaussienne bidimensionnelle.}
+\meta{lessons}{AG-261}
+\begin{statement}
+Si $U, V \sim \mathcal{U}(]0, 1[)$ sont indépendantes, alors $X = \sqrt{-2\ln U}\cos(2\pi V)$ et $Y = \sqrt{-2\ln U}\sin(2\pi V)$ sont indépendantes et suivent $\mathcal{N}(0, 1)$.
+\end{statement}
+\begin{proof}
+\begin{step}[Changement de variable polaire sur la fonction test]
+Pour toute $h : \R^2 \to \R_+$ borélienne, posons $r = \sqrt{-2\ln u}$ ($u = e^{-r^2/2}$, $du = -r e^{-r^2/2}\,dr$) et $\theta = 2\pi v$ ($dv = \frac{d\theta}{2\pi}$) :
+$$\E[h(X, Y)] = \int_0^{+\infty}\int_0^{2\pi} h(r\cos\theta, r\sin\theta) \frac{1}{2\pi} e^{-r^2/2} r\,dr\,d\theta = \iint_{\R^2} h(x, y) \frac{e^{-x^2/2}}{\sqrt{2\pi}} \frac{e^{-y^2/2}}{\sqrt{2\pi}}\,dx\,dy.$$
+Par factorisation de la densité jointe, $X$ et $Y$ sont indépendantes de loi $\mathcal{N}(0, 1)$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item On peut aussi démontrer la réciproque : si $X, Y \sim \mathcal{N}(0, 1)$ indépendantes, alors $R^2 = X^2 + Y^2 \sim \mathcal{E}(1/2)$ et $\Theta \sim \mathcal{U}([0, 2\pi[)$ sont indépendantes.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème de Cochran (statistique gaussienne)]
+\meta{id}{demo-cochran}
+\meta{concours}{agreg}
+\meta{domain}{Probabilités \& Statistiques}
+\meta{exigibilite}{classique}
+\meta{boardtime}{7 min}
+\meta{keyidea}{Utiliser l'invariance par isométrie orthogonale d'un vecteur gaussien standard $X \sim \mathcal{N}(0, I_n)$ en choisissant une base orthonormée adaptée à la décomposition orthogonale $\R^n = F_1 \oplus^\perp \dots \oplus^\perp F_r$.}
+\meta{lessons}{AG-261, AG-157}
+\begin{statement}
+Soit $X \sim \mathcal{N}(0, \sigma^2 I_n)$ et $\R^n = F_1 \oplus^\perp \dots \oplus^\perp F_r$ une décomposition en somme directe orthogonale ($\dim F_k = d_k$). Les projections orthogonales $p_{F_1}(X), \dots, p_{F_r}(X)$ sont mutuellement indépendantes, et $\frac{\|p_{F_k}(X)\|^2}{\sigma^2} \sim \chi^2(d_k)$.
+\end{statement}
+\begin{proof}
+\begin{step}[Changement de base orthonormée]
+Quitte à diviser par $\sigma$, supposons $\sigma = 1$. Choisissons une base orthonormée $\mathcal{B}$ de $\R^n$ obtenue par concaténation de bases orthonormées de $F_1, \dots, F_r$, de matrice de passage $Q \in O_n(\R)$.
+Posons $Y = Q^\top X$. Comme $X \sim \mathcal{N}(0, I_n)$ a une densité $f(x) = (2\pi)^{-n/2} e^{-\|x\|^2/2}$ invariante par $O_n(\R)$ (et $|\det Q| = 1$), $Y \sim \mathcal{N}(0, I_n)$ : ses coordonnées $Y_1, \dots, Y_n$ sont i.i.d. de loi $\mathcal{N}(0, 1)$.
+\end{step}
+\begin{step}[Indépendance par paquets de coordonnées]
+Chaque projection $p_{F_k}(X)$ ne dépend que du $k$-ème paquet de $d_k$ coordonnées disjointes de $Y$, et $\|p_{F_k}(X)\|^2$ est la somme des carrés de ces $d_k$ variables i.i.d. $\mathcal{N}(0, 1)$, qui suit donc $\chi^2(d_k)$. Les paquets étant disjoints, les projections et leurs normes sont mutuellement indépendantes.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Application majeure en statistique (avec $F_1 = \R \mathbf{1}$ et $F_2 = F_1^\perp$) : la moyenne empirique $\overline{X}_n$ et la variance empirique $S_n^2$ d'un échantillon gaussien sont indépendantes, et $\frac{(n-1)S_n^2}{\sigma^2} \sim \chi^2(n-1)$ !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Loi forte des grands nombres sous moment d'ordre 4]
+\meta{id}{demo-lfgn-l4}
+\meta{concours}{agreg}
+\meta{domain}{Probabilités \& Statistiques}
+\meta{exigibilite}{classique}
+\meta{boardtime}{7 min}
+\meta{keyidea}{En centrant les variables, développer $\E[S_n^4] = n\E[X_1^4] + 3n(n-1)\E[X_1^2]^2 = O(n^2)$, appliquer Markov d'ordre $4$ pour obtenir $\sum \P(|S_n/n| > \varepsilon) \le C\sum n^{-2} < +\infty$, et conclure par Borel--Cantelli.}
+\meta{lessons}{AG-260, AG-262}
+\begin{statement}
+Soit $(X_n)_{n \ge 1}$ une suite i.i.d. telle que $\E[X_1^4] < +\infty$ et $\mu = \E[X_1]$. Alors $\overline{X}_n = \frac{1}{n}\sum_{k=1}^{n} X_k \xrightarrow[n\to\infty]{\text{p.s.}} \mu$.
+\end{statement}
+\begin{proof}
+\begin{step}[Calcul de $\E[S_n^4]$ après centrage]
+Posons $Y_k = X_k - \mu$ (centrées, i.i.d., $L^4$) et $S_n = \sum_{k=1}^n Y_k$. En développant $S_n^4 = \sum_{i,j,k,\ell} Y_i Y_j Y_k Y_\ell$, par indépendance et centrage ($\E[Y_i] = 0$), tous les termes ayant un indice apparaissant une seule fois sont d'espérance nulle.
+Il ne reste que les $n$ termes $Y_i^4$ et les $3n(n-1)$ termes $Y_i^2 Y_j^2$ ($i \neq j$, $\binom{4}{2}/2 = 3$ appariements, soit $\binom{n}{2} \times 6 = 3n(n-1)$ termes). Donc :
+$$\E[S_n^4] = n \E[Y_1^4] + 3n(n-1) \E[Y_1^2]^2 \le C n^2.$$
+\end{step}
+\begin{step}[Markov à l'ordre 4 et Borel--Cantelli]
+Pour tout $\varepsilon > 0$, l'inégalité de Markov appliquée à $(S_n/n)^4$ donne :
+$$\P\!\left(\left|\frac{S_n}{n}\right| > \varepsilon\right) \le \frac{\E[S_n^4]}{n^4 \varepsilon^4} \le \frac{C}{\varepsilon^4 n^2}.$$
+La série $\sum \frac{1}{n^2}$ convergeant, le 1er lemme de Borel--Cantelli assure que p.s. $|S_n/n| \le \varepsilon$ à partir d'un certain rang. En prenant l'intersection dénombrable sur $\varepsilon = 1/m$ ($m \in \N^*$), $S_n / n \xrightarrow{\text{p.s.}} 0$, soit $\overline{X}_n \xrightarrow{\text{p.s.}} \mu$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Développement très classique et sûr à 100 \% à l'oral 1 d'agrégation interne (leçon 262) : compter soigneusement le facteur $3n(n-1)$ ($6$ façons de choisir $2$ places parmi $4$ pour le plus petit indice, fois $\binom{n}{2}$ paires).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème central limite (via le théorème de continuité de Lévy)]
+\meta{id}{demo-tcl-levy}
+\meta{concours}{agreg}
+\meta{domain}{Probabilités \& Statistiques}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{5 min}
+\meta{keyidea}{Effectuer un DL à l'ordre $2$ de la fonction caractéristique $\varphi_Y(t) = 1 - \frac{t^2}{2} + o(t^2)$ de la variable centrée réduite $Y_1$, élever à la puissance $n$ en $t/\sqrt{n}$, et appliquer le théorème de Lévy.}
+\meta{lessons}{AG-262}
+\begin{statement}
+Soit $(X_n)_{n \ge 1}$ i.i.d. dans $L^2$ d'espérance $\mu$ et de variance $\sigma^2 > 0$. Alors $\frac{S_n - n\mu}{\sigma\sqrt{n}} \xrightarrow[n\to\infty]{\mathcal{L}} \mathcal{N}(0, 1)$.
+\end{statement}
+\begin{proof}
+\begin{step}[DL à l'ordre 2 de la fonction caractéristique]
+Posons $Y_k = \frac{X_k - \mu}{\sigma}$ (i.i.d., $\E[Y_1] = 0$, $\E[Y_1^2] = 1$) et $Z_n = \frac{1}{\sqrt{n}}\sum_{k=1}^n Y_k$.
+Comme $Y_1 \in L^2$, sa fonction caractéristique $\varphi(t) = \E[e^{itY_1}]$ est de classe $\mathcal{C}^2$ sur $\R$ (par dérivation sous l'espérance) avec $\varphi(0) = 1$, $\varphi'(0) = i\E[Y_1] = 0$ et $\varphi''(0) = -\E[Y_1^2] = -1$.
+Par Taylor--Young en $0$, $\varphi(t) = 1 - \frac{t^2}{2} + o(t^2)$.
+\end{step}
+\begin{step}[Convergence vers $e^{-t^2/2}$ et théorème de Lévy]
+Par indépendance, pour tout $t \in \R$ fixé :
+$$\varphi_{Z_n}(t) = \left[\varphi\!\left(\frac{t}{\sqrt{n}}\right)\right]^n = \left(1 - \frac{t^2}{2n} + o\!\left(\frac{1}{n}\right)\right)^n \xrightarrow[n\to\infty]{} e^{-t^2/2}.$$
+On reconnaît la fonction caractéristique de $\mathcal{N}(0, 1)$ (continue en $0$). Par le théorème de continuité de Lévy, $Z_n \xrightarrow{\mathcal{L}} \mathcal{N}(0, 1)$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Penser à justifier proprement la limite complexe $(1 + z_n/n)^n \to e^z$ si $z_n \to z \in \C$ (en passant au logarithme complexe principal pour $n$ grand).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Lemme de Slutsky]
+\meta{id}{demo-slustky}
+\meta{concours}{agreg}
+\meta{domain}{Probabilités \& Statistiques}
+\meta{exigibilite}{classique}
+\meta{boardtime}{5 min}
+\meta{keyidea}{Prouver que $(X_n, Y_n) \xrightarrow{\mathcal{L}} (X, c)$ en utilisant une fonction $K$-lipschitzienne bornée $h(x, y)$ et en majorant $|\E[h(X_n, Y_n) - h(X_n, c)]|$ par découpage sur $\{|Y_n - c| \le \delta\}$.}
+\meta{lessons}{AG-262}
+\begin{statement}
+Si $X_n \xrightarrow{\mathcal{L}} X$ et $Y_n \xrightarrow{\P} c$ (constante), alors $(X_n, Y_n) \xrightarrow{\mathcal{L}} (X, c)$. En particulier, $X_n + Y_n \xrightarrow{\mathcal{L}} X + c$ et $X_n Y_n \xrightarrow{\mathcal{L}} cX$.
+\end{statement}
+\begin{proof}
+\begin{step}[Convergence jointe $(X_n, Y_n) \xrightarrow{\mathcal{L}} (X, c)$]
+Il suffit (théorème de Portmanteau) de montrer $\E[h(X_n, Y_n)] \to \E[h(X, c)]$ pour toute fonction $h : \R^2 \to \R$ bornée (par $M$) et $K$-lipschitzienne.
+Or $|\E[h(X_n, Y_n)] - \E[h(X, c)]| \le |\E[h(X_n, Y_n) - h(X_n, c)]| + |\E[h(X_n, c)] - \E[h(X, c)]|$.
+Le second terme tend vers $0$ puisque $x \mapsto h(x, c)$ est continue bornée et $X_n \xrightarrow{\mathcal{L}} X$.
+\end{step}
+\begin{step}[Contrôle du premier terme par convergence en probabilité]
+Fixons $\delta > 0$. En découpant selon l'événement $\{|Y_n - c| \le \delta\}$ :
+$$|\E[h(X_n, Y_n) - h(X_n, c)]| \le K\delta + 2M \, \P(|Y_n - c| > \delta).$$
+Comme $Y_n \xrightarrow{\P} c$, la $\limsup$ est majorée par $K\delta$ pour tout $\delta > 0$, donc vaut $0$. Ainsi $(X_n, Y_n) \xrightarrow{\mathcal{L}} (X, c)$, et on conclut par image continue ($(x, y) \mapsto x+y$ et $xy$).
+\end{step}
+\end{proof}
+\begin{jury}
+\item Application statistique majeure : remplacement de $\sigma$ inconnu par l'estimateur convergent $S_n$ dans le TCL pour construire un intervalle de confiance asymptotique !
+\end{jury}
+\end{demonstration}
+
+\end{document}

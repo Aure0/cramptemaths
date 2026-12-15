@@ -1,0 +1,288 @@
+\documentclass[11pt,a4paper]{article}
+\input{../preamble}
+
+\title{Dossiers Oraux Officiels Complémentaires — CAPES Externe (L3) \& Agrégation Interne}
+\concours{capes}
+\domain{Oral 1 \& Oral 2 · Dossiers officiels}
+\sourcelabel{Programmes officiels BOEN, capes-math.org, agreg.org \& Bibm@th}
+\sourceurl{https://www.devenirenseignant.gouv.fr/}
+
+\begin{document}
+\maketitle
+
+\begin{orallesson}[Courbes paramétrées du plan, coniques et fonctions de deux variables]
+\meta{id}{oral-capes-l25}
+\meta{concours}{capes}
+\meta{code}{CAPES-L25}
+\meta{oralpart}{lecon}
+\meta{oralpartlabel}{Oral 1 · Leçon}
+\meta{domain}{Analyse \& Géométrie}
+\meta{levelscope}{L2 / L3 · Ouverture Physique \& Lycée (trajectoires, courbes de niveau)}
+\meta{demos}{demo-courbe-stationnaire, demo-longueur-arc, demo-schwarz-2var, demo-extrema-hessienne, demo-plan-tangent-gradient}
+\meta{exercises}{ex-capes-courbe-1, ex-capes-courbe-2, ex-capes-2var-1, ex-capes-2var-2}
+\meta{biblio}{Bibm@th — Courbes paramétrées et calcul différentiel; Exo7 — Fonctions de plusieurs variables (L2); Programmes CAPES externe L3 (BOEN)}
+\begin{jury}
+\item Faire le lien entre le point de vue cinématique (courbe paramétrée $t \mapsto (x(t), y(t))$, vecteur vitesse, point stationnaire) et le point de vue géométrique (lignes de niveau $f(x, y) = c$, gradient orthogonal, plan tangent).
+\item Illustrer la classification des points critiques par des esquisses claires (paraboloïde elliptique vs paraboloïde hyperbolique / selle de cheval) et ne pas omettre le cas douteux $\det H_f(a) = 0$.
+\item Montrer une utilisation pertinente de Python ou GeoGebra pour visualiser une courbe paramétrée (cycloïde, astroïde) ou des lignes de niveau.
+\end{jury}
+\begin{planpart}[I. Étude locale et globale d'une courbe paramétrée plane]
+\item Réduction du domaine d'étude par symétries et périodicité ; vecteur dérivé, tangente en un point régulier et étude d'un point stationnaire par Taylor-Young.
+\item Longueur d'un arc $\mathcal{C}^1$ et paramétrage par abscisse curviligne ; exemple complet de la cycloïde ou d'une conique (ellipse, parabole, hyperbole).
+\end{planpart}
+\begin{planpart}[II. Fonctions de deux variables : dérivées partielles, différentielle et gradient]
+\item Limite et continuité sur $\R^2$ (piège de la continuité séparée), dérivées partielles, classe $\mathcal{C}^1$ et différentielle $df(a)(h) = \langle \nabla f(a), h \rangle$.
+\item Interprétation géométrique : orthogonalité du gradient aux courbes de niveau, direction de plus grande pente et plan tangent à la surface $z = f(x, y)$.
+\end{planpart}
+\begin{planpart}[III. Dérivées secondes et recherche d'extrema]
+\item Théorème de Schwarz pour une fonction $\mathcal{C}^2$ et matrice hessienne $H_f(a)$.
+\item Conditions nécessaires ($\nabla f(a) = 0$) et conditions suffisantes du second ordre (Monge : $rt - s^2 > 0$ ou $< 0$) ; extrema globaux sur un compact (étude de l'intérieur et du bord).
+\end{planpart}
+\begin{questions}
+\item Une fonction admettant des dérivées partielles en $(0,0)$ est-elle nécessairement continue en $(0,0)$ ? Donner un contre-exemple ($xy/(x^2+y^2)$).
+\item Comment justifier qu'une courbe paramétrée peut avoir une tangente verticale sans que $x'(t)$ ne s'annule ? (Non : $x'(t_0)=0$ et $y'(t_0)\neq 0$ !)
+\item Que faire en un point critique où $rt - s^2 = 0$ ?
+\end{questions}
+\end{orallesson}
+
+\begin{orallesson}[Méthodes numériques d'approximation et algorithmique Python au lycée]
+\meta{id}{oral-capes-l26}
+\meta{concours}{capes}
+\meta{code}{CAPES-L26}
+\meta{oralpart}{lecon}
+\meta{oralpartlabel}{Oral 1 · Leçon}
+\meta{domain}{Analyse numérique \& Algorithmique}
+\meta{levelscope}{Seconde · Première · Terminale Spécialité · L2/L3}
+\meta{demos}{demo-dichotomie-vitesse, demo-newton-quadratique, demo-erreur-trapezes, demo-euler-convergence}
+\meta{exercises}{ex-capes-py-1, ex-capes-py-2}
+\meta{biblio}{Éduscol — Algorithmique et programmation au lycée; Bibm@th — Analyse numérique; Rapport de jury CAPES externe (capes-math.org)}
+\begin{jury}
+\item Articuler rigueur mathématique (preuve de terminaison, invariant de boucle, majoration rigoureuse de l'erreur) et écriture de scripts Python propres, lisibles et directement exploitables en classe.
+\item Comparer concrètement la vitesse de convergence (dichotomie linéaire en $2^{-n}$ vs Newton quadratique ; rectangles en $O(1/N)$ vs trapèzes en $O(1/N^2)$).
+\item Aborder les limites du calcul en virgule flottante (norme IEEE 754, $0{,}1 + 0{,}2 \neq 0{,}3$, éviter les tests d'égalité exacte \texttt{==} sur des flottants).
+\end{jury}
+\begin{planpart}[I. Résolution approchée d'équations $f(x) = 0$]
+\item Algorithme de dichotomie (Seconde / Terminale) : preuve de convergence par suites adjacentes, nombre exact d'itérations $\lceil \log_2((b-a)/\eps) \rceil$ et script Python.
+\item Méthode de Newton-Raphson (ouverture L2/L3) : interprétation géométrique par les tangentes, convergence quadratique près d'une racine simple, exemple de Héron pour $\sqrt{a}$.
+\end{planpart}
+\begin{planpart}[II. Calcul approché d'intégrales et d'aires]
+\item Méthodes des rectangles et des trapèzes composites : construction géométrique, implémentation Python et majoration d'erreur en $O(1/N)$ puis $O(1/N^2)$ pour $f \in \mathcal{C}^2$.
+\item Méthode de Monte-Carlo (lien probabilités / loi des grands nombres) : estimation de $\pi$ et vitesse en $O(1/\sqrt{N})$.
+\end{planpart}
+\begin{planpart}[III. Approximation d'équations différentielles : méthode d'Euler]
+\item Schéma d'Euler explicite $y_{k+1} = y_k + h f(t_k, y_k)$ : construction de la fonction exponentielle (Première) et erreur globale en $O(h)$ par lemme de Gronwall discret.
+\item Sensibilité au pas $h$ et limites numériques (instabilité pour les équations raides, erreurs d'arrondi).
+\end{planpart}
+\begin{questions}
+\item Quelle erreur commet un élève qui écrit \texttt{while f(m) != 0:} dans une dichotomie en Python ?
+\item Pourquoi la méthode de Newton peut-elle diverger même si $f$ est $\mathcal{C}^\infty$ et possède une unique racine simple ? (Exemple : $f(x) = \arctan x$ avec $|x_0|$ trop grand).
+\item Comment prouver la terminaison d'une boucle \texttt{while} en classe de Seconde ou Première ?
+\end{questions}
+\end{orallesson}
+
+\begin{orallesson}[Structures algébriques (groupes, anneaux) et arithmétique au CAPES]
+\meta{id}{oral-capes-l15}
+\meta{concours}{capes}
+\meta{code}{CAPES-L15}
+\meta{oralpart}{lecon}
+\meta{oralpartlabel}{Oral 1 · Leçon}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{levelscope}{Terminale Maths Expertes · L1 / L2 / L3}
+\meta{demos}{demo-cayley-groupe, demo-capes-bezout, demo-capes-euclide-premiers}
+\meta{exercises}{ex-capes-grp-1, ex-capes-grp-2}
+\meta{biblio}{Bibm@th — Groupes et anneaux; Exo7 — Algèbre L1/L2; Programme CAPES externe L3 (BOEN)}
+\begin{jury}
+\item Montrer comment les structures abstraites (groupes, sous-groupes, anneaux quotients $\Z/n\Z$) unifient des objets déjà rencontrés au lycée (congruences, isométries du plan, permutations, matrices inversibles).
+\item Soigner les caractérisations de sous-groupes, le théorème de Lagrange et la classification des sous-groupes de $(\Z, +)$.
+\end{jury}
+\begin{planpart}[I. Groupes, sous-groupes et morphismes]
+\item Définition, exemples fondamentaux ($(\Z,+)$, $(\Z/n\Z, +)$, $(\Z/n\Z)^\times$, $\mathfrak{S}_n$, $\GL_n(\K)$, isométries d'un polygone régulier).
+\item Caractérisation des sous-groupes, noyau et image d'un morphisme ; sous-groupes de $(\Z, +)$ et lien direct avec PGCD, PPCM et Bézout.
+\end{planpart}
+\begin{planpart}[II. Groupes finis, ordre d'un élément et théorème de Lagrange]
+\item Ordre d'un élément, groupes cycliques ($\Z/n\Z$ et $\mathbb{U}_n$), théorème de Lagrange et corollaire $g^{|G|} = e$.
+\item Théorème de Cayley et étude des permutations : décomposition en cycles disjoints, signature et groupe alterné $\mathfrak{A}_n$.
+\end{planpart}
+\begin{planpart}[III. Anneaux, idéaux et corps $\Z/p\Z$]
+\item Anneaux commutatifs unitaires, éléments inversibles, diviseurs de zéro et intégrité ($\Z/n\Z$ est un corps $\iff n$ premier).
+\item Applications arithmétiques : petit théorème de Fermat, théorème d'Euler et théorème chinois des restes.
+\end{planpart}
+\begin{questions}
+\item La réciproque du théorème de Lagrange est-elle vraie ? Citer un contre-exemple ($\mathfrak{A}_4$ d'ordre 12 sans sous-groupe d'ordre 6).
+\item Quel est le groupe des isométries d'un triangle équilatéral ? Est-il abélien ?
+\item Quels sont tous les morphismes de groupes de $(\Z/12\Z, +)$ dans $(\Z/18\Z, +)$ ?
+\end{questions}
+\end{orallesson}
+
+\begin{orallesson}[Oral 2 CAPES : Analyse d'erreurs d'élèves, différenciation et valeurs de la République]
+\meta{id}{oral-capes-e05}
+\meta{concours}{capes}
+\meta{code}{CAPES-E05}
+\meta{oralpart}{entretien}
+\meta{oralpartlabel}{Oral 2 · Entretien}
+\meta{domain}{Didactique \& Métier d'enseignant}
+\meta{levelscope}{Collège (Cycles 3 \& 4) · Lycée (Seconde à Terminale)}
+\meta{demos}{demo-dichotomie-vitesse}
+\meta{exercises}{ex-capes-didac-1, ex-capes-didac-2}
+\meta{biblio}{Éduscol — Ressources d'accompagnement Collège & Lycée; Guide de l'épreuve d'entretien (devenirenseignant.gouv.fr); Rapports de jury CAPES (capes-math.org)}
+\begin{jury}
+\item Adopter une posture d'enseignant bienveillant, exigeant et pragmatique : ne jamais stigmatiser l'erreur, mais en identifier l'obstacle épistémologique ou didactique pour concevoir une remédiation ciblée.
+\item Mobiliser précisément le cadre institutionnel (socle commun, programmes officiels, PAP/PAI/PPS, conseil de classe, devoir de neutralité et laïcité).
+\item Illustrer toute réponse didactique par des exemples mathématiques concrets (calcul littéral, fractions, vecteurs, probabilités, démonstration au collège).
+\end{jury}
+\begin{planpart}[I. Statut de l'erreur et typologie didactique en mathématiques]
+\item Erreurs de sur-généralisation linéaire ($(a+b)^2 = a^2+b^2$, $\sqrt{a+b} = \sqrt{a}+\sqrt{b}$), erreurs de conception (règle des signes, confusion aire/périmètre, ordre sur les décimaux).
+\item Dispositifs de remédiation : contre-exemple numérique immédiat, changement de registre de représentation (Duval : algébrique, géométrique, graphique, numérique), tâches à prise d'initiative.
+\end{planpart}
+\begin{planpart}[II. Différenciation pédagogique et évaluation]
+\item Différenciation par les contenus (coups de pouce gradués), les processus (travail en îlots, outil numérique) et les productions, sans jamais abaisser les attendus finaux.
+\item Articulation entre évaluation diagnostique, formative (questions flash, feedback immédiat) et sommative (critères explicites par compétences : chercher, modéliser, représenter, raisonner, calculer, communiquer).
+\end{planpart}
+\begin{planpart}[III. Posture professionnelle, laïcité et inclusion scolaire]
+\item Valeurs de la République : égalité filles-garçons face aux filières scientifiques et mathématiques, laïcité, lutte contre le harcèlement et les biais stéréotypés.
+\item Travail en équipe pluridisciplinaire (professeur principal, CPE, AESH, parents) et adaptation des supports pour les élèves à besoins éducatifs particuliers (PAP, PPS, ULIS).
+\end{planpart}
+\begin{questions}
+\item Un élève de 4e affirme que $3{,}12 > 3{,}4$ car $12 > 4$. Quelle conception sous-jacente identifiez-vous et quelle activité proposez-vous ?
+\item Comment réagir face à une remarque stéréotypée du type « les maths, ce n'est pas pour les filles » en classe de Seconde ?
+\item Comment organiser concrètement une séance d'accompagnement personnalisé avec un groupe très hétérogène ?
+\end{questions}
+\end{orallesson}
+
+\begin{orallesson}[Extensions de corps, polynômes irréductibles et constructibilité à la règle et au compas]
+\meta{id}{oral-agreg-155}
+\meta{concours}{agreg}
+\meta{code}{AG-155}
+\meta{oralpart}{oral1}
+\meta{oralpartlabel}{Oral 1 · Exposé}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{levelscope}{CPGE · L3 · Culture historique (problèmes grecs de l'Antiquité)}
+\meta{demos}{demo-base-telescopique, demo-corps-rupture, demo-wantzel-constructible, demo-duplication-cube, demo-corps-fini-cardinal}
+\meta{exercises}{ex-agreg-ext-1, ex-agreg-ext-2, ex-agreg-ext-3}
+\meta{biblio}{Perrin — Cours d'algèbre; Gozard — Théorie de Galois; Gourdon — Algèbre; Bibm@th}
+\begin{jury}
+\item Relier en permanence la théorie abstraite (degré d'une extension, base télescopique, corps de rupture, corps finis) à des calculs effectifs (polynôme minimal, irréductibilité dans $\Q[X]$ et $\F_p[X]$, constructions géométriques).
+\item Éviter de se lancer dans la théorie de Galois complète si l'on n'en maîtrise pas toutes les hypothèses : le théorème de Wantzel et la structure des corps finis offrent déjà deux développements parfaitement calibrés pour l'agrégation interne !
+\end{jury}
+\begin{planpart}[I. Extensions de corps, éléments algébriques et degré]
+\item Structure de $K$-espace vectoriel, degré $[L:K]$, théorème de la base télescopique et conséquence sur la stabilité des éléments algébriques (corps $\overline{\Q}$).
+\item Polynôme minimal $\mu_{\alpha, K}$, isomorphisme $K[\alpha] \simeq K[X]/(\mu_{\alpha, K})$, critère d'irréductibilité (Eisenstein, réduction mod $p$, degré $\le 3$).
+\end{planpart}
+\begin{planpart}[II. Corps de rupture, corps de décomposition et corps finis]
+\item Construction du corps de rupture $K[X]/(P)$ et du corps de décomposition d'un polynôme non constant.
+\item Classification complète des corps finis $\F_q$ ($q = p^n$) : existence via $X^q - X$, unicité, cyclicité de $\F_q^\times$, automorphisme de Frobenius et sous-corps $\F_{p^d}$ ($d \mid n$).
+\end{planpart}
+\begin{planpart}[III. Applications géométriques : théorème de Wantzel]
+\item Traduction algébrique des constructions à la règle et au compas : tour d'extensions quadratiques et condition nécessaire $[\Q(x):\Q] = 2^r$.
+\item Résolution des problèmes antiques : impossibilité de la duplication du cube ($\sqrt[3]{2}$), de la trisection de $\pi/3$ ($\cos(\pi/9)$) et constructibilité du pentagone régulier ($\cos(2\pi/5)$).
+\end{planpart}
+\begin{questions}
+\item Donner un polynôme irréductible de degré $3$ sur $\F_2$ et construire la table de multiplication de $\F_8$.
+\item Le nombre $\sqrt{2} + \sqrt{3}$ est-il algébrique sur $\Q$ ? Quel est son degré et son polynôme minimal ?
+\item Existe-t-il un nombre réel de degré $4$ sur $\Q$ qui ne soit pas constructible à la règle et au compas ?
+\end{questions}
+\end{orallesson}
+
+\begin{orallesson}[Méthodes numériques d'approximation : équations, interpolation, quadratures et EDO]
+\meta{id}{oral-agreg-245}
+\meta{concours}{agreg}
+\meta{code}{AG-245}
+\meta{oralpart}{oral1}
+\meta{oralpartlabel}{Oral 1 · Exposé}
+\meta{domain}{Analyse numérique}
+\meta{levelscope}{Lycée · CPGE · L3}
+\meta{demos}{demo-newton-quadratique, demo-erreur-lagrange, demo-erreur-trapezes, demo-erreur-simpson, demo-euler-convergence, demo-cholesky-existence, demo-puissance-iteree}
+\meta{exercises}{ex-agreg-num-1, ex-agreg-num-2, ex-agreg-num-3}
+\meta{biblio}{Demailly — Analyse numérique et équations différentielles; Quarteroni-Sacco-Saleri — Méthodes numériques; Bibm@th}
+\begin{jury}
+\item Dégager systématiquement pour chaque méthode quatre axes : principe géométrique/algébrique, preuve de convergence, ordre/vitesse de convergence (majoration d'erreur) et coût/stabilité numérique.
+\item Mettre en perspective les phénomènes pathologiques : phénomène de Runge en interpolation, perte de convergence quadratique de Newton pour une racine multiple, conditionnement $\kappa(A)$ pour les systèmes linéaires.
+\end{jury}
+\begin{planpart}[I. Approximation de zéros d'équations non linéaires]
+\item Méthode du point fixe contractant (convergence linéaire en $k^n$) et dichotomie (vitesse $2^{-n}$, robustesse globale).
+\item Méthode de Newton-Raphson : convergence quadratique locale pour une racine simple, cas global convexe (théorème de Fourier-Darboux) et extension à $\R^d$.
+\end{planpart}
+\begin{planpart}[II. Interpolation polynomiale et intégration numérique]
+\item Polynôme d'interpolation de Lagrange, formule d'erreur par Rolle, phénomène de Runge et optimalité des nœuds de Tchebychev.
+\item Formules de quadrature composites (rectangles, point milieu, trapèzes $O(h^2)$, Simpson $O(h^4)$), degré d'exactitude et noyaux de Peano ; aperçu des quadratures de Gauss-Legendre.
+\end{planpart}
+\begin{planpart}[III. Algèbre linéaire numérique et schémas pour les EDO]
+\item Factorisations $LU$ et de Cholesky ($A = LL^\top$ pour $A \in \mathcal{S}_n^{++}$), conditionnement d'un système linéaire et méthode de la puissance itérée.
+\item Résolution numérique de $y' = f(t, y)$ : schéma d'Euler explicite, consistance, stabilité et convergence en $O(h)$ via le lemme de Gronwall discret.
+\end{planpart}
+\begin{questions}
+\item Pourquoi le degré d'exactitude de la méthode de Simpson vaut-il $3$ alors qu'elle repose sur une interpolation quadratique ?
+\item Comment évolue l'erreur d'une méthode de Newton si l'on cherche une racine double ?
+\item Quel est le coût en opérations flottantes d'une factorisation de Cholesky comparé au pivot de Gauss ?
+\end{questions}
+\end{orallesson}
+
+\begin{orallesson}[Intégration de Lebesgue, théorèmes de convergence et espaces $L^p$]
+\meta{id}{oral-agreg-250}
+\meta{concours}{agreg}
+\meta{code}{AG-250}
+\meta{oralpart}{oral1}
+\meta{oralpartlabel}{Oral 1 · Exposé}
+\meta{domain}{Analyse}
+\meta{levelscope}{CPGE · L3 · Probabilités avancées}
+\meta{demos}{demo-beppo-levi, demo-lemme-fatou, demo-cvd-lebesgue, demo-holder-minkowski, demo-riesz-fischer, demo-fubini-contre-exemple}
+\meta{exercises}{ex-agreg-leb-1, ex-agreg-leb-2, ex-agreg-leb-3}
+\meta{biblio}{Briane-Pagès — Théorie de l'intégration; Rudin — Analyse réelle et complexe; Gourdon — Analyse; Bibm@th}
+\begin{jury}
+\item Motiver clairement l'apport de l'intégrale de Lebesgue par rapport à celle de Riemann : passages à la limite sous le signe intégral sans convergence uniforme, et complétude des espaces $L^p$ (Riesz-Fischer).
+\item Maîtriser les contre-exemples canoniques qui testent chaque hypothèse (bosse glissante pour Fatou, $n\mathbf{1}_{[0,1/n]}$ sans domination, $f(x,y)=(x^2-y^2)/(x^2+y^2)^2$ pour Fubini, relations entre modes de convergence).
+\end{jury}
+\begin{planpart}[I. Mesures, fonctions mesurables et construction de l'intégrale]
+\item Tribus, boréliens, mesures positives, ensembles négligeables et propriété « presque partout ».
+\item Intégrale des fonctions étagées positives, des fonctions mesurables positives, puis des fonctions intégrables $L^1(X, \mu)$.
+\end{planpart}
+\begin{planpart}[II. Les trois grands théorèmes de convergence et théorèmes de Fubini]
+\item Convergence monotone (Beppo Levi), lemme de Fatou et théorème de convergence dominée (CVD) ; conséquences pour la continuité et la dérivation des intégrales à paramètre (fonction $\Gamma$, transformée de Fourier).
+\item Mesure produit, théorèmes de Fubini-Tonelli et Fubini-Lebesgue, contre-exemple sans intégrabilité globale et changement de variables dans $\R^d$.
+\end{planpart}
+\begin{planpart}[III. Espaces $L^p$ et structure hilbertienne de $L^2$]
+\item Inégalités de Young, Hölder et Minkowski ; complétude de $L^p$ (théorème de Riesz-Fischer) et extraction d'une sous-suite convergeant p.p.
+\item Densité de $\mathcal{C}_c(\R^d)$ dans $L^p(\R^d)$ ($p < \infty$), cas hilbertien $L^2$ (projection orthogonale, bases hilbertiennes et séries de Fourier).
+\end{planpart}
+\begin{questions}
+\item Donner une suite convergeant dans $L^1([0,1])$ mais ne convergeant en aucun point de $[0,1]$ (la « machine à écrire »).
+\item Pour quelles valeurs de $p$ et $q$ a-t-on $L^p([0,1]) \subset L^q([0,1])$ ? Et sur $\R$ muni de la mesure de Lebesgue ?
+\item Pourquoi le théorème de convergence dominée ne fonctionne-t-il pas dans le cadre de l'intégrale de Riemann (donner une suite de fonctions Riemann-intégrables dominées dont la limite simple ne l'est pas : indicatrice des rationnels énumérés) ?
+\end{questions}
+\end{orallesson}
+
+\begin{orallesson}[Oral 2 Agrégation : Exemples et exercices d'analyse numérique, intégration et analyse complexe]
+\meta{id}{oral-agreg-o2-7}
+\meta{concours}{agreg}
+\meta{code}{AG-O2-07}
+\meta{oralpart}{oral2}
+\meta{oralpartlabel}{Oral 2 · Exemples & Exercices}
+\meta{domain}{Analyse \& Calcul numérique}
+\meta{levelscope}{Lycée · CPGE · L3}
+\meta{demos}{demo-newton-quadratique, demo-erreur-trapezes, demo-cvd-lebesgue, demo-theoreme-residus, demo-cauchy-riemann, demo-formule-cauchy}
+\meta{exercises}{ex-agreg-num-1, ex-agreg-num-2, ex-agreg-leb-1, ex-agreg-holo-1}
+\meta{biblio}{Bibm@th — Agrégation interne Oral 2; Francinou-Gianella-Nicolas — Oraux X-ENS; Rapports de jury (agreg.org)}
+\begin{jury}
+\item À l'épreuve d'Oral 2, il ne s'agit PAS de faire un cours magistral : il faut présenter une banque cohérente de 4 à 6 exercices de niveaux variés (du lycée à la L3/CPGE), motiver leur choix, analyser les méthodes et résoudre en détail 1 ou 2 exercices centraux.
+\item Varier les registres : un exercice calculatoire effectif (résidus ou quadrature), un exercice théorique (CVD ou Cauchy), et une ouverture algorithmique/numérique (vitesse de convergence de Newton ou Euler).
+\end{jury}
+\begin{planpart}[I. Choix d'exercices gradués sur l'approximation numérique (Lycée $\to$ CPGE)]
+\item Exercice 1 (Terminale / L1) : suite de Héron $u_{n+1} = \frac{1}{2}(u_n + a/u_n)$ — étude de monotonie, convergence et doublement des décimales exactes.
+\item Exercice 2 (L2 / CPGE) : comparaison numérique et théorique de la méthode des trapèzes et de Simpson sur $\int_0^1 \frac{dt}{1+t^2} = \frac{\pi}{4}$.
+\end{planpart}
+\begin{planpart}[II. Exercices de synthèse sur l'intégration et le calcul d'intégrales]
+\item Exercice 3 (L3) : calcul de limites d'intégrales par convergence dominée ($\int_0^n (1 - t/n)^n t^\alpha\,dt \to \Gamma(\alpha+1)$) et pièges de domination.
+\item Exercice 4 (L3 / Agrég) : calcul de $\int_0^{+\infty} \frac{dx}{1+x^4}$ et $\int_{-\infty}^{+\infty} \frac{\cos x}{1+x^2}\,dx$ par le théorème des résidus (confrontation avec la méthode des intégrales à paramètre).
+\end{planpart}
+\begin{planpart}[III. Exploitations pédagogiques et prolongements pour le jury]
+\item Mise en garde sur les erreurs classiques des élèves et étudiants (confusion entre convergence simple et dominée, erreur de signe sur le contour ou oubli de l'orientation).
+\item Pistes d'expérimentation Python : tracé en échelle log-log de l'erreur $|T_N(f) - I|$ en fonction de $N$ pour observer la pente $-2$.
+\end{planpart}
+\begin{questions}
+\item Quel exercice de votre liste donneriez-vous en devoir maison à une classe de Terminale ou de MPSI, et avec quelles indications ?
+\item Pouvez-vous calculer $\int_0^{+\infty} \frac{dx}{1+x^4}$ sans utiliser l'analyse complexe ? (Oui : décomposition en éléments simples dans $\R[X]$ via $X^4 + 1 = (X^2 - \sqrt{2}X + 1)(X^2 + \sqrt{2}X + 1)$).
+\item Comment adapter l'exercice de la suite de Héron pour calculer $\sqrt[3]{a}$ ?
+\end{questions}
+\end{orallesson}
+
+\end{document}

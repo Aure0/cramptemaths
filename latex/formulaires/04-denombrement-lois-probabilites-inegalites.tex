@@ -1,0 +1,67 @@
+\documentclass[11pt,a4paper]{article}
+\input{../preamble}
+
+\concours{commun}
+\chapterid{form-denombrement-probas-inegalites}
+\domain{Formulaire · Probabilités, Dénombrement \& Inégalités}
+\order{4}
+\title{Dénombrement, lois de probabilités usuelles et grandes inégalités}
+\summary{Formulaire Bibm@th complet : formules combinatoires, tableau des lois discrètes et continues (espérance, variance, fonctions génératrices) et grandes inégalités d'analyse et de probabilités.}
+\sourcelabel{Bibm@th — Formulaire de probabilités et inégalités}
+\sourceurl{https://www.bibmath.net/formulaire/index.php?action=affiche&quoi=lois}
+
+\begin{document}
+\maketitle
+
+\section{Dénombrement et identités binomiales}
+
+\begin{proposition}[Identités fondamentales de combinatoire]
+Pour tous entiers $0 \le k \le n$ et tous $a, b$ commutant dans un anneau :
+$$\binom{n}{k} = \frac{n!}{k!(n-k)!}, \qquad \binom{n}{k} = \binom{n-1}{k-1} + \binom{n-1}{k}, \qquad k\binom{n}{k} = n\binom{n-1}{k-1}$$
+$$(a + b)^n = \sum_{k=0}^{n} \binom{n}{k} a^k b^{n-k}, \qquad \sum_{k=0}^{r} \binom{m}{k}\binom{n}{r-k} = \binom{m+n}{r} \quad (\text{Vandermonde}).$$
+Formule du crible (Poincaré) :
+$$\P\left(\bigcup_{i=1}^{n} A_i\right) = \sum_{k=1}^{n} (-1)^{k-1} \sum_{1 \le i_1 < \dots < i_k \le n} \P\left(A_{i_1} \cap \dots \cap A_{i_k}\right).$$
+\end{proposition}
+
+\section{Lois discrètes usuelles}
+
+\begin{proposition}[Tableau synthétique des lois discrètes]
+\begin{itemize}
+  \item Bernoulli $\mathcal{B}(p)$ : $\P(X=1)=p$, $\E(X) = p$, $\Var(X) = p(1-p)$, $G_X(t) = 1 - p + pt$.
+  \item Binomiale $\mathcal{B}(n,p)$ : $\P(X=k) = \binom{n}{k} p^k (1-p)^{n-k}$, $\E(X) = np$, $\Var(X) = np(1-p)$, $G_X(t) = (1 - p + pt)^n$.
+  \item Géométrique $\mathcal{G}(p)$ sur $\N^*$ : $\P(X=k) = (1-p)^{k-1}p$, $\E(X) = \dfrac{1}{p}$, $\Var(X) = \dfrac{1-p}{p^2}$, $G_X(t) = \dfrac{pt}{1 - (1-p)t}$.
+  \item Poisson $\mathcal{P}(\lambda)$ sur $\N$ : $\P(X=k) = e^{-\lambda}\dfrac{\lambda^k}{k!}$, $\E(X) = \lambda$, $\Var(X) = \lambda$, $G_X(t) = e^{\lambda(t-1)}$.
+  \item Uniforme $\mathcal{U}(\{1,\dots,n\})$ : $\P(X=k) = \dfrac{1}{n}$, $\E(X) = \dfrac{n+1}{2}$, $\Var(X) = \dfrac{n^2 - 1}{12}$.
+\end{itemize}
+\end{proposition}
+
+\section{Lois à densité usuelles}
+
+\begin{proposition}[Tableau synthétique des lois continues]
+\begin{itemize}
+  \item Uniforme $\mathcal{U}([a,b])$ : $f(x) = \dfrac{1}{b-a}\mathbf{1}_{[a,b]}(x)$, $\E(X) = \dfrac{a+b}{2}$, $\Var(X) = \dfrac{(b-a)^2}{12}$.
+  \item Exponentielle $\mathcal{E}(\lambda)$ ($\lambda > 0$) : $f(x) = \lambda e^{-\lambda x}\mathbf{1}_{[0,+\infty[}(x)$, $\E(X) = \dfrac{1}{\lambda}$, $\Var(X) = \dfrac{1}{\lambda^2}$, sans mémoire.
+  \item Normale centrée réduite $\mathcal{N}(0,1)$ : $f(x) = \dfrac{1}{\sqrt{2\pi}} e^{-x^2/2}$, $\E(X) = 0$, $\Var(X) = 1$, $\varphi_X(t) = e^{-t^2/2}$.
+  \item Normale $\mathcal{N}(m, \sigma^2)$ : $X = m + \sigma Z$ avec $Z \sim \mathcal{N}(0,1)$, $\varphi_X(t) = e^{imt - \frac{1}{2}\sigma^2 t^2}$.
+  \item Gamma $\gamma(\nu, \lambda)$ : $f(x) = \dfrac{\lambda^\nu}{\Gamma(\nu)} x^{\nu - 1} e^{-\lambda x}\mathbf{1}_{]0,+\infty[}(x)$, $\E(X) = \dfrac{\nu}{\lambda}$, $\Var(X) = \dfrac{\nu}{\lambda^2}$.
+\end{itemize}
+\end{proposition}
+
+\section{Grandes inégalités de probabilités et d'analyse}
+
+\begin{theorem}[Markov, Bienaymé-Tchebychev et Cauchy-Schwarz]
+Pour toute variable aléatoire positive $X \in L^1$, toute $Y \in L^2$ et tout $\varepsilon > 0$ :
+$$\P(X \ge \varepsilon) \le \frac{\E(X)}{\varepsilon}, \qquad \P\bigl(|Y - \E(Y)| \ge \varepsilon\bigr) \le \frac{\Var(Y)}{\varepsilon^2}$$
+$$\bigl|\E(XY)\bigr| \le \sqrt{\E(X^2)}\sqrt{\E(Y^2)}, \qquad \bigl|\Cov(X,Y)\bigr| \le \sigma(X)\sigma(Y).$$
+\end{theorem}
+
+\begin{theorem}[Inégalités de Jensen, Hölder et Minkowski]
+\begin{itemize}
+  \item Jensen : si $\varphi : I \to \R$ est convexe et $X, \varphi(X) \in L^1$ à valeurs dans $I$, alors $\varphi\bigl(\E(X)\bigr) \le \E\bigl(\varphi(X)\bigr)$.
+  \item Hölder ($p, q > 1$, $\frac{1}{p} + \frac{1}{q} = 1$) : $\displaystyle \int |fg| \le \left(\int |f|^p\right)^{1/p} \left(\int |g|^q\right)^{1/q}$.
+  \item Minkowski ($p \ge 1$) : $\|f + g\|_p \le \|f\|_p + \|g\|_p$.
+  \item Inégalités de convexité classiques : $\forall x \in \R,\; e^x \ge 1 + x$ ; $\forall x > -1,\; \ln(1+x) \le x$ ; $\forall x \in [0,\pi/2],\; \dfrac{2}{\pi}x \le \sin x \le x$.
+\end{itemize}
+\end{theorem}
+
+\end{document}

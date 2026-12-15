@@ -1,0 +1,384 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Exercices Corrigés CAPES Externe — Analyse, Géométrie et Probabilités}
+\concours{capes}
+\domain{Analyse}
+\sourcelabel{Bibm@th — Feuilles d'exercices CAPES Analyse, Géométrie \& Probabilités}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=capes/index}
+
+\begin{document}
+\maketitle
+
+\begin{exercise}[Suite homographique et vitesse de convergence]
+\meta{id}{ex-capes-suite-1}
+\meta{chapterid}{capes-ch-07-suites}
+\meta{domain}{Analyse}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-suite-recurrente}
+Soit $(u_n)$ définie par $u_0 = 2$ et $u_{n+1} = 1 + \frac{1}{u_n}$ pour tout $n \in \N$.
+1) Montrer que $u_n \in \left[\frac{3}{2}, 2\right]$ pour tout $n \in \N$.
+2) Étudier la monotonie des sous-suites $(u_{2n})$ et $(u_{2n+1})$, puis déterminer la limite $\ell$ de $(u_n)$.
+3) Montrer que $|u_n - \ell| \le \left(\frac{4}{9}\right)^n |u_0 - \ell|$.
+\begin{hint}
+La fonction $f(x) = 1 + \frac{1}{x}$ est décroissante sur $[3/2, 2]$, donc $f \circ f$ est croissante et $|f'(x)| = \frac{1}{x^2} \le \frac{4}{9}$ sur $[3/2, 2]$.
+\end{hint}
+\begin{solution}
+1) $f(x) = 1 + 1/x$ est décroissante sur $[3/2, 2]$, avec $f([3/2, 2]) = [3/2, 5/3] \subset [3/2, 2]$. Par récurrence, $u_n \in [3/2, 2]$ pour tout $n$.
+2) $g = f \circ f$ est croissante sur $[3/2, 2]$. Comme $u_0 = 2$, $u_1 = 3/2$, $u_2 = 5/3 \le u_0$ et $u_3 = 8/5 \ge u_1$, on obtient par récurrence $(u_{2n})$ décroissante et $(u_{2n+1})$ croissante.
+3) L'unique point fixe de $f$ sur $[3/2, 2]$ est le nombre d'or $\varphi = \frac{1+\sqrt{5}}{2}$. Sur $[3/2, 2]$, $|f'(x)| = \frac{1}{x^2} \le \frac{4}{9}$. Par l'inégalité des accroissements finis, $|u_{n+1} - \varphi| = |f(u_n) - f(\varphi)| \le \frac{4}{9}|u_n - \varphi|$, d'où par récurrence $|u_n - \varphi| \le (4/9)^n |2 - \varphi| \to 0$. Donc $u_n \to \varphi$.
+\end{solution}
+\begin{jury}
+\item Double méthode idéale pour le CAPES : l'IAF donne à la fois la convergence et la vitesse géométrique en trois lignes.
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Constante d'Euler par suites adjacentes]
+\meta{id}{ex-capes-suite-2}
+\meta{chapterid}{capes-ch-07-suites}
+\meta{domain}{Analyse}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-cesaro-adjacentes}
+Pour tout $n \ge 1$, on pose $u_n = H_n - \ln(n+1)$ et $v_n = H_n - \ln(n)$ où $H_n = \sum_{k=1}^{n} \frac{1}{k}$.
+Montrer que $(u_n)$ et $(v_n)$ sont adjacentes, et en déduire que $H_n = \ln n + \gamma + o(1)$ pour une constante $\gamma \in [0, 1]$.
+\begin{hint}
+Utiliser l'encadrement $\frac{1}{n+1} \le \ln(n+1) - \ln(n) \le \frac{1}{n}$ (obtenu par le TAF ou par intégration de $1/t$ sur $[n, n+1]$).
+\end{hint}
+\begin{solution}
+Pour tout $n \ge 1$, $u_{n+1} - u_n = \frac{1}{n+1} - \ln\!\left(\frac{n+2}{n+1}\right) \ge 0$ car $\ln(1+x) \le x$ pour $x = \frac{1}{n+1}$. Donc $(u_n)$ est croissante.
+De même, $v_{n+1} - v_n = \frac{1}{n+1} - \ln\!\left(\frac{n+1}{n}\right) \le 0$ car $\frac{1}{n+1} \le \int_n^{n+1} \frac{dt}{t} = \ln\frac{n+1}{n}$. Donc $(v_n)$ est décroissante.
+Enfin $v_n - u_n = \ln\!\left(\frac{n+1}{n}\right) \to 0$.
+Les suites $(u_n)$ et $(v_n)$ sont adjacentes donc convergent vers une même limite $\gamma \in [u_1, v_1] = [1 - \ln 2, 1] \subset [0, 1]$. D'où $H_n = \ln n + \gamma + o(1)$.
+\end{solution}
+\begin{jury}
+\item Démonstration exigible et extrêmement rentable à l'oral du CAPES (leçons sur les suites ou la fonction logarithme).
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Théorème du point fixe sur un segment et corde horizontale]
+\meta{id}{ex-capes-cont-1}
+\meta{chapterid}{capes-ch-08-continuite}
+\meta{domain}{Analyse}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-tvi-bijection}
+1) Soit $f : [0, 1] \to [0, 1]$ continue. Montrer qu'il existe $c \in [0, 1]$ tel que $f(c) = c$.
+2) Soit $g : [0, 1] \to \R$ continue telle que $g(0) = g(1)$. Montrer que pour tout entier $n \ge 1$, il existe $x_n \in [0, 1 - 1/n]$ tel que $g(x_n + 1/n) = g(x_n)$.
+\begin{hint}
+Pour 2), considérer la fonction $h(x) = g(x + 1/n) - g(x)$ sur $[0, 1 - 1/n]$ et calculer la somme télescopique $\sum_{k=0}^{n-1} h(k/n)$.
+\end{hint}
+\begin{solution}
+1) Posons $\varphi(x) = f(x) - x$, continue sur $[0,1]$. On a $\varphi(0) = f(0) \ge 0$ et $\varphi(1) = f(1) - 1 \le 0$. Par le théorème des valeurs intermédiaires, il existe $c \in [0,1]$ tel que $\varphi(c) = 0$, soit $f(c) = c$.
+2) Posons $h(x) = g(x + 1/n) - g(x)$, continue sur $[0, 1 - 1/n]$. On observe que
+$$\sum_{k=0}^{n-1} h\!\left(\frac{k}{n}\right) = \sum_{k=0}^{n-1} \left(g\!\left(\frac{k+1}{n}\right) - g\!\left(\frac{k}{n}\right)\right) = g(1) - g(0) = 0.$$
+Les $n$ réels $h(k/n)$ ne peuvent donc pas être tous strictement positifs ni tous strictement négatifs. Il existe $k_1, k_2 \in \{0, \dots, n-1\}$ tels que $h(k_1/n) \le 0 \le h(k_2/n)$. Par le TVI appliqué à $h$, il existe $x_n \in [0, 1-1/n]$ tel que $h(x_n) = 0$.
+\end{solution}
+\begin{jury}
+\item Question 2 = théorème des cordes universelles de Lévy (cas $1/n$), grand classique de l'oral du CAPES pour illustrer la puissance du TVI.
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Inégalité de Rolle généralisée et théorème de Darboux]
+\meta{id}{ex-capes-deriv-1}
+\meta{chapterid}{capes-ch-09-derivabilite}
+\meta{domain}{Analyse}
+\meta{difficulty}{3}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-inegalites-taf}
+1) Soit $f : [a, b] \to \R$ dérivable telle que $f'(a) < 0 < f'(b)$. Montrer qu'il existe $c \in ]a, b[$ tel que $f'(c) = 0$ (sans supposer $f'$ continue !).
+2) En déduire que $f'$ vérifie la propriété des valeurs intermédiaires sur $[a, b]$ (théorème de Darboux).
+\begin{hint}
+La fonction $f$ est continue sur le segment $[a, b]$, donc elle y atteint son minimum en un point $c \in [a, b]$. Utiliser le signe des taux d'accroissement en $a$ et en $b$ pour montrer que $c \notin \{a, b\}$.
+\end{hint}
+\begin{solution}
+1) $f$ est dérivable donc continue sur le segment $[a, b]$ : elle atteint son minimum global en un point $c \in [a, b]$.
+Comme $\lim_{x \to a^+} \frac{f(x) - f(a)}{x - a} = f'(a) < 0$, il existe $x \in ]a, b[$ tel que $f(x) < f(a)$, donc $c \neq a$.
+De même, $\lim_{x \to b^-} \frac{f(x) - f(b)}{x - b} = f'(b) > 0$ entraîne qu'il existe $y \in ]a, b[$ tel que $f(y) < f(b)$, donc $c \neq b$.
+Ainsi $c \in ]a, b[$ est un minimum local intérieur de $f$, donc $f'(c) = 0$.
+2) Pour tout réel $k$ strictement compris entre $f'(a)$ et $f'(b)$ (disons $f'(a) < k < f'(b)$), appliquer 1) à $g(x) = f(x) - kx$. On obtient $c \in ]a,b[$ tel que $g'(c) = 0$, soit $f'(c) = k$.
+\end{solution}
+\begin{jury}
+\item Résultat remarquable qui montre qu'une fonction ayant une discontinuité de première espèce (saut) ne peut jamais être une dérivée !
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Inégalités de convexité : Hölder et Minkowski]
+\meta{id}{ex-capes-conv-1}
+\meta{chapterid}{capes-ch-09-derivabilite}
+\meta{domain}{Analyse}
+\meta{difficulty}{3}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-convexite}
+Soient $p, q > 1$ tels que $\frac{1}{p} + \frac{1}{q} = 1$.
+1) En utilisant la concavité de $\ln$, prouver l'inégalité de Young : $\forall a, b > 0,\; ab \le \frac{a^p}{p} + \frac{b^q}{q}$.
+2) En déduire l'inégalité de Hölder pour $(x_1,\dots,x_n), (y_1,\dots,y_n) \in \R^n$ :
+$$\sum_{k=1}^{n} |x_k y_k| \le \left(\sum_{k=1}^{n} |x_k|^p\right)^{1/p} \left(\sum_{k=1}^{n} |y_k|^q\right)^{1/q}.$$
+\begin{hint}
+Pour 1), appliquer la concavité de $\ln$ aux points $a^p$ et $b^q$ avec les poids $1/p$ et $1/q$. Pour 2), normaliser les vecteurs $x$ et $y$ par leurs normes $\|\cdot\|_p$ et $\|\cdot\|_q$.
+\end{hint}
+\begin{solution}
+1) $\ln$ étant concave sur $]0, +\infty[$ et $\frac{1}{p} + \frac{1}{q} = 1$ avec $1/p, 1/q > 0$, on a :
+$$\ln(ab) = \frac{1}{p}\ln(a^p) + \frac{1}{q}\ln(b^q) \le \ln\!\left(\frac{a^p}{p} + \frac{b^q}{q}\right),$$
+d'où $ab \le \frac{a^p}{p} + \frac{b^q}{q}$ par croissance de $\exp$ (inégalité encore vraie si $a=0$ ou $b=0$).
+2) Si $\|x\|_p = 0$ ou $\|y\|_q = 0$, l'inégalité est triviale. Sinon, posons $a_k = \frac{|x_k|}{\|x\|_p}$ et $b_k = \frac{|y_k|}{\|y\|_q}$. Par Young, $a_k b_k \le \frac{a_k^p}{p} + \frac{b_k^q}{q}$. En sommant de $1$ à $n$ :
+$$\frac{1}{\|x\|_p \|y\|_q} \sum_{k=1}^{n} |x_k y_k| \le \frac{1}{p} \cdot 1 + \frac{1}{q} \cdot 1 = 1.$$
+\end{solution}
+\begin{jury}
+\item Démonstration courte, élégante et très valorisée dans la leçon sur la convexité (montre que $\|\cdot\|_p$ est une norme via Minkowski).
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Développements limités, limite complexe et asymptote oblique]
+\meta{id}{ex-capes-dl-1}
+\meta{chapterid}{capes-ch-10-asymptotique-dl}
+\meta{domain}{Analyse}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-dl-limites}
+1) Calculer $\lim_{x \to 0} \frac{(1+x)^{1/x} - e}{x}$.
+2) Déterminer l'asymptote en $+\infty$ et la position de la courbe par rapport à cette asymptote pour $f(x) = \sqrt{x^2 + x + 1}$.
+\begin{hint}
+Pour 1), passer à la forme exponentielle $(1+x)^{1/x} = \exp\left(\frac{\ln(1+x)}{x}\right)$ et faire un DL de l'exposant à l'ordre $1$ autour de $1$.
+\end{hint}
+\begin{solution}
+1) En $0$, $\frac{\ln(1+x)}{x} = 1 - \frac{x}{2} + o(x)$, donc :
+$$(1+x)^{1/x} = e \cdot \exp\!\left(-\frac{x}{2} + o(x)\right) = e\left(1 - \frac{x}{2} + o(x)\right) = e - \frac{e}{2}x + o(x).$$
+La limite cherchée vaut donc $-\frac{e}{2}$.
+2) Pour $x > 0$, $f(x) = x\sqrt{1 + \frac{1}{x} + \frac{1}{x^2}}$. En posant $h = 1/x \to 0^+$ et en utilisant $\sqrt{1+u} = 1 + \frac{u}{2} - \frac{u^2}{8} + o(u^2)$ :
+$$f(x) = x\left(1 + \frac{1}{2}\left(\frac{1}{x}+\frac{1}{x^2}\right) - \frac{1}{8x^2} + o\!\left(\frac{1}{x^2}\right)\right) = x + \frac{1}{2} + \frac{3}{8x} + o\!\left(\frac{1}{x}\right).$$
+La droite $y = x + \frac{1}{2}$ est asymptote oblique en $+\infty$ et la courbe est au-dessus de son asymptote au voisinage de $+\infty$ (car $\frac{3}{8x} > 0$).
+\end{solution}
+\begin{jury}
+\item Toujours conserver la troncature cohérente : dans $\sqrt{1 + h + h^2}$, le terme $u^2$ commence en $h^2$, donc il contribue au coefficient de $1/x$ après multiplication par $x$.
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Intégrales de Wallis et formule de récurrence]
+\meta{id}{ex-capes-int-1}
+\meta{chapterid}{capes-ch-11-integration}
+\meta{domain}{Analyse}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-calcul-integrale}
+Pour tout $n \in \N$, on pose $W_n = \int_0^{\pi/2} \sin^n(t)\,dt$.
+1) Montrer que $(W_n)$ est décroissante strictement positive et établir $(n+2)W_{n+2} = (n+1)W_n$.
+2) En déduire que la suite $((n+1)W_n W_{n+1})$ est constante égale à $\frac{\pi}{2}$, puis montrer $W_n \sim \sqrt{\frac{\pi}{2n}}$.
+\begin{hint}
+Pour la récurrence, intégrer par parties $W_{n+2} = \int_0^{\pi/2} \sin^{n+1}(t) \cdot \sin(t)\,dt$ et utiliser $\cos^2 t = 1 - \sin^2 t$.
+\end{hint}
+\begin{solution}
+1) Sur $]0, \pi/2[$, $0 < \sin^{n+1}(t) < \sin^n(t)$, donc $0 < W_{n+1} < W_n$.
+Par IPP avec $u(t) = \sin^{n+1}(t)$ et $v'(t) = \sin t$ ($v(t) = -\cos t$) :
+$$W_{n+2} = \big[-\sin^{n+1}(t)\cos t\big]_0^{\pi/2} + (n+1)\int_0^{\pi/2} \sin^n(t)\cos^2(t)\,dt = (n+1)(W_n - W_{n+2}),$$
+d'où $(n+2)W_{n+2} = (n+1)W_n$.
+2) Posons $a_n = (n+1)W_n W_{n+1}$. Alors $a_{n+1} = (n+2)W_{n+1}W_{n+2} = (n+1)W_n W_{n+1} = a_n = a_0 = W_0 W_1 = \frac{\pi}{2}$.
+De $W_{n+2} \le W_{n+1} \le W_n$ on tire $\frac{n+1}{n+2} = \frac{W_{n+2}}{W_n} \le \frac{W_{n+1}}{W_n} \le 1$, donc $W_{n+1} \sim W_n$.
+Ainsi $n W_n^2 \sim (n+1) W_n W_{n+1} = \frac{\pi}{2}$, et comme $W_n > 0$, $W_n \sim \sqrt{\frac{\pi}{2n}}$.
+\end{solution}
+\begin{jury}
+\item Grand classique absolu des deux concours (sert aussi à trouver la constante $\sqrt{2\pi}$ dans la formule de Stirling).
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Limite d'une moyenne géométrique via les sommes de Riemann]
+\meta{id}{ex-capes-int-2}
+\meta{chapterid}{capes-ch-11-integration}
+\meta{domain}{Analyse}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-sommes-riemann}
+Calculer $\lim_{n \to +\infty} \frac{1}{n}\big((n+1)(n+2)\cdots(2n)\big)^{1/n}$.
+\begin{hint}
+Faire rentrer le facteur $1/n$ dans la puissance $1/n$ (c'est-à-dire diviser chaque facteur par $n$) puis prendre le logarithme.
+\end{hint}
+\begin{solution}
+Notons $u_n = \frac{1}{n}\big(\prod_{k=1}^n (n+k)\big)^{1/n} = \left(\prod_{k=1}^n \left(1 + \frac{k}{n}\right)\right)^{1/n} > 0$.
+En passant au logarithme :
+$$\ln(u_n) = \frac{1}{n}\sum_{k=1}^{n} \ln\!\left(1 + \frac{k}{n}\right).$$
+La fonction $t \mapsto \ln(1+t)$ est continue sur $[0, 1]$. Par le théorème des sommes de Riemann :
+$$\lim_{n\to+\infty} \ln(u_n) = \int_0^1 \ln(1+t)\,dt = \big[(1+t)\ln(1+t) - (1+t)\big]_0^1 = 2\ln 2 - 1 = \ln\!\left(\frac{4}{e}\right).$$
+Par continuité de $\exp$, $\lim_{n\to+\infty} u_n = \frac{4}{e}$.
+\end{solution}
+\begin{jury}
+\item Penser systématiquement à passer au logarithme face à un produit de $n$ facteurs élevé à la puissance $1/n$.
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Nature de séries numériques : critères et développement asymptotique]
+\meta{id}{ex-capes-serie-1}
+\meta{chapterid}{capes-ch-12-series}
+\meta{domain}{Analyse}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-nature-serie}
+Étudier la nature des séries de termes généraux :
+1) $u_n = \frac{n!}{n^n}$ ($n \ge 1$) ;
+2) $v_n = \ln\!\left(1 + \frac{(-1)^n}{\sqrt{n}}\right)$ ($n \ge 2$).
+\begin{hint}
+Pour 1), appliquer le critère de d'Alembert. Pour 2), ne surtout pas utiliser d'équivalent : faire un DL à l'ordre $2$ de $\ln(1 + h)$.
+\end{hint}
+\begin{solution}
+1) $u_n > 0$ et $\frac{u_{n+1}}{u_n} = \frac{(n+1)!}{(n+1)^{n+1}} \cdot \frac{n^n}{n!} = \left(\frac{n}{n+1}\right)^n = \frac{1}{(1 + 1/n)^n} \to \frac{1}{e} < 1$. Par le critère de d'Alembert, $\sum u_n$ converge.
+2) En $+\infty$, $\frac{(-1)^n}{\sqrt{n}} \to 0$, donc par DL de $\ln(1+h)$ à l'ordre $2$ :
+$$v_n = \frac{(-1)^n}{\sqrt{n}} - \frac{1}{2n} + O\!\left(\frac{1}{n^{3/2}}\right).$$
+La série $\sum \frac{(-1)^n}{\sqrt{n}}$ converge (CSSA), $\sum O(n^{-3/2})$ converge absolument, mais $\sum -\frac{1}{2n}$ diverge. Donc $\sum v_n$ diverge (vers $-\infty$).
+\end{solution}
+\begin{jury}
+\item La question 2 illustre parfaitement le piège de l'équivalence pour les séries à termes de signe variable.
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Semi-convergence de l'intégrale de Dirichlet]
+\meta{id}{ex-capes-impropre-1}
+\meta{chapterid}{capes-ch-13-integrales-impropres}
+\meta{domain}{Analyse}
+\meta{difficulty}{3}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-integrale-impropre}
+Montrer que l'intégrale $I = \int_0^{+\infty} \frac{\sin t}{t}\,dt$ converge, mais ne converge pas absolument.
+\begin{hint}
+En $0$, prolonger par continuité. En $+\infty$, intégrer par parties sur $[1, X]$ en primitivant $\sin t$ en $-\cos t$. Pour la non-convergence absolue, minorer $\int_{k\pi}^{(k+1)\pi} \frac{|\sin t|}{t}\,dt$.
+\end{hint}
+\begin{solution}
+En $0^+$, $\frac{\sin t}{t} \to 1$, donc $f$ est prolongeable par continuité sur $[0, 1]$ (pas de problème en $0$).
+Sur $[1, X]$, une IPP avec $u(t) = 1/t$ et $v'(t) = \sin t$ donne :
+$$\int_1^X \frac{\sin t}{t}\,dt = \left[-\frac{\cos t}{t}\right]_1^X - \int_1^X \frac{\cos t}{t^2}\,dt = \cos 1 - \frac{\cos X}{X} - \int_1^X \frac{\cos t}{t^2}\,dt.$$
+Or $\frac{\cos X}{X} \to 0$ et $\left|\frac{\cos t}{t^2}\right| \le \frac{1}{t^2}$ qui est intégrable sur $[1, +\infty[$. Donc $\int_1^X \frac{\sin t}{t}\,dt$ a une limite finie quand $X \to +\infty$ : $I$ converge.
+En revanche, pour tout $k \ge 1$ :
+$$\int_{k\pi}^{(k+1)\pi} \frac{|\sin t|}{t}\,dt \ge \frac{1}{(k+1)\pi} \int_{k\pi}^{(k+1)\pi} |\sin t|\,dt = \frac{2}{(k+1)\pi}.$$
+La série harmonique divergeant, $\int_0^{+\infty} \frac{|\sin t|}{t}\,dt = +\infty$ : $I$ est semi-convergente.
+\end{solution}
+\begin{jury}
+\item Démonstration canonique de la distinction entre convergence et convergence absolue (intégrabilité au sens de Lebesgue) d'une intégrale impropre.
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Équation différentielle non normalisée et raccordement en $0$]
+\meta{id}{ex-capes-ed-1}
+\meta{chapterid}{capes-ch-14-equadiff}
+\meta{domain}{Analyse}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-equadiff-varconst}
+Déterminer toutes les solutions de classe $\mathcal{C}^1$ sur $\R$ de l'équation différentielle $(E) : t y'(t) - 2 y(t) = t^3 e^t$.
+\begin{hint}
+Résoudre d'abord sur $I_- = ]-\infty, 0[$ et sur $I_+ = ]0, +\infty[$ par variation de la constante, puis étudier le recollement en $t = 0$.
+\end{hint}
+\begin{solution}
+Sur chacun des intervalles $I_+ = ]0, +\infty[$ et $I_- = ]-\infty, 0[$, $(E)$ se normalise en $y' - \frac{2}{t}y = t^2 e^t$.
+L'équation homogène $y' - \frac{2}{t}y = 0$ a pour solutions $y_H(t) = C t^2$.
+Par variation de la constante $y(t) = C(t)t^2$, on obtient $C'(t) t^2 = t^2 e^t \iff C'(t) = e^t$, d'où $C(t) = e^t + K$.
+Ainsi $y(t) = (e^t + K_+) t^2$ sur $I_+$ et $y(t) = (e^t + K_-) t^2$ sur $I_-$.
+Étude du raccordement en $0$ : quelles que soient les constantes $(K_+, K_-) \in \R^2$, on a $\lim_{t \to 0^+} y(t) = \lim_{t \to 0^-} y(t) = 0$, donc en posant $y(0) = 0$, $y$ est continue sur $\R$.
+De plus, $\frac{y(t) - y(0)}{t} = (e^t + K_\pm) t \to 0$ quand $t \to 0^\pm$, donc $y$ est dérivable en $0$ avec $y'(0) = 0$, et $y'(t) = t^2 e^t + 2t(e^t + K_\pm) \to 0 = y'(0)$ : $y$ est de classe $\mathcal{C}^1$ sur $\R$ !
+L'espace des solutions sur $\R$ est donc de dimension $2$ (paramétré par $(K_+, K_-) \in \R^2$).
+\end{solution}
+\begin{jury}
+\item Excellent contre-exemple à la dimension $1$ quand l'équation n'est pas normalisée (le théorème de Cauchy--Lipschitz ne s'applique pas en $t = 0$).
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Distance entre deux droites gauches de l'espace]
+\meta{id}{ex-capes-geom-1}
+\meta{chapterid}{capes-ch-15-geometrie}
+\meta{domain}{Géométrie}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-geom-distance-proj}
+Dans $\R^3$ muni d'un repère orthonormé, on considère les droites $\mathcal{D}_1$ passant par $A(1, 0, 0)$ dirigée par $\vec{u}(1, 1, 0)$ et $\mathcal{D}_2$ passant par $B(0, 1, 1)$ dirigée par $\vec{v}(0, 1, 1)$.
+1) Montrer que $\mathcal{D}_1$ et $\mathcal{D}_2$ ne sont pas coplanaires.
+2) Déterminer la perpendiculaire commune $(H_1 H_2)$ et la distance $d(\mathcal{D}_1, \mathcal{D}_2)$.
+\begin{hint}
+Écrire $H_1 = A + s\vec{u}$ et $H_2 = B + t\vec{v}$, puis imposer le système d'orthogonalité $\overrightarrow{H_1 H_2} \cdot \vec{u} = 0$ et $\overrightarrow{H_1 H_2} \cdot \vec{v} = 0$.
+\end{hint}
+\begin{solution}
+1) $\overrightarrow{AB} = (-1, 1, 1)$. Le produit mixte $\det(\overrightarrow{AB}, \vec{u}, \vec{v}) = \begin{vmatrix} -1 & 1 & 0 \\ 1 & 1 & 1 \\ 1 & 0 & 1 \end{vmatrix} = -1(1) - 1(1-1) + 1(1) ...$ recalculons soigneusement : en développant sur la ligne 1 : $(-1)(1 - 0) - 1(1 - 1) + 0 = -1 \neq 0$ ! Les vecteurs sont libres, donc $\mathcal{D}_1$ et $\mathcal{D}_2$ sont non coplanaires (gauches).
+2) Posons $H_1(1+s, s, 0)$ et $H_2(0, 1+t, 1+t)$, d'où $\overrightarrow{H_1 H_2} = (-1-s, 1+t-s, 1+t)$.
+L'orthogonalité à $\vec{u}(1,1,0)$ et $\vec{v}(0,1,1)$ donne :
+$$\begin{cases} (-1-s) + (1+t-s) = 0 \\ (1+t-s) + (1+t) = 0 \end{cases} \iff \begin{cases} t - 2s = 0 \\ 2t - s = -2 \end{cases} \iff s = -\frac{2}{3},\; t = -\frac{4}{3}.$$
+On obtient $H_1(\frac{1}{3}, -\frac{2}{3}, 0)$, $H_2(0, -\frac{1}{3}, -\frac{1}{3})$, $\overrightarrow{H_1 H_2} = (-\frac{1}{3}, \frac{1}{3}, -\frac{1}{3})$, et $d(\mathcal{D}_1, \mathcal{D}_2) = H_1 H_2 = \frac{1}{\sqrt{3}}$.
+Contrôle par la formule du produit mixte : $\vec{u} \wedge \vec{v} = (1, -1, 1)$ de norme $\sqrt{3}$, et $\frac{|\det(\overrightarrow{AB}, \vec{u}, \vec{v})|}{\|\vec{u} \wedge \vec{v}\|} = \frac{1}{\sqrt{3}}$.
+\end{solution}
+\begin{jury}
+\item Double vérification très appréciée du jury : la méthode du système orthogonal donne les pieds $H_1, H_2$, et la formule du produit mixte valide immédiatement la distance trouvée.
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Problème du collectionneur de vignettes et probabilités discrètes]
+\meta{id}{ex-capes-proba-1}
+\meta{chapterid}{capes-ch-16-probas-discretes}
+\meta{domain}{Probabilités \& Statistiques}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-bayes-totales, m-capes-va-discrete}
+Une collection comporte $n$ vignettes distinctes. À chaque achat, on obtient indépendamment une vignette choisie uniformément parmi les $n$. On note $T_n$ le nombre d'achats nécessaires pour compléter la collection.
+1) En décomposant $T_n = \sum_{k=0}^{n-1} X_k$ où $X_k$ est le nombre d'achats pour passer de $k$ à $k+1$ vignettes distinctes, identifier la loi de $X_k$.
+2) Calculer $\E(T_n)$ et en donner un équivalent quand $n \to +\infty$, puis majorer $\V(T_n)$.
+\begin{hint}
+Quand on possède déjà $k$ vignettes distinctes, chaque nouvel achat donne une vignette inédite avec probabilité $p_k = \frac{n-k}{n}$ : c'est un temps d'attente géométrique !
+\end{hint}
+\begin{solution}
+1) Lorsque l'on dispose de $k$ vignettes distinctes, chaque tirage indépendant réussit (nouvelle vignette) avec probabilité $p_k = \frac{n-k}{n}$. Donc $X_k \sim \mathcal{G}\!\left(\frac{n-k}{n}\right)$, et les variables $X_0, \dots, X_{n-1}$ sont mutuellement indépendantes.
+2) Par linéarité de l'espérance :
+$$\E(T_n) = \sum_{k=0}^{n-1} \E(X_k) = \sum_{k=0}^{n-1} \frac{n}{n-k} = n \sum_{j=1}^{n} \frac{1}{j} = n H_n \sim n \ln n.$$
+Par indépendance :
+$$\V(T_n) = \sum_{k=0}^{n-1} \V(X_k) = \sum_{k=0}^{n-1} \frac{1 - p_k}{p_k^2} \le \sum_{j=1}^{n} \frac{n^2}{j^2} < \frac{\pi^2}{6} n^2.$$
+\end{solution}
+\begin{jury}
+\item Exercice star de l'oral du CAPES : relie loi géométrique, série harmonique, série de Riemann et simulation Python (loi des grands nombres).
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Minimum de variables exponentielles et fiabilité]
+\meta{id}{ex-capes-dens-1}
+\meta{chapterid}{capes-ch-17-densite-stats}
+\meta{domain}{Probabilités \& Statistiques}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-loi-densite}
+Un système est constitué de $n$ composants en série de durées de vie indépendantes $T_1, \dots, T_n$ suivant des lois exponentielles $\mathcal{E}(\lambda_1), \dots, \mathcal{E}(\lambda_n)$ ($\lambda_i > 0$).
+1) Déterminer la loi de la durée de vie du système $T = \min(T_1, \dots, T_n)$.
+2) Calculer $\P(T_1 = T)$ (probabilité que le composant $1$ soit le premier à tomber en panne) dans le cas $n = 2$.
+\begin{hint}
+Passer par la fonction de survie $\P(T > t) = \P(T_1 > t, \dots, T_n > t)$ et utiliser l'indépendance.
+\end{hint}
+\begin{solution}
+1) Pour tout $t \ge 0$, par indépendance des $T_i$ :
+$$\P(T > t) = \P\!\left(\bigcap_{i=1}^n \{T_i > t\}\right) = \prod_{i=1}^{n} e^{-\lambda_i t} = \exp\!\left(-\left(\sum_{i=1}^{n} \lambda_i\right) t\right).$$
+Et pour $t < 0$, $\P(T > t) = 1$. Ainsi $F_T(t) = (1 - e^{-\Lambda t})\mathbf{1}_{t \ge 0}$ avec $\Lambda = \sum_{i=1}^n \lambda_i$, donc $T \sim \mathcal{E}(\lambda_1 + \dots + \lambda_n)$.
+2) Pour $n = 2$, la densité du couple $(T_1, T_2)$ est $\lambda_1 \lambda_2 e^{-\lambda_1 x - \lambda_2 y} \mathbf{1}_{x,y > 0}$, donc :
+$$\P(T_1 < T_2) = \int_0^{+\infty} \lambda_1 e^{-\lambda_1 x} \left(\int_x^{+\infty} \lambda_2 e^{-\lambda_2 y}\,dy\right) dx = \int_0^{+\infty} \lambda_1 e^{-(\lambda_1 + \lambda_2)x}\,dx = \frac{\lambda_1}{\lambda_1 + \lambda_2}.$$
+\end{solution}
+\begin{jury}
+\item Très bonne illustration de la propriété sans mémoire et de l'utilité de la fonction de survie pour un minimum.
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Chaîne de Markov à 2 états et diagonalisation]
+\meta{id}{ex-capes-markov-1}
+\meta{chapterid}{capes-ch-18-graphes-algo}
+\meta{domain}{Algorithmique \& Graphes}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-markov-graphes, m-capes-diagonalisation}
+On considère une chaîne de Markov à deux états $\{A, B\}$ de matrice de transition $P = \begin{pmatrix} 1-a & a \\ b & 1-b \end{pmatrix}$ avec $a, b \in ]0, 1[$.
+1) Déterminer l'unique distribution invariante $\pi = (\pi_A, \pi_B)$.
+2) Diagonaliser $P$, calculer $P^n$ pour $n \in \N$, et montrer que $\pi_0 P^n \xrightarrow[n\to\infty]{} \pi$ pour toute loi initiale $\pi_0$.
+\begin{hint}
+Les valeurs propres de $P$ sont immédiatement $1$ (somme des lignes constante égale à $1$) et $\tr(P) - 1 = 1 - a - b$.
+\end{hint}
+\begin{solution}
+1) $\pi P = \pi$ avec $\pi_A + \pi_B = 1$ donne $-a\pi_A + b\pi_B = 0 \iff a\pi_A = b(1-\pi_A)$, d'où $\pi = \left(\frac{b}{a+b},\; \frac{a}{a+b}\right)$.
+2) $1$ est valeur propre (vecteur propre colonne $(1, 1)^\top$) et la seconde valeur propre est $\lambda = \tr(P) - 1 = 1 - a - b \in ]-1, 1[$ (vecteur propre colonne $(a, -b)^\top$).
+En diagonalisant, on obtient la formule explicite :
+$$P^n = \frac{1}{a+b}\begin{pmatrix} b & a \\ b & a \end{pmatrix} + \frac{(1-a-b)^n}{a+b}\begin{pmatrix} a & -a \\ -b & b \end{pmatrix}.$$
+Comme $|1 - a - b| < 1$, $(1-a-b)^n \to 0$, donc $P^n \to \begin{pmatrix} \pi_A & \pi_B \\ \pi_A & \pi_B \end{pmatrix}$, et pour toute loi initiale $\pi_0 = (p, 1-p)$, $\pi_0 P^n \to (\pi_A, \pi_B) = \pi$.
+\end{solution}
+\begin{jury}
+\item Exercice de référence de Terminale Maths Expertes et du CAPES externe, reliant graphes probabilistes, suites géométriques et diagonalisation.
+\end{jury}
+\end{exercise}
+
+\end{document}

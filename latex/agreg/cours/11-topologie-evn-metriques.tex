@@ -1,0 +1,62 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Espaces métriques et espaces vectoriels normés}
+\concours{agreg}
+\chapterid{agreg-ch-11-topologie-evn}
+\domain{Analyse \& Topologie}
+\order{11}
+\readingtime{35}
+\programref{Bibm@th Agrég. interne · Topologie des EVN et espaces métriques · Leçons 205, 206}
+\sourcelabel{Bibm@th — Espaces métriques et EVN (Agrég. interne)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+\linkedmethods{m-agreg-continuite-app-lineaire,m-agreg-densite-evn}
+\linkedexercises{ex-agreg-topo-1}
+\linkeddemos{demo-equiv-normes-dim-finie,demo-caracterisation-lineaire-continue,demo-hyperplan-dense}
+
+\begin{document}
+\maketitle
+
+La topologie générale des espaces métriques et vectoriels normés (ouverts, fermés, adhérence, intérieur, densité, continuité, normes équivalentes et applications linéaires continues en dimension infinie) sert de langage à toute l'analyse moderne.
+
+\begin{objectives}
+\item Caractériser ouverts, fermés, adhérence, frontière et densité topologiquement et séquentiellement.
+\item Caractériser la continuité des applications linéaires et multilinéaires entre EVN et calculer leur norme subordonnée.
+\item Exploiter l'équivalence des normes en dimension finie et exhiber des contre-exemples en dimension infinie.
+\end{objectives}
+
+\section{Topologie métrique et densité}
+
+\begin{proposition}[Caractérisations séquentielles dans un espace métrique $(E, d)$]
+\begin{enumerate}
+\item $x \in \overline{A}$ (adhérence de $A$) $\iff$ il existe une suite $(a_n)$ de $A$ qui converge vers $x$.
+\item $F$ est fermé $\iff$ toute suite convergente de $F$ a sa limite dans $F$.
+\item $f : (E, d) \to (E', d')$ est continue sur $E$ $\iff$ l'image réciproque de tout ouvert (resp. fermé) de $E'$ est un ouvert (resp. fermé) de $E$.
+\end{enumerate}
+\end{proposition}
+
+\section{Applications linéaires continues et normes en dimension finie}
+
+\begin{theorem}[Caractérisation de la continuité d'une application linéaire]
+Soit $u : (E, \|\cdot\|_E) \to (F, \|\cdot\|_F)$ une application linéaire entre deux EVN. Les assertions suivantes sont équivalentes :
+\begin{enumerate}
+\item $u$ est continue sur $E$ (ou continue en $0_E$) ;
+\item $u$ est lipschitzienne sur $E$ ;
+\item il existe $C \ge 0$ tel que $\forall x \in E,\; \|u(x)\|_F \le C \|x\|_E$.
+\end{enumerate}
+La plus petite constante $C$ est la \textbf{norme d'opérateur} $\|u\|_{\mathcal{L}(E,F)} = \sup_{\|x\|_E \le 1} \|u(x)\|_F = \sup_{\|x\|_E = 1} \|u(x)\|_F$.
+\end{theorem}
+
+\begin{theorem}[Équivalence des normes en dimension finie]
+Dans un $\K$-espace vectoriel de \textbf{dimension finie}, toutes les normes sont équivalentes ($\exists \alpha, \beta > 0,\; \alpha N_1 \le N_2 \le \beta N_1$). En conséquence, toute application linéaire ou multilinéaire au départ d'un espace de dimension finie est continue, et tout sous-espace de dimension finie d'un EVN quelconque est fermé.
+\end{theorem}
+
+\begin{counterexample}[Normes non équivalentes et forme linéaire discontinue en dimension infinie]
+Sur $E = \mathcal{C}^0([0, 1], \R)$, les normes $\|f\|_1 = \int_0^1 |f|$ et $\|f\|_\infty = \sup_{[0,1]} |f|$ ne sont pas équivalentes : pour $f_n(t) = t^n$, $\|f_n\|_\infty = 1$ mais $\|f_n\|_1 = \frac{1}{n+1} \to 0$. Ainsi l'évaluation $\varphi : f \mapsto f(1)$ est continue pour $\|\cdot\|_\infty$ mais \textbf{discontinue} pour $\|\cdot\|_1$ (son noyau est un hyperplan dense !).
+\end{counterexample}
+
+\begin{jury}[Point de vigilance du jury]
+Pour une forme linéaire $\varphi \in E^*$ sur un EVN quelconque : $\varphi$ est continue $\iff$ $\Ker(\varphi)$ est fermé ; sinon $\Ker(\varphi)$ est \textbf{dense} dans $E$. C'est un résultat classique et rapide à démontrer à l'oral !
+\end{jury}
+
+\end{document}

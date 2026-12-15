@@ -1,0 +1,92 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Familles sommables, sommation par paquets et Fubini discret}
+\concours{agreg}
+\chapterid{agreg-ch-31-familles-sommables}
+\domain{Analyse}
+\level{L2}
+\order{31}
+\readingtime{35}
+\programref{MP / MP* BOEN 2022 · Bibm@th Spé · Agrég. interne (Séries et familles sommables)}
+\sourcelabel{Bibm@th Spé \& C. Bertault — Familles sommables (MP/MP*)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=mathspe/index}
+\linkedmethods{m-agreg-familles-sommables}
+\linkedexercises{ex-agreg-somm-1,ex-agreg-somm-2}
+\linkeddemos{demo-fubini-discret,demo-produit-cauchy-sommable}
+
+\begin{document}
+\maketitle
+
+La théorie des familles sommables sur un ensemble dénombrable $I$ (au cœur du programme officiel de MP/MP*) donne le cadre intrinsèque de l'absolue convergence, permet d'intervertir librement deux sommes infinies (théorème de Fubini discret), de sommer par paquets et d'établir le produit de Cauchy sans dépendre d'un ordre de sommation.
+
+\begin{objectives}
+\item Définir la sommabilité d'une famille de réels positifs puis d'une famille complexe sur un ensemble dénombrable $I$ et relier cette notion aux séries absolument convergentes.
+\item Appliquer le théorème de sommation par paquets et le théorème de Fubini discret pour intervertir deux sommes doubles.
+\item Exploiter le produit de Cauchy et les manipulations de séries doubles (fonction zêta, séries géométriques doubles, fonction génératrice).
+\end{objectives}
+
+\section{Ensembles dénombrables et familles de réels positifs}
+
+\begin{definition}[Famille sommable de réels positifs]
+Soit $I$ un ensemble au plus dénombrable et $(u_i)_{i \in I} \in (\R_+)^I$. On note $\mathcal{P}_f(I)$ l'ensemble des parties finies de $I$. On définit la somme dans $[0, +\infty]$ par :
+$$\sum_{i \in I} u_i = \sup_{F \in \mathcal{P}_f(I)} \sum_{i \in F} u_i \in [0, +\infty].$$
+La famille $(u_i)_{i \in I}$ est dite \textbf{sommable} si cette borne supérieure est finie.
+\end{definition}
+
+\begin{proposition}[Caractérisation par exhaustion et lien avec les séries]
+Soit $(u_i)_{i \in I} \in (\R_+)^I$.
+\begin{enumerate}
+  \item Si $I = \N$, $(u_n)_{n \in \N}$ est sommable si et seulement si la série $\sum u_n$ converge, et les deux sommes coïncident.
+  \item Plus généralement, pour toute suite croissante $(I_n)_{n \in \N}$ de parties finies telle que $\bigcup_{n \in \N} I_n = I$, on a $\displaystyle \sum_{i \in I} u_i = \lim_{n \to +\infty} \sum_{i \in I_n} u_i$ dans $[0, +\infty]$.
+  \item Pour toute bijection $\sigma : \N \to I$, $\displaystyle \sum_{i \in I} u_i = \sum_{n=0}^{+\infty} u_{\sigma(n)}$ dans $[0, +\infty]$.
+\end{enumerate}
+\end{proposition}
+
+\section{Familles sommables complexes et sommation par paquets}
+
+\begin{definition}[Famille sommable complexe]
+Une famille $(u_i)_{i \in I} \in \C^I$ est dite \textbf{sommable} si la famille $(|u_i|)_{i \in I}$ est sommable dans $\R_+$. On note $\ell^1(I)$ l'espace vectoriel des familles sommables sur $I$, normé par $\|u\|_1 = \sum_{i \in I} |u_i|$.
+En décomposant $u_i = (\operatorname{Re} u_i)^+ - (\operatorname{Re} u_i)^- + i(\operatorname{Im} u_i)^+ - i(\operatorname{Im} u_i)^-$, la somme $\sum_{i \in I} u_i \in \C$ est indépendante de toute énumération de $I$ et vérifie l'inégalité triangulaire :
+$$\left|\sum_{i \in I} u_i\right| \le \sum_{i \in I} |u_i|.$$
+\end{definition}
+
+\begin{theorem}[Théorème de sommation par paquets]
+Soit $(I_k)_{k \in K}$ une partition d'un ensemble dénombrable $I$ (avec $K$ au plus dénombrable) et $(u_i)_{i \in I} \in \C^I$.
+\begin{enumerate}
+  \item \textbf{Cas positif ($u_i \ge 0$) :} on a toujours dans $[0, +\infty]$ :
+  $$\sum_{i \in I} u_i = \sum_{k \in K} \left(\sum_{i \in I_k} u_i\right).$$
+  \item \textbf{Cas complexe :} $(u_i)_{i \in I}$ est sommable si et seulement si pour tout $k \in K$, $(u_i)_{i \in I_k}$ est sommable et la famille $\left(\sum_{i \in I_k} |u_i|\right)_{k \in K}$ est sommable. Dans ce cas,
+  $$\sum_{i \in I} u_i = \sum_{k \in K} \left(\sum_{i \in I_k} u_i\right).$$
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Théorème de Fubini discret (séries doubles)]
+Soit $(u_{p,q})_{(p,q) \in \N^2}$ une famille double de complexes.
+\begin{enumerate}
+  \item \textbf{Fubini-Tonelli discret :} si $u_{p,q} \ge 0$ pour tous $p, q$, alors dans $[0, +\infty]$ :
+  $$\sum_{(p,q) \in \N^2} u_{p,q} = \sum_{p=0}^{+\infty} \left(\sum_{q=0}^{+\infty} u_{p,q}\right) = \sum_{q=0}^{+\infty} \left(\sum_{p=0}^{+\infty} u_{p,q}\right).$$
+  \item \textbf{Fubini discret :} si $\displaystyle \sum_{p=0}^{+\infty} \left(\sum_{q=0}^{+\infty} |u_{p,q}|\right) < +\infty$, alors $(u_{p,q})$ est sommable sur $\N^2$ et l'on peut intervertir les deux signes sommes :
+  $$\sum_{p=0}^{+\infty} \left(\sum_{q=0}^{+\infty} u_{p,q}\right) = \sum_{q=0}^{+\infty} \left(\sum_{p=0}^{+\infty} u_{p,q}\right) = \sum_{n=0}^{+\infty} \left(\sum_{p+q=n} u_{p,q}\right).$$
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Produit de Cauchy de deux séries absolument convergentes]
+Si $\sum a_n$ et $\sum b_n$ convergent absolument, alors la famille $(a_p b_q)_{(p,q) \in \N^2}$ est sommable de somme $\left(\sum_{p=0}^{+\infty} a_p\right)\left(\sum_{q=0}^{+\infty} b_q\right)$. En sommant par paquets selon les diagonales $p + q = n$, la série de terme général $c_n = \sum_{k=0}^{n} a_k b_{n-k}$ converge absolument et :
+$$\sum_{n=0}^{+\infty} c_n = \left(\sum_{p=0}^{+\infty} a_p\right)\left(\sum_{q=0}^{+\infty} b_q\right).$$
+\end{corollary}
+
+\begin{example}[Identité classique sur la fonction $\zeta$ par Fubini discret]
+Pour tout $p \ge 2$, $\sum_{k=2}^{+\infty} \frac{1}{p^k} = \frac{1}{p(p-1)}$ (termes positifs). Par Fubini-Tonelli discret :
+$$\sum_{k=2}^{+\infty} \bigl(\zeta(k) - 1\bigr) = \sum_{k=2}^{+\infty} \sum_{p=2}^{+\infty} \frac{1}{p^k} = \sum_{p=2}^{+\infty} \sum_{k=2}^{+\infty} \frac{1}{p^k} = \sum_{p=2}^{+\infty} \frac{1}{p(p-1)} = 1.$$
+\end{example}
+
+\begin{counterexample}[Échec de Fubini sans sommabilité absolue]
+Soit $u_{p,p} = 1$, $u_{p,p+1} = -1$ et $u_{p,q} = 0$ sinon pour $p, q \in \N$. Alors $\sum_{p=0}^{+\infty} \left(\sum_{q=0}^{+\infty} u_{p,q}\right) = \sum_{p=0}^{+\infty} 0 = 0$, tandis que $\sum_{q=0}^{+\infty} \left(\sum_{p=0}^{+\infty} u_{p,q}\right) = 1 + \sum_{q=1}^{+\infty} (1 - 1) = 1 \neq 0$ ! Ici $\sum_{p,q} |u_{p,q}| = +\infty$.
+\end{counterexample}
+
+\begin{jury}[Point de vigilance du jury]
+Ne jamais intervertir deux sommes infinies contenant des signes alternés sans avoir d'abord justifié la sommabilité en \textbf{valeur absolue} $\sum_p \sum_q |u_{p,q}| < +\infty$ (et non pas seulement la convergence de $\sum_p |\sum_q u_{p,q}|$ !).
+\end{jury}
+
+\end{document}

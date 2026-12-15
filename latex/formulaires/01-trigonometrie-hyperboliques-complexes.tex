@@ -1,0 +1,92 @@
+\documentclass[11pt,a4paper]{article}
+\input{../preamble}
+
+\concours{commun}
+\chapterid{form-trigo-hyp-complexes}
+\domain{Formulaire · Algèbre \& Trigonométrie}
+\order{1}
+\title{Trigonométrie circulaire, fonctions hyperboliques et complexes}
+\summary{Formulaire complet de référence (inspiré du Formulaire Bibm@th) : identités trigonométriques, réciproques circulaires, fonctions hyperboliques et nombres complexes.}
+\sourcelabel{Bibm@th — Formulaire de trigonométrie et fonctions hyperboliques}
+\sourceurl{https://www.bibmath.net/formulaire/index.php?action=affiche&quoi=trigo}
+
+\begin{document}
+\maketitle
+
+\section{Trigonométrie circulaire}
+
+\begin{proposition}[Formules d'addition et de soustraction]
+Pour tous réels $a, b \in \R$ :
+$$\cos(a + b) = \cos a \cos b - \sin a \sin b, \qquad \cos(a - b) = \cos a \cos b + \sin a \sin b$$
+$$\sin(a + b) = \sin a \cos b + \cos a \sin b, \qquad \sin(a - b) = \sin a \cos b - \cos a \sin b$$
+Lorsque les tangentes sont définies :
+$$\tan(a \pm b) = \frac{\tan a \pm \tan b}{1 \mp \tan a \tan b}.$$
+\end{proposition}
+
+\begin{proposition}[Formules de duplication et d'angle moitié]
+Pour tout $a \in \R$, en posant $t = \tan(a/2)$ lorsque $a \not\equiv \pi \pmod{2\pi}$ :
+$$\cos(2a) = 2\cos^2 a - 1 = 1 - 2\sin^2 a = \frac{1 - t^2}{1 + t^2}$$
+$$\sin(2a) = 2\sin a \cos a = \frac{2t}{1 + t^2}, \qquad \tan(2a) = \frac{2\tan a}{1 - \tan^2 a}, \qquad \tan a = \frac{2t}{1 - t^2}.$$
+\end{proposition}
+
+\begin{proposition}[Linéarisation et factorisation (somme-produit)]
+Pour tous $a, b, p, q \in \R$ :
+$$\cos a \cos b = \frac{1}{2}\bigl(\cos(a+b) + \cos(a-b)\bigr), \qquad \sin a \sin b = \frac{1}{2}\bigl(\cos(a-b) - \cos(a+b)\bigr)$$
+$$\sin a \cos b = \frac{1}{2}\bigl(\sin(a+b) + \sin(a-b)\bigr)$$
+$$\cos p + \cos q = 2\cos\frac{p+q}{2}\cos\frac{p-q}{2}, \qquad \cos p - \cos q = -2\sin\frac{p+q}{2}\sin\frac{p-q}{2}$$
+$$\sin p + \sin q = 2\sin\frac{p+q}{2}\cos\frac{p-q}{2}, \qquad \sin p - \sin q = 2\cos\frac{p+q}{2}\sin\frac{p-q}{2}.$$
+\end{proposition}
+
+\section{Fonctions trigonométriques réciproques}
+
+\begin{definition}[Domaine, image et dérivées des réciproques circulaires]
+\begin{itemize}
+  \item $\arcsin : [-1, 1] \to \left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$, dérivable sur $]-1,1[$ avec $\arcsin'(x) = \dfrac{1}{\sqrt{1 - x^2}}$.
+  \item $\arccos : [-1, 1] \to [0, \pi]$, dérivable sur $]-1,1[$ avec $\arccos'(x) = -\dfrac{1}{\sqrt{1 - x^2}}$.
+  \item $\arctan : \R \to \left]-\frac{\pi}{2}, \frac{\pi}{2}\right[$, de classe $\mathcal{C}^\infty$ sur $\R$ avec $\arctan'(x) = \dfrac{1}{1 + x^2}$.
+\end{itemize}
+\end{definition}
+
+\begin{proposition}[Relations remarquables]
+Pour tout $x \in [-1, 1]$ et tout $u \in \R^*$ :
+$$\arcsin x + \arccos x = \frac{\pi}{2}, \qquad \cos(\arcsin x) = \sin(\arccos x) = \sqrt{1 - x^2}$$
+$$\arctan u + \arctan\left(\frac{1}{u}\right) = \begin{cases} \dfrac{\pi}{2} & \text{si } u > 0, \\[6pt] -\dfrac{\pi}{2} & \text{si } u < 0. \end{cases}$$
+\end{proposition}
+
+\section{Fonctions hyperboliques et réciproques}
+
+\begin{definition}[Définitions et relation fondamentale]
+Pour tout $x \in \R$ :
+$$\ch x = \frac{e^x + e^{-x}}{2}, \qquad \sh x = \frac{e^x - e^{-x}}{2}, \qquad \th x = \frac{\sh x}{\ch x} = \frac{e^{2x} - 1}{e^{2x} + 1}$$
+$$\ch^2 x - \sh^2 x = 1, \qquad 1 - \th^2 x = \frac{1}{\ch^2 x}.$$
+\end{definition}
+
+\begin{proposition}[Addition, duplication et dérivées hyperboliques]
+Pour tous $a, b \in \R$ :
+$$\ch(a + b) = \ch a \ch b + \sh a \sh b, \qquad \sh(a + b) = \sh a \ch b + \ch a \sh b$$
+$$\ch(2a) = 2\ch^2 a - 1 = 1 + 2\sh^2 a, \qquad \sh(2a) = 2\sh a \ch a$$
+$$\ch' = \sh, \qquad \sh' = \ch, \qquad \th' = 1 - \th^2 = \frac{1}{\ch^2}.$$
+\end{proposition}
+
+\begin{proposition}[Expressions logarithmiques et dérivées des réciproques hyperboliques]
+\begin{itemize}
+  \item $\argsh : \R \to \R$, $\argsh(x) = \ln\bigl(x + \sqrt{x^2 + 1}\bigr)$, $\argsh'(x) = \dfrac{1}{\sqrt{x^2 + 1}}$.
+  \item $\argch : [1, +\infty[ \to [0, +\infty[$, $\argch(x) = \ln\bigl(x + \sqrt{x^2 - 1}\bigr)$, $\argch'(x) = \dfrac{1}{\sqrt{x^2 - 1}}$ sur $]1,+\infty[$.
+  \item $\argth : ]-1, 1[ \to \R$, $\argth(x) = \dfrac{1}{2}\ln\left(\dfrac{1+x}{1-x}\right)$, $\argth'(x) = \dfrac{1}{1 - x^2}$.
+\end{itemize}
+\end{proposition}
+
+\section{Nombres complexes et exponentielle complexe}
+
+\begin{proposition}[Formules d'Euler, de Moivre et racines $n$-ièmes]
+Pour tous $\theta \in \R$ et $n \in \N^*$ :
+$$\cos\theta = \frac{e^{i\theta} + e^{-i\theta}}{2}, \qquad \sin\theta = \frac{e^{i\theta} - e^{-i\theta}}{2i}, \qquad (\cos\theta + i\sin\theta)^n = \cos(n\theta) + i\sin(n\theta)$$
+$$\text{Racines } n\text{-ièmes de } 1 : \quad \mathbb{U}_n = \left\{ e^{\frac{2ik\pi}{n}} \;\middle|\; k \in \{0, \dots, n-1\} \right\}, \qquad \sum_{\omega \in \mathbb{U}_n} \omega = 0 \text{ pour } n \ge 2.$$
+\end{proposition}
+
+\begin{proposition}[Factorisation par l'angle moitié]
+Pour tous $a, b \in \R$ :
+$$e^{ia} + e^{ib} = 2\cos\left(\frac{a-b}{2}\right) e^{i\frac{a+b}{2}}, \qquad e^{ia} - e^{ib} = 2i\sin\left(\frac{a-b}{2}\right) e^{i\frac{a+b}{2}}.$$
+\end{proposition}
+
+\end{document}

@@ -1,0 +1,61 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Espaces euclidiens, hermitiens, théorème spectral et décomposition polaire}
+\concours{agreg}
+\chapterid{agreg-ch-06-euclidien-hermitien}
+\domain{Algèbre \& Géométrie}
+\order{6}
+\readingtime{40}
+\programref{Bibm@th Agrég. interne · Leçons 120, 121, 122}
+\sourcelabel{Bibm@th — Espaces euclidiens et hermitiens (Agrég. interne)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+\linkedmethods{m-agreg-decomp-polaire,m-agreg-projection-moindres-carres}
+\linkedexercises{ex-agreg-eucl-1,ex-agreg-eucl-2}
+\linkeddemos{demo-spectral-symetrique,demo-decomp-polaire,demo-reduction-orthogonale,demo-gram-determinant}
+
+\begin{document}
+\maketitle
+
+Les espaces préhilbertiens réels et complexes, les endomorphismes normaux, autoadjoints et orthogonaux, le théorème spectral, la réduction des isométries et les décompositions matricielles (polaire, QR, Cholesky, valeurs singulières) sont des piliers de l'Agrégation interne.
+
+\begin{objectives}
+\item Caractériser les endomorphismes adjoints, symétriques, symétriques définis positifs, orthogonaux et unitaires.
+\item Démontrer le théorème spectral, la réduction des endomorphismes orthogonaux et la décomposition polaire de $\GL_n(\R)$.
+\item Exploiter le quotient de Rayleigh, le déterminant de Gram et les matrices symétriques positives (racine carrée unique).
+\end{objectives}
+
+\section{Adjoint, théorème spectral et endomorphismes normaux}
+
+\begin{theorem}[Théorème spectral réel et complexe]
+\begin{enumerate}
+\item Tout endomorphisme \textbf{symétrique} ($u^* = u$) d'un espace euclidien $E$ est diagonalisable dans une base orthonormée.
+\item Tout endomorphisme \textbf{normal} ($u^* \circ u = u \circ u^*$) d'un espace hermitien $E$ est diagonalisable dans une base orthonormée (en particulier, les endomorphismes hermitiens ont des valeurs propres réelles et les unitaires de module $1$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Réduction d'un endomorphisme orthogonal]
+Soit $u \in O(E)$ sur un espace euclidien $E$. Il existe une base orthonormée dans laquelle la matrice de $u$ est diagonale par blocs de la forme :
+$$\mathrm{diag}\big(I_p,\; -I_q,\; R(\theta_1), \dots, R(\theta_r)\big), \qquad R(\theta_k) = \begin{pmatrix} \cos\theta_k & -\sin\theta_k \\ \sin\theta_k & \cos\theta_k \end{pmatrix}.$$
+\end{theorem}
+
+\section{Matrices symétriques positives et décompositions matricielles}
+
+\begin{theorem}[Racine carrée symétrique positive et décomposition polaire]
+\begin{enumerate}
+\item Pour toute matrice $S \in \mathcal{S}_n^+(\R)$ (resp. $\mathcal{S}_n^{++}(\R)$), il existe une unique matrice $R \in \mathcal{S}_n^+(\R)$ (resp. $\mathcal{S}_n^{++}(\R)$) telle que $R^2 = S$ ; de plus $R$ est un polynôme en $S$.
+\item \textbf{Décomposition polaire :} l'application $\Phi : O_n(\R) \times \mathcal{S}_n^{++}(\R) \to \GL_n(\R),\; (O, S) \mapsto OS$ est un homéomorphisme (et même un $\mathcal{C}^\infty$-difféomorphisme).
+\item \textbf{Décomposition QR (Gram-Schmidt) :} toute matrice $M \in \GL_n(\R)$ s'écrit de manière unique $M = QR$ avec $Q \in O_n(\R)$ et $R$ triangulaire supérieure à diagonale strictement positive.
+\end{enumerate}
+\end{theorem}
+
+\begin{proposition}[Quotient de Rayleigh et déterminant de Gram]
+Pour $S \in \mathcal{S}_n(\R)$ de valeurs propres $\lambda_1 \le \dots \le \lambda_n$, $\lambda_1 = \min_{x \neq 0} \frac{\langle Sx, x\rangle}{\|x\|^2}$ et $\lambda_n = \max_{x \neq 0} \frac{\langle Sx, x\rangle}{\|x\|^2}$.
+La distance d'un vecteur $x$ à $F = \Vect(x_1, \dots, x_p)$ libre est donnée par $d(x, F)^2 = \frac{G(x, x_1, \dots, x_p)}{G(x_1, \dots, x_p)}$ où $G(v_1, \dots, v_k) = \det(\langle v_i, v_j \rangle)$ est le déterminant de Gram.
+\end{proposition}
+
+\begin{jury}[Point de vigilance du jury]
+Vérifier l'existence de la racine carrée positive \textbf{et son unicité} ! L'unicité s'obtient en montrant que $R$ laisse stables les sous-espaces propres de $S = R^2$ (car $R$ commute avec $S$), puis qu'une matrice symétrique positive de carré $\lambda I$ vaut nécessairement $\sqrt{\lambda} I$.
+\end{jury}
+
+\end{document}

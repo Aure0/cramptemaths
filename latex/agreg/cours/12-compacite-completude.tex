@@ -1,0 +1,66 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Compacité, connexité, complétude et théorèmes de point fixe}
+\concours{agreg}
+\chapterid{agreg-ch-12-compacite-completude}
+\domain{Analyse \& Topologie}
+\order{12}
+\readingtime{40}
+\programref{Bibm@th Agrég. interne · Compacts, Connexes, Complets · Leçons 206, 207, 208}
+\sourcelabel{Bibm@th — Compacité, connexité, complétude (Agrég. interne)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+\linkedmethods{m-agreg-compacite-banach,m-agreg-connexite-arcs}
+\linkedexercises{ex-agreg-comp-1,ex-agreg-comp-2}
+\linkeddemos{demo-riesz-compacite,demo-banach-point-fixe,demo-heine-metrique,demo-baire}
+
+\begin{document}
+\maketitle
+
+Les trois grandes propriétés topologiques — compacité (Bolzano-Weierstrass, Heine, Riesz), connexité (connexité par arcs, théorème des valeurs intermédiaires généralisé) et complétude (espaces de Banach, point fixe de Banach-Picard, prolongement uniformément continu, théorème de Baire) — sont au cœur de l'Agrégation interne.
+
+\begin{objectives}
+\item Caractériser les compacts dans un espace métrique et dans $\R^n$ (fermés bornés) et démontrer le théorème de Riesz.
+\item Exploiter la connexité et la connexité par arcs (composantes connexes de $\GL_n(\R)$ et $O_n(\R)$).
+\item Appliquer la complétude (suites de Cauchy, séries normalement convergentes dans un Banach, théorème du point fixe de Banach-Picard).
+\end{objectives}
+
+\section{Compacité et théorème de Riesz}
+
+\begin{theorem}[Compacité dans les espaces métriques et théorème de Riesz]
+Dans un espace métrique $(E, d)$, un sous-ensemble $K$ est \textbf{compact} si de toute suite d'éléments de $K$ on peut extraire une sous-suite convergeant dans $K$ (équivalent à la propriété de Borel-Lebesgue : tout recouvrement ouvert admet un sous-recouvrement fini).
+\begin{enumerate}
+\item L'image continue d'un compact est compacte ; toute fonction continue réelle sur un compact non vide est bornée et atteint ses bornes ; toute fonction continue sur un compact est uniformément continue (\textbf{Heine}).
+\item \textbf{Théorème de Riesz :} la boule unité fermée d'un EVN $E$ est compacte si et seulement si $E$ est de \textbf{dimension finie}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proposition}[Connexité et connexité par arcs]
+Un espace métrique $E$ est \textbf{connexe} si les seuls ouverts-fermés de $E$ sont $\emptyset$ et $E$ (équivalent à : toute fonction continue $E \to \{0, 1\}$ est constante).
+Toute partie connexe par arcs est connexe ; la réciproque est vraie pour les ouverts d'un EVN (mais fausse en général : graphe de $x \mapsto \sin(1/x)$ complété par $\{0\} \times [-1, 1]$).
+Les parties connexes de $\R$ sont exactement les intervalles.
+\end{proposition}
+
+\begin{example}[Composantes connexes de $\GL_n(\R)$ et $\Orth_n(\R)$]
+Par génération de $\SL_n(\R)$ par les transvections $T_{i,j}(\lambda)$ (reliées continûment à $I_n$ par $t \mapsto T_{i,j}(t\lambda)$), $\GL_n^+(\R) = \{M \mid \det M > 0\}$ est connexe par arcs, donc $\GL_n(\R)$ possède exactement deux composantes connexes : $\GL_n^+(\R)$ et $\GL_n^-(\R)$. De même, par réduction orthogonale, $\Orth_n(\R)$ a exactement deux composantes connexes ($\SO_n(\R)$ et $\Orth_n^-(\R)$), tandis que $\GL_n(\C)$ et $U_n(\C)$ sont connexes par arcs.
+\end{example}
+
+\section{Complétude, prolongement et point fixe}
+
+\begin{theorem}[Espaces de Banach et théorème du point fixe de Banach-Picard]
+Un espace métrique $(E, d)$ est \textbf{complet} si toute suite de Cauchy converge dans $E$.
+\begin{enumerate}
+\item Un EVN complet est un \textbf{espace de Banach}. Dans un Banach, toute série absolument convergente converge ; si $F$ est un Banach, alors $\mathcal{B}(X, F)$ et $\mathcal{L}_c(E, F)$ sont des Banach.
+\item \textbf{Théorème de Banach-Picard :} si $(E, d)$ est complet non vide et $f : E \to E$ est $k$-contractante ($d(f(x), f(y)) \le k\, d(x, y)$ avec $0 \le k < 1$), alors $f$ admet un \textbf{unique point fixe} $x^* \in E$, et toute suite itérée $x_{n+1} = f(x_n)$ converge vers $x^*$ avec $d(x_n, x^*) \le \frac{k^n}{1-k} d(x_1, x_0)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proposition}[Théorème de prolongement par continuité uniforme]
+Soit $A$ une partie dense d'un espace métrique $E$, $F$ un espace métrique \textbf{complet}, et $f : A \to F$ une application \textbf{uniformément continue}. Alors $f$ se prolonge de façon unique en une application $\tilde{f} : E \to F$ uniformément continue (en particulier, toute application linéaire continue sur un sous-espace dense d'un EVN à valeurs dans un Banach se prolonge de manière unique en conservant sa norme d'opérateur).
+\end{proposition}
+
+\begin{jury}[Point de vigilance du jury]
+Une application vérifiant seulement $d(f(x), f(y)) < d(x, y)$ pour $x \neq y$ n'a pas forcément de point fixe sur un espace complet non compact (ex. $f(x) = \sqrt{x^2 + 1}$ sur $\R$). En revanche, si $E$ est \textbf{compact}, une telle fonction admet bien un unique point fixe (en minimisant $x \mapsto d(x, f(x))$).
+\end{jury}
+
+\end{document}

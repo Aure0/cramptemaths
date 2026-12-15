@@ -1,0 +1,6 @@
+{
+  "name": "MathConcours",
+  "description": "Plateforme open source gratuite pour réviser le CAPES externe et l'agrégation interne de mathématiques : cours complets, fiches de révision, fiches méthodes Bibm@th reliées aux exercices, exercices multi-niveaux avec indices et corrigés, répertoire de démonstrations exigibles et leçons d'oral.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

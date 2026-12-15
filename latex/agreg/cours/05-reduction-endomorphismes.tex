@@ -1,0 +1,62 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Réduction des endomorphismes : polynôme minimal, Cayley-Hamilton et Dunford}
+\concours{agreg}
+\chapterid{agreg-ch-05-reduction}
+\domain{Algèbre \& Géométrie}
+\order{5}
+\readingtime{40}
+\programref{Bibm@th Agrég. interne · Leçons 116, 117, 118, 119}
+\sourcelabel{Bibm@th — Réduction des endomorphismes (Agrég. interne)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+\linkedmethods{m-agreg-dunford,m-agreg-polynome-annulateur}
+\linkedexercises{ex-agreg-red-1,ex-agreg-red-2}
+\linkeddemos{demo-lem-noyaux,demo-cayley-hamilton,demo-dunford,demo-cotrigonalisation}
+
+\begin{document}
+\maketitle
+
+La réduction des endomorphismes (lemme des noyaux, polynôme minimal, théorème de Cayley-Hamilton, décomposition de Dunford, codiagonalisation, endomorphismes nilpotents et exponentielle de matrice) est un sujet incontournable des deux épreuves écrites et des oraux de l'Agrégation interne.
+
+\begin{objectives}
+\item Appliquer le lemme des noyaux et relier polynômes annulateurs, polynôme minimal $\mu_u$ et polynôme caractéristique $\chi_u$.
+\item Démontrer et exploiter Cayley-Hamilton et la décomposition de Dunford $u = d + n$.
+\item Maîtriser la codiagonalisation d'une famille d'endomorphismes diagonalisables qui commutent et la réduction des nilpotents.
+\end{objectives}
+
+\section{Polynômes d'endomorphismes, lemme des noyaux et Cayley-Hamilton}
+
+\begin{theorem}[Lemme des noyaux]
+Soit $u \in \mathcal{L}(E)$ et $P_1, \dots, P_r \in \K[X]$ deux à deux premiers entre eux. Alors :
+$$\Ker\big((P_1 \cdots P_r)(u)\big) = \bigoplus_{k=1}^r \Ker\big(P_k(u)\big).$$
+De plus, les projecteurs associés à cette décomposition en somme directe sont des \textbf{polynômes en $u$}.
+\end{theorem}
+
+\begin{theorem}[Théorème de Cayley-Hamilton et critères par $\mu_u$]
+Soit $u \in \mathcal{L}(E)$ en dimension finie $n$.
+\begin{enumerate}
+\item $\chi_u(u) = 0$, donc le polynôme minimal $\mu_u$ divise $\chi_u$ ; de plus $\mu_u$ et $\chi_u$ ont exactement les mêmes racines dans $\K$.
+\item $u$ est \textbf{trigonalisable} $\iff$ $\chi_u$ est scindé sur $\K$ $\iff$ $\mu_u$ est scindé sur $\K$.
+\item $u$ est \textbf{diagonalisable} $\iff$ $u$ admet un polynôme annulateur scindé à racines simples $\iff$ $\mu_u$ est scindé à racines simples.
+\end{enumerate}
+\end{theorem}
+
+\section{Décomposition de Dunford et codiagonalisation}
+
+\begin{theorem}[Décomposition de Dunford]
+Soit $u \in \mathcal{L}(E)$ tel que $\chi_u$ soit scindé sur $\K$ (toujours vrai sur $\C$). Il existe un unique couple $(d, n) \in \mathcal{L}(E)^2$ tel que :
+$$u = d + n, \qquad d \text{ diagonalisable}, \qquad n \text{ nilpotent}, \qquad d \circ n = n \circ d.$$
+De plus, $d$ et $n$ sont des \textbf{polynômes en $u$}.
+\end{theorem}
+
+\begin{proposition}[Codiagonalisation et application à l'exponentielle de matrice]
+Une famille d'endomorphismes diagonalisables qui commutent deux à deux est simultanément diagonalisable dans une même base.
+Pour $A = D + N$ (Dunford), $DN = ND$ entraîne $\exp(A) = \exp(D)\exp(N) = \exp(D)\sum_{k=0}^{n-1} \frac{N^k}{k!}$ et $A^m = \sum_{k=0}^{n-1} \binom{m}{k} D^{m-k} N^k$.
+\end{proposition}
+
+\begin{jury}[Point de vigilance du jury]
+Pour prouver qu'un endomorphisme $u$ induit sur un sous-espace stable $F$ est diagonalisable si $u$ l'est, utiliser immédiatement le critère du polynôme annulateur scindé à racines simples : c'est une preuve en deux lignes très appréciée à l'oral !
+\end{jury}
+
+\end{document}

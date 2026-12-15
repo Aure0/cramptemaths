@@ -1,0 +1,72 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Suites et séries de fonctions, convergence uniforme et Weierstrass}
+\concours{agreg}
+\chapterid{agreg-ch-14-suites-fonctions}
+\domain{Analyse \& Topologie}
+\order{14}
+\readingtime{35}
+\programref{Bibm@th Agrég. interne · Suites et séries de fonctions · Leçons 209, 210}
+\sourcelabel{Bibm@th — Suites et séries de fonctions (Agrég. interne)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+\linkedmethods{m-agreg-cvu-interversion}
+\linkedexercises{ex-agreg-sf-1}
+\linkeddemos{demo-weierstrass-bernstein,demo-dini,demo-interversion-derivee,demo-zeta-riemann-cinfini}
+
+\begin{document}
+\maketitle
+
+L'étude des modes de convergence fonctionnelle (simple, uniforme, normale, uniforme sur tout compact) gouverne tous les théorèmes d'interversion (continuité, double limite, dérivation, intégration) ainsi que le théorème d'approximation de Weierstrass.
+
+\begin{objectives}
+\item Distinguer convergence simple, convergence uniforme, convergence normale et convergence uniforme sur tout compact.
+\item Appliquer sans faute d'hypothèse les théorèmes d'interversion (limite, continuité, intégration sur un segment, dérivation $\mathcal{C}^1$ et $\mathcal{C}^k$).
+\item Démontrer le théorème de Weierstrass (polynômes de Bernstein) et les théorèmes de Dini.
+\end{objectives}
+
+\section{Modes de convergence et théorèmes d'interversion}
+
+\begin{definition}[Convergence simple, uniforme et normale]
+Soit $(f_n)$ une suite de fonctions de $X$ dans un espace normé $(F, \|\cdot\|)$.
+\begin{itemize}
+\item $(f_n)$ converge \textbf{simplement} vers $f$ si $\forall x \in X,\; f_n(x) \to f(x)$.
+\item $(f_n)$ converge \textbf{uniformément} vers $f$ sur $X$ si $\sup_{x \in X} \|f_n(x) - f(x)\| \to 0$.
+\item Une série $\sum u_n$ converge \textbf{normalement} sur $X$ si $\sum \|u_n\|_{\infty, X} < +\infty$. Dans un Banach $F$, la convergence normale implique la convergence uniforme et la convergence absolue simple.
+\end{itemize}
+\end{definition}
+
+\begin{theorem}[Interversions par convergence uniforme]
+Soit $(f_n)$ une suite de fonctions de $I$ dans $\K$.
+\begin{enumerate}
+\item \textbf{Continuité :} si chaque $f_n$ est continue et $f_n \xrightarrow{\mathrm{CU}} f$ sur tout compact de $I$, alors $f$ est continue sur $I$.
+\item \textbf{Double limite :} si $f_n \xrightarrow{\mathrm{CU}} f$ sur $I$ et $\lim_{x \to a} f_n(x) = \ell_n$ existe pour tout $n$, alors $(\ell_n)$ converge vers $\ell$ et $\lim_{x \to a} f(x) = \ell$.
+\item \textbf{Intégration sur un segment :} si $f_n \in \mathcal{C}^0([a,b])$ et $f_n \xrightarrow{\mathrm{CU}} f$ sur $[a,b]$, alors $\int_a^b f_n \to \int_a^b f$.
+\item \textbf{Dérivation :} si $f_n \in \mathcal{C}^1(I)$, si $(f_n(x_0))$ converge en au moins un point $x_0 \in I$, et si $(f_n')$ converge \textbf{uniformément sur tout compact de $I$} vers $g$, alors $(f_n)$ converge uniformément sur tout compact de $I$ vers une fonction $f \in \mathcal{C}^1(I)$ telle que $f' = g$.
+\end{enumerate}
+\end{theorem}
+
+\begin{example}[Régularité $\mathcal{C}^\infty$ de la fonction $\zeta$ de Riemann sur $]1, +\infty[$]
+Pour tout $a > 1$ et tout $k \in \N$, les dérivées $k$-ièmes de $u_n(x) = n^{-x}$ vérifient $\|u_n^{(k)}\|_{\infty, [a, +\infty[} = \frac{(\ln n)^k}{n^a}$, terme général d'une série de Bertrand convergente. La série $\sum u_n^{(k)}$ converge donc normalement sur tout $[a, +\infty[$, ce qui prouve que $\zeta(x) = \sum_{n=1}^{+\infty} n^{-x}$ est de classe $\mathcal{C}^\infty$ sur $]1, +\infty[$ avec $\zeta^{(k)}(x) = (-1)^k \sum_{n=1}^{+\infty} \frac{(\ln n)^k}{n^x}$.
+\end{example}
+
+\section{Théorèmes d'approximation de Weierstrass et de Dini}
+
+\begin{theorem}[Théorème de Weierstrass (approximation uniforme polynomiale)]
+Toute fonction continue $f : [a, b] \to \R$ est limite uniforme sur $[a, b]$ d'une suite de fonctions polynomiales. Sur $[0, 1]$, les \textbf{polynômes de Bernstein}
+$$B_n(f)(x) = \sum_{k=0}^n f\!\left(\frac{k}{n}\right) \binom{n}{k} x^k (1-x)^{n-k}$$
+convergent uniformément vers $f$ (preuve probabiliste via l'inégalité de Bienaymé-Tchebychev et le théorème de Heine, ou preuve analytique par noyaux de Landau).
+\end{theorem}
+
+\begin{theorem}[Premier et second théorèmes de Dini]
+\begin{enumerate}
+\item \textbf{Dini 1 :} si $(f_n)$ est une suite \textbf{monotone} de fonctions continues sur un \textbf{compact} $K$ convergeant simplement vers une fonction \textbf{continue} $f$ sur $K$, alors la convergence est uniforme sur $K$.
+\item \textbf{Dini 2 :} si $(f_n)$ est une suite de fonctions \textbf{monotones} sur un segment $[a, b]$ convergeant simplement vers une fonction \textbf{continue} $f$ sur $[a, b]$, alors la convergence est uniforme sur $[a, b]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{jury}[Point de vigilance du jury]
+Sur un intervalle \textbf{non borné} (ex. $\R_+$), la convergence uniforme ne permet \textbf{pas} d'intervertir limite et intégrale (contre-exemple : $f_n(x) = \frac{1}{n}\mathbf{1}_{[0, n]}(x)$ converge uniformément vers $0$ mais $\int_0^{+\infty} f_n = 1$ !). Il faut alors le théorème de convergence dominée.
+\end{jury}
+
+\end{document}

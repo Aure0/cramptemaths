@@ -1,0 +1,358 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Exercices Corrigés Agrégation Interne — Algèbre et Géométrie}
+\concours{agreg}
+\domain{Algèbre \& Géométrie}
+\sourcelabel{Bibm@th — Feuilles d'exercices Agrégation interne Algèbre \& Géométrie}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+
+\begin{document}
+\maketitle
+
+\begin{exercise}[Centre d'un $p$-groupe et groupes d'ordre $p^2$]
+\meta{id}{ex-agreg-grp-1}
+\meta{chapterid}{agreg-ch-01-groupes}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{difficulty}{3}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-action-burnside}
+Soit $p$ un nombre premier et $G$ un groupe fini d'ordre $p^n$ ($n \ge 1$).
+1) En faisant agir $G$ sur lui-même par conjugaison, montrer que $Z(G) \neq \{e\}$.
+2) En déduire que tout groupe d'ordre $p^2$ est abélien (et isomorphe à $\Z/p^2\Z$ ou $\Z/p\Z \times \Z/p\Z$).
+\begin{hint}
+Pour 2), montrer en général que si $G/Z(G)$ est cyclique, alors $G$ est abélien.
+\end{hint}
+\begin{solution}
+1) L'équation aux classes pour l'action par conjugaison s'écrit $|G| = |Z(G)| + \sum_{i=1}^r [G : C_G(x_i)]$, où chaque indice $[G : C_G(x_i)] > 1$ divise $|G| = p^n$, donc est multiple de $p$. Comme $p \mid |G|$, on obtient $p \mid |Z(G)|$. Or $e \in Z(G)$, donc $|Z(G)| \ge p > 1$.
+2) Lemme : si $G/Z(G)$ est cyclique engendré par $\overline{a}$, alors tout élément $x \in G$ s'écrit $x = a^k z$ avec $z \in Z(G)$ ; deux éléments $a^k z$ et $a^\ell z'$ commutent clairement, donc $G$ est abélien.
+Si $|G| = p^2$, d'après 1), $|Z(G)| \in \{p, p^2\}$. Si $|Z(G)| = p$, alors $|G/Z(G)| = p$ donc $G/Z(G)$ est cyclique, et par le lemme $G$ est abélien (contradiction avec $|Z(G)| = p$). Donc $|Z(G)| = p^2$ et $G$ est abélien. S'il possède un élément d'ordre $p^2$, $G \simeq \Z/p^2\Z$ ; sinon tous les éléments $\neq e$ sont d'ordre $p$, $G$ est un $\F_p$-espace vectoriel de dimension $2$, donc $G \simeq (\Z/p\Z)^2$.
+\end{solution}
+\begin{jury}
+\item Démonstration fondamentale de la leçon 101 / 104 (groupes finis, actions de groupes).
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Générateurs de $\mathfrak{S}_n$ et $\mathfrak{A}_n$]
+\meta{id}{ex-agreg-grp-2}
+\meta{chapterid}{agreg-ch-01-groupes}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{difficulty}{3}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-ordre-symetrique}
+Soit $n \ge 3$.
+1) Montrer que $\mathfrak{S}_n$ est engendré par la transposition $\tau = (1\;2)$ et le $n$-cycle $c = (1\;2\;\dots\;n)$.
+2) Montrer que $\mathfrak{A}_n$ est engendré par les $3$-cycles.
+\begin{hint}
+Pour 1), conjuguer $(1\;2)$ par les puissances successives $c^k$ pour obtenir toutes les transpositions adjacentes $(k\;k+1)$.
+\end{hint}
+\begin{solution}
+1) Soit $H = \langle \tau, c \rangle$. Pour tout $k \in \{0, \dots, n-2\}$, $c^k (1\;2) c^{-k} = (c^k(1)\;c^k(2)) = (k+1\;k+2) \in H$.
+Puis par conjugaisons successives (ou récurrence sur $j - i$), $(i\;j)$ s'exprime à partir des transpositions adjacentes : $(i\;j+1) = (j\;j+1)(i\;j)(j\;j+1)$. Ainsi $H$ contient toutes les transpositions, donc $H = \mathfrak{S}_n$.
+2) Tout élément de $\mathfrak{A}_n$ est produit d'un nombre pair de transpositions, donc produit de paires de transpositions $\tau_1 \tau_2$.
+- Si $\tau_1 = \tau_2$, $\tau_1 \tau_2 = \id$.
+- Si $\tau_1$ et $\tau_2$ ont un élément commun : $(a\;b)(b\;c) = (a\;b\;c)$ est un $3$-cycle.
+- Si $\tau_1$ et $\tau_2$ sont disjointes : $(a\;b)(c\;d) = (a\;b)(b\;c)(b\;c)(c\;d) = (a\;b\;c)(b\;c\;d)$, produit de deux $3$-cycles.
+Donc les $3$-cycles engendrent $\mathfrak{A}_n$.
+\end{solution}
+\begin{jury}
+\item Base indispensable pour la simplicité de $\mathfrak{A}_n$ ($n \ge 5$) et l'étude du groupe dérivé $D(\mathfrak{S}_n) = \mathfrak{A}_n$.
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Structure de $(\Z/n\Z)^\times$ et nombres de Carmichael]
+\meta{id}{ex-agreg-ann-1}
+\meta{chapterid}{agreg-ch-02-anneaux-corps}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{difficulty}{3}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-chinois}
+Montrer que $561 = 3 \times 11 \times 17$ vérifie : pour tout entier $a \in \Z$ tel que $\gcd(a, 561) = 1$, $a^{560} \equiv 1 \pmod{561}$ (561 est le plus petit nombre de Carmichael, contre-exemple à la réciproque du petit théorème de Fermat).
+\begin{hint}
+Appliquer le théorème chinois avec $3, 11, 17$ et vérifier que $2$, $10$ et $16$ divisent tous $560$.
+\end{hint}
+\begin{solution}
+Les nombres $3, 11, 17$ sont premiers distincts donc deux à deux premiers entre eux.
+Soit $a \in \Z$ premier avec $561$. Alors $3 \nmid a$, $11 \nmid a$ et $17 \nmid a$.
+Par le petit théorème de Fermat : $a^2 \equiv 1 \pmod 3$, $a^{10} \equiv 1 \pmod{11}$ et $a^{16} \equiv 1 \pmod{17}$.
+Or $560 = 2 \times 280 = 10 \times 56 = 16 \times 35$. En élevant chaque congruence à la puissance adéquate, on obtient $a^{560} \equiv 1$ modulo $3$, $11$ et $17$.
+Par le théorème chinois (ou lemme de Gauss), $561 = 3 \times 11 \times 17$ divise $a^{560} - 1$, soit $a^{560} \equiv 1 \pmod{561}$.
+\end{solution}
+\begin{jury}
+\item Contre-exemple incontournable à citer dans toute leçon sur les congruences ou les nombres premiers (critère de Korselt).
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Automorphismes d'un corps fini et irréductibles sur $\F_2$]
+\meta{id}{ex-agreg-ann-2}
+\meta{chapterid}{agreg-ch-02-anneaux-corps}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{difficulty}{3}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-corps-finis}
+1) Déterminer tous les polynômes irréductibles de degré $2$, $3$ et $4$ dans $\F_2[X]$.
+2) En déduire la factorisation de $X^{16} - X$ dans $\F_2[X]$ et construire explicitement $\F_{16}$.
+\begin{hint}
+Un polynôme de degré $2$ ou $3$ est irréductible ssi il n'a pas de racine ($0$ et $1$ dans $\F_2$). Pour le degré $4$, éliminer ceux qui ont une racine ou sont produits de deux irréductibles de degré $2$.
+\end{hint}
+\begin{solution}
+1) Degré $1$ : $X$ et $X+1$.
+Degré $2$ sans racine : seul $P_2(X) = X^2 + X + 1$.
+Degré $3$ sans racine (terme constant $1$ et nombre impair de monômes) : $X^3 + X + 1$ et $X^3 + X^2 + 1$.
+Degré $4$ sans racine (terme constant $1$, nombre impair de monômes) : il y en a $4$ ($X^4+X+1$, $X^4+X^3+1$, $X^4+X^2+1$, $X^4+X^3+X^2+X+1$). Le seul produit de deux irréductibles de degré $2$ est $(X^2+X+1)^2 = X^4 + X^2 + 1$. Les $3$ autres sont donc irréductibles !
+2) $X^{16} - X$ est le produit des irréductibles de degré divisant $4$ (soit $1, 2, 4$) :
+$$X^{16} - X = X(X+1)(X^2+X+1)(X^4+X+1)(X^4+X^3+1)(X^4+X^3+X^2+X+1).$$
+Le quotient $\F_2[X]/(X^4+X+1)$ est un corps fini de cardinal $2^4 = 16$.
+\end{solution}
+\begin{jury}
+\item Savoir vérifier la somme des degrés : $1 + 1 + 2 + 3 \times 4 = 16$ !
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Polynômes cyclotomiques et infinité des premiers $p \equiv 1 \pmod n$]
+\meta{id}{ex-agreg-poly-1}
+\meta{chapterid}{agreg-ch-03-polynomes}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{difficulty}{4}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-eisenstein-irred}
+Soit $\Phi_n(X) = \prod_{\gcd(k,n)=1} (X - e^{2ik\pi/n})$ le $n$-ième polynôme cyclotomique ($n \ge 2$).
+1) Montrer par récurrence forte que $\Phi_n \in \Z[X]$ et calculer $\Phi_p$ et $\Phi_6$.
+2) En admettant que si $p \nmid n$ divise $\Phi_n(a)$ alors $p \equiv 1 \pmod n$, montrer qu'il existe une infinité de nombres premiers congrus à $1$ modulo $n$.
+\begin{hint}
+Pour 2), raisonner par l'absurde en supposant la liste finie $\{p_1, \dots, p_r\}$ et évaluer $\Phi_n(k n p_1 \cdots p_r)$ pour $k$ assez grand afin que $|\Phi_n(\cdot)| > 1$.
+\end{hint}
+\begin{solution}
+1) $X^n - 1 = \prod_{d \mid n} \Phi_d(X) = \Phi_n(X) \cdot Q(X)$ où $Q(X) = \prod_{d \mid n,\, d < n} \Phi_d(X)$ est unitaire dans $\Z[X]$ par hypothèse de récurrence. La division euclidienne de $X^n - 1 \in \Z[X]$ par le polynôme unitaire $Q \in \Z[X]$ reste dans $\Z[X]$, donc $\Phi_n \in \Z[X]$. On a $\Phi_p(X) = 1 + X + \dots + X^{p-1}$ et $\Phi_6(X) = \frac{X^6-1}{(X-1)(X+1)(X^2+X+1)} = X^2 - X + 1$.
+2) Supposons qu'il n'existe qu'un nombre fini $p_1, \dots, p_r$ de premiers $\equiv 1 \pmod n$. Comme $\lim_{x\to\infty} |\Phi_n(x)| = +\infty$, il existe $k \ge 1$ tel que $N = \Phi_n(k n p_1 \cdots p_r)$ vérifie $|N| > 1$.
+Soit $q$ un diviseur premier de $N$. Comme $\Phi_n(0) = \pm 1$, $N \equiv \pm 1 \pmod{n p_1 \cdots p_r}$, donc $q \nmid n$ et $q \notin \{p_1, \dots, p_r\}$. Or $q \mid \Phi_n(k n p_1 \cdots p_r)$ et $q \nmid n$, donc $q \equiv 1 \pmod n$ : contradiction !
+\end{solution}
+\begin{jury}
+\item Cas particulier élémentaire du théorème de la progression arithmétique de Dirichlet : développement classique d'oral 1 d'agrégation interne.
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Hyperplans de $\M_n(\K)$ et caractérisation de la trace]
+\meta{id}{ex-agreg-lin-1}
+\meta{chapterid}{agreg-ch-04-algebre-lineaire}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{difficulty}{3}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-dualite-hyperplans, m-agreg-det-blocs}
+1) Montrer que toute forme linéaire $\varphi \in \M_n(\K)^*$ s'écrit de manière unique $\varphi(M) = \tr(AM)$ pour une matrice $A \in \M_n(\K)$.
+2) Déterminer toutes les formes linéaires $\varphi$ sur $\M_n(\K)$ telles que $\forall M, N \in \M_n(\K),\; \varphi(MN) = \varphi(NM)$.
+3) En déduire que l'hyperplan $\Ker(\tr)$ est engendré par les commutateurs $MN - NM$.
+\begin{hint}
+Pour 2), évaluer $\varphi(E_{ij} E_{kl}) = \varphi(E_{kl} E_{ij})$ sur les matrices élémentaires de la base canonique.
+\end{hint}
+\begin{solution}
+1) L'application $\Psi : A \mapsto (M \mapsto \tr(AM))$ est linéaire de $\M_n(\K)$ dans $\M_n(\K)^*$ (mêmes dimensions $n^2$). Si $\tr(AM) = 0$ pour tout $M$, en choisissant $M = E_{ji}$ on obtient $a_{ij} = 0$, donc $A = 0$. $\Psi$ est injective donc bijective.
+2) Pour $i \neq j$, $E_{ij} = E_{ii} E_{ij} - E_{ij} E_{ii}$, donc $\varphi(E_{ij}) = 0$. De plus $E_{ii} - E_{jj} = E_{ij} E_{ji} - E_{ji} E_{ij}$, donc $\varphi(E_{ii}) = \varphi(E_{jj}) = \lambda$. Par linéarité, $\varphi(M) = \lambda \tr(M)$.
+3) Notons $V = \Vect\{MN - NM\}$. On a $V \subset \Ker(\tr)$ et la question 2 montre que toute forme linéaire s'annulant sur $V$ est proportionnelle à $\tr$, c'est-à-dire $V^\circ = \Vect(\tr)$. En dimension finie, $V = (V^\circ)^\circ = \Ker(\tr)$.
+\end{solution}
+\begin{jury}
+\item Résultat majeur de la leçon sur la dualité et la trace (permet aussi de montrer que tout hyperplan de $\M_n(\K)$ contient une matrice inversible).
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Réduction de Dunford et calcul d'exponentielle matricielle]
+\meta{id}{ex-agreg-red-1}
+\meta{chapterid}{agreg-ch-05-reduction}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{difficulty}{3}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-dunford}
+Soit $A = \begin{pmatrix} 3 & -1 & 1 \\ 2 & 0 & 1 \\ 1 & -1 & 2 \end{pmatrix} \in \M_3(\R)$.
+1) Calculer $\chi_A(X)$ et déterminer la décomposition de Dunford $A = D + N$.
+2) En déduire $A^k$ ($k \in \N$) et $\exp(tA)$ ($t \in \R$).
+\begin{hint}
+$\chi_A(X) = (X - 1)(X - 2)^2$. Déterminer $E_1 = \Ker(A - I_3)$ et $N_2 = \Ker(A - 2I_3)^2$, puis choisir une base de $N_2$ adaptée à $(A - 2I_3)$.
+\end{hint}
+\begin{solution}
+1) Par opérations élémentaires, $\chi_A(X) = (X-1)(X-2)^2$.
+On trouve $E_1 = \Ker(A-I) = \Vect(u_1)$ avec $u_1 = (0, 1, 1)^\top$.
+Pour $\lambda = 2$, $A - 2I = \begin{pmatrix} 1 & -1 & 1 \\ 2 & -2 & 1 \\ 1 & -1 & 0 \end{pmatrix}$ est de rang $2$, avec $\Ker(A-2I) = \Vect(u_2)$ où $u_2 = (1, 1, 0)^\top$.
+On résout $(A - 2I)u_3 = u_2$, qui donne $u_3 = (1, 0, 0)^\top$.
+Dans la base $\mathcal{B} = (u_1, u_2, u_3)$, $A$ a pour matrice $T = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 2 & 1 \\ 0 & 0 & 2 \end{pmatrix} = D' + N'$.
+Avec $P = \begin{pmatrix} 0 & 1 & 1 \\ 1 & 1 & 0 \\ 1 & 0 & 0 \end{pmatrix}$ ($P^{-1} = \begin{pmatrix} 0 & 0 & 1 \\ 0 & 1 & -1 \\ 1 & -1 & 1 \end{pmatrix}$), $D = P D' P^{-1} = \begin{pmatrix} 2 & 0 & 0 \\ 0 & 2 & -1 \\ 0 & 0 & 1 \end{pmatrix}$ et $N = A - D = \begin{pmatrix} 1 & -1 & 1 \\ 2 & -2 & 2 \\ 1 & -1 & 1 \end{pmatrix}$ (vérifier $N^2 = 0$ et $DN = ND$ !).
+2) Comme $DN = ND$ et $N^2 = 0$, $A^k = D^k + k D^{k-1} N$ et $\exp(tA) = \exp(tD)(I_3 + tN)$.
+\end{solution}
+\begin{jury}
+\item Contrôle rapide obligatoire : vérifier que $N^2 = 0$ et que $DN = ND$ après le retour en base canonique !
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Endomorphisme cyclique et commutant $\mathcal{C}(u) = \K[u]$]
+\meta{id}{ex-agreg-red-2}
+\meta{chapterid}{agreg-ch-05-reduction}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{difficulty}{4}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-polynome-annulateur}
+Soit $E$ de dimension $n$ et $u \in \mathcal{L}(E)$ possédant un vecteur cyclique $x_0$ (i.e. $(x_0, u(x_0), \dots, u^{n-1}(x_0))$ est une base de $E$).
+1) Montrer que $\mu_u = \chi_u$ (de degré $n$).
+2) Montrer que le commutant $\mathcal{C}(u) = \{v \in \mathcal{L}(E) \mid uv = vu\}$ est égal à $\K[u]$.
+\begin{hint}
+Pour 2), si $v \in \mathcal{C}(u)$, décomposer $v(x_0)$ dans la base $(x_0, u(x_0), \dots, u^{n-1}(x_0))$ pour trouver un polynôme $P$ tel que $v(x_0) = P(u)(x_0)$, puis appliquer $u^k$.
+\end{hint}
+\begin{solution}
+1) Si $P \in \K[X]$ est non nul de degré $< n$, $P(u)(x_0) = \sum_{k=0}^{n-1} a_k u^k(x_0) \neq 0$ par liberté de la base, donc $P(u) \neq 0$. Ainsi $\deg \mu_u \ge n$. Par Cayley--Hamilton, $\mu_u \mid \chi_u$ et les deux sont unitaires de degré $n$, donc $\mu_u = \chi_u$.
+2) L'inclusion $\K[u] \subset \mathcal{C}(u)$ est immédiate. Réciproquement, soit $v \in \mathcal{C}(u)$. Comme $(u^k(x_0))_{0 \le k \le n-1}$ est une base de $E$, il existe $P \in \K_{n-1}[X]$ tel que $v(x_0) = P(u)(x_0)$.
+Alors pour tout $k \in \{0, \dots, n-1\}$, comme $v$ et $P(u)$ commutent tous deux avec $u$ :
+$$v(u^k(x_0)) = u^k(v(x_0)) = u^k(P(u)(x_0)) = P(u)(u^k(x_0)).$$
+Les applications linéaires $v$ et $P(u)$ coïncident sur une base de $E$, donc $v = P(u) \in \K[u]$.
+\end{solution}
+\begin{jury}
+\item Théorème majeur sur les endomorphismes cycliques (vrai en particulier si $u$ a $n$ valeurs propres distinctes, ou pour un bloc de Jordan).
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Décomposition polaire et compacité de $O_n(\R)$]
+\meta{id}{ex-agreg-eucl-1}
+\meta{chapterid}{agreg-ch-06-euclidien-hermitien}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{difficulty}{3}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-decomp-polaire}
+1) Montrer que l'application $\Phi : O_n(\R) \times S_n^{++}(\R) \to \GL_n(\R)$, $(O, S) \mapsto OS$, est un homéomorphisme.
+2) En déduire que tout sous-groupe compact $K$ de $\GL_n(\R)$ est conjugué à un sous-groupe de $O_n(\R)$ (ou dans le cas simple : montrer que si $M \in \GL_n(\R)$ vérifie $\sup_{k \in \Z} \|M^k\| < +\infty$, alors $M$ est diagonalisable sur $\C$ à valeurs propres de module $1$).
+\begin{hint}
+Pour la continuité de $\Phi^{-1}$, montrer que si $M_k = O_k S_k \to M = OS$, on peut extraire une sous-suite convergente de $(O_k)$ par compacité de $O_n(\R)$, et utiliser l'unicité de la décomposition polaire !
+\end{hint}
+\begin{solution}
+1) La bijectivité de $\Phi$ résulte de l'existence et unicité de la racine carrée symétrique définie positive $S = \sqrt{M^\top M}$ puis $O = M S^{-1}$. $\Phi$ est polynomiale donc continue.
+Pour la continuité de $\Phi^{-1}$ : soit $M_k = O_k S_k \to M = OS$ dans $\GL_n(\R)$. Comme $O_n(\R)$ est fermé et borné en dimension finie ($\|O\|_F = \sqrt{n}$), il est compact. Soit $(O_{\varphi(k)})$ une sous-suite convergeant vers $O' \in O_n(\R)$. Alors $S_{\varphi(k)} = O_{\varphi(k)}^\top M_{\varphi(k)} \to O'^\top M = S'$. Comme $S_n^+(\R)$ est fermé et $S' = O'^\top M \in \GL_n(\R)$, $S' \in S_n^{++}(\R)$ avec $M = O'S'$. Par unicité, $(O', S') = (O, S)$. La suite $(O_k)$ dans le compact $O_n(\R)$ a une unique valeur d'adhérence $O$, donc $O_k \to O$ et $S_k \to S$.
+2) Si $\sup_{k \in \Z} \|M^k\| < +\infty$, en réduisant $M$ sur $\C$ (trigonalisation ou Dunford $M = D + N$), toute valeur propre $\lambda$ vérifie $|\lambda|^k \le C$ pour tout $k \in \Z$, donc $|\lambda| = 1$. Si $N \neq 0$, $(D+N)^k = D^k + k D^{k-1} N + \dots$ a une norme non bornée (en prenant le premier bloc de Jordan non trivial). Donc $N = 0$ et $M$ est diagonalisable sur $\C$ à valeurs propres de module $1$.
+\end{solution}
+\begin{jury}
+\item L'argument de compacité de $O_n(\R)$ + unicité de la valeur d'adhérence pour prouver la continuité de $\Phi^{-1}$ est un bijou d'oral 1.
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Inégalité de Hadamard via Gram--Schmidt]
+\meta{id}{ex-agreg-eucl-2}
+\meta{chapterid}{agreg-ch-06-euclidien-hermitien}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{difficulty}{3}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-projection-moindres-carres}
+Soit $A \in \M_n(\R)$ de colonnes $C_1, \dots, C_n$.
+1) Démontrer l'inégalité de Hadamard : $|\det(A)| \le \prod_{j=1}^{n} \|C_j\|_2$, et caractériser le cas d'égalité.
+2) En déduire que pour toute $S \in S_n^{++}(\R)$, $\det(S) \le \prod_{i=1}^{n} s_{ii}$.
+\begin{hint}
+Si $A \in \GL_n(\R)$, appliquer la décomposition QR (Gram--Schmidt) : $A = QR$ avec $Q \in O_n(\R)$ et $R$ triangulaire supérieure à diagonale positive. Comparer $|r_{jj}|$ à $\|C_j\|_2$.
+\end{hint}
+\begin{solution}
+1) Si $\det(A) = 0$, l'inégalité est triviale (égalité ssi une colonne est nulle).
+Si $A \in \GL_n(\R)$, le procédé de Gram--Schmidt donne $A = QR$ avec $Q \in O_n(\R)$ et $R = (r_{ij})$ triangulaire supérieure à coefficients diagonaux $r_{jj} > 0$.
+Comme $Q$ est orthogonale, $\|C_j\|_2 = \|Q R_j\|_2 = \|R_j\|_2 = \sqrt{\sum_{i=1}^{j} r_{ij}^2} \ge r_{jj}$.
+Ainsi $|\det(A)| = |\det(Q)|\det(R) = \prod_{j=1}^{n} r_{jj} \le \prod_{j=1}^{n} \|C_j\|_2$.
+L'égalité a lieu ssi $r_{ij} = 0$ pour tous $i < j$, c'est-à-dire ssi $R$ est diagonale, autrement dit ssi les colonnes $C_1, \dots, C_n$ sont deux à deux orthogonales (ou l'une d'elles est nulle).
+2) Si $S \in S_n^{++}(\R)$, on écrit $S = M^\top M$ (avec $M = \sqrt{S}$). Les colonnes $C_j$ de $M$ vérifient $\|C_j\|_2^2 = (M^\top M)_{jj} = s_{jj}$. Par Hadamard, $\det(S) = (\det M)^2 \le \prod_{j=1}^n \|C_j\|_2^2 = \prod_{j=1}^n s_{jj}$.
+\end{solution}
+\begin{jury}
+\item Preuve très rapide (5 minutes au tableau) qui sert simultanément dans les leçons sur le déterminant, les espaces euclidiens et les extrema liés.
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Réduction de Gauss, signature et critère de Sylvester]
+\meta{id}{ex-agreg-quad-1}
+\meta{chapterid}{agreg-ch-07-quadratiques}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-reduction-gauss-signature}
+Soit $q_a(x, y, z) = x^2 + 2y^2 + az^2 + 2xy + 2xz + 4yz$ sur $\R^3$ ($a \in \R$).
+1) Réduire $q_a$ par la méthode de Gauss et discuter sa signature selon $a \in \R$.
+2) Retrouver la condition pour que $q_a$ soit définie positive par le critère des mineurs principaux de Sylvester.
+\begin{hint}
+Regrouper d'abord tous les termes contenant $x$ : $(x + y + z)^2$, puis réduire le reste en $(y, z)$.
+\end{hint}
+\begin{solution}
+1) $q_a(x,y,z) = (x+y+z)^2 + y^2 + (a-1)z^2 + 2yz = (x+y+z)^2 + (y+z)^2 + (a-2)z^2$.
+Les formes $(x+y+z,\, y+z,\, z)$ étant indépendantes :
+- si $a > 2$ : signature $(3, 0)$ (définie positive) ;
+- si $a = 2$ : signature $(2, 0)$ (positive de rang $2$, noyau $\Vect((0, 1, -1))$) ;
+- si $a < 2$ : signature $(2, 1)$ (non dégénérée indéfinie).
+2) La matrice est $A = \begin{pmatrix} 1 & 1 & 1 \\ 1 & 2 & 2 \\ 1 & 2 & a \end{pmatrix}$. Les mineurs principaux dominants sont $\Delta_1 = 1 > 0$, $\Delta_2 = 2 - 1 = 1 > 0$, $\Delta_3 = \det(A) = a - 2$. Par le critère de Sylvester, $q_a$ est définie positive ssi $\Delta_1, \Delta_2, \Delta_3 > 0 \iff a > 2$.
+\end{solution}
+\begin{jury}
+\item Confronter la réduction de Gauss et le critère de Sylvester est un excellent moyen d'éviter toute erreur de calcul à l'oral.
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Droite d'Euler et cercle d'Euler par géométrie affine et homothéties]
+\meta{id}{ex-agreg-aff-1}
+\meta{chapterid}{agreg-ch-08-geometrie-affine}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-barycentres-affine}
+Soit $ABC$ un triangle non aplati, $O$ le centre de son cercle circonscrit, $G$ son isobarycentre et $H$ son orthocentre.
+1) En considérant l'homothétie $h$ de centre $G$ et de rapport $-\frac{1}{2}$, montrer que $\overrightarrow{OH} = 3\overrightarrow{OG}$ (droite d'Euler).
+2) Montrer que les milieux des côtés, les pieds des hauteurs et les milieux des segments $[AH], [BH], [CH]$ appartiennent à un même cercle (cercle des 9 points).
+\begin{hint}
+L'homothétie $h(G, -1/2)$ transforme les sommets $A, B, C$ en les milieux $A', B', C'$ des côtés opposés, donc les hauteurs de $ABC$ en les médiatrices de $ABC$ !
+\end{hint}
+\begin{solution}
+1) Comme $\overrightarrow{GA'} = -\frac{1}{2}\overrightarrow{GA}$, l'homothétie $h = h(G, -1/2)$ envoie $A, B, C$ sur les milieux $A', B', C'$. Une homothétie conserve les directions : elle envoie la hauteur issue de $A$ (perpendiculaire à $(BC)$ passant par $A$) sur la perpendiculaire à $(BC)$ passant par $A'$, qui est la médiatrice de $[BC]$.
+Ainsi $h(H) = O$, ce qui se traduit par $\overrightarrow{GO} = -\frac{1}{2}\overrightarrow{GH}$, soit $\overrightarrow{OH} = 3\overrightarrow{OG}$.
+2) L'homothétie $h(G, -1/2)$ transforme le cercle circonscrit $\mathcal{C}(O, R)$ en un cercle $\mathcal{C}'(\Omega, R/2)$ passant par $A', B', C'$, de centre $\Omega = h(O)$ qui est le milieu de $[OH]$ (car $\overrightarrow{G\Omega} = -\frac{1}{2}\overrightarrow{GO} = \frac{1}{2}\overrightarrow{GO} + \dots$, vérifions : $\Omega = \frac{O+H}{2}$ car $G\Omega = -\frac{1}{2}GO$ et $GH = -2GO \implies O\Omega = \frac{3}{2}OG = \frac{1}{2}OH$).
+De même, l'homothétie $h'(H, 1/2)$ transforme $\mathcal{C}(O, R)$ en le même cercle de centre $\frac{O+H}{2} = \Omega$ et de rayon $R/2$, qui passe donc par les milieux de $[AH], [BH], [CH]$ ainsi que par les pieds des hauteurs (images des symétriques de $H$ par rapport aux côtés, qui sont sur $\mathcal{C}$).
+\end{solution}
+\begin{jury}
+\item Démonstration géométrique limpide et emblématique de la leçon sur les barycentres et homothéties.
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Génération de $O(E)$ par réflexions (Cartan--Dieudonné en dimension 3)]
+\meta{id}{ex-agreg-iso-1}
+\meta{chapterid}{agreg-ch-09-isometries}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{difficulty}{3}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-classifier-isometrie-r3}
+1) Montrer que toute rotation de $\R^3$ d'axe $D$ et d'angle $\theta$ est la composée de deux réflexions par rapport à des plans contenant $D$ formant un angle $\theta/2$.
+2) En déduire que toute isométrie vectorielle de $\R^3$ est produit d'au plus $3$ réflexions (et préciser le nombre minimal selon la nature de l'isométrie).
+\begin{hint}
+Se placer dans une base orthonormée directe $(e_1, e_2, e_3)$ où $e_3$ dirige l'axe $D$, et se ramener à une rotation plane dans $\Vect(e_1, e_2)$.
+\end{hint}
+\begin{solution}
+1) Dans une base orthonormée directe $(e_1, e_2, e_3)$ avec $D = \R e_3$, la rotation $r$ induit sur $P = D^\perp$ une rotation plane $r_\theta$. Soit $s_1$ la réflexion par rapport au plan $\Vect(e_1, e_3)$ et $s_2$ la réflexion par rapport au plan $\Vect(\cos(\theta/2)e_1 + \sin(\theta/2)e_2,\; e_3)$. Sur $D$, $s_2 \circ s_1 = \id$ ; sur $P$, $s_2 \circ s_1$ est la composée de deux symétries axiales faisant un angle $\theta/2$, donc la rotation d'angle $2(\theta/2) = \theta$. Ainsi $r = s_2 \circ s_1$.
+2) Par classification des éléments de $O_3(\R)$ :
+- $\id$ : $0$ réflexion ;
+- réflexion par rapport à un plan : $1$ réflexion ;
+- rotation $\neq \id$ : $2$ réflexions (par 1)) ;
+- isométrie indirecte autre qu'une réflexion (symétrie-rotation $r \circ s_P$, incluant $-I_3$) : $r$ est produit de $2$ réflexions, donc $r \circ s_P$ est produit de $3$ réflexions (et jamais $1$ ni $2$ car $\det = -1$ et $\dim\Ker(u-I) = 0$).
+\end{solution}
+\begin{jury}
+\item Penser au théorème général de Cartan--Dieudonné en dimension $n$ (au plus $n$ réflexions) qui se démontre par récurrence sur $n$ en envoyant un vecteur $x$ tel que $u(x) \neq x$ sur $u(x)$ par la réflexion d'hyperplan $(u(x)-x)^\perp$.
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Longueur, abscisse curviligne et courbure de la cycloïde]
+\meta{id}{ex-agreg-courbe-1}
+\meta{chapterid}{agreg-ch-10-courbes-surfaces}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-courbe-stationnaire-courbure}
+On considère l'arche de cycloïde $M(t) = (R(t - \sin t),\; R(1 - \cos t))$ pour $t \in [0, 2\pi]$ ($R > 0$).
+1) Étudier le point stationnaire $t = 0$.
+2) Calculer la longueur totale de l'arche et le rayon de courbure en un point régulier $t \in ]0, 2\pi[$.
+\begin{hint}
+Utiliser les formules de l'angle moitié : $1 - \cos t = 2\sin^2(t/2)$ et $\sin t = 2\sin(t/2)\cos(t/2)$ pour simplifier $\|M'(t)\|$.
+\end{hint}
+\begin{solution}
+1) En $t = 0$, $x(t) = R\left(\frac{t^3}{6} + o(t^3)\right)$ et $y(t) = R\left(\frac{t^2}{2} + o(t^2)\right)$, donc $M(t) = t^2(0, R/2) + t^3(R/6, 0) + o(t^3)$ : $p = 2$ (pair), $q = 3$ (impair), c'est un point de rebroussement de $1^{\text{re}}$ espèce à tangente verticale.
+2) $M'(t) = R(1 - \cos t, \sin t) = 2R\sin(t/2)(\sin(t/2), \cos(t/2))$, donc sur $[0, 2\pi]$, $\|M'(t)\| = 2R\sin(t/2)$ (car $\sin(t/2) \ge 0$).
+La longueur de l'arche vaut $L = \int_0^{2\pi} 2R\sin(t/2)\,dt = \big[-4R\cos(t/2)\big]_0^{2\pi} = 8R$.
+De plus $M''(t) = R(\sin t, \cos t)$, donc $\det(M'(t), M''(t)) = R^2(\cos t - \cos^2 t - \sin^2 t) = R^2(\cos t - 1) = -2R^2 \sin^2(t/2)$.
+Le rayon de courbure est donc $R_c(t) = \frac{\|M'(t)\|^3}{|\det(M'(t), M''(t))|} = \frac{8R^3 \sin^3(t/2)}{2R^2 \sin^2(t/2)} = 4R\sin(t/2)$.
+\end{solution}
+\begin{jury}
+\item La cycloïde est un exemple de courbe riche pour l'oral 2 : rebroussement, longueur exacte $8R$, et propriété tautochrone/brachistochrone.
+\end{jury}
+\end{exercise}
+
+\end{document}

@@ -1,0 +1,92 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Fonctions usuelles, réciproques circulaires et fonctions hyperboliques}
+\concours{capes}
+\chapterid{capes-ch-24-fonctions-usuelles}
+\domain{Analyse}
+\level{L1}
+\order{24}
+\readingtime{30}
+\programref{MPSI · L1 · Bibm@th Sup (Fonctions usuelles, trigonométrie réciproque et hyperbolique)}
+\sourcelabel{Bibm@th \& C. Bertault — Fonctions usuelles (MPSI)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=mathsup/index}
+\linkedmethods{m-capes-reciproques-trigo,m-capes-fonctions-hyperboliques}
+\linkedexercises{ex-capes-usuel-1,ex-capes-usuel-2}
+\linkeddemos{demo-arctan-somme,demo-argsh-log}
+
+\begin{document}
+\maketitle
+
+Les fonctions usuelles (logarithme, exponentielle, puissances réelles, fonctions circulaires réciproques $\arcsin, \arccos, \arctan$ et fonctions hyperboliques $\ch, \sh, \th$ et leurs réciproques) sont omniprésentes dans le calcul de primitives, d'équations différentielles, de développements limités et d'études de courbes.
+
+\begin{objectives}
+\item Maîtriser les définitions, ensembles de définition, ensembles de dérivabilité, variations et inégalités de convexité de $\ln$, $\exp$ et $x \mapsto x^\alpha$.
+\item Connaître parfaitement les domaines, images, dérivées, symétries et pièges de composition de $\arcsin$, $\arccos$ et $\arctan$.
+\item Manipuler $\ch$, $\sh$, $\th$ et leurs réciproques $\argch$, $\argsh$, $\argth$ (expressions logarithmiques, dérivées et identités).
+\end{objectives}
+
+\section{Logarithme, exponentielle et puissances réelles}
+
+\begin{proposition}[Inégalités de convexité et croissances comparées]
+\begin{enumerate}
+  \item Pour tout $x \in \R$, $e^x \ge 1 + x$ (avec égalité ssi $x = 0$). Pour tout $u > -1$, $\ln(1 + u) \le u$ (avec égalité ssi $u = 0$).
+  \item Pour tout $x \in \R_+^*$ et tout $\alpha \in \R$, on définit $x^\alpha = e^{\alpha \ln x}$, fonction de classe $\mathcal{C}^\infty$ sur $]0,+\infty[$ de dérivée $\alpha x^{\alpha - 1}$.
+  \item \textbf{Croissances comparées :} pour tous $\alpha > 0$ et $\beta > 0$,
+  $$\lim_{x \to +\infty} \frac{(\ln x)^\beta}{x^\alpha} = 0, \qquad \lim_{x \to 0^+} x^\alpha |\ln x|^\beta = 0, \qquad \lim_{x \to +\infty} \frac{x^\alpha}{e^{\beta x}} = 0.$$
+\end{enumerate}
+\end{proposition}
+
+\section{Fonctions circulaires réciproques}
+
+\begin{definition}[$\arcsin$, $\arccos$ et $\arctan$]
+Par le théorème de la bijection monotone :
+\begin{itemize}
+  \item $\arcsin : [-1, 1] \to \left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$ est la réciproque de $\sin|_{[-\pi/2, \pi/2]}$. Elle est impaire, continue sur $[-1,1]$, de classe $\mathcal{C}^\infty$ sur $]-1, 1[$ avec $\arcsin'(x) = \frac{1}{\sqrt{1-x^2}}$.
+  \item $\arccos : [-1, 1] \to [0, \pi]$ est la réciproque de $\cos|_{[0, \pi]}$. Elle est continue sur $[-1,1]$, de classe $\mathcal{C}^\infty$ sur $]-1, 1[$ avec $\arccos'(x) = -\frac{1}{\sqrt{1-x^2}}$.
+  \item $\arctan : \R \to \left]-\frac{\pi}{2}, \frac{\pi}{2}\right[$ est la réciproque de $\tan|_{]-\pi/2, \pi/2[}$. Elle est impaire, de classe $\mathcal{C}^\infty$ sur $\R$ avec $\arctan'(x) = \frac{1}{1+x^2}$.
+\end{itemize}
+\end{definition}
+
+\begin{proposition}[Identités fondamentales et composition]
+\begin{enumerate}
+  \item Pour tout $x \in [-1, 1]$ : $\arcsin x + \arccos x = \frac{\pi}{2}$ et $\cos(\arcsin x) = \sin(\arccos x) = \sqrt{1 - x^2}$.
+  \item Pour tout $x \in \R^*$ :
+  $$\arctan x + \arctan\left(\frac{1}{x}\right) = \begin{cases} \frac{\pi}{2} & \text{si } x > 0, \\[4pt] -\frac{\pi}{2} & \text{si } x < 0. \end{cases}$$
+  \item Pour tout $x \in [-1, 1]$, $\sin(\arcsin x) = x$, mais pour $t \in \R$, $\arcsin(\sin t) = t$ \textbf{uniquement si} $t \in \left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$.
+\end{enumerate}
+\end{proposition}
+
+\begin{counterexample}[Piège classique sur $\arcsin(\sin t)$ et $\arctan(\tan t)$]
+On a $\arcsin\left(\sin\frac{3\pi}{4}\right) = \arcsin\left(\frac{\sqrt{2}}{2}\right) = \frac{\pi}{4} \neq \frac{3\pi}{4}$. De même, la fonction $f(x) = \arctan(x) + \arctan(1/x)$ a une dérivée nulle sur $\R^*$, mais n'est pas constante sur $\R^*$ car $\R^*$ n'est pas un intervalle : elle vaut $+\frac{\pi}{2}$ sur $]0, +\infty[$ et $-\frac{\pi}{2}$ sur $]-\infty, 0[$.
+\end{counterexample}
+
+\section{Fonctions hyperboliques et réciproques hyperboliques}
+
+\begin{definition}[Cosinus, sinus et tangente hyperboliques]
+Pour tout $x \in \R$ :
+$$\ch x = \frac{e^x + e^{-x}}{2}, \qquad \sh x = \frac{e^x - e^{-x}}{2}, \qquad \th x = \frac{\sh x}{\ch x} = \frac{e^{2x} - 1}{e^{2x} + 1}.$$
+$\ch$ est paire, $\sh$ et $\th$ sont impaires, et $\ch x + \sh x = e^x$, $\ch x - \sh x = e^{-x}$, d'où la relation fondamentale :
+$$\ch^2 x - \sh^2 x = 1, \qquad 1 - \th^2 x = \frac{1}{\ch^2 x}.$$
+\end{definition}
+
+\begin{proposition}[Réciproques hyperboliques : domaines, expressions logarithmiques et dérivées]
+\begin{enumerate}
+  \item $\argsh : \R \to \R$ (réciproque de $\sh$) est de classe $\mathcal{C}^\infty$ sur $\R$ :
+  $$\argsh(x) = \ln\bigl(x + \sqrt{x^2 + 1}\bigr), \qquad \argsh'(x) = \frac{1}{\sqrt{x^2 + 1}}.$$
+  \item $\argch : [1, +\infty[ \to [0, +\infty[$ (réciproque de $\ch|_{\R_+}$) est continue sur $[1, +\infty[$, de classe $\mathcal{C}^\infty$ sur $]1, +\infty[$ :
+  $$\argch(x) = \ln\bigl(x + \sqrt{x^2 - 1}\bigr), \qquad \argch'(x) = \frac{1}{\sqrt{x^2 - 1}}.$$
+  \item $\argth : ]-1, 1[ \to \R$ (réciproque de $\th$) est de classe $\mathcal{C}^\infty$ sur $]-1, 1[$ :
+  $$\argth(x) = \frac{1}{2}\ln\left(\frac{1 + x}{1 - x}\right), \qquad \argth'(x) = \frac{1}{1 - x^2}.$$
+\end{enumerate}
+\end{proposition}
+
+\begin{example}[Simplification d'une composition par changement de variable trigonométrique]
+Pour simplifier $f(x) = \arcsin\left(\frac{2x}{1+x^2}\right)$ sur $\R$, on pose $x = \tan\theta$ avec $\theta \in ]-\frac{\pi}{2}, \frac{\pi}{2}[$. Alors $\frac{2x}{1+x^2} = \sin(2\theta)$, donc $f(x) = \arcsin(\sin(2\theta))$ vaut $2\arctan x$ si $|x| \le 1$, $\pi - 2\arctan x$ si $x \ge 1$ et $-\pi - 2\arctan x$ si $x \le -1$.
+\end{example}
+
+\begin{jury}[Vigilance aux bornes de dérivabilité]
+Les fonctions $\arcsin$ et $\arccos$ ne sont pas dérivables en $-1$ et $1$ (tangente verticale), et $\argch$ n'est pas dérivable en $1$. Pour prouver une identité entre fonctions réciproques en dérivant, toujours préciser les \textbf{intervalles} sur lesquels la dérivée est nulle puis évaluer en un point de chaque intervalle !
+\end{jury}
+
+\end{document}

@@ -1,0 +1,87 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Logique, raisonnements, ensembles, applications et relations}
+\concours{capes}
+\chapterid{capes-ch-01-logique}
+\domain{Algèbre \& Arithmétique}
+\order{1}
+\readingtime{25}
+\programref{Bibm@th CAPES · Tronc commun L1--L3 \& Programmes Lycée (Logique, Ensembles, Applications)}
+\sourcelabel{Bibm@th — Logique, ensembles et applications (CAPES)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=capes/index}
+\linkedmethods{m-capes-recurrence,m-capes-bijection}
+\linkedexercises{ex-capes-log-1,ex-capes-log-2}
+\linkeddemos{demo-capes-absurde-sqrt2,demo-cantor-denomb}
+
+\begin{document}
+\maketitle
+
+Les fondements du raisonnement mathématique (quantificateurs, implication, contraposée, récurrence) et du langage ensembliste (injections, surjections, bijections, relations d'équivalence et d'ordre) constituent le socle de toute copie écrite et de tout exposé oral au CAPES externe.
+
+\begin{objectives}
+\item Manipuler les connecteurs logiques, nier une proposition quantifiée et choisir le mode de raisonnement adapté (direct, contraposée, absurde, analyse-synthèse, récurrence simple/double/forte).
+\item Maîtriser les opérations sur les ensembles, les images directes et réciproques, ainsi que leurs propriétés vis-à-vis de l'union et de l'intersection.
+\item Caractériser l'injectivité, la surjectivité et la bijectivité d'une application et exploiter les relations d'équivalence et d'ordre.
+\end{objectives}
+
+\section{Connecteurs logiques et quantificateurs}
+
+\begin{definition}[Implication, réciproque et contraposée]
+Soient $P$ et $Q$ deux assertions. L'implication $P \implies Q$ est fausse uniquement lorsque $P$ est vraie et $Q$ est fausse ; elle est logiquement équivalente à $(\neg P) \lor Q$. Sa négation est $P \land (\neg Q)$. Sa \textbf{contraposée} est $(\neg Q) \implies (\neg P)$, qui lui est logiquement équivalente. Sa \textbf{réciproque} est $Q \implies P$.
+\end{definition}
+
+\begin{proposition}[Négation d'énoncés quantifiés]
+Pour tout prédicat $P(x)$ sur un ensemble $E$ :
+$$\neg\big(\forall x \in E,\; P(x)\big) \iff \exists x \in E,\; \neg P(x), \qquad \neg\big(\exists x \in E,\; P(x)\big) \iff \forall x \in E,\; \neg P(x).$$
+L'ordre de deux quantificateurs de natures différentes ne commute pas en général : $(\exists y \in F,\; \forall x \in E,\; R(x,y)) \implies (\forall x \in E,\; \exists y \in F,\; R(x,y))$, mais la réciproque est fausse.
+\end{proposition}
+
+\begin{counterexample}[Non-commutation des quantificateurs]
+Sur $E = F = \R$, l'assertion $\forall x \in \R,\; \exists y \in \R,\; y > x$ est vraie (prendre $y = x+1$), tandis que $\exists y \in \R,\; \forall x \in \R,\; y > x$ est fausse ($\R$ n'est pas majoré).
+\end{counterexample}
+
+\section{Modes de raisonnement fondamentaux}
+
+\begin{theorem}[Principe de récurrence simple, double et forte]
+Soit $n_0 \in \N$ et $\mathcal{P}(n)$ une propriété dépendant de $n \ge n_0$.
+\begin{enumerate}
+\item \textbf{Récurrence simple :} si $\mathcal{P}(n_0)$ est vraie et si $\forall n \ge n_0,\; \mathcal{P}(n) \implies \mathcal{P}(n+1)$, alors $\forall n \ge n_0,\; \mathcal{P}(n)$.
+\item \textbf{Récurrence forte :} si $\mathcal{P}(n_0)$ est vraie et si $\forall n \ge n_0,\; (\forall k \in \llbracket n_0, n \rrbracket,\; \mathcal{P}(k)) \implies \mathcal{P}(n+1)$, alors $\forall n \ge n_0,\; \mathcal{P}(n)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Considérons l'ensemble $A = \{n \ge n_0 \mid \neg \mathcal{P}(n)\}$. S'il est non vide, toute partie non vide de $\N$ admettant un plus petit élément, $A$ possède un minimum $m$. Comme $\mathcal{P}(n_0)$ est vraie, $m > n_0$, donc tous les entiers $k \in \llbracket n_0, m-1 \rrbracket$ vérifient $\mathcal{P}(k)$. L'hérédité (simple ou forte) entraîne alors $\mathcal{P}(m)$, contradiction. Ainsi $A = \emptyset$.
+\end{proof}
+
+\begin{remark}[Raisonnement par analyse-synthèse]
+Pour déterminer toutes les solutions d'un problème (équation fonctionnelle, décomposition unique, construction géométrique), l'\textbf{analyse} suppose l'existence d'une solution et en déduit des conditions nécessaires (qui prouvent l'unicité ou restreignent les candidats), puis la \textbf{synthèse} vérifie explicitement quels candidats conviennent (ce qui prouve l'existence).
+\end{remark}
+
+\section{Ensembles, applications et relations}
+
+\begin{definition}[Image directe et image réciproque]
+Soit $f : E \to F$. Pour $A \subset E$ et $B \subset F$, on pose :
+$$f(A) = \{f(x) \mid x \in A\} \subset F, \qquad f^{-1}(B) = \{x \in E \mid f(x) \in B\} \subset E.$$
+\end{definition}
+
+\begin{proposition}[Compatibilité avec les opérations ensemblistes]
+Pour toutes parties $A, A' \subset E$ et $B, B' \subset F$ :
+$$f^{-1}(B \cup B') = f^{-1}(B) \cup f^{-1}(B'), \qquad f^{-1}(B \cap B') = f^{-1}(B) \cap f^{-1}(B'), \qquad f^{-1}(F \setminus B) = E \setminus f^{-1}(B).$$
+En revanche, si $f(A \cup A') = f(A) \cup f(A')$, on a seulement $f(A \cap A') \subset f(A) \cap f(A')$, avec égalité pour toutes parties $A, A'$ si et seulement si $f$ est injective.
+\end{proposition}
+
+\begin{theorem}[Caractérisation de la bijectivité par la composition]
+Une application $f : E \to F$ est bijective si et seulement s'il existe $g : F \to E$ telle que $g \circ f = \id_E$ et $f \circ g = \id_F$. Une telle application $g$ est alors unique et notée $f^{-1}$. De plus, si $g \circ f$ est injective alors $f$ est injective ; si $g \circ f$ est surjective alors $g$ est surjective.
+\end{theorem}
+
+\begin{definition}[Relations d'équivalence et d'ordre]
+Une relation binaire $\mathcal{R}$ sur $E$ est une \textbf{relation d'équivalence} si elle est réflexive, symétrique et transitive ; ses classes d'équivalence forment une partition de $E$. Elle est une \textbf{relation d'ordre} si elle est réflexive, antisymétrique et transitive.
+\end{definition}
+
+\begin{jury}[Erreurs classiques sanctionnées au CAPES]
+Ne jamais écrire « Soit $\mathcal{P}(n) : \forall n \in \N, \dots$ » dans une récurrence (le quantificateur ne fait pas partie de $\mathcal{P}(n)$). Ne jamais confondre l'image réciproque $f^{-1}(B)$ (qui existe pour toute application $f$) avec l'application réciproque $f^{-1}$ (qui n'existe que si $f$ est bijective).
+\end{jury}
+
+\end{document}

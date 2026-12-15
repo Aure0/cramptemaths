@@ -1,0 +1,77 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Fonctions de deux variables : dérivées partielles, gradient et extrema}
+\concours{capes}
+\chapterid{capes-ch-20-multivar}
+\domain{Analyse}
+\level{L2}
+\order{20}
+\readingtime{30}
+\programref{Programme officiel CAPES L3 2026 · Fonctions de deux variables · Exo7 L2}
+\sourcelabel{Bibm@th \& Exo7 — Fonctions de plusieurs variables}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=capes/index}
+\linkedmethods{m-capes-extrema-2var}
+\linkedexercises{ex-capes-2var-1,ex-capes-2var-2}
+\linkeddemos{demo-schwarz-2var,demo-extrema-hessienne,demo-plan-tangent-gradient}
+
+\begin{document}
+\maketitle
+
+Explicitement intégré au programme du CAPES externe (réforme L3), le calcul différentiel pour les fonctions de deux variables réelles généralise l'étude des fonctions d'une variable : continuité dans $\R^2$, dérivées partielles, règle de la chaîne, gradient, plan tangent et recherche d'extrema libres ou sur un compact.
+
+\begin{objectives}
+\item Étudier la continuité d'une fonction de deux variables (passage en coordonnées polaires, chemins radiaux pour prouver une discontinuité).
+\item Calculer les dérivées partielles d'ordre $1$ et $2$, le gradient, la matrice hessienne et l'équation du plan tangent à une surface $z = f(x, y)$.
+\item Déterminer les points critiques et qualifier les extrema locaux (condition nécessaire, critère de Monge $rt - s^2$) et globaux sur un compact de $\R^2$.
+\end{objectives}
+
+\section{Continuité, dérivées partielles et règle de la chaîne}
+
+\begin{definition}[Dérivées partielles, classe $\mathcal{C}^1$ et gradient]
+Soit $f : U \to \R$ définie sur un ouvert $U \subset \R^2$. Les \textbf{dérivées partielles} en $(a, b) \in U$ sont, lorsqu'elles existent,
+$$\frac{\partial f}{\partial x}(a, b) = \lim_{h \to 0} \frac{f(a+h, b) - f(a, b)}{h}, \qquad \frac{\partial f}{\partial y}(a, b) = \lim_{k \to 0} \frac{f(a, b+k) - f(a, b)}{k}.$$
+Si $\frac{\partial f}{\partial x}$ et $\frac{\partial f}{\partial y}$ existent et sont continues sur $U$, on dit que $f$ est de classe $\mathcal{C}^1$ sur $U$. Son \textbf{gradient} en $(a, b)$ est le vecteur $\nabla f(a, b) = \begin{pmatrix} \partial_x f(a,b) \\ \partial_y f(a,b) \end{pmatrix}$.
+\end{definition}
+
+\begin{theorem}[Développement limité à l'ordre 1, plan tangent et règle de la chaîne]
+Si $f : U \to \R$ est de classe $\mathcal{C}^1$ sur l'ouvert $U \subset \R^2$, alors en tout point $a = (x_0, y_0) \in U$ :
+\begin{enumerate}
+\item $f$ est continue en $a$ et admet le développement limité à l'ordre $1$ :
+$$f(x_0 + h, y_0 + k) = f(x_0, y_0) + \langle \nabla f(x_0, y_0), (h, k) \rangle + o\!\left(\sqrt{h^2 + k^2}\right).$$
+\item Le \textbf{plan tangent} au graphe $z = f(x, y)$ au point $(x_0, y_0, f(x_0, y_0))$ a pour équation
+$$z = f(x_0, y_0) + \frac{\partial f}{\partial x}(x_0, y_0)(x - x_0) + \frac{\partial f}{\partial y}(x_0, y_0)(y - y_0).$$
+\item \textbf{Règle de la chaîne :} si $\gamma : I \to U$ est dérivable, alors $(f \circ \gamma)'(t) = \langle \nabla f(\gamma(t)), \gamma'(t) \rangle$. En particulier, $\nabla f(a)$ est orthogonal à la ligne de niveau $\{f = c\}$ passant par $a$ et indique la direction de plus grande pente.
+\end{enumerate}
+\end{theorem}
+
+\begin{counterexample}[Existence des dérivées partielles n'implique pas la continuité]
+La fonction $f(x, y) = \frac{xy}{x^2 + y^2}$ si $(x, y) \neq (0, 0)$ et $f(0, 0) = 0$ admet des dérivées partielles nulles en $(0, 0)$ ($\partial_x f(0,0) = \partial_y f(0,0) = 0$), mais n'est pas continue en $(0, 0)$ car $f(t, t) = \frac{1}{2} \not\to 0$ quand $t \to 0$.
+\end{counterexample}
+
+\section{Théorème de Schwarz et extrema locaux}
+
+\begin{theorem}[Théorème de Schwarz et critère de Monge]
+Soit $f : U \to \R$ de classe $\mathcal{C}^2$ sur un ouvert $U \subset \R^2$.
+\begin{enumerate}
+\item \textbf{Théorème de Schwarz :} $\frac{\partial^2 f}{\partial x \partial y} = \frac{\partial^2 f}{\partial y \partial x}$ sur $U$, donc la matrice hessienne $H_f(a) = \begin{pmatrix} r & s \\ s & t \end{pmatrix}$ est symétrique.
+\item \textbf{Condition nécessaire d'ordre 1 :} si $f$ admet un extremum local en $a \in U$, alors $\nabla f(a) = (0, 0)$ ($a$ est un \textbf{point critique}).
+\item \textbf{Condition suffisante d'ordre 2 (notations de Monge $r = \partial_{xx}f(a)$, $s = \partial_{xy}f(a)$, $t = \partial_{yy}f(a)$) :} en un point critique $a$,
+\begin{itemize}
+\item si $rt - s^2 > 0$ et $r > 0$, $a$ est un \textbf{minimum local strict} ;
+\item si $rt - s^2 > 0$ et $r < 0$, $a$ est un \textbf{maximum local strict} ;
+\item si $rt - s^2 < 0$, $a$ est un \textbf{point col (selle)} (pas d'extremum) ;
+\item si $rt - s^2 = 0$, l'ordre $2$ ne permet pas de conclure : étudier directement le signe de $f(a + h) - f(a)$.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{example}[Point critique dégénéré $rt - s^2 = 0$]
+Pour $f(x, y) = x^2 + y^4$ en $(0,0)$, on a $r = 2, s = 0, t = 0$, donc $rt - s^2 = 0$, mais $f(x, y) \ge 0 = f(0,0)$ donne un minimum global strict. En revanche, pour $g(x, y) = x^2 - y^4$, on a aussi $rt - s^2 = 0$, mais $g(x, 0) > 0$ et $g(0, y) < 0$ : pas d'extremum en $(0,0)$.
+\end{example}
+
+\begin{jury}[Vigilance du jury : extremum sur un compact]
+Pour chercher les extrema globaux de $f$ sur un compact $K \subset \R^2$ (disque fermé, triangle, carré), il faut systématiquement étudier : (1) les points critiques à l'\textbf{intérieur} $\mathring{K}$ où $\nabla f = 0$, ET (2) la restriction de $f$ au \textbf{bord} $\partial K$ (qui se ramène souvent à des fonctions d'une variable).
+\end{jury}
+
+\end{document}

@@ -1,0 +1,272 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Fiches Méthodes CAPES Externe — Algèbre, Arithmétique et Algèbre Linéaire}
+\concours{capes}
+\domain{Algèbre \& Arithmétique}
+\sourcelabel{Bibm@th — Fiches méthodes CAPES Algèbre}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=capes/index}
+
+\begin{document}
+\maketitle
+
+\section{Logique, ensembles et arithmétique}
+
+\begin{method}[Rédiger un raisonnement par récurrence (simple, double ou forte)]
+\meta{id}{m-capes-recurrence}
+\meta{chapterid}{capes-ch-01-logique}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{whentouse}{Pour démontrer une propriété $\mathcal{P}(n)$ dépendant d'un entier $n \ge n_0$ (sommes, inégalités, suites récurrentes, divisibilité, existence de décomposition).}
+\meta{exercises}{ex-capes-log-1}
+\begin{enumerate}
+\item Énoncer explicitement et sans ambiguïté le prédicat $\mathcal{P}(n)$ pour $n \ge n_0$, sans y inclure le quantificateur $\forall n$.
+\item Choisir la forme adaptée : simple ($n \Rightarrow n+1$), double ($(n, n+1) \Rightarrow n+2$) ou forte ($(\forall k \in \{n_0,\dots,n\},\, \mathcal{P}(k)) \Rightarrow \mathcal{P}(n+1)$).
+\item Vérifier soigneusement l'\textbf{initialisation} au rang $n_0$ (et aux rangs $n_0, n_0+1$ pour une récurrence double).
+\item Pour l'\textbf{hérédité}, fixer un entier $n \ge n_0$ quelconque, supposer $\mathcal{P}(n)$ vraie (hypothèse de récurrence) et déduire $\mathcal{P}(n+1)$ en indiquant explicitement l'endroit où l'hypothèse de récurrence est utilisée.
+\item Conclure en invoquant le principe de récurrence : $\forall n \ge n_0,\; \mathcal{P}(n)$ est vraie.
+\end{enumerate}
+\begin{workedexample}
+Montrer que pour tout entier $n \ge 1$, $\sum_{k=1}^{n} k \cdot k! = (n+1)! - 1$.
+\begin{solution}
+Notons $\mathcal{P}(n)$ l'égalité $\sum_{k=1}^{n} k \cdot k! = (n+1)! - 1$.
+\emph{Initialisation ($n=1$)} : $\sum_{k=1}^{1} k \cdot k! = 1$ et $(1+1)! - 1 = 2 - 1 = 1$, donc $\mathcal{P}(1)$ est vraie.
+\emph{Hérédité} : soit $n \ge 1$ tel que $\mathcal{P}(n)$ soit vraie. Alors
+$$\sum_{k=1}^{n+1} k \cdot k! = \left(\sum_{k=1}^{n} k \cdot k!\right) + (n+1)(n+1)! = (n+1)! - 1 + (n+1)(n+1)! = (n+2)(n+1)! - 1 = (n+2)! - 1.$$
+Ainsi $\mathcal{P}(n+1)$ est vraie. Par principe de récurrence, l'égalité vaut pour tout $n \ge 1$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne jamais écrire « soit $\mathcal{P}(n)$ : pour tout $n \in \N$, \dots » dans l'énoncé du prédicat.
+\item Vérifier que l'hérédité ne fait pas appel à un cas particulier non couvert par l'initialisation (ex. le fameux paradoxe des chevaux de même couleur).
+\end{jury}
+\end{method}
+
+\begin{method}[Montrer qu'une application est injective, surjective ou bijective]
+\meta{id}{m-capes-bijection}
+\meta{chapterid}{capes-ch-01-logique}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{whentouse}{Pour établir qu'une application $f : E \to F$ est bijective, déterminer sa réciproque $f^{-1}$, ou comparer des cardinaux d'ensembles finis.}
+\meta{exercises}{ex-capes-log-2}
+\begin{enumerate}
+\item \textbf{Méthode directe par résolution d'équation} : fixer $y \in F$ et résoudre l'équation $f(x) = y$ d'inconnue $x \in E$. S'il existe une unique solution $x = g(y) \in E$, alors $f$ est bijective de réciproque $f^{-1} = g$.
+\item \textbf{Méthode par construction de la réciproque} : exhiber $g : F \to E$ et vérifier les deux identités $g \circ f = \id_E$ et $f \circ g = \id_F$.
+\item \textbf{Cas des ensembles finis de même cardinal} : il suffit de prouver l'injectivité \emph{ou} la surjectivité (un seul des deux).
+\item \textbf{Cas des fonctions réelles} : utiliser le théorème de la bijection (continuité + stricte monotonie sur un intervalle).
+\end{enumerate}
+\begin{workedexample}
+Montrer que $f : \R \setminus \{1\} \to \R \setminus \{2\}$, $x \mapsto \frac{2x+1}{x-1}$ est bijective et déterminer $f^{-1}$.
+\begin{solution}
+Soit $y \in \R \setminus \{2\}$. Pour $x \in \R \setminus \{1\}$, on a :
+$$f(x) = y \iff 2x + 1 = y(x-1) \iff x(2-y) = -y-1 \iff x = \frac{y+1}{y-2}$$
+car $y \neq 2$. De plus $\frac{y+1}{y-2} \neq 1$ (sinon $1 = -2$). L'équation admet donc une unique solution dans $\R \setminus \{1\}$, d'où la bijectivité de $f$ et $f^{-1}(y) = \frac{y+1}{y-2}$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Oublier de vérifier que la solution trouvée $x = g(y)$ appartient bien à l'ensemble de départ $E$.
+\item Confondre $g \circ f = \id_E$ seul (qui ne donne que $f$ injective et $g$ surjective) avec la double identité.
+\end{jury}
+\end{method}
+
+\begin{method}[Résoudre une équation diophantienne linéaire $ax + by = c$]
+\meta{id}{m-capes-diophantienne}
+\meta{chapterid}{capes-ch-02-arithmetique}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{whentouse}{Pour déterminer tous les couples d'entiers $(x,y) \in \Z^2$ vérifiant $ax + by = c$, ou calculer un inverse modulaire dans $\Z/n\Z$.}
+\meta{exercises}{ex-capes-arith-1}
+\begin{enumerate}
+\item Calculer $d = \gcd(a,b)$ par l'algorithme d'Euclide. Si $d \nmid c$, l'ensemble des solutions est vide.
+\item Diviser l'équation par $d$ pour se ramener à $a'x + b'y = c'$ avec $\gcd(a',b') = 1$.
+\item Trouver une solution particulière $(x_0, y_0)$ soit par observation, soit en remontant l'algorithme d'Euclide étendu (identité de Bézout).
+\item Soustraire $a'x_0 + b'y_0 = c'$ à $a'x + b'y = c'$ pour obtenir $a'(x - x_0) = b'(y_0 - y)$.
+\item Appliquer le \textbf{lemme de Gauss} ($\gcd(a',b') = 1$) pour obtenir $x = x_0 + kb'$ et $y = y_0 - ka'$ ($k \in \Z$), puis vérifier la \textbf{réciproque} par substitution.
+\end{enumerate}
+\begin{workedexample}
+Résoudre dans $\Z^2$ l'équation $15x + 11y = 2$.
+\begin{solution}
+$\gcd(15,11) = 1$ puisque $15 = 1 \times 11 + 4$, $11 = 2 \times 4 + 3$, $4 = 1 \times 3 + 1$. En remontant : $1 = 4 - 3 = 4 - (11 - 2\times 4) = 3\times 4 - 11 = 3(15 - 11) - 11 = 3 \times 15 - 4 \times 11$.
+En multipliant par $2$, $(x_0, y_0) = (6, -8)$ est solution particulière.
+L'équation équivaut à $15(x - 6) = 11(-8 - y)$. Comme $\gcd(15,11) = 1$, le lemme de Gauss implique qu'il existe $k \in \Z$ tel que $x - 6 = 11k$, et alors $-8 - y = 15k$, soit $y = -8 - 15k$.
+Réciproquement, $15(6+11k) + 11(-8-15k) = 90 - 88 = 2$. Les solutions sont $\{(6+11k, -8-15k) \mid k \in \Z\}$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne jamais oublier de vérifier la réciproque : le lemme de Gauss ne fournit qu'une implication.
+\item Bien citer l'hypothèse $\gcd(a',b') = 1$ juste avant d'invoquer le lemme de Gauss.
+\end{jury}
+\end{method}
+
+\begin{method}[Utiliser les congruences et le petit théorème de Fermat]
+\meta{id}{m-capes-congruences}
+\meta{chapterid}{capes-ch-02-arithmetique}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{whentouse}{Pour calculer le reste d'une grande puissance $a^N$ modulo $n$, démontrer une divisibilité ou prouver qu'une équation diophantienne n'a pas de solution.}
+\meta{exercises}{ex-capes-arith-2}
+\begin{enumerate}
+\item Réduire d'abord la base $a$ modulo $n$ (en choisissant éventuellement un représentant négatif de petite valeur absolue, par exemple $-1$).
+\item Chercher un exposant $d \ge 1$ tel que $a^d \equiv 1 \pmod n$ (si $n=p$ est premier et $p \nmid a$, le petit théorème de Fermat assure $a^{p-1} \equiv 1 \pmod p$).
+\item Effectuer la division euclidienne de l'exposant : $N = dq + r$ avec $0 \le r < d$, puis écrire $a^N \equiv (a^d)^q a^r \equiv a^r \pmod n$.
+\item Si $n$ est composé ($n = pq$ avec $\gcd(p,q)=1$), travailler modulo $p$ et modulo $q$ séparément puis combiner par le théorème chinois.
+\end{enumerate}
+\begin{workedexample}
+Déterminer le reste de la division euclidienne de $2025^{2026}$ par $7$.
+\begin{solution}
+On a $2025 = 7 \times 289 + 2$, donc $2025 \equiv 2 \pmod 7$. Or $2^3 = 8 \equiv 1 \pmod 7$.
+La division euclidienne de $2026$ par $3$ donne $2026 = 3 \times 675 + 1$.
+Ainsi $2025^{2026} \equiv 2^{3 \times 675 + 1} \equiv (2^3)^{675} \times 2 \equiv 2 \pmod 7$. Le reste cherché est $2$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item On ne peut pas réduire l'exposant modulo $p$ : c'est modulo $p-1$ (ou un diviseur de $p-1$) que l'exposant se réduit lorsque $p$ est premier et $p \nmid a$.
+\item On ne divise une congruence $ac \equiv bc \pmod n$ par $c$ que si $\gcd(c,n)=1$.
+\end{jury}
+\end{method}
+
+\section{Nombres complexes et polynômes}
+
+\begin{method}[Linéariser, développer ou calculer des sommes trigonométriques avec les complexes]
+\meta{id}{m-capes-complexes-trigo}
+\meta{chapterid}{capes-ch-03-complexes}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{whentouse}{Pour calculer une somme $\sum \cos(k\theta)$ ou $\sum \sin(k\theta)$, linéariser $\cos^n x \sin^p x$ avant d'intégrer, ou exprimer $\cos(nx)$ en polynôme en $\cos x$.}
+\meta{exercises}{ex-capes-comp-1, ex-capes-comp-2}
+\begin{enumerate}
+\item \textbf{Somme trigonométrique} : reconnaître $\sum_{k=0}^n \cos(k\theta) = \operatorname{Re}\!\left(\sum_{k=0}^n e^{ik\theta}\right)$, traiter à part le cas $e^{i\theta} = 1$ ($\theta \equiv 0 \pmod{2\pi}$), puis sommer la suite géométrique.
+\item \textbf{Technique de l'angle moitié} : factoriser $1 - e^{i\alpha} = e^{i\alpha/2}(e^{-i\alpha/2} - e^{i\alpha/2}) = -2i e^{i\alpha/2} \sin(\alpha/2)$ pour simplifier numérateur et dénominateur.
+\item \textbf{Linéarisation} : remplacer $\cos x = \frac{e^{ix}+e^{-ix}}{2}$ et $\sin x = \frac{e^{ix}-e^{-ix}}{2i}$, développer par la formule du binôme et regrouper les exponentielles conjuguées.
+\item \textbf{Développement} : écrire $\cos(nx) = \operatorname{Re}\!\left((\cos x + i\sin x)^n\right)$ par la formule de Moivre et développer par le binôme.
+\end{enumerate}
+\begin{workedexample}
+Linéariser $\cos^3 x$ pour $x \in \R$.
+\begin{solution}
+$$\cos^3 x = \left(\frac{e^{ix}+e^{-ix}}{2}\right)^3 = \frac{e^{3ix} + 3e^{ix} + 3e^{-ix} + e^{-3ix}}{8} = \frac{1}{4}\cos(3x) + \frac{3}{4}\cos x.$$
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne jamais oublier de distinguer le cas où la raison $e^{i\theta}$ vaut $1$ avant d'écrire la fraction $\frac{1-e^{i(n+1)\theta}}{1-e^{i\theta}}$.
+\item Vérifier systématiquement la formule finale en testant $x=0$ et $x=\pi/2$.
+\end{jury}
+\end{method}
+
+\begin{method}[Factoriser un polynôme et déterminer la multiplicité de ses racines]
+\meta{id}{m-capes-polynomes-racines}
+\meta{chapterid}{capes-ch-04-polynomes}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{whentouse}{Pour factoriser un polynôme dans $\C[X]$ ou $\R[X]$, étudier des racines multiples, ou trouver le reste d'une division euclidienne de polynômes.}
+\meta{exercises}{ex-capes-poly-1}
+\begin{enumerate}
+\item \textbf{Racines évidentes et parité} : tester $0, \pm 1, \pm 2, \pm i, j$ ; si $P \in \R[X]$ et $z_0 \in \C \setminus \R$ est racine, alors $\overline{z_0}$ est aussi racine avec la même multiplicité, et $(X-z_0)(X-\overline{z_0}) = X^2 - 2\operatorname{Re}(z_0)X + |z_0|^2 \in \R[X]$.
+\item \textbf{Multiplicité} : utiliser la caractérisation par les dérivées : $a$ est racine d'ordre $m$ de $P$ ssi $P(a) = P'(a) = \dots = P^{(m-1)}(a) = 0$ et $P^{(m)}(a) \neq 0$.
+\item \textbf{Reste d'une division euclidienne} $P = BQ + R$ avec $\deg R < \deg B$ : évaluer $P$ (et ses dérivées $P', P'', \dots$ si $B$ a des racines multiples) aux racines de $B$ pour obtenir un système linéaire donnant les coefficients de $R$.
+\end{enumerate}
+\begin{workedexample}
+Déterminer le reste de la division euclidienne de $X^n$ ($n \ge 2$) par $(X-1)^2$.
+\begin{solution}
+Il existe $Q \in \R[X]$ et $(a,b) \in \R^2$ tels que $X^n = (X-1)^2 Q(X) + aX + b$.
+En évaluant en $X=1$, on obtient $1 = a + b$. En dérivant : $nX^{n-1} = 2(X-1)Q(X) + (X-1)^2 Q'(X) + a$, d'où en $X=1$ : $a = n$, puis $b = 1 - n$. Le reste est donc $nX + (1-n)$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne pas confondre polynôme formel $P \in \K[X]$ et fonction polynomiale (bien qu'en caractéristique $0$, les deux s'identifient).
+\item En cas de racine multiple, évaluer en une seule racine ne suffit pas : il faut dériver la relation de division euclidienne.
+\end{jury}
+\end{method}
+
+\section{Algèbre linéaire, réduction et espaces euclidiens}
+
+\begin{method}[Déterminer une base, la dimension et le rang d'une application linéaire ou d'une matrice]
+\meta{id}{m-capes-rang-base}
+\meta{chapterid}{capes-ch-05-algebre-lin}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{whentouse}{Pour calculer $\Ker(u)$, $\Im(u)$, $\rg(A)$, montrer que deux sous-espaces sont supplémentaires ou prouver qu'une application linéaire est un isomorphisme.}
+\meta{exercises}{ex-capes-alg-1}
+\begin{enumerate}
+\item Pour trouver une base de $\Ker(A)$, résoudre le système homogène $AX = 0$ par opérations élémentaires sur les lignes (pivot de Gauss) et exprimer les inconnues principales en fonction des paramètres libres.
+\item Appliquer le \textbf{théorème du rang} : $\dim E = \dim \Ker(u) + \rg(u)$. Si $\dim E = \dim F < +\infty$, l'injectivité ($\Ker u = \{0\}$), la surjectivité ($\rg u = \dim F$) et la bijectivité sont équivalentes.
+\item Pour prouver $E = F \oplus G$ en dimension finie, vérifier deux conditions sur les trois : $F \cap G = \{0\}$, $F + G = E$, $\dim F + \dim G = \dim E$ (le couple $F \cap G = \{0\}$ et $\dim F + \dim G = \dim E$ est le plus rapide).
+\end{enumerate}
+\begin{workedexample}
+Montrer que $F = \{(x,y,z) \in \R^3 \mid x + 2y - z = 0\}$ et $G = \Vect((1,1,1))$ sont supplémentaires dans $\R^3$.
+\begin{solution}
+$F$ est l'hyperplan noyau de la forme linéaire non nulle $(x,y,z) \mapsto x+2y-z$, donc $\dim F = 2$. $G$ est engendré par un vecteur non nul, donc $\dim G = 1$, d'où $\dim F + \dim G = 3 = \dim \R^3$.
+Soit $v = (\lambda, \lambda, \lambda) \in F \cap G$. Alors $\lambda + 2\lambda - \lambda = 2\lambda = 0$, donc $\lambda = 0$ et $v = 0$. Ainsi $F \cap G = \{0\}$ et $\R^3 = F \oplus G$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne pas oublier de justifier qu'une famille génératrice est bien libre (ou qu'elle a le bon cardinal égal à la dimension connue) avant de conclure que c'est une base.
+\end{jury}
+\end{method}
+
+\begin{method}[Calculer un déterminant d'ordre $n$ ou inverser une matrice]
+\meta{id}{m-capes-pivot-det}
+\meta{chapterid}{capes-ch-05-algebre-lin}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{whentouse}{Pour tester l'inversibilité d'une matrice dépendant d'un paramètre, calculer un déterminant structuré (circulant, tridiagonal, bordé) ou inverser une matrice $3 \times 3$.}
+\meta{exercises}{ex-capes-alg-2}
+\begin{enumerate}
+\item \textbf{Créer des zéros} via des opérations $L_i \leftarrow L_i + \lambda L_j$ ou $C_i \leftarrow C_i + \lambda C_j$ ($i \neq j$), qui ne changent pas le déterminant.
+\item \textbf{Repérer les sommes constantes} : si la somme de chaque ligne (ou colonne) est identique, remplacer $C_1 \leftarrow C_1 + \dots + C_n$ et factoriser cette somme par multilinéarité.
+\item \textbf{Développer} selon une ligne ou colonne contenant un maximum de zéros (en n'oubliant pas le signe $(-1)^{i+j}$), ou établir une relation de récurrence sur l'ordre $n$ pour une matrice tridiagonale.
+\item Pour inverser $A$, privilégier le \textbf{pivot de Gauss} sur la matrice augmentée $(A \mid I_n)$ ou utiliser un polynôme annulateur (ex. $A^2 - 3A + 2I = 0 \implies A^{-1} = \frac{1}{2}(3I - A)$).
+\end{enumerate}
+\begin{workedexample}
+Calculer le déterminant $n \times n$ suivant : $D_n = \det\begin{pmatrix} a & b & \cdots & b \\ b & a & \ddots & \vdots \\ \vdots & \ddots & \ddots & b \\ b & \cdots & b & a \end{pmatrix}$.
+\begin{solution}
+En remplaçant $C_1 \leftarrow C_1 + C_2 + \dots + C_n$, la première colonne devient constante égale à $a + (n-1)b$. On factorise, puis on retranche la première ligne à toutes les autres ($L_i \leftarrow L_i - L_1$ pour $i \ge 2$). La matrice devient triangulaire supérieure avec $1$ en $(1,1)$ et $a - b$ sur le reste de la diagonale. D'où $D_n = (a + (n-1)b)(a-b)^{n-1}$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne jamais faire simultanément $L_1 \leftarrow L_1 + L_2$ et $L_2 \leftarrow L_2 + L_1$ (transformation non inversible) ni oublier le facteur $\lambda$ lors d'une dilatation $L_i \leftarrow \lambda L_i$.
+\end{jury}
+\end{method}
+
+\begin{method}[Étudier la diagonalisabilité d'une matrice et calculer ses puissances $A^k$]
+\meta{id}{m-capes-diagonalisation}
+\meta{chapterid}{capes-ch-06-reduction-euclidien}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{whentouse}{Pour diagonaliser une matrice $A \in \M_n(\K)$, calculer $A^k$ ou résoudre un système récurrent linéaire $X_{k+1} = A X_k$.}
+\meta{exercises}{ex-capes-red-1}
+\begin{enumerate}
+\item Calculer le polynôme caractéristique $\chi_A(X) = \det(X I_n - A)$ en factorisant dès le calcul du déterminant (opérations sur lignes/colonnes) plutôt qu'en développant un polynôme de degré $3$ ou $4$.
+\item Si $\chi_A$ n'est pas scindé dans $\K[X]$, $A$ n'est pas diagonalisable sur $\K$. Si $\chi_A$ est scindé à racines simples, $A$ est immédiatement diagonalisable.
+\item Pour chaque valeur propre $\lambda$ de multiplicité $m_\lambda \ge 2$, calculer $E_\lambda = \Ker(A - \lambda I_n)$ et comparer $\dim E_\lambda$ à $m_\lambda$ : $A$ est diagonalisable ssi $\dim E_\lambda = m_\lambda$ pour tout $\lambda$.
+\item Concaténer des bases des $E_\lambda$ dans les colonnes de la matrice de passage $P$, écrire $A = P D P^{-1}$, calculer $P^{-1}$ et en déduire $A^k = P D^k P^{-1}$.
+\end{enumerate}
+\begin{workedexample}
+Diagonaliser $A = \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$ et calculer $A^k$ pour $k \in \N$.
+\begin{solution}
+$A$ est réelle symétrique donc diagonalisable. $\chi_A(X) = (X-1)^2 - 4 = (X-3)(X+1)$.
+Pour $\lambda = 3$, $E_3 = \Vect((1,1))$ ; pour $\lambda = -1$, $E_{-1} = \Vect((1,-1))$.
+Avec $P = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$, $P^{-1} = \frac{1}{2} P$, et $A^k = P \begin{pmatrix} 3^k & 0 \\ 0 & (-1)^k \end{pmatrix} P^{-1} = \frac{1}{2}\begin{pmatrix} 3^k + (-1)^k & 3^k - (-1)^k \\ 3^k - (-1)^k & 3^k + (-1)^k \end{pmatrix}$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Penser au réflexe immédiat : une matrice réelle symétrique est toujours diagonalisable en base orthonormée (théorème spectral), et la trace vaut $\sum \lambda_i$, le déterminant vaut $\prod \lambda_i$ (contrôle gratuit de fin de calcul).
+\end{jury}
+\end{method}
+
+\begin{method}[Orthonormaliser une famille par Gram--Schmidt et calculer une projection orthogonale]
+\meta{id}{m-capes-gram-schmidt}
+\meta{chapterid}{capes-ch-06-reduction-euclidien}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{whentouse}{Pour construire une base orthonormée d'un sous-espace $F$ (de $\R^n$ ou d'un espace de polynômes muni d'un produit scalaire intégral), calculer $p_F(x)$ et la distance $d(x, F)$.}
+\meta{exercises}{ex-capes-eucl-1}
+\begin{enumerate}
+\item Partir d'une base $(u_1, \dots, u_p)$ de $F$. Poser $e_1 = \frac{u_1}{\|u_1\|}$.
+\item Pour $k = 2, \dots, p$, construire $v_k = u_k - \sum_{j=1}^{k-1} \langle u_k, e_j \rangle e_j$ puis normaliser $e_k = \frac{v_k}{\|v_k\|}$.
+\item En déduire la projection orthogonale sur $F$ : $p_F(x) = \sum_{j=1}^{p} \langle x, e_j \rangle e_j$.
+\item La distance de $x$ à $F$ vaut alors $d(x,F) = \|x - p_F(x)\| = \sqrt{\|x\|^2 - \|p_F(x)\|^2}$ par Pythagore.
+\item Alternative sans orthonormaliser : si $(u_1,\dots,u_p)$ est une base quelconque de $F$, écrire $p_F(x) = \sum_{j=1}^p \lambda_j u_j$ et résoudre le système normal $\langle x - p_F(x), u_i \rangle = 0$ ($1 \le i \le p$).
+\end{enumerate}
+\begin{workedexample}
+Dans $\R_2[X]$ muni de $\langle P, Q \rangle = \int_{-1}^{1} P(t)Q(t)\,dt$, orthonormaliser $(1, X, X^2)$.
+\begin{solution}
+$\|1\|^2 = 2$ donc $e_0 = \frac{1}{\sqrt{2}}$. Comme $\langle X, 1 \rangle = 0$ (imparité) et $\|X\|^2 = \frac{2}{3}$, on a $e_1 = \sqrt{\frac{3}{2}} X$.
+Pour $X^2$ : $\langle X^2, e_0 \rangle = \frac{2}{3\sqrt{2}}$ et $\langle X^2, e_1 \rangle = 0$, donc $v_2 = X^2 - \frac{1}{3}$. Enfin $\|v_2\|^2 = \frac{8}{45}$, d'où $e_2 = \sqrt{\frac{5}{8}}(3X^2 - 1)$ (polynômes de Legendre normalisés).
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Attention : la formule $p_F(x) = \sum \langle x, e_j \rangle e_j$ n'est valable que si $(e_1,\dots,e_p)$ est \textbf{orthonormée}, jamais pour une base seulement orthogonale ou quelconque.
+\end{jury}
+\end{method}
+
+\end{document}

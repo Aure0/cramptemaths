@@ -1,0 +1,302 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Exercices Corrigés CAPES Externe — Algèbre, Arithmétique et Algèbre Linéaire}
+\concours{capes}
+\domain{Algèbre \& Arithmétique}
+\sourcelabel{Bibm@th — Feuilles d'exercices CAPES Algèbre}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=capes/index}
+
+\begin{document}
+\maketitle
+
+\begin{exercise}[Récurrence forte et décomposition binaire]
+\meta{id}{ex-capes-log-1}
+\meta{chapterid}{capes-ch-01-logique}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{difficulty}{1}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-recurrence}
+Démontrer par récurrence forte que tout entier naturel non nul $n \in \N^*$ s'écrit comme une somme de puissances de $2$ deux à deux distinctes.
+\begin{hint}
+Pour l'hérédité au rang $n+1 \ge 2$, distinguer le cas où $n+1$ est pair ($n+1 = 2m$) et le cas où $n+1$ est impair ($n+1 = 2m + 1$).
+\end{hint}
+\begin{hint}
+Remarquer que $1 \le m \le n$, donc l'hypothèse de récurrence forte s'applique à $m$ ; en multipliant par $2$, toutes les puissances obtenues sont $\ge 2^1$, ce qui laisse libre $2^0 = 1$ dans le cas impair.
+\end{hint}
+\begin{solution}
+Notons $\mathcal{P}(n)$ la propriété : « $n$ s'écrit comme somme de puissances de $2$ deux à deux distinctes ».
+\emph{Initialisation ($n=1$)} : $1 = 2^0$, donc $\mathcal{P}(1)$ est vraie.
+\emph{Hérédité} : soit $n \ge 1$ tel que $\mathcal{P}(k)$ soit vraie pour tout $k \in \{1, \dots, n\}$. Considérons $n+1 \ge 2$.
+\begin{itemize}
+\item Si $n+1$ est pair, $n+1 = 2m$ avec $1 \le m \le n$. Par hypothèse de récurrence forte, $m = \sum_{j \in J} 2^j$ où $J$ est une partie finie de $\N$. Alors $n+1 = \sum_{j \in J} 2^{j+1}$, somme de puissances de $2$ deux à deux distinctes.
+\item Si $n+1$ est impair, $n+1 = 2m + 1$ avec $1 \le m \le n$. En écrivant $m = \sum_{j \in J} 2^j$, on obtient $n+1 = 2^0 + \sum_{j \in J} 2^{j+1}$. Comme tous les exposants $j+1$ sont $\ge 1$, les puissances de $2$ sont deux à deux distinctes.
+\end{itemize}
+Par le principe de récurrence forte, $\mathcal{P}(n)$ est vraie pour tout $n \in \N^*$.
+\end{solution}
+\begin{jury}
+\item Question fréquente à l'oral du CAPES : « L'écriture obtenue est-elle unique ? » (Oui, par récurrence forte en comparant la parité des deux membres).
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Bijectivité d'une application sur les parties et image réciproque]
+\meta{id}{ex-capes-log-2}
+\meta{chapterid}{capes-ch-01-logique}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-bijection}
+Soit $E$ un ensemble et $A, B \subset E$. On définit $\Phi : \mathcal{P}(E) \to \mathcal{P}(A) \times \mathcal{P}(B)$ par $\Phi(X) = (X \cap A,\, X \cap B)$.
+Déterminer une condition nécessaire et suffisante sur $(A, B)$ pour que :
+1) $\Phi$ soit injective ; 2) $\Phi$ soit surjective ; 3) $\Phi$ soit bijective (et expliciter alors $\Phi^{-1}$).
+\begin{hint}
+Pour l'injectivité, tester $\Phi(X) = \Phi(E)$ ou $\Phi(X) = \Phi(\emptyset)$ sur des parties bien choisies, par exemple $X = A \cup B$.
+\end{hint}
+\begin{hint}
+Pour la surjectivité, chercher un antécédent de $(A, \emptyset)$ : si $X \cap A = A$ et $X \cap B = \emptyset$, que peut-on dire de $A \cap B$ ?
+\end{hint}
+\begin{solution}
+1) \textbf{Injectivité} : $\Phi$ est injective $\iff A \cup B = E$.
+En effet, $\Phi(A \cup B) = (A, B) = \Phi(E)$, donc si $\Phi$ est injective alors $A \cup B = E$. Réciproquement, si $A \cup B = E$, alors pour tout $X \subset E$, $X = X \cap (A \cup B) = (X \cap A) \cup (X \cap B)$, donc $\Phi(X) = \Phi(Y) \implies X = Y$.
+2) \textbf{Surjectivité} : $\Phi$ est surjective $\iff A \cap B = \emptyset$.
+Si $\Phi$ est surjective, il existe $X \subset E$ tel que $\Phi(X) = (A, \emptyset)$, donc $A \subset X$ et $X \cap B = \emptyset$, d'où $A \cap B = \emptyset$. Réciproquement, si $A \cap B = \emptyset$, alors pour tout $(U, V) \in \mathcal{P}(A) \times \mathcal{P}(B)$, $X = U \cup V$ vérifie $X \cap A = U \cup (V \cap A) = U$ et $X \cap B = V$.
+3) \textbf{Bijectivité} : $\Phi$ est bijective ssi $(A, B)$ est une partition de $E$ ($A \cup B = E$ et $A \cap B = \emptyset$), avec $\Phi^{-1}(U, V) = U \cup V$.
+\end{solution}
+\begin{jury}
+\item Exercice modèle d'analyse-synthèse sur les ensembles : penser à tester des valeurs particulières simples ($\emptyset, E, A, B$) pour découvrir les conditions nécessaires.
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Équation diophantienne et optimisation entière]
+\meta{id}{ex-capes-arith-1}
+\meta{chapterid}{capes-ch-02-arithmetique}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{difficulty}{1}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-diophantienne}
+1) Résoudre dans $\Z^2$ l'équation $23x - 17y = 5$.
+2) En déduire tous les couples solutions $(x, y) \in \N^2$ tels que $x \le 50$.
+\begin{hint}
+Appliquer l'algorithme d'Euclide à $(23, 17)$ pour obtenir une relation de Bézout $23u + 17v = 1$, puis multiplier par $5$.
+\end{hint}
+\begin{solution}
+1) $23 = 1 \times 17 + 6$, $17 = 2 \times 6 + 5$, $6 = 1 \times 5 + 1$, donc $\gcd(23, 17) = 1$.
+En remontant : $1 = 6 - 5 = 6 - (17 - 2\times 6) = 3 \times 6 - 17 = 3(23 - 17) - 17 = 3 \times 23 - 4 \times 17$.
+En multipliant par $5$, $(x_0, y_0) = (15, 20)$ est solution particulière de $23x - 17y = 5$.
+L'équation équivaut à $23(x - 15) = 17(y - 20)$. Comme $\gcd(23, 17) = 1$, le lemme de Gauss impose $x - 15 = 17k$ et $y - 20 = 23k$ ($k \in \Z$). La réciproque est immédiate : $23(15+17k) - 17(20+23k) = 5$.
+2) On impose $0 \le 15 + 17k \le 50$ et $20 + 23k \ge 0$, soit $k \in \{0, 1, 2\}$. Les couples solutions sont $(15, 20)$, $(32, 43)$ et $(49, 66)$.
+\end{solution}
+\begin{jury}
+\item Classique de Terminale Maths Expertes et d'oral 1 du CAPES : vérifier systématiquement la réciproque.
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Congruences, petit théorème de Fermat et nombres de Mersenne]
+\meta{id}{ex-capes-arith-2}
+\meta{chapterid}{capes-ch-02-arithmetique}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-congruences}
+1) Montrer que pour tout entier $n \in \N$, $7$ divise $3^{2n+1} + 2^{n+2}$.
+2) Soit $p$ un nombre premier impair et $q$ un diviseur premier de $2^p - 1$. Montrer que $q \equiv 1 \pmod{2p}$.
+\begin{hint}
+Pour 1), réduire $3^2$ modulo $7$ : que vaut $9 \pmod 7$ ?
+\end{hint}
+\begin{hint}
+Pour 2), considérer l'ordre $d$ de $\overline{2}$ dans le groupe multiplicatif $(\Z/q\Z)^\times$. Comme $2^p \equiv 1 \pmod q$, que vaut $d$ ?
+\end{hint}
+\begin{solution}
+1) Pour tout $n \in \N$, $3^{2n+1} + 2^{n+2} = 3 \cdot 9^n + 4 \cdot 2^n \equiv 3 \cdot 2^n + 4 \cdot 2^n = 7 \cdot 2^n \equiv 0 \pmod 7$.
+2) Comme $q \mid (2^p - 1)$, $q$ est impair et $2^p \equiv 1 \pmod q$. Soit $d$ l'ordre de $2$ modulo $q$ (plus petit entier $\ge 1$ tel que $2^d \equiv 1 \pmod q$). Alors $d \mid p$. Comme $p$ est premier et $2^1 \not\equiv 1 \pmod q$ (car $q \ge 3$), on a $d = p$.
+Or par le petit théorème de Fermat, $2^{q-1} \equiv 1 \pmod q$, donc $p = d \mid (q-1)$. De plus $q-1$ est pair et $p$ est premier impair, donc $\gcd(2, p) = 1$, d'où $2p \mid (q-1)$, soit $q \equiv 1 \pmod{2p}$.
+\end{solution}
+\begin{jury}
+\item La question 2 permet d'illustrer la recherche rapide de facteurs de $M_{11} = 2^{11}-1 = 2047$ : les seuls diviseurs premiers possibles sont de la forme $22k + 1$, et dès $k=1$, $23 \mid 2047$ ($2047 = 23 \times 89$).
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Calcul de sommes trigonométriques par les complexes]
+\meta{id}{ex-capes-comp-1}
+\meta{chapterid}{capes-ch-03-complexes}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-complexes-trigo}
+Pour tout $n \in \N$ et tout $\theta \in \R$, calculer $C_n(\theta) = \sum_{k=0}^{n} \cos(k\theta)$ et $S_n(\theta) = \sum_{k=0}^{n} \sin(k\theta)$.
+\begin{hint}
+Former la somme complexe $Z_n(\theta) = C_n(\theta) + i S_n(\theta) = \sum_{k=0}^{n} e^{ik\theta}$ et distinguer $\theta \in 2\pi\Z$ et $\theta \notin 2\pi\Z$.
+\end{hint}
+\begin{solution}
+Si $\theta \equiv 0 \pmod{2\pi}$, chaque terme vaut $\cos(k\theta) = 1$ et $\sin(k\theta) = 0$, donc $C_n(\theta) = n+1$ et $S_n(\theta) = 0$.
+Si $\theta \notin 2\pi\Z$, alors $e^{i\theta} \neq 1$, et la technique de l'angle moitié donne :
+$$Z_n(\theta) = \frac{1 - e^{i(n+1)\theta}}{1 - e^{i\theta}} = \frac{e^{i\frac{n+1}{2}\theta}(-2i\sin\frac{(n+1)\theta}{2})}{e^{i\frac{\theta}{2}}(-2i\sin\frac{\theta}{2})} = e^{i\frac{n\theta}{2}} \frac{\sin\!\left(\frac{(n+1)\theta}{2}\right)}{\sin(\theta/2)}.$$
+En prenant les parties réelle et imaginaire :
+$$C_n(\theta) = \cos\!\left(\frac{n\theta}{2}\right) \frac{\sin\!\left(\frac{(n+1)\theta}{2}\right)}{\sin(\theta/2)}, \qquad S_n(\theta) = \sin\!\left(\frac{n\theta}{2}\right) \frac{\sin\!\left(\frac{(n+1)\theta}{2}\right)}{\sin(\theta/2)}.$$
+\end{solution}
+\begin{jury}
+\item Résultat fondamental servant aussi pour le noyau de Dirichlet en séries de Fourier. Vérifier la cohérence en faisant tendre $\theta \to 0$.
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Racines $n$-ièmes de l'unité et géométrie du plan]
+\meta{id}{ex-capes-comp-2}
+\meta{chapterid}{capes-ch-03-complexes}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-complexes-trigo}
+Soit $n \ge 2$ et $\omega = e^{2i\pi/n}$. On note $A_k$ le point d'affixe $\omega^k$ pour $0 \le k \le n-1$.
+1) Factoriser $X^{n-1} + X^{n-2} + \dots + 1$ dans $\C[X]$.
+2) En déduire la valeur du produit des longueurs des cordes $\prod_{k=1}^{n-1} A_0 A_k$, puis de $\prod_{k=1}^{n-1} \sin\!\left(\frac{k\pi}{n}\right)$.
+\begin{hint}
+Évaluer la factorisation $1 + X + \dots + X^{n-1} = \prod_{k=1}^{n-1} (X - \omega^k)$ en $X = 1$.
+\end{hint}
+\begin{solution}
+1) Les racines de $X^n - 1$ sont exactement les $\omega^k$ ($0 \le k \le n-1$), toutes simples. En divisant par $X - 1$, on obtient :
+$$1 + X + \dots + X^{n-1} = \prod_{k=1}^{n-1} (X - \omega^k).$$
+2) En évaluant en $X = 1$ et en prenant le module : $n = \prod_{k=1}^{n-1} |1 - \omega^k| = \prod_{k=1}^{n-1} A_0 A_k$.
+Or $|1 - e^{2ik\pi/n}| = \left|e^{ik\pi/n}(-2i\sin\frac{k\pi}{n})\right| = 2\sin\!\left(\frac{k\pi}{n}\right)$ car $\frac{k\pi}{n} \in ]0, \pi[$.
+On en déduit $n = 2^{n-1} \prod_{k=1}^{n-1} \sin\!\left(\frac{k\pi}{n}\right)$, soit $\prod_{k=1}^{n-1} \sin\!\left(\frac{k\pi}{n}\right) = \frac{n}{2^{n-1}}$.
+\end{solution}
+\begin{jury}
+\item Très bel exercice de synthèse reliant polynômes, racines de l'unité, trigonométrie et géométrie plane (polygone régulier inscrit).
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Factorisation dans $\C[X]$ et $\R[X]$, et divisibilité polynomiale]
+\meta{id}{ex-capes-poly-1}
+\meta{chapterid}{capes-ch-04-polynomes}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-polynomes-racines}
+1) Factoriser $P(X) = X^4 + 1$ dans $\C[X]$ puis dans $\R[X]$.
+2) Déterminer les entiers $n \ge 1$ tels que $X^2 + X + 1$ divise $Q_n(X) = (X+1)^n - X^n - 1$.
+\begin{hint}
+Pour 1), regrouper les racines conjuguées $e^{\pm i\pi/4}$ et $e^{\pm 3i\pi/4}$, ou utiliser l'identité remarquable $(X^2+1)^2 - 2X^2$.
+\end{hint}
+\begin{hint}
+Pour 2), les racines de $X^2 + X + 1$ sont $j = e^{2i\pi/3}$ et $j^2 = \overline{j}$, et $j + 1 = -j^2$. Évaluer $Q_n(j)$ en discutant $n \pmod 6$.
+\end{hint}
+\begin{solution}
+1) Les racines complexes de $X^4 + 1$ sont $e^{i\pi/4}, e^{-i\pi/4}, e^{3i\pi/4}, e^{-3i\pi/4}$.
+En regroupant les paires conjuguées, on obtient dans $\R[X]$ :
+$$X^4 + 1 = (X^2 - \sqrt{2}X + 1)(X^2 + \sqrt{2}X + 1).$$
+2) Comme $Q_n \in \R[X]$ et $j, \overline{j}$ sont racines simples de $X^2+X+1$, $X^2+X+1 \mid Q_n \iff Q_n(j) = 0$.
+Or $Q_n(j) = (j+1)^n - j^n - 1 = (-j^2)^n - j^n - 1 = (-1)^n j^{2n} - j^n - 1$.
+La valeur de $Q_n(j)$ ne dépend que de $n \pmod 6$ :
+- $n \equiv 0 \pmod 6$ : $1 - 1 - 1 = -1 \neq 0$ ;
+- $n \equiv 1 \pmod 6$ : $-j^2 - j - 1 = 0$ ;
+- $n \equiv 2 \pmod 6$ : $j - j^2 - 1 \neq 0$ ;
+- $n \equiv 3 \pmod 6$ : $-1 - 1 - 1 = -3 \neq 0$ ;
+- $n \equiv 4 \pmod 6$ : $j^2 - j - 1 \neq 0$ ;
+- $n \equiv 5 \pmod 6$ : $-j - j^2 - 1 = 0$.
+Ainsi $X^2+X+1 \mid Q_n \iff n \equiv 1 \text{ ou } 5 \pmod 6$ (i.e. $n$ impair non multiple de $3$).
+\end{solution}
+\begin{jury}
+\item Toujours justifier pourquoi $Q_n(j) = 0$ suffit : parce que $Q_n \in \R[X]$ entraîne $Q_n(\overline{j}) = \overline{Q_n(j)} = 0$ et $j \neq \overline{j}$.
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Endomorphisme nilpotent, noyaux itérés et théorème du rang]
+\meta{id}{ex-capes-alg-1}
+\meta{chapterid}{capes-ch-05-algebre-lin}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-rang-base}
+Soit $E$ un $\K$-espace vectoriel de dimension $n \ge 1$ et $u \in \mathcal{L}(E)$ tel que $u^2 = 0$ et $\rg(u) = r$.
+1) Montrer que $\Im(u) \subset \Ker(u)$ et en déduire $2r \le n$.
+2) Montrer qu'il existe une base de $E$ dans laquelle la matrice de $u$ est $\begin{pmatrix} 0 & I_r & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}$.
+\begin{hint}
+Pour 2), partir d'une base $(e_1, \dots, e_r)$ de $\Im(u)$, choisir des antécédents $f_1, \dots, f_r$ tels que $u(f_i) = e_i$, et compléter $(e_1,\dots,e_r)$ en une base de $\Ker(u)$.
+\end{hint}
+\begin{solution}
+1) Pour tout $y = u(x) \in \Im(u)$, $u(y) = u^2(x) = 0$, donc $\Im(u) \subset \Ker(u)$. Ainsi $r = \dim \Im(u) \le \dim \Ker(u) = n - r$ (théorème du rang), d'où $2r \le n$.
+2) Soit $(e_1, \dots, e_r)$ une base de $\Im(u)$. Complétons-la en une base $(e_1, \dots, e_r, g_1, \dots, g_{n-2r})$ de $\Ker(u)$. Pour chaque $i \in \{1, \dots, r\}$, choisissons $f_i \in E$ tel que $u(f_i) = e_i$.
+Montrons que $\mathcal{B} = (e_1, \dots, e_r, f_1, \dots, f_r, g_1, \dots, g_{n-2r})$ est libre (et donc une base, ayant $n$ vecteurs) :
+si $\sum \alpha_i e_i + \sum \beta_i f_i + \sum \gamma_j g_j = 0$, en appliquant $u$ on obtient $\sum \beta_i e_i = 0$, donc tous les $\beta_i = 0$ par liberté des $e_i$. Il reste $\sum \alpha_i e_i + \sum \gamma_j g_j = 0$, d'où tous les $\alpha_i = 0$ et $\gamma_j = 0$.
+Dans la base $\mathcal{B}$, $u(e_i) = 0$, $u(f_i) = e_i$, $u(g_j) = 0$, ce qui donne exactement la matrice par blocs annoncée.
+\end{solution}
+\begin{jury}
+\item Construction canonique à maîtriser parfaitement pour l'écrit 1 du CAPES : elle montre que deux matrices de carré nul sont semblables ssi elles ont le même rang.
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Déterminant tridiagonal par récurrence]
+\meta{id}{ex-capes-alg-2}
+\meta{chapterid}{capes-ch-05-algebre-lin}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-pivot-det}
+Pour $n \ge 1$, calculer le déterminant $n \times n$ suivant :
+$$D_n = \det\begin{pmatrix} 2 & 1 & 0 & \cdots & 0 \\ 1 & 2 & 1 & \ddots & \vdots \\ 0 & 1 & \ddots & \ddots & 0 \\ \vdots & \ddots & \ddots & 2 & 1 \\ 0 & \cdots & 0 & 1 & 2 \end{pmatrix}.$$
+\begin{hint}
+Développer $D_n$ par rapport à la première colonne, puis développer le second déterminant obtenu par rapport à sa première ligne.
+\end{hint}
+\begin{solution}
+On a $D_1 = 2$ et $D_2 = 4 - 1 = 3$.
+Pour $n \ge 3$, en développant par rapport à la première colonne :
+$$D_n = 2 D_{n-1} - 1 \cdot \det\begin{pmatrix} 1 & 0 & \cdots \\ 1 & & \\ 0 & & M_{n-2} \end{pmatrix} = 2 D_{n-1} - D_{n-2}$$
+en développant le second déterminant par rapport à sa première ligne (qui n'a qu'un $1$ en position $(1,1)$).
+L'équation caractéristique $r^2 - 2r + 1 = 0$ a une racine double $r = 1$, donc $D_n = \alpha + \beta n$. Avec $D_1 = 2$ et $D_2 = 3$, on trouve $\alpha = 1, \beta = 1$, soit $D_n = n + 1$ pour tout $n \ge 1$.
+\end{solution}
+\begin{jury}
+\item On peut aussi prouver $D_n = n+1$ par récurrence double directe dès que la formule est conjecturée sur $n=1,2,3$.
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Diagonalisation d'une matrice de rang 1 et calcul de puissances]
+\meta{id}{ex-capes-red-1}
+\meta{chapterid}{capes-ch-06-reduction-euclidien}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-diagonalisation}
+Soit $A \in \M_n(\K)$ ($n \ge 2$) une matrice de rang $1$.
+1) Montrer qu'il existe $U, V \in \K^n \setminus \{0\}$ tels que $A = U V^\top$, et que $A^2 = \tr(A) A$.
+2) Donner une condition nécessaire et suffisante sur $\tr(A)$ pour que $A$ soit diagonalisable, et calculer $A^k$ pour $k \ge 1$.
+\begin{hint}
+Si $A = U V^\top$, vérifier que $\tr(A) = V^\top U$ (scalaire), puis calculer $(U V^\top)(U V^\top) = U (V^\top U) V^\top$.
+\end{hint}
+\begin{solution}
+1) Comme $\rg(A) = 1$, les colonnes de $A$ sont toutes proportionnelles à une colonne non nulle $U$ : $C_j = v_j U$, ce qui s'écrit $A = U V^\top$ avec $V = (v_1, \dots, v_n)^\top \neq 0$.
+Alors $\tr(A) = \sum_{i=1}^n u_i v_i = V^\top U$, et $A^2 = U (V^\top U) V^\top = \tr(A) A$.
+2) Le polynôme $X(X - \tr(A))$ annule $A$.
+- Si $\tr(A) \neq 0$, ce polynôme est scindé à racines simples ($0$ et $\tr(A)$), donc $A$ est diagonalisable (de spectre $\{0, \tr(A)\}$ avec $\dim E_0 = n-1$ et $\dim E_{\tr(A)} = 1$).
+- Si $\tr(A) = 0$, alors $A^2 = 0$ avec $A \neq 0$, donc $A$ n'est pas diagonalisable (la seule matrice nilpotente diagonalisable est la matrice nulle).
+Dans tous les cas, par récurrence immédiate : $\forall k \ge 1,\; A^k = (\tr A)^{k-1} A$.
+\end{solution}
+\begin{jury}
+\item Exercice emblématique du CAPES et de l'agrégation interne : savoir faire le lien instantané entre rang 1, trace et polynôme annulateur de degré 2.
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Distance d'un polynôme à un sous-espace par projection orthogonale]
+\meta{id}{ex-capes-eucl-1}
+\meta{chapterid}{capes-ch-06-reduction-euclidien}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-gram-schmidt}
+On munit $E = \R_3[X]$ du produit scalaire $\langle P, Q \rangle = \int_{-1}^{1} P(t)Q(t)\,dt$.
+1) Justifier que $\langle \cdot, \cdot \rangle$ est un produit scalaire.
+2) Calculer le projeté orthogonal de $X^3$ sur $F = \R_1[X]$ et en déduire $\inf_{(a,b) \in \R^2} \int_{-1}^{1} (t^3 - at - b)^2\,dt$.
+\begin{hint}
+La base $(1, X)$ de $F$ est déjà orthogonale sur $[-1, 1]$ par parité !
+\end{hint}
+\begin{solution}
+1) La bilinéarité et la symétrie sont immédiates par linéarité de l'intégrale. Pour tout $P \in E$, $\langle P, P \rangle = \int_{-1}^{1} P(t)^2\,dt \ge 0$, et si cette intégrale est nulle, comme $t \mapsto P(t)^2$ est continue et positive sur $[-1, 1]$, $P$ s'annule sur tout $[-1, 1]$, donc $P = 0$.
+2) Sur $[-1, 1]$, $\langle 1, X \rangle = 0$, $\|1\|^2 = 2$ et $\|X\|^2 = \frac{2}{3}$. Une base orthonormée de $F$ est $\left(\frac{1}{\sqrt{2}}, \sqrt{\frac{3}{2}} X\right)$.
+On calcule $\langle X^3, 1 \rangle = 0$ (imparité) et $\langle X^3, X \rangle = \int_{-1}^{1} t^4\,dt = \frac{2}{5}$.
+Donc $p_F(X^3) = \frac{\langle X^3, X \rangle}{\|X\|^2} X = \frac{2/5}{2/3} X = \frac{3}{5} X$.
+L'infimum vaut $\|X^3 - \frac{3}{5}X\|^2 = \|X^3\|^2 - \left\|\frac{3}{5}X\right\|^2 = \frac{2}{7} - \frac{9}{25}\cdot\frac{2}{3} = \frac{2}{7} - \frac{6}{25} = \frac{8}{175}$.
+\end{solution}
+\begin{jury}
+\item Bien rédiger l'argument de définie-positivité d'un produit scalaire intégral : continuité + positivité de $P^2$ sur un segment non trivial $\implies P \equiv 0$.
+\end{jury}
+\end{exercise}
+
+\end{document}

@@ -1,0 +1,183 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Fiches Méthodes Agrégation Interne (Tome 5) — Familles sommables, Réduction MP*, Hilbert/Banach \& Calcul diff. avancé}
+\concours{agreg}
+\domain{Méthodologie}
+\sourcelabel{Bibm@th Math Spé / Agrégation, Maths-France (J.-L. Rouget) \& Mathprepa (C. Bertault)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+
+\begin{document}
+\maketitle
+
+\begin{method}[Manipuler une famille sommable et justifier une interversion de sommes (Fubini discret)]
+\meta{id}{m-agreg-familles-sommables}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-31-familles-sommables}
+\meta{domain}{Analyse}
+\meta{whentouse}{Pour intervertir deux sommes infinies $\sum_{m}\sum_{n} u_{m,n}$, regrouper par paquets ou justifier un produit de Cauchy.}
+\meta{exercises}{ex-agreg-somm-1,ex-agreg-somm-2}
+\begin{enumerate}
+\item \textbf{Passer aux modules (termes positifs) :} remplacer $u_{m,n}$ par $|u_{m,n}| \ge 0$, pour lesquels le théorème de Fubini dans $[0, +\infty]$ s'applique \emph{sans aucune hypothèse préalable}.
+\item \textbf{Démontrer la sommabilité :} calculer ou majorer $\sum_{m} \left(\sum_{n} |u_{m,n}|\right) < +\infty$ (ou l'ordre inverse, ou une sommation par diagonales $m + n = k$).
+\item \textbf{Conclure par Fubini :} une fois la famille $(u_{m,n})$ prouvée sommable, affirmer que les deux sommes itérées convergent et sont égales à la somme globale, ainsi qu'à toute sommation par paquets.
+\item \textbf{Contre-exemple à garder en tête :} si la famille n'est pas sommable, les deux ordres de sommation peuvent donner des valeurs distinctes (ex. $u_{m,n} = \frac{1}{m^2 - n^2}$ pour $m \ne n$).
+\end{enumerate}
+\begin{workedexample}
+Justifier l'égalité $\sum_{n=2}^{+\infty} (\zeta(n) - 1) = 1$, où $\zeta(n) = \sum_{k=1}^{+\infty} \frac{1}{k^n}$.
+\begin{solution}
+Considérons la famille $(k^{-n})_{k \ge 2,\, n \ge 2}$ à termes positifs. À $k \ge 2$ fixé, $\sum_{n=2}^{+\infty} k^{-n} = \frac{k^{-2}}{1 - k^{-1}} = \frac{1}{k(k-1)}$. Comme $\sum_{k=2}^{+\infty} \frac{1}{k(k-1)} = \sum_{k=2}^{+\infty} \left(\frac{1}{k-1} - \frac{1}{k}\right) = 1 < +\infty$, la famille est sommable et Fubini donne :
+$$\sum_{n=2}^{+\infty} (\zeta(n) - 1) = \sum_{n=2}^{+\infty} \sum_{k=2}^{+\infty} \frac{1}{k^n} = \sum_{k=2}^{+\infty} \sum_{n=2}^{+\infty} \frac{1}{k^n} = 1.$$
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne jamais intervertir deux signes $\sum$ sur des termes de signes variables sans avoir d'abord prouvé la sommabilité de la famille des valeurs absolues !
+\end{jury}
+\end{method}
+
+\begin{method}[Déterminer la réduite de Jordan d'une matrice (et la taille des blocs nilpotents)]
+\meta{id}{m-agreg-jordan-nilpotents}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-32-reduction-avancee}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{whentouse}{Pour déterminer les invariants de similitude, montrer que deux matrices sont semblables ou calculer $A^k$ et $\exp(tA)$ lorsque $A$ n'est pas diagonalisable.}
+\meta{exercises}{ex-agreg-jord-1,ex-agreg-jord-2}
+\begin{enumerate}
+\item Calculer le polynôme caractéristique $\chi_A(X) = \prod_i (X - \lambda_i)^{m_i}$ (scindé sur $\K$). La décomposition de Dunford $A = D + N$ sépare l'étude sur chaque sous-espace caractéristique $E_{\lambda_i} = \Ker(A - \lambda_i I_n)^{m_i}$.
+\item Sur chaque $E_\lambda$, poser $N_\lambda = (A - \lambda I_n)|_{E_\lambda}$ (nilpotent) et calculer la suite des dimensions $d_k = \dim \Ker(N_\lambda^k) = n - \rg((A - \lambda I_n)^k)$ jusqu'à stabilisation ($d_p = m_\lambda$).
+\item Le nombre de blocs de Jordan de taille $\ge k$ associés à $\lambda$ est exactement $d_k - d_{k-1}$ (avec $d_0 = 0$). Le nombre de blocs de taille \emph{exactement} $k$ est donc $n_k = (d_k - d_{k-1}) - (d_{k+1} - d_k) = 2d_k - d_{k-1} - d_{k+1}$.
+\item Deux matrices de $\M_n(\C)$ sont semblables si et seulement si elles ont les mêmes valeurs propres et les mêmes suites $(d_k(\lambda))_{k \ge 1}$ pour chaque valeur propre $\lambda$.
+\end{enumerate}
+\begin{workedexample}
+Deux matrices nilpotentes $N_1, N_2 \in \M_4(\C)$ de même rang $2$ sont-elles nécessairement semblables ?
+\begin{solution}
+Non ! La condition $\rg(N) = 2$ donne $d_1 = \dim\Ker(N) = 2$, donc exactement $2$ blocs de Jordan dont la somme des tailles vaut $4$. Deux partitions sont possibles : $(3, 1)$ (indice de nilpotence $3$, $N^2 \ne 0$, $d_2 = 3$) et $(2, 2)$ (indice de nilpotence $2$, $N^2 = 0$, $d_2 = 4$). Elles ne sont pas semblables.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item En dimension $n \le 3$, le polynôme caractéristique et le polynôme minimal suffisent à caractériser la classe de similitude, mais dès $n = 4$, il faut connaître la suite complète des rangs $\rg((A-\lambda I)^k)$ (ex. partitions $(2,2)$ vs $(2,1,1)$ qui ont toutes deux $\chi = X^4$ et $\mu = X^2$).
+\end{jury}
+\end{method}
+
+\begin{method}[Étudier le commutant d'un endomorphisme ou réduire un endomorphisme normal]
+\meta{id}{m-agreg-commutant-normaux}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-32-reduction-avancee}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{whentouse}{Pour calculer $\mathcal{C}(u) = \{v \in \End(E) \mid uv = vu\}$, prouver qu'un endomorphisme est un polynôme en $u$ ou diagonaliser un opérateur vérifiant $u^* u = u u^*$.}
+\meta{exercises}{ex-agreg-jord-1,ex-agreg-jord-2}
+\begin{enumerate}
+\item \textbf{Si $u$ est cyclique} ($\deg \mu_u = n$, par exemple $u$ admet $n$ valeurs propres distinctes ou est un bloc de Jordan) : utiliser le théorème $\mathcal{C}(u) = \K[u]$ et $\dim \mathcal{C}(u) = n$.
+\item \textbf{Si $u$ est diagonalisable} ($E = \bigoplus_{\lambda} E_\lambda$) : tout $v \in \mathcal{C}(u)$ laisse stable chaque $E_\lambda$, d'où $\mathcal{C}(u) \simeq \prod_\lambda \End(E_\lambda)$ et $\dim \mathcal{C}(u) = \sum_\lambda (\dim E_\lambda)^2$.
+\item \textbf{Si $u$ est normal sur un espace hermitien} ($u^* u = u u^*$) : exploiter $\|u(x)\| = \|u^*(x)\|$, d'où $\Ker(u - \lambda\Id) = \Ker(u^* - \bar{\lambda}\Id)$ et la stabilité de $(\Ker(u - \lambda\Id))^\perp$, qui entraîne la diagonalisabilité en base orthonormée.
+\end{enumerate}
+\begin{workedexample}
+Soit $u \in \End(\C^n)$ un endomorphisme normal. Montrer que $u^*$ est un polynôme en $u$.
+\begin{solution}
+En base orthonormée propre $(e_1, \dots, e_n)$ de $u$ (associée aux valeurs propres $\lambda_1, \dots, \lambda_n$), la matrice de $u$ est $\diag(\lambda_1, \dots, \lambda_n)$ et celle de $u^*$ est $\diag(\overline{\lambda_1}, \dots, \overline{\lambda_n})$. Par interpolation de Lagrange sur les valeurs propres distinctes $\mu_1, \dots, \mu_r$ de $u$, il existe $P \in \C[X]$ tel que $P(\mu_k) = \overline{\mu_k}$ pour tout $k$. Alors $P(u)$ et $u^*$ coïncident sur la base $(e_1, \dots, e_n)$, donc $u^* = P(u)$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Attention : en dimension finie réelle (espace euclidien), un endomorphisme normal n'est pas toujours diagonalisable sur $\R$ (penser à une rotation plane d'angle $\theta \notin \pi\Z$), mais il est orthogonalement semblable à une matrice diagonale par blocs $1\times 1$ et $2\times 2$ de similitude $\begin{pmatrix} a & -b \\ b & a \end{pmatrix}$.
+\end{jury}
+\end{method}
+
+\begin{method}[Utiliser la projection orthogonale et le théorème de Riesz dans un espace de Hilbert]
+\meta{id}{m-agreg-hilbert-projection}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-33-hilbert-banach}
+\meta{domain}{Analyse}
+\meta{whentouse}{Pour minimiser une distance quadratique $\|x - y\|$, caractériser un sous-espace dense ($F^\perp = \{0\}$) ou représenter une forme linéaire continue.}
+\meta{exercises}{ex-agreg-hilb-1,ex-agreg-hilb-2}
+\begin{enumerate}
+\item \textbf{Vérifier les hypothèses de complétude et de fermeture :} un sous-espace $F$ d'un Hilbert $H$ admet un supplémentaire orthogonal ($H = F \oplus F^\perp$) \emph{si et seulement si $F$ est fermé} dans $H$.
+\item \textbf{Caractérisation variationnelle de la projection :} sur un convexe fermé non vide $C$, $y = p_C(x) \iff \forall z \in C,\; \operatorname{Re}\langle x - y, z - y \rangle \le 0$. Sur un sous-espace fermé $F$, $y = p_F(x) \iff x - y \in F^\perp$.
+\item \textbf{Critère de densité hilbertien :} pour montrer qu'un sous-espace $F$ est dense dans $H$, il suffit de montrer que $F^\perp = \{0\}$ (car $\overline{F} = (F^\perp)^\perp$).
+\item \textbf{Formule de distance en dimension finie :} si $F = \Vect(e_1, \dots, e_k)$, utiliser soit une base orthonormée (Gram-Schmidt), soit le déterminant de Gram : $d(x, F)^2 = \frac{G(x, e_1, \dots, e_k)}{G(e_1, \dots, e_k)}$.
+\end{enumerate}
+\begin{workedexample}
+Montrer que le sous-espace $F = \{f \in L^2([0,1]) \mid \int_0^1 f(t)\,\mathrm{d}t = 0\}$ est fermé dans $L^2([0,1])$ et calculer $p_F(g)$ pour $g \in L^2([0,1])$.
+\begin{solution}
+La forme linéaire $\varphi(f) = \int_0^1 f(t)\,\mathrm{d}t = \langle f, \mathbf{1} \rangle_{L^2}$ est continue par Cauchy-Schwarz, donc $F = \Ker(\varphi) = (\Vect(\mathbf{1}))^\perp$ est fermé. La projection orthogonale sur $\Vect(\mathbf{1})$ est $g \mapsto \langle g, \mathbf{1} \rangle \mathbf{1} = \left(\int_0^1 g\right)\mathbf{1}$, d'où :
+$$p_F(g) = g - \left(\int_0^1 g(t)\,\mathrm{d}t\right)\mathbf{1}.$$
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Dans un espace préhilbertien non complet (comme $\mathcal{C}([0,1])$ muni de $\|\cdot\|_2$), un sous-espace fermé $F$ peut vérifier $F^\perp = \{0\}$ sans être égal à tout l'espace ! La complétude de $H$ est indispensable.
+\end{jury}
+\end{method}
+
+\begin{method}[Appliquer le lemme de Baire ou le théorème de Banach-Steinhaus]
+\meta{id}{m-agreg-baire-banach}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-33-hilbert-banach}
+\meta{domain}{Analyse}
+\meta{whentouse}{Pour prouver qu'un espace de Banach n'admet pas de base algébrique dénombrable, qu'une limite simple d'opérateurs continus est continue, ou l'existence générique d'objets pathologiques.}
+\meta{exercises}{ex-agreg-hilb-2}
+\begin{enumerate}
+\item \textbf{Vérifier la complétude} de l'espace métrique $(X, d)$ (ou de l'espace de Banach $E$).
+\item \textbf{Version fermés d'intérieur vide :} si $X = \bigcup_{n \in \N} F_n$ avec $F_n$ fermés, alors au moins un $F_{n_0}$ est d'intérieur non vide (il contient une boule ouverte $B(x_0, r)$). En espace vectoriel normé, si $F_{n_0}$ est un sous-espace vectoriel, il vaut alors $E$ tout entier !
+\item \textbf{Version Banach-Steinhaus :} si $(T_i)_{i \in I} \subset \mathcal{L}_c(E, F)$ ($E$ Banach) est simplement bornée ($\forall x \in E,\; \sup_i \|T_i(x)\| < +\infty$), conclure directement que $\sup_i \|T_i\|_{\mathrm{op}} < +\infty$. Par contraposée, si $\sup_i \|T_i\|_{\mathrm{op}} = +\infty$, il existe un $G_\delta$ dense de $x \in E$ tels que $\sup_i \|T_i(x)\| = +\infty$ (ex. divergence de séries de Fourier de fonctions continues).
+\end{enumerate}
+\begin{workedexample}
+Montrer qu'un espace de Banach $E$ de dimension infinie ne peut pas admettre de base algébrique dénombrable.
+\begin{solution}
+Supposons par l'absurde que $E$ possède une base algébrique $(e_n)_{n \ge 1}$. Posons $F_N = \Vect(e_1, \dots, e_N)$. Chaque $F_N$ est de dimension finie, donc fermé dans $E$, et d'intérieur vide (sinon $F_N$ contiendrait une boule ouverte et donc $F_N = E$, absurde car $\dim E = +\infty$). Or $E = \bigcup_{N \ge 1} F_N$, ce qui contredit le théorème de Baire dans l'espace complet $E$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Un espace de Banach infini peut très bien posséder une base hilbertienne dénombrable (comme $\ell^2(\N)$), car une base hilbertienne autorise les sommes infinies (séries), contrairement à une base algébrique (combinaisons linéaires finies). Ne jamais confondre les deux notions à l'oral !
+\end{jury}
+\end{method}
+
+\begin{method}[Résoudre un problème d'extremum lié par les multiplicateurs de Lagrange]
+\meta{id}{m-agreg-lagrange-contraintes}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-34-calcul-diff-edp}
+\meta{domain}{Calcul différentiel}
+\meta{whentouse}{Pour optimiser une fonction $\mathcal{C}^1$ $f : U \to \R$ sous une ou plusieurs contraintes égalités $g_1(x) = \dots = g_p(x) = 0$.}
+\meta{exercises}{ex-agreg-edp-1,ex-agreg-edp-2}
+\begin{enumerate}
+\item \textbf{Justifier d'abord l'existence de l'extremum global} si l'ensemble admissible $\Gamma = \{x \in U \mid g(x) = 0\}$ est compact (fermé et borné en dimension finie), sinon préciser que la méthode ne fournit qu'une condition nécessaire.
+\item \textbf{Vérifier la condition de qualification (submersion) :} contrôler que la famille $(\nabla g_1(a), \dots, \nabla g_p(a))$ est libre (sinon traiter séparément les points singuliers où elle est liée).
+\item \textbf{Écrire le système de Lagrange :} $\exists (\lambda_1, \dots, \lambda_p) \in \R^p$ tels que $\nabla f(a) = \sum_{k=1}^p \lambda_k \nabla g_k(a)$ et $g_1(a) = \dots = g_p(a) = 0$.
+\item \textbf{Conclure :} comparer les valeurs de $f$ en tous les points critiques obtenus (et aux points singuliers éventuels) pour identifier le maximum et le minimum globaux sur le compact $\Gamma$.
+\end{enumerate}
+\begin{workedexample}
+Montrer l'inégalité arithmético-géométrique $(x_1 \cdots x_n)^{1/n} \le \frac{x_1 + \dots + x_n}{n}$ pour $x_i > 0$.
+\begin{solution}
+Fixons $S > 0$ et maximisons $f(x) = x_1 \cdots x_n$ sur le compact $K = \{x \in \R_+^n \mid g(x) = \sum_{i=1}^n x_i - S = 0\}$. Comme $f \ge 0$, $f = 0$ sur le bord de $K$ et $f > 0$ à l'intérieur, le maximum global est atteint en un point $a \in ]0, +\infty[^n$ vérifiant $g(a) = 0$. Comme $\nabla g(a) = (1, \dots, 1) \ne 0$, il existe $\lambda \in \R$ tel que $\forall i,\; \frac{f(a)}{a_i} = \lambda$, d'où $a_1 = \dots = a_n = \frac{S}{n}$. Ainsi $f(x) \le f(a) = (S/n)^n$ pour tout $x \in K$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Toujours penser à traiter le cas où le maximum est atteint sur le bord de la contrainte (si la contrainte comporte des inégalités $x_i \ge 0$) et à vérifier que $\nabla g(a) \ne 0$ !
+\end{jury}
+\end{method}
+
+\begin{method}[Résoudre une EDP linéaire d'ordre 1 ou 2 par changement de variables]
+\meta{id}{m-agreg-edp-changement-variables}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-34-calcul-diff-edp}
+\meta{domain}{Calcul différentiel}
+\meta{whentouse}{Pour résoudre une équation aux dérivées partielles (transport, ondes, Laplace, homogène) en passant en coordonnées caractéristiques ou polaires.}
+\meta{exercises}{ex-agreg-edp-2}
+\begin{enumerate}
+\item \textbf{Vérifier que $\Phi : (x, y) \mapsto (u, v)$ est un $\mathcal{C}^1$ (ou $\mathcal{C}^2$)-difféomorphisme} de l'ouvert $U$ sur l'ouvert $V = \Phi(U)$ (bijection + jacobien non nul).
+\item \textbf{Poser $g = f \circ \Phi^{-1}$, soit $f(x, y) = g(u(x, y), v(x, y))$ :} $f$ est $\mathcal{C}^k$ sur $U$ si et seulement si $g$ est $\mathcal{C}^k$ sur $V$.
+\item \textbf{Appliquer la règle de la chaîne} pour exprimer $\partial_x f$, $\partial_y f$ (et les dérivées secondes via Schwarz) en fonction des dérivées partielles de $g$ par rapport à $u$ et $v$.
+\item \textbf{Intégrer l'EDP simplifiée en $g$} en veillant à la \textbf{connexité des coupes} (sinon les « constantes d'intégration » peuvent différer d'une composante connexe à l'autre !), puis revenir à $f(x, y) = g(u(x, y), v(x, y))$.
+\end{enumerate}
+\begin{workedexample}
+Résoudre sur $\R^2$ l'équation des ondes $\frac{\partial^2 f}{\partial x^2} - \frac{\partial^2 f}{\partial y^2} = 0$ pour $f \in \mathcal{C}^2(\R^2, \R)$.
+\begin{solution}
+Le changement de variables $\Phi(x, y) = (x+y, x-y) = (u, v)$ est un $\mathcal{C}^\infty$-difféomorphisme linéaire de $\R^2$ sur $\R^2$. Avec $f(x,y) = g(u,v)$, on a $\partial_x f = \partial_u g + \partial_v g$ et $\partial_y f = \partial_u g - \partial_v g$, puis :
+$$\partial_{xx} f - \partial_{yy} f = (\partial_{uu} g + 2\partial_{uv} g + \partial_{vv} g) - (\partial_{uu} g - 2\partial_{uv} g + \partial_{vv} g) = 4\,\partial_{uv} g.$$
+Ainsi $\partial_{uv} g = 0$ sur $\R^2$ (ouvert convexe). Donc $\partial_u g(u, v) = \psi(u)$ (indépendant de $v$), puis $g(u, v) = \varphi_1(u) + \varphi_2(v)$ où $\varphi_1, \varphi_2 \in \mathcal{C}^2(\R, \R)$. Les solutions sont exactement les $f(x, y) = \varphi_1(x+y) + \varphi_2(x-y)$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Toujours raisonner par équivalence (en précisant bien que $\Phi$ est un $\mathcal{C}^2$-difféomorphisme) et vérifier la régularité $\mathcal{C}^2$ des fonctions arbitraires $\varphi_1, \varphi_2$ obtenues !
+\end{jury}
+\end{method}
+
+\end{document}

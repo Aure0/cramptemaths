@@ -1,0 +1,486 @@
+\documentclass[11pt,a4paper]{article}
+\input{../preamble}
+
+\title{Collection de Démonstrations — Classiques MPSI, MP, MP* et Preuves Multiples}
+\concours{agreg}
+\domain{Analyse \& Algèbre}
+\sourcelabel{Bibm@th, C. Bertault, Maths-France \& X. Gourdon — Démonstrations MPSI/MP*}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=mathspe/index}
+
+\begin{document}
+\maketitle
+
+\section{Calcul algébrique et fonctions usuelles (MPSI / L1)}
+
+\begin{demonstration}[Formule du binôme de Newton]
+\meta{id}{demo-binome-newton}
+\meta{concours}{capes,agreg}
+\meta{chapterid}{capes-ch-23-calcul-systemes}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{4 min}
+\meta{prooflabel}{Récurrence et formule de Pascal}
+\meta{keyidea}{Récurrence sur $n$ à l'aide de la relation de Pascal $\binom{n}{k-1} + \binom{n}{k} = \binom{n+1}{k}$, ou argument combinatoire de comptage des choix de $k$ facteurs $a$.}
+\meta{lessons}{CAPES-L01, CAPES-L02}
+\begin{statement}
+Pour tous éléments $a, b$ qui commutent dans un anneau ($ab = ba$) et tout $n \in \N$, $(a + b)^n = \sum_{k=0}^{n} \binom{n}{k} a^k b^{n-k}$.
+\end{statement}
+\begin{proof}
+\begin{step}[Initialisation et développement de $(a+b)^{n+1}$]
+Pour $n = 0$, les deux membres valent $1$. Supposons l'identité vraie au rang $n$. Comme $a$ et $b$ commutent :
+$$(a+b)^{n+1} = (a+b)\sum_{k=0}^{n} \binom{n}{k} a^k b^{n-k} = \sum_{k=0}^{n} \binom{n}{k} a^{k+1} b^{n-k} + \sum_{k=0}^{n} \binom{n}{k} a^k b^{n+1-k}.$$
+\end{step}
+\begin{step}[Changement d'indice et relation de Pascal]
+En posant $j = k + 1$ dans la première somme et en isolant $j = n + 1$ et $k = 0$ :
+$$(a+b)^{n+1} = a^{n+1} + b^{n+1} + \sum_{k=1}^{n} \left(\binom{n}{k-1} + \binom{n}{k}\right) a^k b^{n+1-k} = \sum_{k=0}^{n+1} \binom{n+1}{k} a^k b^{n+1-k}.$$
+\end{step}
+\end{proof}
+\begin{altproof}[Approche combinatoire directe]
+\begin{step}[Développement du produit de $n$ facteurs]
+En développant $(a + b)^n = \underbrace{(a + b)(a + b)\cdots(a + b)}_{n \text{ facteurs}}$, chaque terme est un produit ordonné de $n$ lettres prises dans $\{a, b\}$. Comme $ab = ba$, un tel mot comportant exactement $k$ lettres $a$ et $n - k$ lettres $b$ vaut $a^k b^{n-k}$.
+\end{step}
+\begin{step}[Dénombrement]
+Le nombre de façons de choisir les $k$ positions où l'on prélève la lettre $a$ parmi les $n$ facteurs vaut par définition $\binom{n}{k}$, d'où $(a + b)^n = \sum_{k=0}^{n} \binom{n}{k} a^k b^{n-k}$.
+\end{step}
+\end{altproof}
+\begin{jury}
+\item Toujours souligner l'hypothèse indispensable $ab = ba$ : pour deux matrices $A, B$ qui ne commutent pas, $(A + B)^2 = A^2 + AB + BA + B^2 \neq A^2 + 2AB + B^2$ !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Identité de convolution de Vandermonde]
+\meta{id}{demo-vandermonde-convo}
+\meta{concours}{capes,agreg}
+\meta{chapterid}{capes-ch-23-calcul-systemes}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{exigibilite}{classique}
+\meta{boardtime}{4 min}
+\meta{prooflabel}{Identification polynomiale sur $(1+X)^{p+q}$}
+\meta{keyidea}{Identifier le coefficient de $X^r$ dans $(1 + X)^{p+q} = (1 + X)^p (1 + X)^q$, ou compter les parties à $r$ éléments d'une réunion disjointe de $p$ et $q$ éléments.}
+\meta{lessons}{CAPES-L19}
+\begin{statement}
+Pour tous entiers naturels $p, q, r \in \N$, $\sum_{k=0}^{r} \binom{p}{k}\binom{q}{r-k} = \binom{p+q}{r}$.
+\end{statement}
+\begin{proof}
+\begin{step}[Produit de polynômes]
+Dans $\R[X]$, développons $(1 + X)^{p+q} = (1 + X)^p (1 + X)^q$ par le binôme de Newton :
+$$\sum_{r=0}^{p+q} \binom{p+q}{r} X^r = \left(\sum_{k=0}^{p} \binom{p}{k} X^k\right)\left(\sum_{j=0}^{q} \binom{q}{j} X^j\right).$$
+\end{step}
+\begin{step}[Identification des coefficients]
+Le coefficient de $X^r$ dans le produit de Cauchy du membre de droite vaut $\sum_{k=0}^{r} \binom{p}{k}\binom{q}{r-k}$ (avec la convention $\binom{n}{m} = 0$ si $m > n$), d'où l'égalité.
+\end{step}
+\end{proof}
+\begin{altproof}[Dénombrement (double comptage)]
+\begin{step}[Partition selon le nombre d'éléments choisis dans $A$]
+Soit $E = A \sqcup B$ avec $|A| = p$ et $|B| = q$. Choisir une partie à $r$ éléments de $E$ revient à choisir $k \in \{0, \dots, r\}$, puis $k$ éléments dans $A$ ($\binom{p}{k}$ choix) et $r - k$ éléments dans $B$ ($\binom{q}{r-k}$ choix).
+En sommant sur $k$, on obtient $\binom{p+q}{r} = \sum_{k=0}^{r} \binom{p}{k}\binom{q}{r-k}$.
+\end{step}
+\end{altproof}
+\begin{jury}
+\item Corollaire immédiat en posant $p = q = r = n$ : $\sum_{k=0}^n \binom{n}{k}^2 = \binom{2n}{n}$.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Identité $\arctan(x) + \arctan(1/x) = \pm \frac{\pi}{2}$]
+\meta{id}{demo-arctan-somme}
+\meta{concours}{capes}
+\meta{chapterid}{capes-ch-24-fonctions-usuelles}
+\meta{domain}{Analyse}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{3 min}
+\meta{prooflabel}{Dérivation sur chaque intervalle connexe}
+\meta{keyidea}{Dériver $f(x) = \arctan(x) + \arctan(1/x)$ séparément sur $]0, +\infty[$ et sur $]-\infty, 0[$, ou utiliser directement la trigonométrie $\tan(\frac{\pi}{2} - \theta) = \frac{1}{\tan\theta}$.}
+\meta{lessons}{CAPES-L13, CAPES-L14}
+\begin{statement}
+Pour tout $x > 0$, $\arctan(x) + \arctan(1/x) = \frac{\pi}{2}$ ; pour tout $x < 0$, $\arctan(x) + \arctan(1/x) = -\frac{\pi}{2}$.
+\end{statement}
+\begin{proof}
+\begin{step}[Dérivée nulle sur chaque intervalle]
+Posons $f(x) = \arctan(x) + \arctan(1/x)$ sur $\R^*$. La fonction $f$ est dérivable sur $]0, +\infty[$ et sur $]-\infty, 0[$ avec :
+$$f'(x) = \frac{1}{1 + x^2} + \left(-\frac{1}{x^2}\right)\frac{1}{1 + 1/x^2} = \frac{1}{1 + x^2} - \frac{1}{x^2 + 1} = 0.$$
+\end{step}
+\begin{step}[Évaluation sur chaque composante connexe]
+Sur l'intervalle $]0, +\infty[$, $f$ est constante égale à $f(1) = \frac{\pi}{4} + \frac{\pi}{4} = \frac{\pi}{2}$.
+Par imparité de $\arctan$, pour tout $x < 0$, $f(x) = -f(-x) = -\frac{\pi}{2}$.
+\end{step}
+\end{proof}
+\begin{altproof}[Approche trigonométrique directe]
+\begin{step}[Poser $\theta = \arctan(x)$]
+Pour $x > 0$, posons $\theta = \arctan(x) \in ]0, \frac{\pi}{2}[$. Alors $\frac{\pi}{2} - \theta \in ]0, \frac{\pi}{2}[$ et :
+$$\tan\!\left(\frac{\pi}{2} - \theta\right) = \frac{1}{\tan\theta} = \frac{1}{x}.$$
+Comme $\frac{\pi}{2} - \theta \in ]-\frac{\pi}{2}, \frac{\pi}{2}[$, il vient immédiatement $\arctan(1/x) = \frac{\pi}{2} - \theta = \frac{\pi}{2} - \arctan(x)$. On conclut pour $x < 0$ par imparité.
+\end{step}
+\end{altproof}
+\begin{jury}
+\item Piège classique de L1 : écrire « $f' = 0$ sur $\R^*$ donc $f$ est constante sur $\R^*$ » est FAUX car $\R^*$ n'est pas un intervalle !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Expression logarithmique de $\argsh$ et $\argch$]
+\meta{id}{demo-argsh-log}
+\meta{concours}{capes}
+\meta{chapterid}{capes-ch-24-fonctions-usuelles}
+\meta{domain}{Analyse}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{3 min}
+\meta{keyidea}{Résoudre l'équation du second degré $e^{2y} - 2x e^y - 1 = 0$ en l'inconnue $X = e^y > 0$ pour $x = \sh(y)$.}
+\meta{lessons}{CAPES-L13}
+\begin{statement}
+Pour tout $x \in \R$, $\argsh(x) = \ln\!\bigl(x + \sqrt{x^2 + 1}\bigr)$, et pour tout $x \ge 1$, $\argch(x) = \ln\!\bigl(x + \sqrt{x^2 - 1}\bigr)$.
+\end{statement}
+\begin{proof}
+\begin{step}[Résolution de $\sh(y) = x$]
+Soit $x \in \R$ et $y = \argsh(x)$. Alors $\frac{e^y - e^{-y}}{2} = x \iff e^{2y} - 2x e^y - 1 = 0$.
+En posant $X = e^y > 0$, ce trinôme de discriminant réduit $\Delta' = x^2 + 1 > 0$ a pour racines $x \pm \sqrt{x^2 + 1}$. Comme $x - \sqrt{x^2 + 1} < 0$ et $X > 0$, la seule solution est $e^y = x + \sqrt{x^2 + 1}$, soit $y = \ln(x + \sqrt{x^2 + 1})$.
+\end{step}
+\begin{step}[Cas de $\argch(x)$ pour $x \ge 1$]
+Si $y = \argch(x) \ge 0$, alors $e^{2y} - 2x e^y + 1 = 0$ avec $e^y \ge 1$. Les racines sont $x \pm \sqrt{x^2 - 1}$ (inverses l'une de l'autre). Comme $x + \sqrt{x^2 - 1} \ge 1$, on a $e^y = x + \sqrt{x^2 - 1}$, d'où $y = \ln(x + \sqrt{x^2 - 1})$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Variante rapide pour $\argsh$ : noter que $e^y = \ch(y) + \sh(y) = \sqrt{1 + \sh^2(y)} + \sh(y) = \sqrt{1 + x^2} + x$, puis prendre le logarithme !
+\end{jury}
+\end{demonstration}
+
+\section{Familles sommables, Bâle et analyse fonctionnelle (MP / MP* / L3)}
+
+\begin{demonstration}[Problème de Bâle : $\sum_{n=1}^{+\infty} \frac{1}{n^2} = \frac{\pi^2}{6}$]
+\meta{id}{demo-bale-pi2-6}
+\meta{concours}{capes,agreg}
+\meta{chapterid}{capes-ch-12-series,agreg-ch-16-fourier-hilbert}
+\meta{domain}{Analyse}
+\meta{exigibilite}{classique}
+\meta{boardtime}{7 min}
+\meta{prooflabel}{Séries de Fourier (Parseval)}
+\meta{keyidea}{Appliquer Parseval à la fonction $2\pi$-périodique valant $t$ sur $]-\pi, \pi[$, ou encadrer par la somme trigonométrique élémentaire $\sum_{k=1}^{n} \cot^2\!\left(\frac{k\pi}{2n+1}\right)$ sans Fourier !}
+\meta{lessons}{CAPES-L15, AG-230, AG-246}
+\begin{statement}
+$\displaystyle \sum_{n=1}^{+\infty} \frac{1}{n^2} = \frac{\pi^2}{6}$.
+\end{statement}
+\begin{proof}
+\begin{step}[Coefficients de Fourier de $f(t) = t$ sur $]-\pi, \pi[$]
+Soit $f$ la fonction $2\pi$-périodique impaire, continue par morceaux, définie par $f(t) = t$ sur $]-\pi, \pi[$ et $f(\pi) = 0$.
+On a $c_0(f) = 0$ et pour tout $n \in \Z^*$, une IPP donne :
+$$c_n(f) = \frac{1}{2\pi}\int_{-\pi}^{\pi} t e^{-int}\,dt = \frac{1}{2\pi}\left[\frac{t e^{-int}}{-in}\right]_{-\pi}^{\pi} = i \frac{(-1)^n}{n}.$$
+\end{step}
+\begin{step}[Application de l'identité de Parseval]
+D'après Parseval :
+$$\frac{1}{2\pi}\int_{-\pi}^{\pi} t^2\,dt = \sum_{n \in \Z} |c_n(f)|^2 \iff \frac{\pi^2}{3} = 2 \sum_{n=1}^{+\infty} \frac{1}{n^2},$$
+ce qui donne immédiatement $\sum_{n=1}^{+\infty} \frac{1}{n^2} = \frac{\pi^2}{6}$.
+\end{step}
+\end{proof}
+\begin{altproof}[Méthode trigonométrique élémentaire (MPSI / sans Fourier)]
+\begin{step}[Polynôme annulant les $\cot^2\!\left(\frac{k\pi}{2n+1}\right)$]
+Soit $n \ge 1$. Par la formule de Moivre, pour $\theta \in ]0, \pi/2[$ :
+$$\frac{\sin((2n+1)\theta)}{\sin^{2n+1}\theta} = \operatorname{Im}\bigl((\cot\theta + i)^{2n+1}\bigr) = \sum_{j=0}^{n} (-1)^j \binom{2n+1}{2j+1} (\cot^2\theta)^{n-j} = P_n(\cot^2\theta),$$
+où $P_n(X) = \binom{2n+1}{1} X^n - \binom{2n+1}{3} X^{n-1} + \dots$ est de degré $n$.
+Les $n$ réels distincts $x_k = \cot^2\!\left(\frac{k\pi}{2n+1}\right)$ ($1 \le k \le n$) sont les $n$ racines de $P_n$, donc par Viète :
+$$\sum_{k=1}^{n} \cot^2\!\left(\frac{k\pi}{2n+1}\right) = \frac{\binom{2n+1}{3}}{\binom{2n+1}{1}} = \frac{2n(2n-1)}{6}.$$
+\end{step}
+\begin{step}[Encadrement et passage à la limite]
+Pour tout $\theta \in ]0, \pi/2[$, $\sin\theta < \theta < \tan\theta \implies \cot^2\theta < \frac{1}{\theta^2} < 1 + \cot^2\theta$.
+En appliquant à $\theta_k = \frac{k\pi}{2n+1}$ et en sommant de $k = 1$ à $n$ :
+$$\frac{\pi^2}{(2n+1)^2} \cdot \frac{2n(2n-1)}{6} < \sum_{k=1}^{n} \frac{1}{k^2} < \frac{\pi^2}{(2n+1)^2} \left(n + \frac{2n(2n-1)}{6}\right).$$
+Les deux membres extrêmes convergent vers $\frac{\pi^2}{6}$ quand $n \to +\infty$, d'où $\sum_{k=1}^{+\infty} \frac{1}{k^2} = \frac{\pi^2}{6}$.
+\end{step}
+\end{altproof}
+\begin{jury}
+\item La preuve élémentaire par $\cot^2$ est un bijou de niveau MPSI/CAPES qui ne nécessite aucun outil de L2/L3 (ni Fourier, ni Lebesgue) !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème de Fubini discret (familles sommables sur $\N^2$)]
+\meta{id}{demo-fubini-discret}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-31-familles-sommables}
+\meta{domain}{Analyse}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{6 min}
+\meta{keyidea}{Démontrer d'abord le cas positif ($u_{p,q} \ge 0$) par double inégalité sur les bornes supérieures de sommes finies, puis décomposer toute famille complexe en parties réelles/imaginaires positives et négatives.}
+\meta{lessons}{AG-230, AG-239}
+\begin{statement}
+Soit $(u_{p,q})_{(p,q) \in \N^2}$ une famille complexe telle que $\sum_{p=0}^{+\infty}\left(\sum_{q=0}^{+\infty} |u_{p,q}|\right) < +\infty$. Alors $(u_{p,q})$ est sommable sur $\N^2$ et :
+$$\sum_{(p,q) \in \N^2} u_{p,q} = \sum_{p=0}^{+\infty} \left(\sum_{q=0}^{+\infty} u_{p,q}\right) = \sum_{q=0}^{+\infty} \left(\sum_{p=0}^{+\infty} u_{p,q}\right).$$
+\end{statement}
+\begin{proof}
+\begin{step}[Cas des familles à termes positifs (Tonelli discret)]
+Supposons $u_{p,q} \ge 0$ et notons $S = \sup_{F \in \mathcal{P}_f(\N^2)} \sum_{(p,q) \in F} u_{p,q} \in [0, +\infty]$.
+Pour tout $P, Q \in \N$, le rectangle $\{0,\dots,P\} \times \{0,\dots,Q\}$ est fini, donc $\sum_{p=0}^P \sum_{q=0}^Q u_{p,q} \le S$. En faisant $Q \to +\infty$ puis $P \to +\infty$, on obtient $\sum_{p=0}^{+\infty} \left(\sum_{q=0}^{+\infty} u_{p,q}\right) \le S$.
+Réciproquement, toute partie finie $F \subset \N^2$ est incluse dans un rectangle $\{0,\dots,P\}\times\{0,\dots,Q\}$, donc $\sum_{(p,q)\in F} u_{p,q} \le \sum_{p=0}^P \sum_{q=0}^Q u_{p,q} \le \sum_{p=0}^{+\infty}\left(\sum_{q=0}^{+\infty} u_{p,q}\right)$. En prenant le $\sup$ sur $F$, on obtient $S = \sum_{p=0}^{+\infty} \left(\sum_{q=0}^{+\infty} u_{p,q}\right)$, et par symétrie $= \sum_{q=0}^{+\infty}\left(\sum_{p=0}^{+\infty} u_{p,q}\right)$.
+\end{step}
+\begin{step}[Passage au cas complexe]
+L'hypothèse $\sum_p \sum_q |u_{p,q}| < +\infty$ implique par l'étape 1 que $(|u_{p,q}|)$ est sommable sur $\N^2$. En décomposant $u_{p,q} = (\operatorname{Re} u_{p,q})^+ - (\operatorname{Re} u_{p,q})^- + i(\operatorname{Im} u_{p,q})^+ - i(\operatorname{Im} u_{p,q})^-$, chacune des quatre familles positives est dominée par $|u_{p,q}|$ donc sommable, et la linéarité de la somme conclut.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Toujours vérifier l'hypothèse de sommabilité en module avant toute interversion ; la décomposition en $4$ familles positives évite les découpages d'indices pénibles !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Produit de Cauchy par les familles sommables]
+\meta{id}{demo-produit-cauchy-sommable}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-31-familles-sommables}
+\meta{domain}{Analyse}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Appliquer la sommation par paquets à la famille sommable $(a_p b_q)_{(p,q) \in \N^2}$ selon la partition en diagonales $D_n = \{(p, q) \in \N^2 \mid p + q = n\}$.}
+\meta{lessons}{AG-230, AG-243}
+\begin{statement}
+Si $\sum a_p$ et $\sum b_q$ convergent absolument, alors la famille $(a_p b_q)_{(p,q)\in\N^2}$ est sommable et $\sum_{n=0}^{+\infty} \left(\sum_{p+q=n} a_p b_q\right) = \left(\sum_{p=0}^{+\infty} a_p\right)\left(\sum_{q=0}^{+\infty} b_q\right)$.
+\end{statement}
+\begin{proof}
+\begin{step}[Sommabilité de la famille produit]
+Par Tonelli discret, $\sum_{(p,q)\in\N^2} |a_p b_q| = \sum_{p=0}^{+\infty} |a_p| \left(\sum_{q=0}^{+\infty} |b_q|\right) = \left(\sum_{p=0}^{+\infty} |a_p|\right)\left(\sum_{q=0}^{+\infty} |b_q|\right) < +\infty$, donc $(a_p b_q)$ est sommable sur $\N^2$.
+\end{step}
+\begin{step}[Sommation par paquets selon deux partitions]
+En sommant par lignes ($I_p = \{p\}\times\N$), la somme vaut $\sum_{p=0}^{+\infty} a_p \sum_{q=0}^{+\infty} b_q = \left(\sum a_p\right)\left(\sum b_q\right)$.
+En sommant par diagonales ($D_n = \{(p,q) \mid p+q = n\}$), la même somme vaut $\sum_{n=0}^{+\infty} \left(\sum_{k=0}^{n} a_k b_{n-k}\right)$, avec convergence absolue de la série produit de Cauchy.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Comparer cette preuve de 5 lignes (programme MP 2022) avec la preuve classique par triangles complémentaires !
+\end{jury}
+\end{demonstration}
+
+\section{Réduction avancée, Hilbert, Banach et EDP (MP* / L3)}
+
+\begin{demonstration}[Lemme de Fitting et blocs de Jordan nilpotents]
+\meta{id}{demo-fitting-jordan}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-32-reduction-avancee}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{exigibilite}{classique}
+\meta{boardtime}{7 min}
+\meta{keyidea}{Les suites $(\Ker u^k)$ et $(\Im u^k)$ sont monotones dans un espace de dimension finie $n$, donc stationnent à un même rang $p \le n$ ; montrer $\Ker(u^p) \cap \Im(u^p) = \{0\}$ et conclure par le théorème du rang.}
+\meta{lessons}{AG-152, AG-153}
+\begin{statement}
+Soit $u \in \mathcal{L}(E)$ ($\dim E = n$). Il existe un plus petit entier $p \le n$ tel que $\Ker(u^p) = \Ker(u^{p+1})$ (et alors $\Ker u^k = \Ker u^p$, $\Im u^k = \Im u^p$ pour tout $k \ge p$), et $E = \Ker(u^p) \oplus \Im(u^p)$.
+\end{statement}
+\begin{proof}
+\begin{step}[Stationnarité des suites de noyaux et d'images]
+La suite croissante d'entiers $\dim \Ker(u^k) \le n$ est stationnaire : soit $p \le n$ le plus petit entier tel que $\Ker(u^p) = \Ker(u^{p+1})$.
+Montrons que pour tout $k \ge p$, $\Ker(u^{k+1}) = \Ker(u^k)$ : si $u^{k+1}(x) = 0$, alors $u^{p+1}(u^{k-p}(x)) = 0$, donc $u^{k-p}(x) \in \Ker(u^{p+1}) = \Ker(u^p)$, soit $u^k(x) = 0$. Par le théorème du rang, $(\Im u^k)$ est aussi stationnaire à partir de $p$.
+\end{step}
+\begin{step}[Somme directe $E = \Ker(u^p) \oplus \Im(u^p)$]
+Si $y \in \Ker(u^p) \cap \Im(u^p)$, alors $y = u^p(x)$ et $u^p(y) = u^{2p}(x) = 0$, donc $x \in \Ker(u^{2p}) = \Ker(u^p)$, d'où $y = u^p(x) = 0$.
+Ainsi $\Ker(u^p) \cap \Im(u^p) = \{0\}$ ; comme $\dim\Ker(u^p) + \dim\Im(u^p) = n$ par le théorème du rang, on a $E = \Ker(u^p) \oplus \Im(u^p)$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item En appliquant Fitting à $u - \lambda \Id$, on obtient directement la décomposition en sous-espaces caractéristiques sans même passer par Bézout !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Caractérisation du commutant d'un endomorphisme cyclique]
+\meta{id}{demo-commutant-cyclique}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-32-reduction-avancee}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{exigibilite}{classique}
+\meta{boardtime}{5 min}
+\meta{keyidea}{Si $(x_0, u(x_0), \dots, u^{n-1}(x_0))$ est une base de $E$ et $vu = uv$, écrire $v(x_0) = P(u)(x_0)$ et vérifier que $v$ et $P(u)$ coïncident sur toute la base !}
+\meta{lessons}{AG-152, AG-153}
+\begin{statement}
+Si $u \in \mathcal{L}(E)$ ($\dim E = n$) est cyclique (i.e. $\exists x_0 \in E$ tel que $(x_0, u(x_0), \dots, u^{n-1}(x_0))$ soit une base de $E$), alors son commutant est $\mathcal{C}(u) = \K[u]$ (et $\dim \mathcal{C}(u) = n$).
+\end{statement}
+\begin{proof}
+\begin{step}[Inclusion triviale et expression de $v(x_0)$]
+On a toujours $\K[u] \subset \mathcal{C}(u)$. Réciproquement, soit $v \in \mathcal{C}(u)$ ($uv = vu$).
+Comme $(x_0, u(x_0), \dots, u^{n-1}(x_0))$ est une base de $E$, il existe un unique polynôme $P \in \K_{n-1}[X]$ tel que $v(x_0) = P(u)(x_0)$.
+\end{step}
+\begin{step}[Égalité sur la base cyclique]
+Pour tout $k \in \{0, \dots, n-1\}$, comme $v$ et $P(u)$ commutent tous deux avec $u^k$ :
+$$v(u^k(x_0)) = u^k(v(x_0)) = u^k(P(u)(x_0)) = P(u)(u^k(x_0)).$$
+Les applications linéaires $v$ et $P(u)$ coïncident sur une base de $E$, donc $v = P(u) \in \K[u]$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item En particulier, un endomorphisme diagonalisable à valeurs propres deux à deux distinctes est cyclique (prendre $x_0 = \sum e_i$), donc son commutant vaut $\K[u]$ !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème spectral pour les endomorphismes normaux]
+\meta{id}{demo-endomorphisme-normal}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-32-reduction-avancee}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{6 min}
+\meta{keyidea}{Montrer que si $u^* u = u u^*$, alors $\|u(x)\| = \|u^*(x)\|$, donc $\Ker(u - \lambda \Id) = \Ker(u^* - \overline{\lambda}\Id)$, ce qui garantit la stabilité de $E_\lambda^\perp$ par $u$.}
+\meta{lessons}{AG-157}
+\begin{statement}
+Un endomorphisme $u$ d'un espace hermitien $E$ est normal ($u^* u = u u^*$) si et seulement s'il est diagonalisable dans une base orthonormée.
+\end{statement}
+\begin{proof}
+\begin{step}[Sens réciproque]
+Si $u$ a une matrice diagonale $D$ dans une b.o.n., alors $u^*$ a pour matrice $\overline{D}$, qui commute avec $D$, donc $u$ est normal.
+\end{step}
+\begin{step}[Sens direct par récurrence sur $n = \dim E$]
+Supposons $u^* u = u u^*$. Pour tout $\lambda \in \C$, $v = u - \lambda\Id$ est encore normal ($v^* v = v v^*$), donc pour tout $x \in E$ :
+$$\|v(x)\|^2 = \langle v^* v(x), x \rangle = \langle v v^*(x), x \rangle = \|v^*(x)\|^2.$$
+En particulier, $\Ker(u - \lambda\Id) = \Ker(u^* - \overline{\lambda}\Id)$.
+Choisissons une valeur propre $\lambda \in \C$ de $u$ (existe car $\C$ est algébriquement clos) et un vecteur propre unitaire $e_1 \in \Ker(u - \lambda\Id)$. Alors $u^*(e_1) = \overline{\lambda} e_1$.
+Pour tout $x \in (\C e_1)^\perp$, $\langle u(x), e_1 \rangle = \langle x, u^*(e_1) \rangle = \lambda \langle x, e_1 \rangle = 0$ : l'hyperplan $H = (\C e_1)^\perp$ est stable par $u$ et par $u^*$, et $(u|_H)^* = u^*|_H$ donc $u|_H$ est normal. On conclut par récurrence sur $n$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Preuve en 8 lignes qui unifie d'un seul coup les théorèmes spectraux hermitien, antihermitien et unitaire !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème de Lax--Milgram dans un espace de Hilbert]
+\meta{id}{demo-lax-milgram}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-33-hilbert-banach}
+\meta{domain}{Analyse}
+\meta{exigibilite}{classique}
+\meta{boardtime}{9 min}
+\meta{keyidea}{Représenter $a(u, v) = \langle A(u), v \rangle$ et $\varphi(v) = \langle f, v \rangle$ via Riesz, puis appliquer le théorème du point fixe de Banach--Picard à $T_\rho(u) = u - \rho(A(u) - f)$ pour $\rho > 0$ assez petit.}
+\meta{lessons}{AG-204, AG-253}
+\begin{statement}
+Soit $H$ un espace de Hilbert réel, $a : H \times H \to \R$ une forme bilinéaire continue ($|a(u, v)| \le M\|u\|\|v\|$) et coercive ($\exists \alpha > 0,\; \forall u \in H,\; a(u, u) \ge \alpha\|u\|^2$). Alors pour toute forme linéaire continue $\varphi \in H'$, il existe un unique $u \in H$ tel que $\forall v \in H,\; a(u, v) = \varphi(v)$.
+\end{statement}
+\begin{proof}
+\begin{step}[Traduction par le théorème de représentation de Riesz]
+Par le théorème de Riesz, il existe un unique $f \in H$ tel que $\forall v \in H,\; \varphi(v) = \langle f, v \rangle$.
+De même, à chaque $u \in H$ fixé, la forme linéaire continue $v \mapsto a(u, v)$ est représentée par un unique $A(u) \in H$ tel que $\forall v \in H,\; a(u, v) = \langle A(u), v \rangle$.
+L'opérateur $A : H \to H$ est linéaire, continu de norme $\|A\|_{\mathrm{op}} \le M$, et vérifie $\langle A(u), u \rangle \ge \alpha\|u\|^2$. Le problème équivaut à résoudre $A(u) = f$.
+\end{step}
+\begin{step}[Point fixe contractant pour $\rho > 0$ bien choisi]
+Pour $\rho > 0$, posons $T_\rho(u) = u - \rho(A(u) - f)$. Alors $A(u) = f \iff T_\rho(u) = u$.
+Pour tous $u, v \in H$, en posant $w = u - v$ :
+$$\|T_\rho(u) - T_\rho(v)\|^2 = \|w - \rho A(w)\|^2 = \|w\|^2 - 2\rho\langle A(w), w \rangle + \rho^2 \|A(w)\|^2 \le (1 - 2\rho\alpha + \rho^2 M^2)\|w\|^2.$$
+En choisissant $0 < \rho < \frac{2\alpha}{M^2}$ (par exemple $\rho = \frac{\alpha}{M^2}$), on obtient $k^2 = 1 - \frac{\alpha^2}{M^2} < 1$, donc $T_\rho$ est $k$-contractante sur l'espace complet $H$. Par le théorème de Banach--Picard, $T_\rho$ admet un unique point fixe $u \in H$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Lorsque $a$ est en plus symétrique, $u$ est aussi l'unique minimiseur de la fonctionnelle d'énergie $J(v) = \frac{1}{2}a(v, v) - \varphi(v)$ sur $H$ (formulation variationnelle des EDP elliptiques) !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème de représentation de Riesz dans un Hilbert]
+\meta{id}{demo-riesz-hilbert}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-33-hilbert-banach}
+\meta{domain}{Analyse}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{5 min}
+\meta{keyidea}{Si $\varphi \neq 0$, son noyau $H_0 = \Ker\varphi$ est un hyperplan fermé strict, donc $H_0^\perp$ est une droite $\K u_0$ ; choisir $y$ colinéaire à $u_0$ en ajustant le scalaire sur $u_0$.}
+\meta{lessons}{AG-203, AG-204}
+\begin{statement}
+Soit $H$ un espace de Hilbert réel et $\varphi \in H' = \mathcal{L}_c(H, \R)$. Il existe un unique $y \in H$ tel que $\forall x \in H,\; \varphi(x) = \langle x, y \rangle$, et $\|y\| = \|\varphi\|_{H'}$.
+\end{statement}
+\begin{proof}
+\begin{step}[Unicité et norme]
+Si $\langle x, y \rangle = \langle x, y' \rangle$ pour tout $x \in H$, alors $\|y - y'\|^2 = 0$ donc $y = y'$. Par Cauchy--Schwarz, $|\varphi(x)| \le \|y\|\|x\|$, avec égalité en $x = y$, d'où $\|\varphi\|_{H'} = \|y\|$.
+\end{step}
+\begin{step}[Existence via le supplémentaire orthogonal de $\Ker\varphi$]
+Si $\varphi = 0$, $y = 0$ convient. Sinon, $F = \Ker\varphi$ est un sous-espace fermé strict de $H$, donc $H = F \oplus^\perp F^\perp$ avec $F^\perp \neq \{0\}$. Choisissons $u_0 \in F^\perp$ tel que $\|u_0\| = 1$.
+Pour tout $x \in H$, le vecteur $z = \varphi(u_0) x - \varphi(x) u_0$ appartient à $\Ker\varphi = F$, donc est orthogonal à $u_0$ :
+$$0 = \langle \varphi(u_0) x - \varphi(x) u_0, u_0 \rangle = \varphi(u_0) \langle x, u_0 \rangle - \varphi(x).$$
+En posant $y = \varphi(u_0) u_0$, on obtient $\varphi(x) = \langle x, y \rangle$ pour tout $x \in H$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item En dimension infinie, l'hypothèse de continuité de $\varphi$ est indispensable pour que $\Ker\varphi$ soit fermé et admette un supplémentaire orthogonal non trivial !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème de Banach--Steinhaus (via Baire)]
+\meta{id}{demo-baire-banach-steinhaus}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-33-hilbert-banach}
+\meta{domain}{Analyse}
+\meta{exigibilite}{classique}
+\meta{boardtime}{6 min}
+\meta{keyidea}{Écrire $E = \bigcup_{n \ge 1} F_n$ où $F_n = \{x \in E \mid \sup_{i \in I} \|T_i(x)\| \le n\}$ est fermé ; par Baire, un $F_{n_0}$ contient une boule $\overline{B}(x_0, r)$, puis recentrer en $0$ par linéarité.}
+\meta{lessons}{AG-203, AG-204}
+\begin{statement}
+Soient $E$ un espace de Banach, $F$ un EVN et $(T_i)_{i \in I} \subset \mathcal{L}_c(E, F)$ simplement bornée ($\forall x \in E,\; \sup_{i \in I} \|T_i(x)\| < +\infty$). Alors $\sup_{i \in I} \|T_i\| < +\infty$.
+\end{statement}
+\begin{proof}
+\begin{step}[Recouvrement de $E$ par des fermés et théorème de Baire]
+Pour tout $n \in \N^*$, posons $F_n = \{x \in E \mid \forall i \in I,\; \|T_i(x)\|_F \le n\} = \bigcap_{i \in I} T_i^{-1}(\overline{B}_F(0, n))$.
+Chaque $T_i$ étant continue, $F_n$ est fermé dans $E$. Par l'hypothèse de bornitude simple, $E = \bigcup_{n=1}^{+\infty} F_n$.
+Comme $E$ est complet, le théorème de Baire fournit un entier $n_0 \ge 1$, un point $x_0 \in E$ et un rayon $r > 0$ tels que $\overline{B}_E(x_0, r) \subset F_{n_0}$.
+\end{step}
+\begin{step}[Recentrage en $0$ par linéarité]
+Pour tout $h \in E$ tel que $\|h\|_E \le r$, on a $x_0 + h \in F_{n_0}$ et $x_0 \in F_{n_0}$, donc pour tout $i \in I$ :
+$$\|T_i(h)\|_F = \|T_i(x_0 + h) - T_i(x_0)\|_F \le \|T_i(x_0 + h)\|_F + \|T_i(x_0)\|_F \le 2n_0.$$
+Par homogénéité, $\|T_i\|_{\mathcal{L}_c(E,F)} \le \frac{2n_0}{r}$ pour tout $i \in I$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Application classique : existence d'une fonction continue $2\pi$-périodique dont la série de Fourier diverge en $0$ (car $\|S_N\|_{\mathrm{op}} = \frac{1}{2\pi}\int_{-\pi}^{\pi} |D_N(t)|\,dt \to +\infty$).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Multiplicateurs de Lagrange par pénalisation (sans TFI)]
+\meta{id}{demo-multiplicateurs-lagrange}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-34-calcul-diff-edp}
+\meta{domain}{Analyse}
+\meta{exigibilite}{classique}
+\meta{boardtime}{7 min}
+\meta{prooflabel}{Fonctions implicites et dualité}
+\meta{keyidea}{Appliquer le théorème des fonctions implicites pour paramétrer localement la contrainte $g(x) = 0$, ou utiliser la méthode directe de pénalisation $F_k(x) = f(x) + \frac{k}{2}\|g(x)\|^2 + \frac{1}{2}\|x-a\|^2$ sans TFI !}
+\meta{lessons}{AG-214, AG-215}
+\begin{statement}
+Soient $f, g : U \subset \R^n \to \R$ de classe $\mathcal{C}^1$ et $a \in \Gamma = \{x \in U \mid g(x) = 0\}$ un minimum local de $f|_\Gamma$ tel que $\nabla g(a) \neq 0$. Il existe $\lambda \in \R$ tel que $\nabla f(a) = \lambda \nabla g(a)$.
+\end{statement}
+\begin{proof}
+\begin{step}[Inclusion des noyaux via le théorème des fonctions implicites]
+Comme $\nabla g(a) \neq 0$, supposons $\frac{\partial g}{\partial x_n}(a) \neq 0$. Par le TFI, $\Gamma$ est localement le graphe $x_n = \varphi(x_1, \dots, x_{n-1})$ avec $\varphi$ de classe $\mathcal{C}^1$.
+Pour tout $h \in \Ker dg(a)$, $h = (h', d\varphi(a')(h'))$ est tangent à la courbe $\gamma(t) = (a' + th', \varphi(a' + th')) \subset \Gamma$. La fonction $t \mapsto f(\gamma(t))$ présentant un minimum en $0$, $df(a)(h) = 0$.
+\end{step}
+\begin{step}[Colinéarité des gradients]
+Ainsi $\Ker dg(a) \subset \Ker df(a)$ : comme deux formes linéaires dont l'une s'annule sur le noyau de l'autre sont proportionnelles, il existe $\lambda \in \R$ tel que $df(a) = \lambda dg(a)$, soit $\nabla f(a) = \lambda \nabla g(a)$.
+\end{step}
+\end{proof}
+\begin{altproof}[Méthode de pénalisation quadratique (sans fonctions implicites)]
+\begin{step}[Suite de minima pénalisés sur une boule compacte]
+Choisissons $r > 0$ tel que $\overline{B}(a, r) \subset U$ et $f(x) \ge f(a)$ pour tout $x \in \Gamma \cap \overline{B}(a, r)$.
+Pour chaque $k \ge 1$, la fonction continue $F_k(x) = f(x) + \frac{k}{2} g(x)^2 + \frac{1}{2}\|x - a\|^2$ atteint son minimum sur le compact $\overline{B}(a, r)$ en un point $x_k$.
+Comme $F_k(x_k) \le F_k(a) = f(a)$, on a $\frac{k}{2} g(x_k)^2 \le f(a) - f(x_k)$ (borné), donc $g(x_k) \to 0$. Toute valeur d'adhérence $\bar{x}$ de $(x_k)$ appartient donc à $\Gamma \cap \overline{B}(a, r)$ et vérifie $f(\bar{x}) + \frac{1}{2}\|\bar{x} - a\|^2 \le f(a) \le f(\bar{x})$, d'où $\bar{x} = a$ : ainsi $x_k \to a$.
+\end{step}
+\begin{step}[Passage à la limite dans l'équation d'Euler]
+Pour $k$ assez grand, $x_k \in B(a, r)$ (ouvert), donc $\nabla F_k(x_k) = 0$, soit :
+$$\nabla f(x_k) + k g(x_k) \nabla g(x_k) + (x_k - a) = 0.$$
+En prenant le produit scalaire avec $\nabla g(x_k)$ (non nul pour $k$ grand car $\nabla g(a) \neq 0$), le scalaire $\lambda_k = -k g(x_k)$ converge vers $\lambda = \frac{\langle \nabla f(a), \nabla g(a) \rangle}{\|\nabla g(a)\|^2}$, et par passage à la limite $\nabla f(a) = \lambda \nabla g(a)$ !
+\end{step}
+\end{altproof}
+\begin{jury}
+\item La preuve par pénalisation quadratique ne nécessite même pas le théorème des fonctions implicites et introduit l'idée fondamentale de l'optimisation numérique !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Résolution de l'équation de la chaleur par séries de Fourier]
+\meta{id}{demo-edp-chaleur-fourier}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-34-calcul-diff-edp}
+\meta{domain}{Analyse}
+\meta{exigibilite}{classique}
+\meta{boardtime}{8 min}
+\meta{keyidea}{Séparer les variables $u_n(x,t) = e^{-n^2 t}\sin(nx)$, superposer $u(x,t) = \sum_{n \ge 1} b_n e^{-n^2 t}\sin(nx)$ et montrer le caractère $\mathcal{C}^\infty$ pour $t > 0$ par convergence normale grâce à la décroissance gaussienne $e^{-n^2 t}$.}
+\meta{lessons}{AG-246, AG-241}
+\begin{statement}
+Soit $f : [0, \pi] \to \R$ continue telle que $f(0) = f(\pi) = 0$, de coefficients de Fourier sinus $b_n = \frac{2}{\pi}\int_0^\pi f(x)\sin(nx)\,dx$. La fonction $u(x, t) = \sum_{n=1}^{+\infty} b_n e^{-n^2 t}\sin(nx)$ est de classe $\mathcal{C}^\infty$ sur $[0, \pi] \times ]0, +\infty[$, vérifie $\frac{\partial u}{\partial t} = \frac{\partial^2 u}{\partial x^2}$ et $u(0, t) = u(\pi, t) = 0$.
+\end{statement}
+\begin{proof}
+\begin{step}[Régularité $\mathcal{C}^\infty$ pour $t > 0$]
+Notons que $|b_n| \le 2\|f\|_\infty$. Fixons $t_0 > 0$ et $p, q \in \N$. Sur $[0, \pi] \times [t_0, +\infty[$, les dérivées partielles successives de $u_n(x, t) = b_n e^{-n^2 t}\sin(nx)$ vérifient :
+$$\left|\frac{\partial^{p+q} u_n}{\partial t^p \partial x^q}(x, t)\right| \le 2\|f\|_\infty \, n^{2p + q} e^{-n^2 t_0}.$$
+Comme $n^2 \cdot n^{2p+q} e^{-n^2 t_0} \to 0$, la série de terme général $n^{2p+q} e^{-n^2 t_0}$ converge. Par convergence normale de toutes les dérivées sur $[0, \pi] \times [t_0, +\infty[$ (pour tout $t_0 > 0$), $u$ est $\mathcal{C}^\infty$ sur $[0, \pi] \times ]0, +\infty[$.
+\end{step}
+\begin{step}[Vérification de l'EDP et unicité par énergie]
+En dérivant terme à terme, $\frac{\partial u}{\partial t} = \sum_{n=1}^{+\infty} (-n^2) b_n e^{-n^2 t}\sin(nx) = \frac{\partial^2 u}{\partial x^2}$, et $u(0, t) = u(\pi, t) = 0$.
+L'unicité d'une solution régulière vérifiant $u(\cdot, 0) = f$ découle de la décroissance de l'énergie $E(t) = \frac{1}{2}\int_0^\pi w(x, t)^2\,dx$ (pour la différence $w$ de deux solutions) : par IPP, $E'(t) = \int_0^\pi w \frac{\partial^2 w}{\partial x^2}\,dx = -\int_0^\pi \left(\frac{\partial w}{\partial x}\right)^2 dx \le 0$, donc $0 \le E(t) \le E(0) = 0$, soit $w \equiv 0$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Exemple spectaculaire d'effet régularisant : même si la donnée initiale $f$ est seulement continue, la solution devient instantanément $\mathcal{C}^\infty$ pour tout $t > 0$ !
+\end{jury}
+\end{demonstration}
+
+\end{document}

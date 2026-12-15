@@ -1,0 +1,92 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Espaces de Hilbert, théorème de Riesz et grands théorèmes de Banach}
+\concours{agreg}
+\chapterid{agreg-ch-33-hilbert-banach}
+\domain{Analyse}
+\level{L3}
+\order{33}
+\readingtime{45}
+\programref{MP* · L3 · Analyse fonctionnelle · Agrég. interne (Leçons 204, 212, 224)}
+\sourcelabel{Bibm@th, Exo7 \& H. Brezis — Espaces de Hilbert et Banach (MP*/L3)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+\linkedmethods{m-agreg-hilbert-projection,m-agreg-baire-banach}
+\linkedexercises{ex-agreg-hilb-1,ex-agreg-hilb-2}
+\linkeddemos{demo-projection-hilbert,demo-riesz-hilbert,demo-lax-milgram,demo-baire-banach-steinhaus}
+
+\begin{document}
+\maketitle
+
+L'analyse fonctionnelle linéaire (espaces préhilbertiens de dimension infinie, théorème de projection sur un convexe fermé complet, théorème de représentation de Riesz, bases hilbertiennes, lemme de Baire et théorème de Banach-Steinhaus) unifie l'analyse de Fourier, les espaces $L^2$ et la théorie des opérateurs.
+
+\begin{objectives}
+\item Démontrer et exploiter le théorème de projection orthogonale sur un convexe fermé non vide d'un espace de Hilbert.
+\item Appliquer le théorème de représentation de Riesz et les propriétés des bases hilbertiennes (Bessel, Parseval).
+\item Maîtriser le théorème de Baire et ses grandes conséquences dans les espaces de Banach (Banach-Steinhaus, application ouverte, graphe fermé).
+\end{objectives}
+
+\section{Espaces de Hilbert et projection orthogonale}
+
+\begin{definition}[Espace de Hilbert]
+Un \textbf{espace de Hilbert} est un espace préhilbertien (réel ou complexe) complet pour la norme euclidienne/hermitienne $\|x\| = \sqrt{\langle x, x \rangle}$. La norme vérifie l'\textbf{identité du parallélogramme} :
+$$\forall x, y \in H, \qquad \|x + y\|^2 + \|x - y\|^2 = 2\bigl(\|x\|^2 + \|y\|^2\bigr).$$
+Exemples fondamentaux : $\ell^2(\N)$, $L^2(I)$ et l'espace de Sobolev $H^1(I)$.
+\end{definition}
+
+\begin{theorem}[Projection sur un convexe fermé non vide]
+Soit $H$ un espace de Hilbert réel et $C \subset H$ un convexe fermé non vide. Pour tout $x \in H$, il existe un unique $p_C(x) \in C$ tel que $\|x - p_C(x)\| = d(x, C) = \inf_{y \in C} \|x - y\|$. De plus, $p = p_C(x)$ est caractérisé par l'inéquation variationnelle :
+$$p \in C \quad \text{et} \quad \forall y \in C, \quad \langle x - p, y - p \rangle \le 0.$$
+Si $C = F$ est un sous-espace vectoriel fermé de $H$, cette condition équivaut à $x - p \in F^\perp$, l'application $p_F$ est linéaire continue de norme $1$ (si $F \neq \{0\}$) et $H = F \oplus^\perp F^\perp$. En particulier, $(F^\perp)^\perp = \overline{F}$ et $F$ est dense dans $H$ si et seulement si $F^\perp = \{0\}$.
+\end{theorem}
+
+\begin{theorem}[Théorème de représentation de Riesz]
+Soit $H$ un espace de Hilbert et $H' = \mathcal{L}_c(H, \K)$ son dual topologique. L'application :
+$$\Phi : H \longrightarrow H', \qquad y \longmapsto \varphi_y : x \mapsto \langle x, y \rangle$$
+est une bijection isométrique (linéaire sur $\R$, antilinéaire sur $\C$ selon la convention du produit scalaire) : pour toute forme linéaire continue $\varphi \in H'$, il existe un unique $y \in H$ tel que $\forall x \in H,\; \varphi(x) = \langle x, y \rangle$, et $\|\varphi\|_{H'} = \|y\|_H$.
+\end{theorem}
+
+\begin{theorem}[Bases hilbertiennes et égalité de Parseval]
+Soit $(e_n)_{n \in \N}$ une famille orthonormale dans un espace de Hilbert séparable $H$. Les conditions suivantes sont équivalentes :
+\begin{enumerate}
+  \item $\Vect(e_n)_{n \in \N}$ est dense dans $H$ (on dit que $(e_n)$ est une \textbf{base hilbertienne}) ;
+  \item $\bigl(\forall n \in \N,\; \langle x, e_n \rangle = 0\bigr) \implies x = 0$ ;
+  \item pour tout $x \in H$, $x = \sum_{n=0}^{+\infty} \langle x, e_n \rangle e_n$ au sens de la norme de $H$ ;
+  \item pour tout $x \in H$, $\|x\|^2 = \sum_{n=0}^{+\infty} |\langle x, e_n \rangle|^2$ (\textbf{identité de Parseval}).
+\end{enumerate}
+\end{theorem}
+
+\section{Théorème de Baire et grands théorèmes de Banach}
+
+\begin{theorem}[Théorème de Baire]
+Dans un espace métrique complet $(E, d)$, toute intersection dénombrable d'ouverts denses est dense dans $E$. De manière équivalente, si $E = \bigcup_{n \in \N} F_n$ est une réunion dénombrable de fermés, alors au moins l'un des $F_n$ est d'intérieur non vide.
+\end{theorem}
+
+\begin{theorem}[Théorème de Banach-Steinhaus (principe de la borne uniforme)]
+Soient $E$ un espace de Banach, $F$ un espace vectoriel normé et $(T_i)_{i \in I}$ une famille d'opérateurs linéaires continus de $E$ dans $F$. Si la famille est \textbf{simplement bornée} ($\forall x \in E,\; \sup_{i \in I} \|T_i(x)\|_F < +\infty$), alors elle est \textbf{uniformément bornée} en norme d'opérateur :
+$$\sup_{i \in I} \|T_i\|_{\mathcal{L}_c(E,F)} < +\infty.$$
+En particulier, une limite simple d'une suite d'opérateurs linéaires continus sur un Banach est linéaire continue.
+\end{theorem}
+
+\begin{theorem}[Application ouverte, isomorphisme de Banach et graphe fermé]
+Soient $E$ et $F$ deux espaces de Banach et $T \in \mathcal{L}_c(E, F)$.
+\begin{enumerate}
+  \item \textbf{Application ouverte :} si $T$ est surjective, l'image de tout ouvert de $E$ est un ouvert de $F$.
+  \item \textbf{Isomorphisme de Banach :} si $T$ est bijective, alors $T^{-1}$ est automatiquement continue.
+  \item \textbf{Graphe fermé :} une application linéaire $u : E \to F$ est continue si et seulement si son graphe $\Gamma_u = \{(x, u(x)) \mid x \in E\}$ est fermé dans $E \times F$ (autrement dit : si $x_n \to x$ et $u(x_n) \to y$, alors $y = u(x)$).
+\end{enumerate}
+\end{theorem}
+
+\begin{example}[Conséquence classique de Baire : dimension d'un Banach]
+Un espace de Banach de dimension infinie ne peut jamais admettre une base algébrique (de Hamel) dénombrable : sinon $E = \bigcup_{n \ge 1} \Vect(e_1, \dots, e_n)$ serait réunion dénombrable de fermés d'intérieur vide, contredisant Baire. En particulier, $\R[X]$ ne peut être muni d'aucune norme complète !
+\end{example}
+
+\begin{counterexample}[Un sous-espace non fermé n'a pas de supplémentaire orthogonal]
+Dans $H = \ell^2(\N)$, le sous-espace $F = c_{00}(\N)$ des suites nulles à partir d'un certain rang est dense, donc $F^\perp = \{0\}$ et $F \oplus F^\perp = F \neq H$. L'hypothèse de \textbf{fermeture} de $F$ dans le théorème de projection est indispensable.
+\end{counterexample}
+
+\begin{jury}[Point de vigilance du jury]
+Pour appliquer Banach-Steinhaus, il faut impérativement que l'espace de \textbf{départ} $E$ soit complet (Banach) ; l'espace d'arrivée $F$ n'a pas besoin d'être complet. Pour le théorème de l'application ouverte ou du graphe fermé, les \textbf{deux} espaces $E$ et $F$ doivent être complets.
+\end{jury}
+
+\end{document}

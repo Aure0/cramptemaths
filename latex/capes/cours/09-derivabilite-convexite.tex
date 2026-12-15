@@ -1,0 +1,80 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Dérivabilité, fonctions usuelles et convexité}
+\concours{capes}
+\chapterid{capes-ch-09-derivabilite}
+\domain{Analyse}
+\order{9}
+\readingtime{30}
+\programref{Bibm@th CAPES · Première/Terminale Spécialité \& L1 Analyse}
+\sourcelabel{Bibm@th — Dérivabilité, fonctions usuelles et convexité (CAPES)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=capes/index}
+\linkedmethods{m-capes-inegalites-taf,m-capes-convexite}
+\linkedexercises{ex-capes-deriv-1,ex-capes-conv-1}
+\linkeddemos{demo-capes-rolle,demo-capes-taf,demo-capes-exp-uniq,demo-jensen}
+
+\begin{document}
+\maketitle
+
+La dérivation relie géométrie (tangentes, extrema, convexité) et analyse quantitative (théorème de Rolle, accroissements finis, inégalité des accroissements finis, dérivées successives, fonctions trigonométriques réciproques, $\exp$ et $\ln$).
+
+\begin{objectives}
+\item Démontrer le théorème de Rolle, le théorème et l'inégalité des accroissements finis, et le théorème de prolongement $\mathcal{C}^1$.
+\item Connaître parfaitement les fonctions usuelles ($\exp$, $\ln$, $\arcsin$, $\arccos$, $\arctan$, $\cosh$, $\sinh$) et leurs dérivées.
+\item Exploiter la convexité (inégalité des pentes, position par rapport aux cordes/tangentes, inégalité de Jensen).
+\end{objectives}
+
+\section{Théorèmes fondamentaux de la dérivation}
+
+\begin{theorem}[Théorème de Rolle]
+Soit $f : [a, b] \to \R$ ($a < b$) continue sur $[a, b]$, dérivable sur $]a, b[$, telle que $f(a) = f(b)$. Alors il existe $c \in ]a, b[$ tel que $f'(c) = 0$.
+\end{theorem}
+
+\begin{proof}
+Comme $f$ est continue sur le segment $[a, b]$, elle y atteint son minimum $m$ et son maximum $M$. Si $m = M$, $f$ est constante et $f'(c) = 0$ pour tout $c \in ]a, b[$. Sinon, comme $f(a) = f(b)$, l'un au moins des extrema $m$ ou $M$ est atteint en un point intérieur $c \in ]a, b[$, donc $f'(c) = 0$ par condition nécessaire d'extremum local.
+\end{proof}
+
+\begin{theorem}[Théorème et inégalité des accroissements finis (TAF / IAF)]
+Soit $f : [a, b] \to \R$ continue sur $[a, b]$ et dérivable sur $]a, b[$.
+\begin{enumerate}
+\item Il existe $c \in ]a, b[$ tel que $f(b) - f(a) = f'(c)(b - a)$.
+\item S'il existe $M \ge 0$ tel que $|f'(t)| \le M$ pour tout $t \in ]a, b[$, alors $|f(b) - f(a)| \le M|b - a|$ (valable également pour $f : [a, b] \to \C$ ou $\R^n$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proposition}[Formule de Leibniz et théorème de la limite de la dérivée]
+Si $f, g$ sont $n$ fois dérivables sur $I$, alors $(fg)^{(n)} = \sum_{k=0}^n \binom{n}{k} f^{(k)} g^{(n-k)}$.
+Si $f$ est continue sur $I$, dérivable sur $I \setminus \{a\}$ et si $\lim_{x \to a} f'(x) = \ell \in \R$, alors $f$ est dérivable en $a$ et $f'(a) = \ell$ (donc $f'$ est continue en $a$).
+\end{proposition}
+
+\section{Fonctions usuelles et réciproques}
+
+\begin{proposition}[Dérivées des fonctions circulaires réciproques]
+\begin{itemize}
+\item $\arcsin : [-1, 1] \to [-\frac{\pi}{2}, \frac{\pi}{2}]$, dérivable sur $]-1, 1[$, $\arcsin'(x) = \frac{1}{\sqrt{1-x^2}}$.
+\item $\arccos : [-1, 1] \to [0, \pi]$, dérivable sur $]-1, 1[$, $\arccos'(x) = -\frac{1}{\sqrt{1-x^2}}$, et $\arcsin x + \arccos x = \frac{\pi}{2}$.
+\item $\arctan : \R \to ]-\frac{\pi}{2}, \frac{\pi}{2}[$, $\arctan'(x) = \frac{1}{1+x^2}$, et pour $x > 0$, $\arctan x + \arctan(1/x) = \frac{\pi}{2}$ (et $-\frac{\pi}{2}$ si $x < 0$).
+\end{itemize}
+\end{proposition}
+
+\section{Fonctions convexes}
+
+\begin{definition}[Fonction convexe]
+Une fonction $f : I \to \R$ sur un intervalle $I$ est \textbf{convexe} si pour tous $x, y \in I$ et tout $t \in [0, 1]$ :
+$$f(tx + (1-t)y) \le t f(x) + (1-t) f(y).$$
+\end{definition}
+
+\begin{theorem}[Caractérisations et inégalité de Jensen]
+\begin{enumerate}
+\item Si $f$ est dérivable sur $I$, $f$ est convexe $\iff$ $f'$ est croissante $\iff$ la courbe de $f$ est au-dessus de toutes ses tangentes : $\forall x, a \in I,\; f(x) \ge f(a) + f'(a)(x-a)$.
+\item Si $f$ est deux fois dérivable sur $I$, $f$ est convexe $\iff$ $\forall x \in I,\; f''(x) \ge 0$.
+\item \textbf{Inégalité de Jensen :} si $f$ est convexe sur $I$, pour tous $x_1, \dots, x_n \in I$ et $\lambda_1, \dots, \lambda_n \ge 0$ de somme $1$, $f\!\left(\sum_{k=1}^n \lambda_k x_k\right) \le \sum_{k=1}^n \lambda_k f(x_k)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{jury}[Point de vigilance du jury]
+Le théorème de Rolle et l'égalité des accroissements finis sont \textbf{faux pour les fonctions à valeurs complexes} ! Contre-exemple : $f(t) = e^{it}$ sur $[0, 2\pi]$ vérifie $f(0) = f(2\pi) = 1$ mais $|f'(t)| = 1 \neq 0$ partout. En revanche, l'\textbf{inégalité} des accroissements finis reste vraie dans $\C$.
+\end{jury}
+
+\end{document}

@@ -1,0 +1,66 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Formes bilinéaires symétriques, formes quadratiques et coniques}
+\concours{agreg}
+\chapterid{agreg-ch-07-quadratiques}
+\domain{Algèbre \& Géométrie}
+\order{7}
+\readingtime{35}
+\programref{Bibm@th Agrég. interne · Leçons 123, 124, 125}
+\sourcelabel{Bibm@th — Formes quadratiques et coniques (Agrég. interne)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+\linkedmethods{m-agreg-reduction-gauss-signature}
+\linkedexercises{ex-agreg-quad-1}
+\linkeddemos{demo-sylvester,demo-reduction-gauss,demo-critere-sylvester-sdp}
+
+\begin{document}
+\maketitle
+
+Les formes quadratiques, la réduction de Gauss, la loi d'inertie de Sylvester, les critères de positivité et la classification affine et euclidienne des coniques (ellipses, hyperboles, paraboles) sont des classiques absolus de l'Agrégation interne.
+
+\begin{objectives}
+\item Déterminer le rang, le noyau, le cône isotrope et la signature d'une forme quadratique réelle par réduction de Gauss ou diagonalisation orthogonale.
+\item Démontrer et appliquer la loi d'inertie de Sylvester et le critère de Sylvester par les mineurs principaux.
+\item Réduire l'équation d'une conique dans un repère orthonormé et identifier ses éléments géométriques (foyers, directrices, excentricité).
+\end{objectives}
+
+\section{Réduction de Gauss et loi d'inertie de Sylvester}
+
+\begin{definition}[Forme quadratique, forme polaire et cône isotrope]
+Soit $E$ un $\K$-espace vectoriel ($\operatorname{car}\K \neq 2$). Une \textbf{forme quadratique} $q : E \to \K$ est associée à une unique forme bilinéaire symétrique $\varphi$ (sa \textbf{forme polaire}) donnée par $\varphi(x, y) = \frac{1}{2}\big(q(x + y) - q(x) - q(y)\big)$. Le \textbf{noyau} de $q$ est $\Ker(q) = \{x \in E \mid \forall y \in E,\; \varphi(x, y) = 0\}$, son rang est $\rg(q) = \dim E - \dim \Ker(q)$, et son \textbf{cône isotrope} est $\mathcal{C}(q) = \{x \in E \mid q(x) = 0\}$.
+\end{definition}
+
+\begin{theorem}[Loi d'inertie de Sylvester]
+Soit $q$ une forme quadratique sur un $\R$-espace vectoriel $E$ de dimension finie $n$. Il existe une base $q$-orthogonale $(e_1, \dots, e_n)$ et un unique couple d'entiers $(p, s)$ (la \textbf{signature} de $q$) tels que :
+$$q\!\left(\sum_{i=1}^n x_i e_i\right) = x_1^2 + \dots + x_p^2 - x_{p+1}^2 - \dots - x_{p+s}^2, \qquad p + s = \rg(q).$$
+De plus, $p$ est la dimension maximale d'un sous-espace sur lequel $q$ est définie positive, et $s$ celle où $q$ est définie négative.
+\end{theorem}
+
+\begin{theorem}[Critère de Sylvester (mineurs principaux)]
+Une matrice symétrique réelle $A = (a_{i,j}) \in \mathcal{S}_n(\R)$ est définie positive ($A \in \mathcal{S}_n^{++}(\R)$) si et seulement si ses $n$ mineurs principaux dominants $\Delta_k = \det(a_{i,j})_{1 \le i,j \le k}$ sont tous \textbf{strictement positifs} pour $k = 1, \dots, n$.
+\end{theorem}
+
+\begin{example}[Réduction de Gauss sur $\R^3$]
+Réduisons $q(x, y, z) = xy + yz + zx$ (aucun terme carré pur). On utilise l'identité $4ab = (a+b)^2 - (a-b)^2$ :
+$$q(x, y, z) = (x + z)(y + z) - z^2 = \frac{1}{4}(x + y + 2z)^2 - \frac{1}{4}(x - y)^2 - z^2.$$
+Les trois formes linéaires $(x+y+2z, x-y, z)$ étant indépendantes, $q$ est non dégénérée de rang $3$ et de signature $(1, 2)$.
+\end{example}
+
+\section{Classification des coniques}
+
+\begin{proposition}[Coniques propres du plan euclidien]
+Une courbe d'équation $ax^2 + 2bxy + cy^2 + 2dx + 2ey + f = 0$ ($a, b, c$ non tous nuls) a pour forme quadratique associée $q(x,y) = ax^2 + 2bxy + cy^2$ de matrice $M = \begin{pmatrix} a & b \\ b & c \end{pmatrix}$ et de déterminant $\delta = ac - b^2$ :
+\begin{itemize}
+\item $\delta > 0$ : genre \textbf{ellipse} (réduite : $\frac{X^2}{\alpha^2} + \frac{Y^2}{\beta^2} = 1$, excentricité $0 \le e < 1$).
+\item $\delta < 0$ : genre \textbf{hyperbole} (réduite : $\frac{X^2}{\alpha^2} - \frac{Y^2}{\beta^2} = 1$, excentricité $e > 1$).
+\item $\delta = 0$ : genre \textbf{parabole} (réduite : $Y^2 = 2pX$, excentricité $e = 1$).
+\end{itemize}
+Définition bifocale / monofocale : $MF = e \cdot d(M, \mathcal{D})$ ; en polaires centrées au foyer : $r(\theta) = \frac{p}{1 + e\cos\theta}$.
+\end{proposition}
+
+\begin{jury}[Point de vigilance du jury]
+Attention à ne pas confondre la \textbf{congruence} de matrices ($B = P^T A P$, qui conserve la signature et le rang) avec la \textbf{similitude} ($B = P^{-1} A P$, qui conserve les valeurs propres) ! Deux matrices symétriques peuvent être congruentes sans avoir les mêmes valeurs propres (seul le nombre de valeurs propres $> 0$, $< 0$ et $= 0$ est conservé).
+\end{jury}
+
+\end{document}

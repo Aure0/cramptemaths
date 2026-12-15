@@ -1,0 +1,72 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Mesure, intégration de Lebesgue et espaces $L^p$}
+\concours{agreg}
+\chapterid{agreg-ch-24-lebesgue}
+\domain{Analyse}
+\level{L3}
+\order{24}
+\readingtime{40}
+\programref{Passerelle L3 / Agrég. interne · Intégration de Lebesgue · Leçons 209, 211, 219}
+\sourcelabel{Bibm@th, Exo7 L3 \& Briane-Pagès — Théorie de l'intégration}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+\linkedmethods{m-agreg-lebesgue-cvd,m-agreg-lp-holder}
+\linkedexercises{ex-agreg-leb-1,ex-agreg-leb-2,ex-agreg-leb-3}
+\linkeddemos{demo-beppo-levi,demo-lemme-fatou,demo-cvd-lebesgue,demo-holder-minkowski,demo-riesz-fischer,demo-fubini-contre-exemple}
+
+\begin{document}
+\maketitle
+
+Si les épreuves de l'Agrégation interne reposent principalement sur l'intégrale de Riemann (continue par morceaux) et les théorèmes de convergence dominée sur un intervalle, la maîtrise du cadre unifié de Lebesgue (L3) offre un recul décisif pour les probabilités, les séries de Fourier, les espaces de Hilbert $L^2$ et les théorèmes de Fubini-Tonelli.
+
+\begin{objectives}
+\item Manipuler les tribus, mesures positives, fonctions mesurables et propriétés vraies presque partout.
+\item Appliquer sans confusion les trois grands théorèmes de passage à la limite : convergence monotone (Beppo Levi), lemme de Fatou et convergence dominée de Lebesgue.
+\item Exploiter les théorèmes de Fubini-Tonelli et la structure d'espace de Banach des espaces $L^p$ (inégalités de Hölder, Minkowski et théorème de Riesz-Fischer).
+\end{objectives}
+
+\section{Théorèmes fondamentaux de convergence}
+
+\begin{definition}[Espace mesuré et intégrale de Lebesgue]
+Un \textbf{espace mesuré} est un triplet $(X, \mathcal{A}, \mu)$ où $\mathcal{A}$ est une tribu sur $X$ et $\mu : \mathcal{A} \to [0, +\infty]$ est une mesure ($\sigma$-additive avec $\mu(\emptyset) = 0$). Pour une fonction mesurable positive $f : X \to [0, +\infty]$, on définit $\int_X f\,d\mu = \sup\left\{\int_X \varphi\,d\mu \mid 0 \le \varphi \le f,\; \varphi \text{ étagée}\right\}$. Une fonction mesurable $f : X \to \C$ est \textbf{intégrable} ($f \in \mathcal{L}^1(X, \mu)$) si $\int_X |f|\,d\mu < +\infty$.
+\end{definition}
+
+\begin{theorem}[Beppo Levi, Lemme de Fatou et Convergence dominée de Lebesgue]
+Soit $(f_n)_{n \ge 0}$ une suite de fonctions mesurables sur $(X, \mathcal{A}, \mu)$.
+\begin{enumerate}
+\item \textbf{Convergence monotone (Beppo Levi) :} si $0 \le f_0 \le f_1 \le \dots$ p.p., alors
+$$\int_X \left(\lim_{n \to \infty} f_n\right) d\mu = \lim_{n \to \infty} \int_X f_n\,d\mu \in [0, +\infty].$$
+\item \textbf{Lemme de Fatou :} si $f_n \ge 0$ p.p., alors $\int_X \liminf_{n \to \infty} f_n\,d\mu \le \liminf_{n \to \infty} \int_X f_n\,d\mu$.
+\item \textbf{Convergence dominée de Lebesgue :} si $f_n \to f$ p.p. et s'il existe $g \in \mathcal{L}^1(X, \mu)$ positive telle que $|f_n| \le g$ p.p. pour tout $n$, alors $f \in \mathcal{L}^1(X, \mu)$, $\int_X |f_n - f|\,d\mu \to 0$ et $\lim_{n \to \infty} \int_X f_n\,d\mu = \int_X f\,d\mu$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Théorèmes de Tonelli et de Fubini]
+Soient $(X, \mathcal{A}, \mu)$ et $(Y, \mathcal{B}, \nu)$ deux espaces mesurés $\sigma$-finis et $f : X \times Y \to \C$ mesurable pour la tribu produit.
+\begin{itemize}
+\item \textbf{Tonelli (fonctions positives) :} si $f \ge 0$, alors les intégrales itérées existent dans $[0, +\infty]$ et sont toujours égales : $\iint_{X \times Y} f\,d(\mu \otimes \nu) = \int_X \left(\int_Y f(x,y)\,d\nu(y)\right)d\mu(x) = \int_Y \left(\int_X f(x,y)\,d\mu(x)\right)d\nu(y)$.
+\item \textbf{Fubini (fonctions intégrables) :} si $\iint |f|\,d(\mu \otimes \nu) < +\infty$ (vérifié en pratique par Tonelli sur $|f|$), alors l'interversion est licite.
+\end{itemize}
+\end{theorem}
+
+\section{Espaces $L^p$, inégalités de Hölder et Riesz-Fischer}
+
+\begin{theorem}[Inégalités de Hölder, Minkowski et complétude ($L^p$)]
+Soient $p \in [1, +\infty]$ et $q \in [1, +\infty]$ conjugués ($\frac{1}{p} + \frac{1}{q} = 1$). On note $L^p(X, \mu)$ le quotient de $\mathcal{L}^p$ par l'égalité presque partout, muni de $\|f\|_p = \left(\int_X |f|^p\,d\mu\right)^{1/p}$ (et $\|f\|_\infty = \operatorname{ess\,sup}|f|$).
+\begin{enumerate}
+\item \textbf{Inégalité de Hölder :} si $f \in L^p$ et $g \in L^q$, alors $fg \in L^1$ et $\|fg\|_1 \le \|f\|_p \|g\|_q$.
+\item \textbf{Inégalité de Minkowski :} $\|f + g\|_p \le \|f\|_p + \|g\|_p$, donc $\|\cdot\|_p$ est une norme sur $L^p$.
+\item \textbf{Théorème de Riesz-Fischer :} $(L^p(X, \mu), \|\cdot\|_p)$ est un espace de Banach (et $L^2(X, \mu)$ est un espace de Hilbert). De toute suite convergeant dans $L^p$, on peut extraire une sous-suite convergeant presque partout.
+\end{enumerate}
+\end{theorem}
+
+\begin{example}[Échec de la convergence dominée sans domination et échec de Fubini]
+La « bosse glissante » $f_n = \mathbf{1}_{[n, n+1]}$ converge simplement vers $0$ sur $\R$, mais $\int_\R f_n = 1 \not\to 0$ (pas de fonction dominante intégrable). Pour Fubini, $f(x, y) = \frac{x^2 - y^2}{(x^2 + y^2)^2}$ sur $[0, 1]^2$ vérifie $\int_0^1 \left(\int_0^1 f\,dy\right)dx = \frac{\pi}{4}$ mais $\int_0^1 \left(\int_0^1 f\,dx\right)dy = -\frac{\pi}{4}$ car $f \notin L^1([0,1]^2)$.
+\end{example}
+
+\begin{jury}[Vigilance du jury : différence entre $\mathcal{L}^p$ et $L^p$]
+Ne pas confondre une fonction et sa classe d'équivalence presque partout : sur $\mathcal{L}^1(\R)$, $\|f\|_1 = 0$ n'implique pas $f = 0$ partout mais seulement $f = 0$ presque partout (ex. $\mathbf{1}_\Q$). En revanche, si $f$ est \textbf{continue} et $\int |f| = 0$, alors $f$ est identiquement nulle.
+\end{jury}
+
+\end{document}

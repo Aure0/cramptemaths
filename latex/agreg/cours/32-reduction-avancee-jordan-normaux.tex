@@ -1,0 +1,90 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Réduction avancée : nilpotents, Jordan, commutant et endomorphismes normaux}
+\concours{agreg}
+\chapterid{agreg-ch-32-reduction-avancee}
+\domain{Algèbre \& Géométrie}
+\level{L3}
+\order{32}
+\readingtime{45}
+\programref{MP* · L3 · Gourdon · Bibm@th Spé · Agrég. interne (Leçons 116--120)}
+\sourcelabel{Bibm@th Spé, Maths-France \& X. Gourdon — Réduction avancée (MP*/L3)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+\linkedmethods{m-agreg-jordan-nilpotents,m-agreg-commutant-normaux}
+\linkedexercises{ex-agreg-jord-1,ex-agreg-jord-2}
+\linkeddemos{demo-fitting-jordan,demo-commutant-cyclique,demo-endomorphisme-normal}
+
+\begin{document}
+\maketitle
+
+Au-delà de la diagonalisation et de la décomposition de Dunford, l'écrit et l'oral de l'Agrégation interne (et le programme MP*) mobilisent la classification complète des endomorphismes nilpotents, la réduction de Jordan, l'étude du commutant $\mathcal{C}(u)$ et des endomorphismes cycliques, ainsi que la théorie spectrale des endomorphismes normaux et du quotient de Rayleigh.
+
+\begin{objectives}
+\item Classifier les endomorphismes nilpotents à similitude près via la suite des noyaux itérés $\Ker(u^k)$ et les blocs de Jordan.
+\item Appliquer le lemme de Fitting et la décomposition en sous-espaces caractéristiques pour obtenir la forme réduite de Jordan.
+\item Déterminer la dimension et la structure du commutant $\mathcal{C}(u)$ (cas diagonalisable, cas cyclique).
+\item Réduire les endomorphismes normaux, hermitiens et unitaires en base orthonormée et exploiter le quotient de Rayleigh.
+\end{objectives}
+
+\section{Endomorphismes nilpotents, lemme de Fitting et réduction de Jordan}
+
+\begin{theorem}[Lemme de Fitting]
+Soit $E$ un $\K$-espace vectoriel de dimension finie $n$ et $u \in \mathcal{L}(E)$. Les suites $(\Ker u^k)_{k \in \N}$ (croissante) et $(\Im u^k)_{k \in \N}$ (décroissante) sont stationnaires à partir d'un même rang minimal $p \le n$, et l'on a :
+$$E = \Ker(u^p) \oplus \Im(u^p).$$
+De plus, ces deux sous-espaces sont stables par $u$, la restriction de $u$ à $\Ker(u^p)$ est nilpotente et la restriction de $u$ à $\Im(u^p)$ est un automorphisme.
+\end{theorem}
+
+\begin{theorem}[Classification des endomorphismes nilpotents (forme de Jordan)]
+Soit $u \in \mathcal{L}(E)$ un endomorphisme nilpotent d'indice $p \ge 1$ ($u^p = 0$, $u^{p-1} \neq 0$). Il existe des vecteurs $x_1, \dots, x_r \in E$ et des entiers $p = d_1 \ge d_2 \ge \dots \ge d_r \ge 1$ tels que :
+$$E = \bigoplus_{j=1}^{r} \Vect\bigl(x_j, u(x_j), \dots, u^{d_j - 1}(x_j)\bigr).$$
+Dans la base adaptée associée, la matrice de $u$ est diagonale par blocs constituée de blocs de Jordan nilpotents $J_{d_j}(0)$. Pour tout $k \ge 1$, le nombre de blocs de taille $\ge k$ vaut $c_k = \dim\Ker(u^k) - \dim\Ker(u^{k-1})$ ; en particulier le nombre total de blocs vaut $\dim\Ker(u)$ et deux matrices nilpotentes sont semblables si et seulement si $\rg(A^k) = \rg(B^k)$ pour tout $k \in \{1, \dots, n\}$.
+\end{theorem}
+
+\begin{corollary}[Théorème de Jordan]
+Si $\chi_u = \prod_{i=1}^s (X - \lambda_i)^{m_i}$ est scindé sur $\K$, alors $E = \bigoplus_{i=1}^s \Ker(u - \lambda_i \Id)^{m_i}$ (sous-espaces caractéristiques). En appliquant la réduction nilpotente à $(u - \lambda_i \Id)$ sur chaque sous-espace caractéristique, $u$ est semblable à une matrice diagonale par blocs de Jordan $J_{d}(\lambda_i)$, unique à l'ordre des blocs près.
+\end{corollary}
+
+\section{Endomorphismes cycliques et commutant}
+
+\begin{definition}[Endomorphisme cyclique et commutant]
+Un endomorphisme $u \in \mathcal{L}(E)$ ($\dim E = n$) est dit \textbf{cyclique} s'il existe $x \in E$ tel que $(x, u(x), \dots, u^{n-1}(x))$ soit une base de $E$ (sa matrice est alors une matrice compagnon). Le \textbf{commutant} de $u$ est la sous-algèbre $\mathcal{C}(u) = \{v \in \mathcal{L}(E) \mid u \circ v = v \circ u\}$, qui contient toujours $\K[u]$.
+\end{definition}
+
+\begin{theorem}[Caractérisation des endomorphismes cycliques et de leur commutant]
+Pour $u \in \mathcal{L}(E)$ en dimension finie $n$, les assertions suivantes sont équivalentes :
+\begin{enumerate}
+  \item $u$ est cyclique ;
+  \item $\deg(\mu_u) = n$ (autrement dit $\mu_u = (-1)^n \chi_u$) ;
+  \item $\mathcal{C}(u) = \K[u]$ (en particulier $\dim \mathcal{C}(u) = n$).
+\end{enumerate}
+Si $u$ est diagonalisable avec espaces propres de dimensions $m_1, \dots, m_s$, alors $\mathcal{C}(u) \simeq \prod_{i=1}^s \mathcal{L}(E_{\lambda_i})$ est de dimension $\sum_{i=1}^s m_i^2 \ge n$, avec égalité si et seulement si $u$ a $n$ valeurs propres distinctes.
+\end{theorem}
+
+\section{Endomorphismes normaux et quotient de Rayleigh}
+
+\begin{theorem}[Théorème spectral pour les endomorphismes normaux (espace hermitien)]
+Dans un espace hermitien $E$, un endomorphisme $u \in \mathcal{L}(E)$ est dit \textbf{normal} si $u \circ u^* = u^* \circ u$ (ce qui englobe les endomorphismes hermitiens $u^* = u$, antihermitiens $u^* = -u$ et unitaires $u^* u = \Id$).
+Un endomorphisme $u$ est normal si et seulement s'il est \textbf{diagonalisable dans une base orthonormée}. Dans ce cas :
+\begin{itemize}
+  \item $u$ est hermitien $\iff \Sp(u) \subset \R$ ;
+  \item $u$ est hermitien positif $\iff \Sp(u) \subset \R_+$ ;
+  \item $u$ est unitaire $\iff \Sp(u) \subset \mathbb{U} = \{z \in \C \mid |z| = 1\}$.
+\end{itemize}
+\end{theorem}
+
+\begin{proposition}[Quotient de Rayleigh et caractérisation variationnelle (Courant-Fischer)]
+Soit $u$ un endomorphisme autoadjoint (symétrique réel ou hermitien) d'un espace euclidien/hermitien $E$ de valeurs propres ordonnées $\lambda_1 \le \lambda_2 \le \dots \le \lambda_n$. Alors le quotient de Rayleigh $R_u(x) = \frac{\langle u(x), x \rangle}{\|x\|^2}$ vérifie :
+$$\lambda_1 = \min_{x \neq 0} \frac{\langle u(x), x \rangle}{\|x\|^2}, \qquad \lambda_n = \max_{x \neq 0} \frac{\langle u(x), x \rangle}{\|x\|^2}.$$
+En particulier, $\|u\|_{\mathrm{op}} = \max_{\lambda \in \Sp(u)} |\lambda| = \rho(u)$ (rayon spectral).
+\end{proposition}
+
+\begin{example}[Classification complète en dimension 4 des matrices nilpotentes]
+Une matrice nilpotente $N \in \M_4(\K)$ est déterminée à similitude près par la partition de $4$ formée par les tailles de ses blocs de Jordan : $(4)$, $(3,1)$, $(2,2)$, $(2,1,1)$ ou $(1,1,1,1)$. Noter que $(3,1)$ et $(2,2)$ ont le même rang $2$, mais se distinguent par $\rg(N^2)$ qui vaut $1$ pour $(3,1)$ et $0$ pour $(2,2)$.
+\end{example}
+
+\begin{jury}[Point de vigilance du jury]
+Deux matrices ayant même polynôme caractéristique et même polynôme minimal ne sont pas nécessairement semblables dès la dimension $n = 4$ : comparer $J_2(0) \oplus J_2(0)$ et $J_2(0) \oplus 0 \oplus 0$, qui ont toutes deux $\chi = X^4$ et $\mu = X^2$, mais des rangs différents ($2$ contre $1$).
+\end{jury}
+
+\end{document}

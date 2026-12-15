@@ -1,0 +1,61 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Variables aléatoires à densité et statistiques}
+\concours{capes}
+\chapterid{capes-ch-17-densite-stats}
+\domain{Géométrie \& Probabilités}
+\order{17}
+\readingtime{25}
+\programref{Bibm@th CAPES · Probabilités continues L2--L3 \& Statistiques Lycée/L3}
+\sourcelabel{Bibm@th — Variables à densité et statistiques (CAPES)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=capes/index}
+\linkedmethods{m-capes-loi-densite}
+\linkedexercises{ex-capes-dens-1}
+\linkeddemos{demo-capes-exp-sans-memoire,demo-moindres-carres-reg}
+
+\begin{document}
+\maketitle
+
+Les variables aléatoires réelles à densité (lois uniforme, exponentielle, normale), les théorèmes limites (loi faible des grands nombres, théorème central limite) et les statistiques descriptives et inférentielles complètent le volet probabiliste du CAPES.
+
+\begin{objectives}
+\item Vérifier qu'une fonction est une densité de probabilité, calculer la fonction de répartition et déterminer la loi de $Y = \varphi(X)$.
+\item Maîtriser les lois uniforme, exponentielle (absence de mémoire) et normale centrée réduite $\mathcal{N}(0, 1)$.
+\item Expliquer les indicateurs statistiques, la droite de régression par moindres carrés et les intervalles de fluctuation / confiance.
+\end{objectives}
+
+\section{Variables aléatoires à densité}
+
+\begin{definition}[Densité de probabilité et fonction de répartition]
+Une fonction $f : \R \to \R$ est une \textbf{densité de probabilité} si elle est positive, continue sauf éventuellement en un nombre fini de points, et vérifie $\int_{-\infty}^{+\infty} f(t)\,dt = 1$. La fonction de répartition de $X$ est $F_X(x) = \P(X \le x) = \int_{-\infty}^x f(t)\,dt$ ; elle est continue sur $\R$, croissante, de limites $0$ en $-\infty$ et $1$ en $+\infty$, et $F_X'(x) = f(x)$ en tout point de continuité de $f$.
+\end{definition}
+
+\begin{proposition}[Lois à densité usuelles]
+\begin{itemize}
+\item \textbf{Uniforme} $\mathcal{U}([a, b])$ : $f(t) = \frac{1}{b-a}\mathbf{1}_{[a,b]}(t)$, $\E(X) = \frac{a+b}{2}$, $\V(X) = \frac{(b-a)^2}{12}$.
+\item \textbf{Exponentielle} $\mathcal{E}(\lambda)$ ($\lambda > 0$) : $f(t) = \lambda e^{-\lambda t}\mathbf{1}_{\R_+}(t)$, $\E(X) = \frac{1}{\lambda}$, $\V(X) = \frac{1}{\lambda^2}$, sans mémoire : $\P(X > s+t \mid X > s) = \P(X > t)$.
+\item \textbf{Normale} $\mathcal{N}(\mu, \sigma^2)$ : $f(t) = \frac{1}{\sigma\sqrt{2\pi}} \exp\!\left(-\frac{(t-\mu)^2}{2\sigma^2}\right)$, $\E(X) = \mu$, $\V(X) = \sigma^2$. Si $X \sim \mathcal{N}(\mu, \sigma^2)$, alors $Z = \frac{X-\mu}{\sigma} \sim \mathcal{N}(0,1)$.
+\end{itemize}
+\end{proposition}
+
+\section{Théorèmes limites et statistiques}
+
+\begin{theorem}[Loi faible des grands nombres et théorème central limite]
+Soit $(X_n)_{n \ge 1}$ une suite de variables aléatoires indépendantes de même loi, de moyenne $\mu$ et de variance $\sigma^2 > 0$, et $\overline{X}_n = \frac{1}{n}\sum_{k=1}^n X_k$.
+\begin{enumerate}
+\item \textbf{Loi faible :} pour tout $\eps > 0$, $\lim_{n \to +\infty} \P(|\overline{X}_n - \mu| \ge \eps) = 0$.
+\item \textbf{Théorème central limite :} $\frac{\overline{X}_n - \mu}{\sigma/\sqrt{n}}$ converge en loi vers $\mathcal{N}(0, 1)$, soit pour tous $a < b$ :
+$$\lim_{n \to +\infty} \P\!\left(a \le \frac{\overline{X}_n - \mu}{\sigma/\sqrt{n}} \le b\right) = \frac{1}{\sqrt{2\pi}} \int_a^b e^{-t^2/2}\,dt.$$
+\end{enumerate}
+\end{theorem}
+
+\begin{proposition}[Droite de régression par moindres carrés]
+Pour un nuage de $n$ points $(x_i, y_i)$ avec $\V(x) > 0$, l'unique droite $y = ax + b$ minimisant $\sum_{i=1}^n (y_i - (ax_i + b))^2$ passe par le point moyen $(\bar{x}, \bar{y})$ et a pour pente $a = \frac{\operatorname{Cov}(x, y)}{\V(x)}$.
+\end{proposition}
+
+\begin{jury}[Point de vigilance du jury]
+Pour une variable aléatoire à densité $X$, $\P(X = a) = 0$ pour tout réel $a$ (mais l'événement $\{X = a\}$ n'est pas l'événement impossible $\emptyset$ !). Toujours passer par la \textbf{fonction de répartition} $F_Y(y) = \P(\varphi(X) \le y)$ puis dériver pour déterminer la densité d'une transformée $Y = \varphi(X)$.
+\end{jury}
+
+\end{document}

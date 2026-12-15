@@ -1,0 +1,170 @@
+\documentclass[11pt,a4paper]{article}
+\input{../preamble}
+
+\title{Dossiers Oral 2 Agrégation Interne — Épreuve d'Exemples et d'Exercices}
+\concours{agreg}
+\domain{Oral 2 · Exemples \& Exercices}
+\sourcelabel{Bibm@th \& Jury Agrégation Interne (agreg.org)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+
+\begin{document}
+\maketitle
+
+\begin{orallesson}[Exemples et exercices : Réduction d'endomorphismes et calcul matriciel]
+\meta{id}{oral-agreg-o2-red}
+\meta{concours}{agreg}
+\meta{code}{AG-O2-01}
+\meta{oralpart}{oral2}
+\meta{oralpartlabel}{Oral 2 · Exemples \& Exercices}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{levelscope}{Épreuve d'exemples & exercices (Oral 2 · 4 à 6 exercices motivés)}
+\meta{demos}{demo-dunford, demo-spectral-symetrique, demo-cayley-hamilton}
+\meta{exercises}{ex-capes-red-1, ex-agreg-red-1, ex-agreg-red-2}
+\meta{biblio}{Bibm@th — Oral 2 Agrégation interne; Rapports de jury Agrégation interne}
+\begin{jury}
+\item À l'oral 2, ne PAS refaire un cours : présenter une banque cohérente de 4 à 6 exercices gradués (du lycée/L1 au niveau L3/CPGE), en expliquant pour chacun l'objectif pédagogique, les méthodes mobilisées et les pièges évités.
+\item Toujours inclure au moins un exercice de contre-exemple ou de discussion de paramètres et un exercice d'application (Markov, suites récurrentes, EDO).
+\end{jury}
+\begin{planpart}[Sélection d'exercices gradués à présenter]
+\item \textbf{Ex. 1 (Mise en jambe / rang 1)} : matrice de rang $1$ ($A = UV^\top$), critère de diagonalisabilité $\tr(A) \neq 0$ et calcul de $A^k$ (ex-capes-red-1).
+\item \textbf{Ex. 2 (Technique / Dunford)} : réduction de Dunford d'une matrice $3 \times 3$ non diagonalisable et calcul de $\exp(tA)$ (ex-agreg-red-1).
+\item \textbf{Ex. 3 (Théorique / Commutant)} : endomorphisme cyclique, $\mu_u = \chi_u$ et $\mathcal{C}(u) = \K[u]$ (ex-agreg-red-2).
+\item \textbf{Ex. 4 (Application / Chaîne de Markov)} : convergence vers l'état stable d'une matrice stochastique $2 \times 2$ par diagonalisation (ex-capes-markov-1).
+\end{planpart}
+\begin{questions}
+\item Quelle variante de votre Exercice 1 donneriez-vous à des élèves de Terminale Maths Expertes ?
+\item Pouvez-vous résoudre sur-le-champ l'exercice suivant : caractériser les matrices de $\M_n(\C)$ telles que $A^2 + A + I_n = 0$ ?
+\end{questions}
+\end{orallesson}
+
+\begin{orallesson}[Exemples et exercices : Arithmétique, groupes finis et corps finis]
+\meta{id}{oral-agreg-o2-arith}
+\meta{concours}{agreg}
+\meta{code}{AG-O2-02}
+\meta{oralpart}{oral2}
+\meta{oralpartlabel}{Oral 2 · Exemples \& Exercices}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{levelscope}{Épreuve d'exemples & exercices (Oral 2)}
+\meta{demos}{demo-chinois, demo-burnside, demo-corps-fini-cyclique}
+\meta{exercises}{ex-capes-arith-2, ex-agreg-grp-1, ex-agreg-ann-1, ex-agreg-ann-2}
+\meta{biblio}{Bibm@th — Oral 2 Agrégation interne; Perrin — Cours d'algèbre}
+\begin{jury}
+\item Veiller à l'équilibre entre calcul effectif (congruences, factorisation sur $\F_2$, comptage par Burnside) et raisonnements structurants (ordres, $p$-groupes, nombres de Carmichael).
+\end{jury}
+\begin{planpart}[Sélection d'exercices gradués à présenter]
+\item \textbf{Ex. 1 (Lycée / Approfondissement)} : diviseurs premiers des nombres de Mersenne $2^p - 1$ ($q \equiv 1 \pmod{2p}$) (ex-capes-arith-2).
+\item \textbf{Ex. 2 (Contre-exemple fondamental)} : $561$ nombre de Carmichael et limites du petit théorème de Fermat (ex-agreg-ann-1).
+\item \textbf{Ex. 3 (Structure de groupes)} : centre d'un $p$-groupe et classification des groupes d'ordre $p^2$ (ex-agreg-grp-1).
+\item \textbf{Ex. 4 (Construction explicite)} : irréductibles sur $\F_2$ et construction du corps fini $\F_{16}$ (ex-agreg-ann-2).
+\end{planpart}
+\begin{questions}
+\item Comment utiliser la formule de Burnside pour compter les coloriages des $6$ faces d'un cube avec $c$ couleurs ?
+\item Existe-t-il un corps fini de cardinal $12$ ? Pourquoi ?
+\end{questions}
+\end{orallesson}
+
+\begin{orallesson}[Exemples et exercices : Géométrie euclidienne, formes quadratiques et courbes]
+\meta{id}{oral-agreg-o2-geom}
+\meta{concours}{agreg}
+\meta{code}{AG-O2-03}
+\meta{oralpart}{oral2}
+\meta{oralpartlabel}{Oral 2 · Exemples \& Exercices}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{levelscope}{Épreuve d'exemples & exercices (Oral 2)}
+\meta{demos}{demo-cartan-dieudonne, demo-gram-determinant, demo-sylvester}
+\meta{exercises}{ex-agreg-aff-1, ex-agreg-iso-1, ex-agreg-quad-1, ex-agreg-courbe-1}
+\meta{biblio}{Audin — Géométrie; Bibm@th — Oral 2 Géométrie}
+\begin{jury}
+\item Accompagner systématiquement chaque exercice de géométrie d'une figure soignée et lisible au tableau, et relier les approches synthétique (homothéties, réflexions) et analytique (matrices, coordonnées).
+\end{jury}
+\begin{planpart}[Sélection d'exercices gradués à présenter]
+\item \textbf{Ex. 1 (Géométrie du triangle)} : droite d'Euler et cercle des 9 points par homothéties (ex-agreg-aff-1).
+\item \textbf{Ex. 2 (Isométries de $\R^3$)} : décomposition d'une isométrie de $\R^3$ en réflexions et classification d'une matrice de $O_3(\R)$ (ex-agreg-iso-1).
+\item \textbf{Ex. 3 (Formes quadratiques)} : réduction de Gauss à paramètre et confrontation avec le critère de Sylvester (ex-agreg-quad-1).
+\item \textbf{Ex. 4 (Géométrie différentielle)} : étude locale, longueur et courbure de la cycloïde (ex-agreg-courbe-1).
+\end{planpart}
+\begin{questions}
+\item Comment classifier la conique d'équation $5x^2 + 2xy + 5y^2 = 12$ et déterminer ses axes et foyers ?
+\item Quelle est la distance d'un point à une droite dans $\R^3$ sans recourir au produit vectoriel ?
+\end{questions}
+\end{orallesson}
+
+\begin{orallesson}[Exemples et exercices : Suites, séries numériques et séries de fonctions]
+\meta{id}{oral-agreg-o2-ser}
+\meta{concours}{agreg}
+\meta{code}{AG-O2-04}
+\meta{oralpart}{oral2}
+\meta{oralpartlabel}{Oral 2 · Exemples \& Exercices}
+\meta{domain}{Analyse \& Topologie}
+\meta{levelscope}{Épreuve d'exemples & exercices (Oral 2)}
+\meta{demos}{demo-cesaro, demo-abel-semi-conv, demo-zeta-riemann-cinfini}
+\meta{exercises}{ex-capes-suite-2, ex-agreg-ser-1, ex-agreg-ser-2, ex-agreg-sf-1}
+\meta{biblio}{Bibm@th — Oral 2 Analyse; Gourdon — Analyse}
+\begin{jury}
+\item Mettre en scène la progressivité des méthodes d'analyse asymptotique : suites adjacentes, Cesàro pour suites lentes, transformation d'Abel pour la semi-convergence, et convergence normale sur compacts.
+\end{jury}
+\begin{planpart}[Sélection d'exercices gradués à présenter]
+\item \textbf{Ex. 1 (Suites adjacentes)} : existence de la constante d'Euler $\gamma$ et développement de $H_n$ (ex-capes-suite-2).
+\item \textbf{Ex. 2 (Suite récurrente lente)} : équivalent de $u_{n+1} = \ln(1 + u_n)$ par Cesàro (ex-agreg-ser-1).
+\item \textbf{Ex. 3 (Séries semi-convergentes)} : convergence uniforme de $\sum \frac{\cos(n\theta)}{n^\alpha}$ par Abel et divergence de $\sum \frac{\sin(\ln n)}{n}$ (ex-agreg-ser-2).
+\item \textbf{Ex. 4 (Série de fonctions)} : étude complète de $\zeta(x) = \sum_{n=1}^\infty n^{-x}$ sur $]1, +\infty[$ (ex-agreg-sf-1).
+\end{planpart}
+\begin{questions}
+\item Comment trouver un équivalent du reste $\sum_{k=n+1}^\infty \frac{1}{k^2}$ puis un développement à deux termes ?
+\item La série $\sum \frac{(-1)^n}{n + x^2}$ converge-t-elle normalement sur $\R$ ? Uniformément sur $\R$ ?
+\end{questions}
+\end{orallesson}
+
+\begin{orallesson}[Exemples et exercices : Intégrales à paramètres, calcul différentiel et EDO]
+\meta{id}{oral-agreg-o2-int}
+\meta{concours}{agreg}
+\meta{code}{AG-O2-05}
+\meta{oralpart}{oral2}
+\meta{oralpartlabel}{Oral 2 · Exemples \& Exercices}
+\meta{domain}{Analyse \& Topologie}
+\meta{levelscope}{Épreuve d'exemples & exercices (Oral 2)}
+\meta{demos}{demo-gamma-euler, demo-dirichlet-int, demo-gronwall}
+\meta{exercises}{ex-agreg-int-1, ex-agreg-int-2, ex-agreg-diff-1, ex-agreg-ed-1}
+\meta{biblio}{Bibm@th — Oral 2 Intégration et EDO; Rouvière}
+\begin{jury}
+\item Montrer le soin apporté à la vérification des hypothèses de domination (TCD / Leibniz) et à l'analyse des cas limites (continuité en $0^+$ de Dirichlet, existence globale par Gronwall).
+\end{jury}
+\begin{planpart}[Sélection d'exercices gradués à présenter]
+\item \textbf{Ex. 1 (Intégrale à paramètre classique)} : régularité $\mathcal{C}^\infty$ et log-convexité de la fonction $\Gamma$ d'Euler (ex-agreg-int-1).
+\item \textbf{Ex. 2 (Subtilité au bord)} : calcul de l'intégrale de Dirichlet via $F(x) = \int_0^\infty e^{-xt}\frac{\sin t}{t}\,dt$ (ex-agreg-int-2).
+\item \textbf{Ex. 3 (Extrema liés)} : démonstration du théorème spectral via les multiplicateurs de Lagrange (ex-agreg-diff-1).
+\item \textbf{Ex. 4 (EDO non linéaire)} : existence globale des solutions par le lemme de Gronwall (ex-agreg-ed-1).
+\end{planpart}
+\begin{questions}
+\item Que se passe-t-il pour l'équation $y' = 1 + y^2$ avec $y(0) = 0$ ? (Solution maximale $\tan t$ sur $]-\pi/2, \pi/2[$ : explosion en temps fini).
+\item Pourquoi le théorème de convergence dominée échoue-t-il pour prouver directement $\lim_{x\to 0^+} \int_0^\infty e^{-xt}\frac{\sin t}{t}\,dt = \int_0^\infty \frac{\sin t}{t}\,dt$ ?
+\end{questions}
+\end{orallesson}
+
+\begin{orallesson}[Exemples et exercices : Probabilités, simulation et théorèmes limites]
+\meta{id}{oral-agreg-o2-prob}
+\meta{concours}{agreg}
+\meta{code}{AG-O2-06}
+\meta{oralpart}{oral2}
+\meta{oralpartlabel}{Oral 2 · Exemples \& Exercices}
+\meta{domain}{Probabilités \& Statistiques}
+\meta{levelscope}{Épreuve d'exemples & exercices (Oral 2)}
+\meta{demos}{demo-borel-cantelli, demo-box-muller, demo-tcl-levy}
+\meta{exercises}{ex-capes-proba-1, ex-agreg-prob-1, ex-agreg-gauss-1, ex-agreg-tcl-1}
+\meta{biblio}{Bibm@th — Oral 2 Probabilités; Ouvrard — Probabilités}
+\begin{jury}
+\item Illustrer toute la palette des outils probabilistes : modélisation discrète, Borel--Cantelli, changements de variables pour la simulation, et applications analytiques du TCL.
+\end{jury}
+\begin{planpart}[Sélection d'exercices gradués à présenter]
+\item \textbf{Ex. 1 (Modélisation discrète / Lycée+)} : problème du collectionneur de vignettes ($\E(T_n) = n H_n$) (ex-capes-proba-1).
+\item \textbf{Ex. 2 (Convergence presque sûre)} : comportement asymptotique du maximum de variables exponentielles i.i.d. par Borel--Cantelli (ex-agreg-prob-1).
+\item \textbf{Ex. 3 (Simulation / Densité)} : méthode de Box--Muller pour simuler la loi normale à partir de la loi uniforme (ex-agreg-gauss-1).
+\item \textbf{Ex. 4 (Application du TCL)} : calcul probabiliste de $\lim_{n\to\infty} e^{-n}\sum_{k=0}^n \frac{n^k}{k!} = \frac{1}{2}$ (ex-agreg-tcl-1).
+\end{planpart}
+\begin{questions}
+\item Comment utiliser la méthode de Monte-Carlo pour estimer $\pi$ et quelle est la vitesse de convergence ?
+\item Quelle méthode alternative à Box--Muller permet de simuler une loi à densité quelconque (méthode d'inversion de $F$, méthode du rejet) ?
+\end{questions}
+\end{orallesson}
+
+\end{document}

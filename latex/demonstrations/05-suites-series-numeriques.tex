@@ -1,0 +1,335 @@
+\documentclass[11pt,a4paper]{article}
+\input{../preamble}
+
+\title{Collection de Démonstrations — Suites et Séries Numériques}
+\concours{capes}
+\domain{Analyse}
+\sourcelabel{Bibm@th \& Programmes officiels — Suites et séries numériques}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=capes/index}
+
+\begin{document}
+\maketitle
+
+\begin{demonstration}[Théorème des suites adjacentes]
+\meta{id}{demo-capes-suites-adjacentes}
+\meta{concours}{capes,agreg}
+\meta{domain}{Analyse}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Montrer que $v_n - u_n \ge 0$ (suite décroissante tendant vers $0$), en déduire $u_0 \le u_n \le v_n \le v_0$ puis appliquer le théorème de la limite monotone.}
+\meta{lessons}{CAPES-L12, AG-223}
+\begin{statement}
+Si $(u_n)$ est croissante, $(v_n)$ est décroissante et $v_n - u_n \to 0$, alors $(u_n)$ et $(v_n)$ convergent vers une même limite $\ell$ vérifiant $\forall n,\; u_n \le \ell \le v_n$.
+\end{statement}
+\begin{proof}
+\begin{step}[Positivité de $v_n - u_n$]
+Posons $w_n = v_n - u_n$. On a $w_{n+1} - w_n = (v_{n+1} - v_n) - (u_{n+1} - u_n) \le 0$, donc $(w_n)$ est décroissante. Comme $w_n \to 0$, on a $w_n \ge 0$ pour tout $n$ (sinon $w_{n_0} < 0 \implies \forall n \ge n_0,\; w_n \le w_{n_0} < 0$, contredisant $w_n \to 0$).
+\end{step}
+\begin{step}[Convergence et limite commune]
+Ainsi pour tout $n \in \N$, $u_0 \le u_n \le v_n \le v_0$. La suite $(u_n)$ est croissante et majorée par $v_0$, donc converge vers $\ell_1$ ; $(v_n)$ est décroissante et minorée par $u_0$, donc converge vers $\ell_2$.
+En passant à la limite dans $v_n - u_n \to 0$, on obtient $\ell_2 - \ell_1 = 0$, soit $\ell_1 = \ell_2 = \ell$, et $u_n \le \ell \le v_n$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Penser à justifier soigneusement pourquoi $w_n \ge 0$ avant d'écrire $u_n \le v_n \le v_0$ !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème de Bolzano--Weierstrass dans $\R$]
+\meta{id}{demo-bolzano-weierstrass}
+\meta{concours}{capes,agreg}
+\meta{domain}{Analyse}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{5 min}
+\meta{keyidea}{Procédé de dichotomie : construire deux suites adjacentes $(a_k)$ et $(b_k)$ telles que $[a_k, b_k]$ contienne une infinité de termes de $(u_n)$, puis extraire $u_{\varphi(k)} \in [a_k, b_k]$.}
+\meta{lessons}{CAPES-L12, AG-204, AG-223}
+\meta{prooflabel}{Dichotomie (segments emboîtés)}
+\begin{statement}
+De toute suite réelle bornée $(u_n)$, on peut extraire une sous-suite convergente.
+\end{statement}
+\begin{proof}
+\begin{step}[Dichotomie par récurrence]
+Comme $(u_n)$ est bornée, il existe $a_0 \le b_0$ tels que $\forall n,\; u_n \in [a_0, b_0]$.
+Supposons construit $[a_k, b_k]$ de longueur $\frac{b_0 - a_0}{2^k}$ contenant $u_n$ pour une infinité d'indices $n$. En coupant $[a_k, b_k]$ en deux par son milieu $m_k = \frac{a_k+b_k}{2}$, au moins l'un des deux demi-segments $[a_k, m_k]$ ou $[m_k, b_k]$ contient encore $u_n$ pour une infinité d'indices $n$ : on le choisit comme $[a_{k+1}, b_{k+1}]$.
+\end{step}
+\begin{step}[Extraction et convergence]
+Les suites $(a_k)$ et $(b_k)$ sont adjacentes ($b_k - a_k = (b_0 - a_0)2^{-k} \to 0$) donc convergent vers une limite commune $\ell$.
+On construit par récurrence une extractrice strictement croissante $\varphi$ en choisissant $\varphi(k+1) > \varphi(k)$ tel que $u_{\varphi(k+1)} \in [a_{k+1}, b_{k+1}]$ (possible car l'ensemble des indices est infini). Par encadrement $a_k \le u_{\varphi(k)} \le b_k$, $u_{\varphi(k)} \to \ell$.
+\end{step}
+\end{proof}
+\begin{altproof}[Extraction monotone (lemme des pics)]
+\begin{step}[Existence d'une sous-suite monotone]
+Appelons \emph{pic} tout entier $p \in \N$ tel que $\forall n \ge p,\; u_n \le u_p$.
+- Si l'ensemble $P$ des pics est infini, en énumérant $P = \{p_0 < p_1 < \dots\}$, la sous-suite $(u_{p_k})$ est décroissante.
+- Si $P$ est fini, il existe $N \in \N$ tel qu'aucun $n \ge N$ ne soit un pic. On construit par récurrence $q_0 = N$ et, $q_k$ étant choisi (non pic), il existe $q_{k+1} > q_k$ tel que $u_{q_{k+1}} > u_{q_k}$ : la sous-suite $(u_{q_k})$ est strictement croissante.
+\end{step}
+\begin{step}[Conclusion par limite monotone]
+Dans les deux cas, on a extrait une sous-suite monotone et bornée de $(u_n)$, donc convergente d'après le théorème de la limite monotone.
+\end{step}
+\end{altproof}
+\begin{jury}
+\item La preuve par dichotomie se généralise immédiatement à $\R^d$ (cubes emboîtés), tandis que le lemme des pics prouve gratuitement un résultat plus fort sur $\R$ : toute suite réelle possède une sous-suite monotone !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème de Cesàro]
+\meta{id}{demo-cesaro}
+\meta{concours}{capes,agreg}
+\meta{domain}{Analyse}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Se ramener à $\ell = 0$, fixer $\varepsilon > 0$ et un rang $N$ tel que $|u_k| \le \varepsilon/2$ pour $k > N$, puis couper la somme en deux à l'indice $N$.}
+\meta{lessons}{CAPES-L12, AG-223}
+\begin{statement}
+Si une suite $(u_n)$ converge vers $\ell \in \C$, alors la suite de ses moyennes arithmétiques $v_n = \frac{1}{n}\sum_{k=1}^{n} u_k$ converge aussi vers $\ell$.
+\end{statement}
+\begin{proof}
+\begin{step}[Réduction à $\ell = 0$ et coupure de la somme]
+En posant $w_k = u_k - \ell$, on a $w_k \to 0$ et $v_n - \ell = \frac{1}{n}\sum_{k=1}^{n} w_k$.
+Soit $\varepsilon > 0$. Il existe $N \in \N^*$ tel que pour tout $k > N$, $|w_k| \le \frac{\varepsilon}{2}$.
+Pour tout $n > N$, par inégalité triangulaire :
+$$|v_n - \ell| \le \frac{1}{n}\sum_{k=1}^{N} |w_k| + \frac{1}{n}\sum_{k=N+1}^{n} |w_k| \le \frac{C_N}{n} + \frac{n - N}{n} \cdot \frac{\varepsilon}{2} \le \frac{C_N}{n} + \frac{\varepsilon}{2},$$
+où $C_N = \sum_{k=1}^{N} |w_k|$ ne dépend pas de $n$.
+\end{step}
+\begin{step}[Conclusion]
+Comme $\frac{C_N}{n} \to 0$, il existe $N_1 \ge N$ tel que $\forall n \ge N_1,\; \frac{C_N}{n} \le \frac{\varepsilon}{2}$, d'où $|v_n - \ell| \le \varepsilon$. Ainsi $v_n \to \ell$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Technique fondamentale de « découpage de somme à $\varepsilon$ fixé » qui sert aussi pour la sommation des relations de comparaison et le théorème de Fejér !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Densité de $\Q$ et de $\R \setminus \Q$ dans $\R$]
+\meta{id}{demo-densite-q}
+\meta{concours}{capes,agreg}
+\meta{domain}{Analyse}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{3 min}
+\meta{keyidea}{Utiliser le caractère archimédien de $\R$ pour trouver $q \in \N^*$ tel que $q(y - x) > 1$, puis prendre $p = \lfloor qx \rfloor + 1$.}
+\meta{lessons}{CAPES-L12, AG-201}
+\begin{statement}
+Entre deux réels $x < y$, il existe au moins un rationnel $r \in \Q$ et au moins un irrationnel $\alpha \in \R \setminus \Q$.
+\end{statement}
+\begin{proof}
+\begin{step}[Existence d'un rationnel]
+Comme $y - x > 0$ et $\R$ est archimédien, il existe $q \in \N^*$ tel que $q(y - x) > 1$, soit $qy > qx + 1$.
+Posons $p = \lfloor qx \rfloor + 1 \in \Z$. Par définition de la partie entière, $qx < p \le qx + 1 < qy$. En divisant par $q > 0$, $r = \frac{p}{q} \in \Q$ vérifie $x < r < y$.
+\end{step}
+\begin{step}[Existence d'un irrationnel]
+En appliquant le résultat précédent aux réels $x - \sqrt{2} < y - \sqrt{2}$, on trouve $r \in \Q$ tel que $x - \sqrt{2} < r < y - \sqrt{2}$, d'où $x < r + \sqrt{2} < y$ avec $r + \sqrt{2} \notin \Q$ (puisque $\sqrt{2} \notin \Q$).
+\end{step}
+\end{proof}
+\begin{jury}
+\item Application directe : toute fonction continue sur $\R$ qui s'annule sur $\Q$ est identiquement nulle.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Convergence des séries de Riemann $\sum \frac{1}{n^\alpha}$]
+\meta{id}{demo-riemann-series}
+\meta{concours}{capes,agreg}
+\meta{domain}{Analyse}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Comparaison série--intégrale grâce à la décroissance de $t \mapsto t^{-\alpha}$ sur $[1, +\infty[$ pour $\alpha > 0$.}
+\meta{lessons}{CAPES-L15, AG-230}
+\begin{statement}
+La série de Riemann $\sum_{n \ge 1} \frac{1}{n^\alpha}$ ($\alpha \in \R$) converge si et seulement si $\alpha > 1$.
+\end{statement}
+\begin{proof}
+\begin{step}[Cas $\alpha \le 0$]
+Le terme général $n^{-\alpha}$ ne tend pas vers $0$, donc la série diverge grossièrement.
+\end{step}
+\begin{step}[Cas $\alpha > 0$ par comparaison série--intégrale]
+La fonction $t \mapsto t^{-\alpha}$ est continue et décroissante sur $[1, +\infty[$. Pour tout $k \ge 1$, $\int_k^{k+1} t^{-\alpha}\,dt \le k^{-\alpha}$, et pour $k \ge 2$, $k^{-\alpha} \le \int_{k-1}^k t^{-\alpha}\,dt$.
+En sommant de $1$ à $N$ :
+$$\int_1^{N+1} t^{-\alpha}\,dt \le \sum_{k=1}^{N} \frac{1}{k^\alpha} \le 1 + \int_1^N t^{-\alpha}\,dt.$$
+- Si $\alpha > 1$, $\int_1^N t^{-\alpha}\,dt = \frac{1 - N^{1-\alpha}}{\alpha - 1} \le \frac{1}{\alpha - 1}$ : les sommes partielles sont croissantes majorées, donc la série converge.
+- Si $0 < \alpha \le 1$, $\int_1^{N+1} t^{-\alpha}\,dt$ vaut $\ln(N+1)$ (si $\alpha=1$) ou $\frac{(N+1)^{1-\alpha} - 1}{1-\alpha}$ (si $\alpha < 1$), qui tend vers $+\infty$ : la série diverge.
+\end{step}
+\end{proof}
+\begin{jury}
+\item La même comparaison donne gratuitement l'équivalent du reste $R_n \sim \frac{1}{(\alpha-1)n^{\alpha-1}}$ pour $\alpha > 1$ et $H_n \sim \ln n$ pour $\alpha = 1$.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Critère spécial des séries alternées (Leibniz)]
+\meta{id}{demo-cssa}
+\meta{concours}{capes,agreg}
+\meta{domain}{Analyse}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Montrer que les sous-suites $(S_{2n})$ et $(S_{2n+1})$ des sommes partielles sont adjacentes.}
+\meta{lessons}{CAPES-L15, AG-230}
+\begin{statement}
+Soit $(a_n)_{n \ge 0}$ une suite réelle positive, décroissante et de limite nulle. Alors la série $\sum (-1)^n a_n$ converge, et son reste $R_n = \sum_{k=n+1}^{+\infty} (-1)^k a_k$ est du signe de $(-1)^{n+1}$ avec $|R_n| \le a_{n+1}$.
+\end{statement}
+\begin{proof}
+\begin{step}[Adjacence de $(S_{2n})$ et $(S_{2n+1})$]
+Notons $S_N = \sum_{k=0}^{N} (-1)^k a_k$.
+On a $S_{2n+2} - S_{2n} = a_{2n+2} - a_{2n+1} \le 0$ (car $(a_n)$ décroît), donc $(S_{2n})$ est décroissante.
+De même $S_{2n+3} - S_{2n+1} = a_{2n+2} - a_{2n+3} \ge 0$, donc $(S_{2n+1})$ est croissante.
+Enfin $S_{2n} - S_{2n+1} = a_{2n+1} \to 0$.
+\end{step}
+\begin{step}[Convergence et majoration du reste]
+Les sous-suites $(S_{2n})$ et $(S_{2n+1})$ sont adjacentes donc convergent vers une même limite $S$, si bien que $(S_N)$ converge vers $S$.
+De plus, $S_{2n+1} \le S \le S_{2n}$ entraîne $0 \le S - S_{2n+1} \le S_{2n+2} - S_{2n+1} = a_{2n+2}$ et $-a_{2n+1} = S_{2n+1} - S_{2n} \le S - S_{2n} \le 0$, ce qui donne le signe et la majoration $|R_N| \le a_{N+1}$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Souligner l'importance numérique de l'encadrement $|R_n| \le a_{n+1}$, qui permet d'approcher $\ln 2$ ou $\pi/4$ avec contrôle explicite d'erreur.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Formule de Stirling via les intégrales de Wallis]
+\meta{id}{demo-stirling-wallis}
+\meta{concours}{capes,agreg}
+\meta{domain}{Analyse}
+\meta{exigibilite}{classique}
+\meta{boardtime}{9 min}
+\meta{keyidea}{Montrer que $u_n = \frac{n!}{n^n e^{-n} \sqrt{n}}$ converge vers une constante $C > 0$ via la série télescopique $\sum \ln(u_{n+1}/u_n)$, puis identifier $C = \sqrt{2\pi}$ avec les intégrales de Wallis.}
+\meta{lessons}{CAPES-L15, AG-230, AG-236}
+\meta{prooflabel}{Série télescopique et intégrales de Wallis}
+\begin{statement}
+$n! \underset{n\to+\infty}{\sim} \sqrt{2\pi n} \left(\frac{n}{e}\right)^n$.
+\end{statement}
+\begin{proof}
+\begin{step}[Existence de la constante $C > 0$]
+Posons $u_n = \frac{n!}{n^n e^{-n} \sqrt{n}} > 0$ et $v_n = \ln(u_{n+1}) - \ln(u_n)$. On calcule :
+$$v_n = \ln\!\left(\frac{u_{n+1}}{u_n}\right) = 1 - \left(n + \frac{1}{2}\right)\ln\!\left(1 + \frac{1}{n}\right).$$
+Par DL à l'ordre $3$ de $\ln(1 + 1/n)$ :
+$$v_n = 1 - \left(n + \frac{1}{2}\right)\left(\frac{1}{n} - \frac{1}{2n^2} + \frac{1}{3n^3} + o\!\left(\frac{1}{n^3}\right)\right) = -\frac{1}{12n^2} + o\!\left(\frac{1}{n^2}\right).$$
+Ainsi la série $\sum v_n$ converge (comparaison à $\sum 1/n^2$), donc $\ln(u_n)$ converge vers un réel $\alpha$, et $u_n \to C = e^\alpha > 0$.
+\end{step}
+\begin{step}[Identification de $C = \sqrt{2\pi}$ par Wallis]
+D'après les intégrales de Wallis, $W_{2n} = \frac{(2n)!}{2^{2n}(n!)^2} \cdot \frac{\pi}{2} \sim \sqrt{\frac{\pi}{4n}}$.
+En remplaçant $n!$ et $(2n)!$ par leur équivalent avec $C$ :
+$$W_{2n} \sim \frac{C (2n)^{2n} e^{-2n} \sqrt{2n}}{2^{2n} C^2 n^{2n} e^{-2n} n} \cdot \frac{\pi}{2} = \frac{\pi}{\sqrt{2} C \sqrt{n}}.$$
+Par unicité de l'équivalent, $\frac{\pi}{\sqrt{2} C} = \frac{\sqrt{\pi}}{2}$, d'où $C = \sqrt{2\pi}$.
+\end{step}
+\end{proof}
+\begin{altproof}[Méthode de Laplace sur $\Gamma(n+1)$ (convergence dominée)]
+\begin{step}[Changement de variable centré sur le maximum $t = n$]
+On part de $n! = \int_0^{+\infty} t^n e^{-t}\,dt$. En posant $t = n + u\sqrt{n}$ ($dt = \sqrt{n}\,du$), il vient :
+$$n! = n^n e^{-n} \sqrt{n} \int_{-\sqrt{n}}^{+\infty} \left(1 + \frac{u}{\sqrt{n}}\right)^n e^{-u\sqrt{n}}\,du = n^n e^{-n}\sqrt{n} \int_{-\infty}^{+\infty} f_n(u)\,du,$$
+où $f_n(u) = \mathbf{1}_{u > -\sqrt{n}} \exp\!\left(n\ln\!\left(1 + \frac{u}{\sqrt{n}}\right) - u\sqrt{n}\right)$.
+\end{step}
+\begin{step}[Convergence simple et domination uniforme]
+Pour tout $u \in \R$ fixé, $n\ln(1 + u/\sqrt{n}) - u\sqrt{n} = -\frac{u^2}{2} + o(1)$, donc $f_n(u) \to e^{-u^2/2}$.
+Pour la domination (avec $x = u/\sqrt{n} > -1$) : si $x \le 0$, $\ln(1+x) - x \le -x^2/2$, donc $f_n(u) \le e^{-u^2/2}$. Si $x > 0$, la concavité de $\ln$ donne $\ln(1+x) - x \le -\frac{x^2}{2(1+x)}$, d'où pour $u \le \sqrt{n}$ : $f_n(u) \le e^{-u^2/4}$, et pour $u > \sqrt{n}$ : $n(\ln(1+x) - x) \le -c u$ (avec $c = 1 - \ln 2 > 0$).
+Par convergence dominée, $\int_{-\infty}^{+\infty} f_n(u)\,du \to \int_{-\infty}^{+\infty} e^{-u^2/2}\,du = \sqrt{2\pi}$.
+\end{step}
+\end{altproof}
+\begin{jury}
+\item La preuve par Wallis s'applique dès le CAPES/MPSI ; la preuve par méthode de Laplace et convergence dominée donne directement la constante $\sqrt{2\pi}$ à partir de l'intégrale de Gauss !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Sommation des relations de comparaison pour les séries à termes positifs]
+\meta{id}{demo-sommation-comparaisons}
+\meta{concours}{agreg}
+\meta{domain}{Analyse}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{5 min}
+\meta{keyidea}{Traduire $u_n = o(v_n)$ avec $\varepsilon > 0$ à partir d'un rang $N$, et couper la somme partielle (cas divergent) ou le reste (cas convergent) à l'indice $N$.}
+\meta{lessons}{AG-230}
+\begin{statement}
+Soient $(u_n)$ et $(v_n)$ deux suites telles que $v_n > 0$ et $u_n \sim v_n$.
+1) Si $\sum v_n$ diverge, alors $\sum_{k=0}^{n} u_k \sim \sum_{k=0}^{n} v_k$.
+2) Si $\sum v_n$ converge, alors $\sum_{k=n+1}^{+\infty} u_k \sim \sum_{k=n+1}^{+\infty} v_k$.
+\end{statement}
+\begin{proof}
+\begin{step}[Cas divergent]
+Il suffit de prouver que si $w_n = o(v_n)$ ($w_n = u_n - v_n$), alors $W_n = \sum_{k=0}^n w_k = o(V_n)$ où $V_n = \sum_{k=0}^n v_k \to +\infty$.
+Soit $\varepsilon > 0$. Il existe $N$ tel que $\forall k > N,\; |w_k| \le \frac{\varepsilon}{2} v_k$.
+Pour $n > N$, $|W_n| \le \sum_{k=0}^N |w_k| + \frac{\varepsilon}{2} V_n$. Comme $V_n \to +\infty$, pour $n$ assez grand $\sum_{k=0}^N |w_k| \le \frac{\varepsilon}{2} V_n$, d'où $|W_n| \le \varepsilon V_n$.
+\end{step}
+\begin{step}[Cas convergent]
+Pour tout $\varepsilon > 0$, pour $n \ge N$, $|w_k| \le \varepsilon v_k$ pour tout $k \ge n+1$, donc en sommant : $\left|\sum_{k=n+1}^{+\infty} w_k\right| \le \varepsilon \sum_{k=n+1}^{+\infty} v_k$. Donc le reste de $\sum w_k$ est négligeable devant le reste de $\sum v_k$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Noter la symétrie complète avec Cesàro (qui est le cas particulier $v_n = 1$ du cas divergent !).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Règle d'Abel pour les séries semi-convergentes]
+\meta{id}{demo-abel-semi-conv}
+\meta{concours}{agreg}
+\meta{domain}{Analyse}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{5 min}
+\meta{keyidea}{Effectuer une sommation par parties avec $B_n = \sum_{k=0}^n b_k$ bornée par $M$, faisant apparaître la série télescopique absolument convergente $\sum (a_k - a_{k+1}) B_k$.}
+\meta{lessons}{AG-230, AG-241}
+\begin{statement}
+Soit $(a_n)$ une suite réelle décroissante de limite $0$, et $(b_n)$ une suite complexe dont les sommes partielles $B_n = \sum_{k=0}^{n} b_k$ sont bornées ($|B_n| \le M$). Alors la série $\sum a_n b_n$ converge.
+\end{statement}
+\begin{proof}
+\begin{step}[Transformation d'Abel]
+En convenant $B_{-1} = 0$, on a $b_k = B_k - B_{k-1}$, donc pour tout $N \ge 0$ :
+$$S_N = \sum_{k=0}^{N} a_k (B_k - B_{k-1}) = a_N B_N + \sum_{k=0}^{N-1} (a_k - a_{k+1}) B_k.$$
+\end{step}
+\begin{step}[Convergence des deux termes]
+D'une part $|a_N B_N| \le M a_N \to 0$.
+D'autre part, comme $(a_k)$ est décroissante, $|(a_k - a_{k+1}) B_k| \le M(a_k - a_{k+1})$. Or la série télescopique $\sum (a_k - a_{k+1})$ converge (somme $a_0$), donc $\sum (a_k - a_{k+1}) B_k$ converge absolument. Ainsi $(S_N)$ converge.
+\end{step}
+\end{proof}
+\begin{jury}
+\item La même preuve sur $\sum_{k=p}^q a_k b_k$ donne immédiatement la majoration du reste $|R_n| \le 2 M a_{n+1}$, qui fournit la convergence uniforme des séries trigonométriques $\sum a_n e^{in\theta}$ sur $[\delta, 2\pi-\delta]$.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème de Mertens sur le produit de Cauchy de deux séries]
+\meta{id}{demo-produit-cauchy}
+\meta{concours}{agreg}
+\meta{domain}{Analyse}
+\meta{exigibilite}{classique}
+\meta{boardtime}{6 min}
+\meta{keyidea}{Pour deux séries absolument convergentes $\sum a_n$ et $\sum b_n$, comparer la somme triangulaire $W_N = \sum_{i+j \le N} a_i b_j$ au produit carré $A_N B_N$ en majorant la différence sur le triangle complémentaire.}
+\meta{lessons}{AG-230, AG-243}
+\begin{statement}
+Si $\sum a_n$ et $\sum b_n$ convergent absolument de sommes $A$ et $B$, alors leur produit de Cauchy $\sum c_n$ (où $c_n = \sum_{k=0}^{n} a_k b_{n-k}$) converge absolument et $\sum_{n=0}^{+\infty} c_n = AB$.
+\end{statement}
+\begin{proof}
+\begin{step}[Convergence absolue]
+Notons $\widetilde{A}_N = \sum_{k=0}^N |a_k|$ et $\widetilde{B}_N = \sum_{k=0}^N |b_k|$. Pour tout $N \ge 0$,
+$$\sum_{n=0}^{N} |c_n| \le \sum_{n=0}^{N} \sum_{k=0}^{n} |a_k||b_{n-k}| = \sum_{i+j \le N} |a_i||b_j| \le \widetilde{A}_N \widetilde{B}_N \le \widetilde{A} \widetilde{B}.$$
+Les sommes partielles de $\sum |c_n|$ sont majorées, donc $\sum c_n$ converge absolument.
+\end{step}
+\begin{step}[Calcul de la somme]
+Posons $W_N = \sum_{n=0}^{N} c_n = \sum_{i+j \le N} a_i b_j$. Alors $|A_N B_N - W_N| = \left|\sum_{\substack{0 \le i,j \le N \\ i+j > N}} a_i b_j\right| \le \sum_{\substack{0 \le i,j \le N \\ i+j > N}} |a_i||b_j| = \widetilde{A}_N \widetilde{B}_N - \sum_{i+j \le N} |a_i||b_j|$.
+Or $\widetilde{A}_{\lfloor N/2 \rfloor} \widetilde{B}_{\lfloor N/2 \rfloor} \le \sum_{i+j \le N} |a_i||b_j| \le \widetilde{A}_N \widetilde{B}_N$, qui tendent tous deux vers $\widetilde{A}\widetilde{B}$. Ainsi $|A_N B_N - W_N| \to 0$, d'où $W_N \to AB$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Application immédiate : $\exp(z) \exp(z') = \exp(z + z')$ pour tous $z, z' \in \C$, et produit de deux séries entières sur le disque ouvert de rayon $\min(R_1, R_2)$.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Irrationalité de $e$ par la série exponentielle]
+\meta{id}{demo-irrationalite-e}
+\meta{concours}{capes,agreg}
+\meta{domain}{Analyse}
+\meta{exigibilite}{classique}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Supposer $e = p/q$, multiplier l'égalité $e = \sum_{k=0}^q \frac{1}{k!} + R_q$ par $q!$ et encadrer le reste $0 < q! R_q < 1$ par une série géométrique.}
+\meta{lessons}{CAPES-L12, CAPES-L15, AG-230}
+\begin{statement}
+Le nombre $e = \sum_{k=0}^{+\infty} \frac{1}{k!}$ est irrationnel.
+\end{statement}
+\begin{proof}
+\begin{step}[Mise en contradiction par multiplication par $q!$]
+Supposons par l'absurde $e = \frac{p}{q}$ avec $p, q \in \N^*$. En multipliant $e = \sum_{k=0}^{q} \frac{1}{k!} + \sum_{k=q+1}^{+\infty} \frac{1}{k!}$ par $q!$, on obtient que le reste $N = q! e - \sum_{k=0}^{q} \frac{q!}{k!}$ est un entier relatif, et vaut $N = \sum_{k=q+1}^{+\infty} \frac{q!}{k!}$.
+\end{step}
+\begin{step}[Encadrement strict $0 < N < 1$]
+D'une part $N > 0$ (termes strictement positifs). D'autre part, pour $k = q + j$ ($j \ge 1$), $\frac{q!}{(q+j)!} = \frac{1}{(q+1)\cdots(q+j)} \le \frac{1}{(q+1)^j}$, donc :
+$$0 < N \le \sum_{j=1}^{+\infty} \frac{1}{(q+1)^j} = \frac{1}{q} \le 1$$
+avec inégalité stricte car dès $j = 2$, $\frac{1}{(q+1)(q+2)} < \frac{1}{(q+1)^2}$. Ainsi $0 < N < 1$ avec $N \in \Z$, absurde !
+\end{step}
+\end{proof}
+\begin{jury}
+\item Démonstration éclair (3 minutes) de Fourier, superbe pour les leçons CAPES et Agrégation sur la fonction exponentielle ou les séries numériques.
+\end{jury}
+\end{demonstration}
+
+\end{document}

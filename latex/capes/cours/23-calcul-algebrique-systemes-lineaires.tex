@@ -1,0 +1,102 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Calcul algébrique, sommes, produits et systèmes linéaires}
+\concours{capes}
+\chapterid{capes-ch-23-calcul-systemes}
+\domain{Algèbre \& Arithmétique}
+\level{L1}
+\order{23}
+\readingtime{30}
+\programref{MPSI · L1 · Bibm@th Sup (Sommes, produits, binôme et pivot de Gauss)}
+\sourcelabel{Bibm@th \& C. Bertault — Calcul algébrique et systèmes linéaires (MPSI)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=mathsup/index}
+\linkedmethods{m-capes-sommes-fubini,m-capes-pivot-gauss}
+\linkedexercises{ex-capes-calc-1,ex-capes-calc-2}
+\linkeddemos{demo-binome-newton,demo-vandermonde-convo}
+
+\begin{document}
+\maketitle
+
+La maîtrise rigoureuse des symboles $\sum$ et $\prod$, des changements d'indices, de l'interversion de sommes doubles (Fubini fini), des identités binomiales et de l'algorithme du pivot de Gauss conditionne la rapidité et la sûreté calculatoire dans tous les domaines de l'écrit et de l'oral.
+
+\begin{objectives}
+\item Manipuler les sommes et produits finis : linéarité, changement d'indice, télescopage, sommes géométriques et sommes des puissances.
+\item Intervertir deux signes sommes sur un domaine rectangulaire ou triangulaire (Fubini fini).
+\item Appliquer la formule du binôme de Newton, l'identité de Bernoulli, le triangle de Pascal et la formule de Vandermonde.
+\item Résoudre et discuter tout système linéaire par la méthode du pivot de Gauss-Jordan et caractériser la structure affine de l'ensemble des solutions.
+\end{objectives}
+
+\section{Sommes simples, télescopage et sommes usuelles}
+
+\begin{proposition}[Linéarité, changement d'indice et télescopage]
+Soient $(a_k)_{k \in I}$ et $(b_k)_{k \in I}$ deux familles finies de complexes et $\lambda, \mu \in \C$.
+\begin{enumerate}
+  \item \textbf{Linéarité :} $\displaystyle \sum_{k \in I} (\lambda a_k + \mu b_k) = \lambda \sum_{k \in I} a_k + \mu \sum_{k \in I} b_k$.
+  \item \textbf{Télescopage :} pour tous entiers $m \le n$,
+  $$\sum_{k=m}^{n} (u_{k+1} - u_k) = u_{n+1} - u_m, \qquad \prod_{k=m}^{n} \frac{v_{k+1}}{v_k} = \frac{v_{n+1}}{v_m} \quad (v_k \neq 0).$$
+  \item \textbf{Changement d'indice :} si $\varphi : J \to I$ est une bijection, alors $\displaystyle \sum_{k \in I} a_k = \sum_{j \in J} a_{\varphi(j)}$ (en particulier translation $j = k + p$ et renversement $j = n - k$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proposition}[Sommes de référence (MPSI / L1)]
+Pour tout $n \in \N^*$ et tout $q \in \C \setminus \{1\}$ :
+$$\sum_{k=0}^{n} q^k = \frac{1 - q^{n+1}}{1 - q}, \qquad \sum_{k=1}^{n} k = \frac{n(n+1)}{2}, \qquad \sum_{k=1}^{n} k^2 = \frac{n(n+1)(2n+1)}{6}, \qquad \sum_{k=1}^{n} k^3 = \left(\frac{n(n+1)}{2}\right)^2.$$
+Pour tous $a, b$ dans un anneau commutatif et $n \in \N^*$ (identité de Bernoulli) :
+$$a^n - b^n = (a - b) \sum_{k=0}^{n-1} a^{n-1-k} b^k.$$
+\end{proposition}
+
+\begin{example}[Somme par décomposition en éléments simples]
+Pour tout $n \in \N^*$, comme $\frac{1}{k(k+1)} = \frac{1}{k} - \frac{1}{k+1}$, on obtient par télescopage :
+$$\sum_{k=1}^{n} \frac{1}{k(k+1)} = \sum_{k=1}^{n} \left(\frac{1}{k} - \frac{1}{k+1}\right) = 1 - \frac{1}{n+1} = \frac{n}{n+1}.$$
+\end{example}
+
+\section{Sommes doubles et coefficients binomiaux}
+
+\begin{theorem}[Interversion de sommes doubles — Fubini fini]
+Pour toute famille $(a_{i,j})_{1 \le i, j \le n}$ de nombres complexes :
+\begin{enumerate}
+  \item \textbf{Domaine rectangulaire :} $\displaystyle \sum_{i=1}^{n} \sum_{j=1}^{p} a_{i,j} = \sum_{j=1}^{p} \sum_{i=1}^{n} a_{i,j}$.
+  \item \textbf{Domaine triangulaire :} $\displaystyle \sum_{1 \le i \le j \le n} a_{i,j} = \sum_{i=1}^{n} \left(\sum_{j=i}^{n} a_{i,j}\right) = \sum_{j=1}^{n} \left(\sum_{i=1}^{j} a_{i,j}\right)$.
+  \item \textbf{Factorisation :} $\displaystyle \left(\sum_{i=1}^{n} u_i\right)\left(\sum_{j=1}^{p} v_j\right) = \sum_{i=1}^{n} \sum_{j=1}^{p} u_i v_j$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Formule du binôme de Newton et identités binomiales]
+Pour tous $a, b$ dans un anneau commutatif (ou deux éléments qui commutent) et tout $n \in \N$ :
+$$(a + b)^n = \sum_{k=0}^{n} \binom{n}{k} a^k b^{n-k}.$$
+On dispose également des relations classiques :
+\begin{itemize}
+  \item \textbf{Symétrie et Pascal :} $\binom{n}{k} = \binom{n}{n-k}$ et $\binom{n}{k} + \binom{n}{k+1} = \binom{n+1}{k+1}$.
+  \item \textbf{Formule du capitaine :} $k \binom{n}{k} = n \binom{n-1}{k-1}$ pour $1 \le k \le n$.
+  \item \textbf{Formule d'itération de Pascal (crosse de hockey) :} $\displaystyle \sum_{k=p}^{n} \binom{k}{p} = \binom{n+1}{p+1}$.
+  \item \textbf{Convolution de Vandermonde :} $\displaystyle \sum_{k=0}^{r} \binom{p}{k}\binom{q}{r-k} = \binom{p+q}{r}$.
+\end{itemize}
+\end{theorem}
+
+\section{Systèmes linéaires et algorithme du pivot de Gauss}
+
+\begin{definition}[Système linéaire et matrice augmentée]
+Un système linéaire de $n$ équations à $p$ inconnues sur $\K \in \{\R, \C\}$ s'écrit $AX = B$ avec $A \in \M_{n,p}(\K)$, $X \in \M_{p,1}(\K)$ et $B \in \M_{n,1}(\K)$. Les opérations élémentaires sur les lignes ($L_i \leftrightarrow L_j$, $L_i \leftarrow \lambda L_i$ avec $\lambda \neq 0$, $L_i \leftarrow L_i + \mu L_j$ avec $i \neq j$) transforment le système en un système \textbf{équivalent} (même ensemble de solutions) et correspondent à la multiplication à gauche par une matrice inversible.
+\end{definition}
+
+\begin{theorem}[Algorithme du pivot de Gauss-Jordan et structure des solutions]
+Toute matrice $A \in \M_{n,p}(\K)$ est équivalente par lignes à une unique matrice échelonnée réduite $R$ dont le nombre de pivots vaut $r = \rg(A)$.
+\begin{enumerate}
+  \item Le système $AX = B$ est compatible si et seulement si $\rg(A) = \rg(A \mid B)$ (théorème de Rouché-Fontené).
+  \item Lorsque l'ensemble des solutions $\mathcal{S}$ est non vide, c'est un sous-espace affine de $\K^p$ de direction $\mathcal{S}_0 = \Ker(A)$, de dimension $p - r$ :
+  $$\mathcal{S} = X_0 + \Ker(A),$$
+  où $X_0$ est une solution particulière et les $p - r$ inconnues non principales servent de paramètres libres.
+  \item \textbf{Système de Cramer ($n = p$) :} $AX = B$ admet une unique solution pour tout second membre $B$ si et seulement si $A$ est inversible ($\rg(A) = n$, équivalent à $\det(A) \neq 0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{counterexample}[Opération interdite dans un pivot de Gauss]
+Effectuer simultanément $L_1 \leftarrow L_1 + L_2$ et $L_2 \leftarrow L_2 - L_1$ avec les anciennes lignes risque de détruire l'équivalence si la transformation matricielle associée n'est pas inversible. En particulier, $L_i \leftarrow 0 \cdot L_i$ est toujours interdite, et dans $L_i \leftarrow \alpha L_i + \beta L_j$ il faut impérativement $\alpha \neq 0$.
+\end{counterexample}
+
+\begin{jury}[Exigences du jury en calcul algébrique]
+Lors d'un calcul de somme géométrique $\sum_{k=0}^n q^k$, toujours disjoindre explicitement le cas $q = 1$ du cas $q \neq 1$. Dans la formule du binôme matricielle $(A+B)^n$, ne jamais oublier de vérifier au préalable que $AB = BA$. Enfin, pour discuter un système linéaire à paramètre $m$, repérer les valeurs critiques de $m$ qui annulent un pivot avant de diviser par ce pivot !
+\end{jury}
+
+\end{document}

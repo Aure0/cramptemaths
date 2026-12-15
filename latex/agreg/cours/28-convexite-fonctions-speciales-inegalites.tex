@@ -1,0 +1,96 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\concours{agreg}
+\chapterid{agreg-ch-convexite-fonctions-speciales}
+\domain{Analyse}
+\level{L3}
+\order{28}
+\title{Convexité, grandes inégalités et fonctions spéciales ($\Gamma$, $\zeta$)}
+\programref{Agrégation interne — Analyse réelle, convexité & intégrales à paramètres (Bibm@th)}
+\readingtime{40}
+\summary{Étude complète des fonctions convexes, inégalités fondamentales de Jensen, Young, Hölder et Minkowski, puis propriétés de la fonction Gamma d'Euler et de la fonction zêta de Riemann.}
+\linkedmethods{agreg-m-convexite-inegalites, agreg-m-gamma-euler-parametres}
+\linkedexercises{agreg-ex-28-1, agreg-ex-28-2, agreg-ex-28-3}
+\linkeddemos{demo-bib-jensen-inegalite, demo-bib-holder-minkowski, demo-bib-gamma-euler, demo-bib-wallis-gauss}
+\sourcelabel{Bibm@th — Cours Convexité, Inégalités & Fonctions spéciales}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+
+\begin{document}
+\maketitle
+
+\begin{objectives}
+  \item Caractériser la convexité par la croissance des pentes, la position par rapport aux tangentes et le signe de $f''$.
+  \item Démontrer et appliquer les inégalités de Jensen, Young, Hölder et Minkowski (cas discret et intégral).
+  \item Étudier la régularité $\mathcal{C}^\infty$, la relation fonctionnelle, la log-convexité et les équivalents de la fonction $\Gamma$ d'Euler.
+  \item Étudier la fonction $\zeta(s) = \sum_{n=1}^{\infty} n^{-s}$ sur $]1, +\infty[$ : régularité, équivalent en $1^+$ et lien intégral avec $\Gamma$.
+\end{objectives}
+
+\section{Fonctions convexes et inégalité de Jensen}
+
+\begin{definition}[Fonction convexe]
+Une fonction $f : I \to \R$ définie sur un intervalle $I \subset \R$ est dite convexe si pour tous $x, y \in I$ et tout $\lambda \in [0, 1]$ :
+$$f\bigl(\lambda x + (1 - \lambda) y\bigr) \le \lambda f(x) + (1 - \lambda) f(y).$$
+Elle est strictement convexe si l'inégalité est stricte pour $x \ne y$ et $\lambda \in ]0, 1[$, et concave si $-f$ est convexe.
+\end{definition}
+
+\begin{theorem}[Inégalité des trois pentes et régularité des fonctions convexes]
+Soit $f : I \to \R$ une fonction convexe.
+\begin{enumerate}
+  \item Pour tous $x < y < z$ dans $I$ :
+  $$\frac{f(y) - f(x)}{y - x} \le \frac{f(z) - f(x)}{z - x} \le \frac{f(z) - f(y)}{z - y}.$$
+  \item En tout point $a$ intérieur à $I$, $f$ admet une dérivée à gauche $f'_g(a)$ et une dérivée à droite $f'_d(a)$ vérifiant $f'_g(a) \le f'_d(a)$. En particulier, $f$ est continue sur l'intérieur de $I$.
+  \item Si $f$ est dérivable sur $I$, $f$ est convexe ssi $f'$ est croissante ssi la courbe de $f$ est au-dessus de toutes ses tangentes. Si $f$ est deux fois dérivable, $f$ est convexe ssi $f'' \ge 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Inégalité de Jensen (discrète et intégrale)]
+Soit $f : I \to \R$ une fonction convexe.
+\begin{itemize}
+  \item Version discrète : pour tous $x_1, \dots, x_n \in I$ et tous poids $\lambda_1, \dots, \lambda_n \ge 0$ de somme $1$,
+  $$f\left(\sum_{k=1}^{n} \lambda_k x_k\right) \le \sum_{k=1}^{n} \lambda_k f(x_k).$$
+  \item Version probabiliste : si $X$ est une variable aléatoire intégrable à valeurs dans $I$ telle que $f(X) \in L^1$, alors $f\bigl(\E(X)\bigr) \le \E\bigl(f(X)\bigr)$.
+\end{itemize}
+\end{theorem}
+
+\section{Inégalités de Young, Hölder et Minkowski}
+
+\begin{theorem}[Inégalités de Young, Hölder et Minkowski]
+Soient $p, q \in ]1, +\infty[$ conjugués, c'est-à-dire vérifiant $\frac{1}{p} + \frac{1}{q} = 1$.
+\begin{enumerate}
+  \item Inégalité de Young : pour tous $a, b \ge 0$,
+  $$ab \le \frac{a^p}{p} + \frac{b^q}{q},$$
+  avec égalité si et seulement si $a^p = b^q$.
+  \item Inégalité de Hölder : pour toutes fonctions mesurables $f \in L^p$ et $g \in L^q$ (ou suites dans $\ell^p, \ell^q$),
+  $$\|fg\|_1 \le \|f\|_p\,\|g\|_q.$$
+  \item Inégalité de Minkowski (inégalité triangulaire dans $L^p$ pour $p \ge 1$) :
+  $$\|f + g\|_p \le \|f\|_p + \|g\|_p.$$
+\end{enumerate}
+\end{theorem}
+
+\begin{example}[Inégalité arithmético-géométrique par concavité de $\ln$]
+La fonction $\ln$ étant strictement concave sur $]0, +\infty[$, l'inégalité de Jensen appliquée à $x_1, \dots, x_n > 0$ avec poids égaux $1/n$ donne immédiatement :
+$$\left(\prod_{k=1}^{n} x_k\right)^{1/n} \le \frac{1}{n}\sum_{k=1}^{n} x_k,$$
+avec égalité si et seulement si $x_1 = x_2 = \dots = x_n$.
+\end{example}
+
+\section{Fonction Gamma d'Euler et fonction zêta de Riemann}
+
+\begin{theorem}[Propriétés fondamentales de la fonction Gamma d'Euler]
+Pour tout $x > 0$, l'intégrale impropre
+$$\Gamma(x) = \int_{0}^{+\infty} t^{x-1} e^{-t}\,\mathrm{d}t$$
+converge absolument et définit une fonction de classe $\mathcal{C}^\infty$ sur $]0, +\infty[$, dont les dérivées successives sont :
+$$\forall k \in \N, \quad \forall x > 0, \qquad \Gamma^{(k)}(x) = \int_{0}^{+\infty} (\ln t)^k t^{x-1} e^{-t}\,\mathrm{d}t.$$
+Elle vérifie la relation fonctionnelle $\Gamma(x+1) = x\Gamma(x)$, d'où $\Gamma(n+1) = n!$ pour tout $n \in \N$, ainsi que $\Gamma(1/2) = \sqrt{\pi}$. De plus, $\ln \Gamma$ est convexe sur $]0, +\infty[$ (par Hölder ou Cauchy-Schwarz sur $(\ln \Gamma)''$).
+\end{theorem}
+
+\begin{proposition}[Fonction zêta de Riemann sur $]1, +\infty[$]
+La série $\zeta(s) = \sum_{n=1}^{+\infty} \frac{1}{n^s}$ converge normalement sur tout intervalle $[a, +\infty[$ ($a > 1$), définit une fonction de classe $\mathcal{C}^\infty$ sur $]1, +\infty[$, et vérifie :
+$$\zeta(s) \underset{s \to 1^+}{\sim} \frac{1}{s - 1}, \qquad \lim_{s \to +\infty} \zeta(s) = 1, \qquad \forall s > 1,\quad \Gamma(s)\zeta(s) = \int_{0}^{+\infty} \frac{t^{s-1}}{e^t - 1}\,\mathrm{d}t.$$
+\end{proposition}
+
+\begin{jury}[Points d'attention en leçon d'oral]
+La convexité fournit des développements rapides et élégants (inégalité arithmético-géométrique, Young/Hölder/Minkowski, log-convexité de $\Gamma$ et théorème de Bohr-Mollerup). Attention : pour montrer que $\Gamma$ est $\mathcal{C}^\infty$ par dérivation sous le signe intégral, on domine sur chaque segment $[a, b] \subset ]0, +\infty[$ et jamais globalement sur $]0, +\infty[$ !
+\end{jury}
+
+\end{document}

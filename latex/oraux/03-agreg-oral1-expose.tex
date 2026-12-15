@@ -1,0 +1,460 @@
+\documentclass[11pt,a4paper]{article}
+\input{../preamble}
+
+\title{Dossiers Oral 1 Agrégation Interne — Épreuve d'Exposé}
+\concours{agreg}
+\domain{Oral 1 · Exposé}
+\sourcelabel{Bibm@th \& Jury Agrégation Interne (agreg.org)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+
+\begin{document}
+\maketitle
+
+\begin{orallesson}[Groupes finis, actions de groupes et applications]
+\meta{id}{oral-agreg-101}
+\meta{concours}{agreg}
+\meta{code}{AG-101}
+\meta{oralpart}{oral1}
+\meta{oralpartlabel}{Oral 1 · Exposé}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{levelscope}{CPGE · L3 · Applications géométriques et combinatoires}
+\meta{demos}{demo-lagrange, demo-cauchy-groupe, demo-burnside, demo-an-simple}
+\meta{exercises}{ex-agreg-grp-1, ex-agreg-grp-2}
+\meta{biblio}{Bibm@th — Agrégation interne Algèbre; Perrin — Cours d'algèbre; Calais — Éléments de théorie des groupes}
+\begin{jury}
+\item Mettre l'accent sur la puissance unificatrice des actions de groupes (arithmétique, combinatoire, géométrie des polyèdres, structure des $p$-groupes).
+\item Illustrer chaque théorème par des exemples explicites ($D_n$, $\mathfrak{S}_n$, $\mathfrak{A}_4$, $\mathfrak{A}_5$, groupes d'isométries du cube et du tétraèdre).
+\end{jury}
+\begin{planpart}[I. Généralités sur les actions de groupes]
+\item Définition, morphisme $G \to \mathfrak{S}(X)$, orbites, stabilisateurs, formule orbite--stabilisateur et théorème de Lagrange.
+\item Formule des classes et formule de Burnside (applications au dénombrement de colliers et coloriages).
+\end{planpart}
+\begin{planpart}[II. Conjugaison et structure des groupes finis]
+\item Action par conjugaison, centre, équation aux classes et non-trivialité du centre d'un $p$-groupe (classification des groupes d'ordre $p^2$).
+\item Théorème de Cauchy (preuve de McKay par action de $\Z/p\Z$) et classes de conjugaison de $\mathfrak{S}_n$.
+\end{planpart}
+\begin{planpart}[III. Groupes symétrique, alterné et actions géométriques]
+\item Générateurs de $\mathfrak{S}_n$ et $\mathfrak{A}_n$, simplicité de $\mathfrak{A}_n$ ($n \ge 5$).
+\item Actions sur des solides réguliers (tétraèdre $\simeq \mathfrak{A}_4$, cube $\simeq \mathfrak{S}_4$).
+\end{planpart}
+\begin{questions}
+\item Quels sont tous les groupes d'ordre $6$ et d'ordre $8$ à isomorphisme près ?
+\item Pourquoi $\mathfrak{A}_4$ ne possède-t-il pas de sous-groupe d'ordre $6$ ?
+\item Donner le nombre de classes de conjugaison dans $\mathfrak{S}_4$ et leurs cardinaux.
+\end{questions}
+\end{orallesson}
+
+\begin{orallesson}[Congruences dans $\Z$, anneau $\Z/n\Z$ et applications arithmétiques]
+\meta{id}{oral-agreg-105}
+\meta{concours}{agreg}
+\meta{code}{AG-105}
+\meta{oralpart}{oral1}
+\meta{oralpartlabel}{Oral 1 · Exposé}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{levelscope}{Terminale Maths Expertes · CPGE · L3}
+\meta{demos}{demo-chinois, demo-wilson, demo-capes-fermat, demo-deux-carres}
+\meta{exercises}{ex-agreg-ann-1, ex-agreg-poly-1}
+\meta{biblio}{Bibm@th — Arithmétique Agrégation interne; Demazure — Cours d'algèbre; Perrin — Cours d'algèbre}
+\begin{jury}
+\item Articuler la structure algébrique de l'anneau quotient $\Z/n\Z$ (inversibles, théorème chinois, indicatrice d'Euler) avec les résultats arithmétiques profonds (Fermat, Euler, Wilson, deux carrés).
+\item Mentionner les applications contemporaines (RSA, tests de primalité, nombres de Carmichael).
+\end{jury}
+\begin{planpart}[I. Anneau quotient $\Z/n\Z$ et groupe des inversibles]
+\item Idéaux de $\Z$, construction de $\Z/n\Z$, caractérisation de $(\Z/n\Z)^\times$ par Bézout, corps $\Z/p\Z$.
+\item Théorème chinois, multiplicativité de l'indicatrice d'Euler $\varphi$ et théorème d'Euler--Fermat.
+\end{planpart}
+\begin{planpart}[II. Propriétés fines et critères de primalité]
+\item Théorème de Wilson et étude des carrés modulo $p$ (caractérisation de $-1$ carré mod $p$).
+\item Limites de la réciproque de Fermat : nombres de Carmichael (561) et test de primalité.
+\end{planpart}
+\begin{planpart}[III. Applications : équations modulaires, RSA et sommes de deux carrés]
+\item Résolution de systèmes de congruences et cryptosystème RSA.
+\item Théorème des deux carrés de Fermat (via l'anneau euclidien $\Z[i]$) et infinité des premiers $p \equiv 1 \pmod n$.
+\end{planpart}
+\begin{questions}
+\item Pour quels entiers $n$ le groupe $(\Z/n\Z)^\times$ est-il cyclique ? (Réponse : $1, 2, 4, p^k, 2p^k$ avec $p$ premier impair).
+\item Combien y a-t-il de solutions à $x^2 \equiv 1 \pmod{24}$ ?
+\end{questions}
+\end{orallesson}
+
+\begin{orallesson}[Anneaux principaux, corps finis et polynômes irréductibles]
+\meta{id}{oral-agreg-107}
+\meta{concours}{agreg}
+\meta{code}{AG-107}
+\meta{oralpart}{oral1}
+\meta{oralpartlabel}{Oral 1 · Exposé}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{levelscope}{CPGE · L3}
+\meta{demos}{demo-anneau-principal-euclidien, demo-corps-fini-cyclique, demo-eisenstein, demo-polynomes-cyclotomiques}
+\meta{exercises}{ex-agreg-ann-2, ex-agreg-poly-1}
+\meta{biblio}{Perrin — Cours d'algèbre; Gourdon — Algèbre; Bibm@th}
+\begin{jury}
+\item Bien hiérarchiser : Euclidien $\implies$ Principal $\implies$ Factoriel $\implies$ Intègre, avec des contre-exemples précis pour chaque réciproque ($\Z[X]$, $\Z[i\sqrt{5}]$).
+\item Savoir construire explicitement un petit corps fini ($\F_4, \F_8, \F_9, \F_{16}$) comme quotient $\F_p[X]/(P)$.
+\end{jury}
+\begin{planpart}[I. Divisibilité dans les anneaux euclidiens et principaux]
+\item Idéaux premiers et maximaux, preuve que tout anneau euclidien est principal, Bézout et unicité de la factorisation.
+\item Exemples : $\Z$, $\K[X]$, $\Z[i]$ ; contre-exemples : $\Z[X]$ non principal, $\Z[i\sqrt{5}]$ non factoriel.
+\end{planpart}
+\begin{planpart}[II. Irréductibilité dans $\Q[X]$ et $\F_p[X]$]
+\item Lemme de Gauss, critère d'Eisenstein, réduction modulo $p$ et polynômes cyclotomiques $\Phi_n$.
+\end{planpart}
+\begin{planpart}[III. Structure et construction des corps finis $\F_q$]
+\item Cardinal $q = p^n$, cyclicité de $\F_q^\times$, morphisme de Frobenius, factorisation de $X^{p^n} - X$ et sous-corps de $\F_q$.
+\item Construction explicite de $\F_9$ et $\F_{16}$, dénombrement des irréductibles sur $\F_p$.
+\end{planpart}
+\begin{questions}
+\item Pourquoi un polynôme irréductible sur $\F_p$ n'a-t-il jamais de racine multiple dans une extension ?
+\item Le polynôme $X^4 + 1$ est-il irréductible sur $\Q$ ? Et modulo $p$ ?
+\end{questions}
+\end{orallesson}
+
+\begin{orallesson}[Applications linéaires, rang, dualité et déterminants]
+\meta{id}{oral-agreg-150}
+\meta{concours}{agreg}
+\meta{code}{AG-150}
+\meta{oralpart}{oral1}
+\meta{oralpartlabel}{Oral 1 · Exposé}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{levelscope}{CPGE · L2/L3}
+\meta{demos}{demo-capes-rang, demo-rang-equivalence, demo-vandermonde, demo-comatrice}
+\meta{exercises}{ex-agreg-lin-1, ex-capes-alg-1}
+\meta{biblio}{Grifone — Algèbre linéaire; Gourdon — Algèbre; Bibm@th}
+\begin{jury}
+\item Relier systématiquement les points de vue géométrique (sous-espaces, hyperplans, volumes orientés) et matriciel (pivot, équivalence $PAQ$, blocs, Schur).
+\item Donner des illustrations non triviales de la dualité (interpolation de Lagrange, caractérisation de la trace sur $\M_n(\K)$).
+\end{jury}
+\begin{planpart}[I. Rang d'une application linéaire et équivalence matricielle]
+\item Théorème du rang, caractérisation par l'équivalence à $J_r$, inégalité de Frobenius et rang de la transposée.
+\end{planpart}
+\begin{planpart}[II. Dualité et hyperplans en dimension finie]
+\item Base duale, orthogonal d'un sous-espace, intersection d'hyperplans et indépendance de formes linéaires.
+\item Exemples : base de Lagrange et caractérisation de la trace comme unique forme linéaire invariante par similitude.
+\end{planpart}
+\begin{planpart}[III. Déterminants : calculs et applications]
+\item Formes $n$-linéaires alternées, multiplicativité $\det(AB) = \det(A)\det(B)$, comatrice et formule de Cramer.
+\item Déterminants classiques (Vandermonde, blocs / complément de Schur, tridiagonaux) et différentielle de $\det$.
+\end{planpart}
+\begin{questions}
+\item Quel est le rang de la comatrice $\operatorname{com}(A)$ en fonction du rang de $A$ ?
+\item Tout hyperplan de $\M_n(\K)$ contient-il une matrice inversible ? (Oui, via $\varphi(M) = \tr(AM)$ et équivalence à $J_r$).
+\end{questions}
+\end{orallesson}
+
+\begin{orallesson}[Réduction d'un endomorphisme : polynômes d'endomorphismes, diagonalisation et Dunford]
+\meta{id}{oral-agreg-152}
+\meta{concours}{agreg}
+\meta{code}{AG-152}
+\meta{oralpart}{oral1}
+\meta{oralpartlabel}{Oral 1 · Exposé}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{levelscope}{CPGE · L2/L3}
+\meta{demos}{demo-lem-noyaux, demo-cayley-hamilton, demo-dunford, demo-cotrigonalisation}
+\meta{exercises}{ex-agreg-red-1, ex-agreg-red-2}
+\meta{biblio}{Gourdon — Algèbre; Grifone — Algèbre linéaire; Bibm@th — Réduction Agrégation interne}
+\begin{jury}
+\item Mettre en évidence le rôle central du lemme des noyaux et du polynôme minimal $\mu_u$, bien plus fin que $\chi_u$ pour la diagonalisabilité et les endomorphismes induits.
+\item Illustrer la réduction par des applications effectives : calcul de $A^k$, exponentielle de matrice, systèmes différentiels, chaînes de Markov.
+\end{jury}
+\begin{planpart}[I. Éléments propres et polynômes d'endomorphismes]
+\item Valeurs propres, polynôme caractéristique $\chi_u$, indépendance des sous-espaces propres.
+\item Idéal annulateur, polynôme minimal $\mu_u$, lemme des noyaux et théorème de Cayley--Hamilton.
+\end{planpart}
+\begin{planpart}[II. Diagonalisation, trigonalisation et décomposition de Dunford]
+\item Critères de diagonalisabilité (somme des dimensions, $\mu_u$ scindé à racines simples) et trigonalisabilité ($\chi_u$ scindé).
+\item Sous-espaces caractéristiques, décomposition de Dunford $u = d + n$ ($d, n \in \K[u]$), codiagonalisation et cotrigonalisation.
+\end{planpart}
+\begin{planpart}[III. Applications algébriques, topologiques et différentielles]
+\item Endomorphismes cycliques ($\mathcal{C}(u) = \K[u]$), densité des matrices diagonalisables dans $\M_n(\C)$, calcul de $\exp(tA)$ et résolution de $X' = AX$.
+\end{planpart}
+\begin{questions}
+\item Deux matrices réelles semblables sur $\C$ sont-elles semblables sur $\R$ ? (Oui, en considérant $P = A + iB$ et $P_t = A + tB$ avec $\det(A + tB) \neq 0$ pour un $t \in \R$).
+\item Quelle est la condition pour qu'une matrice $A \in \M_n(\C)$ vérifie $\lim_{k\to\infty} A^k = 0$ ? ($\rho(A) < 1$).
+\end{questions}
+\end{orallesson}
+
+\begin{orallesson}[Espaces euclidiens, endomorphismes symétriques et groupe orthogonal]
+\meta{id}{oral-agreg-157}
+\meta{concours}{agreg}
+\meta{code}{AG-157}
+\meta{oralpart}{oral1}
+\meta{oralpartlabel}{Oral 1 · Exposé}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{levelscope}{CPGE · L2/L3}
+\meta{demos}{demo-spectral-symetrique, demo-decomp-polaire, demo-reduction-orthogonale, demo-gram-determinant}
+\meta{exercises}{ex-agreg-eucl-1, ex-agreg-eucl-2}
+\meta{biblio}{Audin — Géométrie; Gourdon — Algèbre; Bibm@th}
+\begin{jury}
+\item Mettre en relief la dualité entre géométrie (projections orthogonales, distances, isométries) et analyse matricielle (théorème spectral, décomposition polaire, QR, Hadamard).
+\end{jury}
+\begin{planpart}[I. Géométrie euclidienne et projection orthogonale]
+\item Cauchy--Schwarz, Gram--Schmidt, décomposition QR, projection orthogonale, moindres carrés et déterminant de Gram.
+\item Inégalité de Hadamard et caractérisation géométrique des volumes.
+\end{planpart}
+\begin{planpart}[II. Endomorphismes symétriques et théorème spectral]
+\item Adjoint, stabilité de l'orthogonal, théorème spectral (preuves algébrique et variationnelle par quotient de Rayleigh).
+\item Cône $S_n^{++}(\R)$, racine carrée symétrique définie positive et réduction simultanée de deux formes quadratiques.
+\end{planpart}
+\begin{planpart}[III. Groupe orthogonal $O(E)$ et décomposition polaire]
+\item Réduction des endomorphismes orthogonaux, connexité par arcs de $SO_n(\R)$, homéomorphisme polaire $\GL_n(\R) \simeq O_n(\R) \times S_n^{++}(\R)$.
+\end{planpart}
+\begin{questions}
+\item L'ensemble $S_n^{++}(\R)$ est-il ouvert ? Convexe ? Compact ?
+\item Comment relier la norme euclidienne subordonnée $\|M\|_2$ au spectre de $M^\top M$ ?
+\end{questions}
+\end{orallesson}
+
+\begin{orallesson}[Formes quadratiques réelles : réduction de Gauss, signature et coniques]
+\meta{id}{oral-agreg-158}
+\meta{concours}{agreg}
+\meta{code}{AG-158}
+\meta{oralpart}{oral1}
+\meta{oralpartlabel}{Oral 1 · Exposé}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{levelscope}{CPGE · L3}
+\meta{demos}{demo-sylvester, demo-reduction-gauss, demo-critere-sylvester-sdp}
+\meta{exercises}{ex-agreg-quad-1}
+\meta{biblio}{Audin — Géométrie; Fresnel — Méthodes modernes en géométrie; Bibm@th}
+\begin{jury}
+\item Bien distinguer les invariants par congruence ($P^\top A P$, rang et signature) des invariants orthogonaux ($Q^\top A Q$, valeurs propres).
+\item Illustrer la signature par des applications concrètes : hessienne en calcul différentiel (points selles / minima) et classification des coniques et quadriques.
+\end{jury}
+\begin{planpart}[I. Formes bilinéaires symétriques et formes quadratiques]
+\item Polarisation, noyau, rang, orthogonalité, cône isotrope et matrices congruentes.
+\end{planpart}
+\begin{planpart}[II. Réduction de Gauss et loi d'inertie de Sylvester]
+\item Algorithme de réduction en carrés de formes linéaires indépendantes, démonstration de la loi d'inertie de Sylvester.
+\item Formes définies positives et critère des mineurs principaux dominants de Sylvester.
+\end{planpart}
+\begin{planpart}[III. Applications : analyse et géométrie]
+\item Classification des points critiques d'une fonction $\mathcal{C}^2$ via la signature de la hessienne.
+\item Réduction euclidienne et classification des coniques du plan (ellipse, hyperbole, parabole).
+\end{planpart}
+\begin{questions}
+\item Sur $\C$, deux formes quadratiques sont-elles congruentes dès qu'elles ont le même rang ? (Oui !).
+\item Qu'est-ce qu'un sous-espace totalement isotrope maximal (indice de Witt $= \min(p, q)$) ?
+\end{questions}
+\end{orallesson}
+
+\begin{orallesson}[Isométries du plan et de l'espace : classification et génération par réflexions]
+\meta{id}{oral-agreg-161}
+\meta{concours}{agreg}
+\meta{code}{AG-161}
+\meta{oralpart}{oral1}
+\meta{oralpartlabel}{Oral 1 · Exposé}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{levelscope}{Collège · Lycée · CPGE · L3}
+\meta{demos}{demo-cartan-dieudonne, demo-so3-connexe, demo-classification-isometries-r3}
+\meta{exercises}{ex-agreg-iso-1}
+\meta{biblio}{Audin — Géométrie; Tauvel — Géométrie; Bibm@th}
+\begin{jury}
+\item Faire vivre la géométrie concrète (tableaux de classification en dimensions 2 et 3, schémas clairs, exemple de vissage et de groupe d'isométries d'un solide).
+\item Ne pas oublier de préciser l'orientation de l'axe lorsqu'on énonce l'angle d'une rotation de $\R^3$.
+\end{jury}
+\begin{planpart}[I. Isométries vectorielles et théorème de Cartan--Dieudonné]
+\item Groupe orthogonal $O(E)$, réflexions, preuve du théorème de Cartan--Dieudonné en dimension $n$.
+\item Classification complète de $O_2(\R)$ et $O_3(\R)$ (rotations, réflexions, symétries-rotations).
+\end{planpart}
+\begin{planpart}[II. Isométries affines du plan et de l'espace]
+\item Partie linéaire, forme canonique $f = t_{\vec{v}} \circ g$ ($\vec{v} \in \Ker(\vec{f} - \id)$) avec $g$ admettant des points fixes.
+\item Classification complète en dimension 2 (translations, rotations, réflexions, symétries glissées) et en dimension 3 (vissages).
+\end{planpart}
+\begin{planpart}[III. Sous-groupes finis et topologie]
+\item Connexité par arcs de $SO_3(\R)$ et groupes d'isométries des polygones réguliers ($D_n$) et du tétraèdre régulier.
+\end{planpart}
+\begin{questions}
+\item Comment déterminer concrètement l'axe et le vecteur de translation d'un vissage de $\R^3$ ?
+\item La composée de deux rotations d'axes sécants dans $\R^3$ est-elle une rotation ? (Oui, et on construit son axe par composition de réflexions !).
+\end{questions}
+\end{orallesson}
+
+\begin{orallesson}[Compacité, connexité et complétude dans les espaces vectoriels normés]
+\meta{id}{oral-agreg-204}
+\meta{concours}{agreg}
+\meta{code}{AG-204}
+\meta{oralpart}{oral1}
+\meta{oralpartlabel}{Oral 1 · Exposé}
+\meta{domain}{Analyse \& Topologie}
+\meta{levelscope}{CPGE · L3}
+\meta{demos}{demo-equiv-normes-dim-finie, demo-riesz-compacite, demo-banach-point-fixe, demo-baire}
+\meta{exercises}{ex-agreg-topo-1, ex-agreg-comp-1, ex-agreg-comp-2}
+\meta{biblio}{Gourdon — Analyse; Queffélec — Topologie; Bibm@th}
+\begin{jury}
+\item Opposer systématiquement les propriétés vraies en dimension finie (équivalence des normes, compacts = fermés bornés) et les phénomènes de dimension infinie (théorème de Riesz, hyperplans denses, Banach).
+\item Illustrer la complétude et le point fixe par une application analytique concrète (Volterra, Cauchy--Lipschitz, inversion locale).
+\end{jury}
+\begin{planpart}[I. Compacité dans les espaces métriques et les EVN]
+\item Compacité séquentielle, stabilité par image continue (bornes atteintes, Heine), équivalence des normes en dimension finie et théorème de Riesz.
+\end{planpart}
+\begin{planpart}[II. Connexité et connexité par arcs]
+\item Caractérisation des connexes de $\R$, image continue (TVI), composantes connexes de $O_n(\R)$ et $\GL_n(\R)$ vs $\GL_n(\C)$.
+\end{planpart}
+\begin{planpart}[III. Complétude, point fixe et Baire]
+\item Espaces de Banach ($\mathcal{C}([a,b], \R)$ muni de $\|\cdot\|_\infty$, $\ell^p$), théorème du point fixe de Banach--Picard (et itérée contractante) avec application à Volterra.
+\item Ouverture : théorème de Baire et conséquences.
+\end{planpart}
+\begin{questions}
+\item $(\mathcal{C}([0,1], \R), \|\cdot\|_1)$ est-il complet ? (Non : suite de fonctions continues affines par morceaux convergeant vers un créneau).
+\item Qu'est-ce qu'une application propre (qui permet l'existence d'extrema globaux sur $\R^n$) ?
+\end{questions}
+\end{orallesson}
+
+\begin{orallesson}[Calcul différentiel en dimension finie : extrema libres et liés, inversion locale]
+\meta{id}{oral-agreg-214}
+\meta{concours}{agreg}
+\meta{code}{AG-214}
+\meta{oralpart}{oral1}
+\meta{oralpartlabel}{Oral 1 · Exposé}
+\meta{domain}{Analyse \& Topologie}
+\meta{levelscope}{CPGE · L3}
+\meta{demos}{demo-schwarz, demo-extrema-lies, demo-inversion-locale}
+\meta{exercises}{ex-agreg-diff-1}
+\meta{biblio}{Rouvière — Petit guide de calcul différentiel; Gourdon — Analyse; Bibm@th}
+\begin{jury}
+\item Ne pas confondre dérivées directionnelles / partielles et différentiabilité (préparer un contre-exemple simple en $(0,0)$).
+\item Relier l'optimisation sous contrainte à la géométrie (orthogonalité du gradient à l'espace tangent) et à l'algèbre linéaire (théorème spectral par Rayleigh).
+\end{jury}
+\begin{planpart}[I. Différentiabilité, règle de la chaîne et classe $\mathcal{C}^k$]
+\item Différentielle de Fréchet, matrice jacobienne, gradient, inégalité des accroissements finis et théorème de Schwarz.
+\end{planpart}
+\begin{planpart}[II. Inversion locale et fonctions implicites]
+\item Théorème d'inversion locale (preuve par Banach--Picard), théorème des fonctions implicites et sous-variétés / courbes de niveau.
+\end{planpart}
+\begin{planpart}[III. Extrema libres et extrema liés]
+\item Formule de Taylor--Young à l'ordre 2, classification des points critiques via la signature de la hessienne.
+\item Théorème des multiplicateurs de Lagrange et applications (théorème spectral, inégalité arithmético-géométrique).
+\end{planpart}
+\begin{questions}
+\item Une fonction admettant des dérivées partielles partout sur $\R^2$ est-elle continue ? (Non : $\frac{xy}{x^2+y^2}$ prolongée par $0$ en $(0,0)$).
+\item Quelle est la différentielle de $M \mapsto M^{-1}$ et de $M \mapsto \det(M)$ sur $\GL_n(\R)$ ?
+\end{questions}
+\end{orallesson}
+
+\begin{orallesson}[Équations différentielles linéaires et théorème de Cauchy--Lipschitz]
+\meta{id}{oral-agreg-220}
+\meta{concours}{agreg}
+\meta{code}{AG-220}
+\meta{oralpart}{oral1}
+\meta{oralpartlabel}{Oral 1 · Exposé}
+\meta{domain}{Analyse \& Topologie}
+\meta{levelscope}{Terminale Spécialité · CPGE · L3}
+\meta{demos}{demo-cauchy-lipschitz-lin, demo-gronwall, demo-wronskien-liouville, demo-ed-ordre2-cc}
+\meta{exercises}{ex-agreg-ed-1, ex-capes-ed-1}
+\meta{biblio}{Demailly — Analyse numérique et équations différentielles; Gourdon — Analyse; Bibm@th}
+\begin{jury}
+\item Insister sur l'intervalle maximal de définition et illustrer le phénomène d'explosion en temps fini dans le cas non linéaire ($y' = y^2$) vs l'existence globale dans le cas linéaire.
+\item Faire le lien entre résolution de $X' = AX$, réduction de Dunford et stabilité asymptotique ($\operatorname{Re}(\lambda) < 0$).
+\end{jury}
+\begin{planpart}[I. Problème de Cauchy et théorème de Cauchy--Lipschitz]
+\item Énoncé local (champ localement lipschitzien), solutions maximales, théorème de sortie de tout compact et lemme de Gronwall.
+\item Preuve du théorème de Cauchy--Lipschitz linéaire global (norme pondérée de Bielecki).
+\end{planpart}
+\begin{planpart}[II. Systèmes différentiels linéaires et wronskien]
+\item Structure d'espace vectoriel de dimension $n$ des solutions homogènes, résolvante, formule de Liouville pour le wronskien et variation des constantes (Duhamel).
+\end{planpart}
+\begin{planpart}[III. Cas autonome $X' = AX$, portraits de phase et stabilité]
+\item Exponentielle matricielle $e^{tA}$, calcul via diagonalisation ou Dunford, classification des portraits de phase en dimension 2 et critère spectral de stabilité.
+\end{planpart}
+\begin{questions}
+\item Donner un exemple d'EDO sans unicité des solutions de Cauchy ($y' = \sqrt{|y|}$ avec $y(0) = 0$).
+\item Que peut-on dire de la dimension de l'espace des solutions sur $\R$ d'une équation singulière comme $t y' - 2y = 0$ ?
+\end{questions}
+\end{orallesson}
+
+\begin{orallesson}[Suites et séries de fonctions, convergence uniforme et approximation]
+\meta{id}{oral-agreg-241}
+\meta{concours}{agreg}
+\meta{code}{AG-241}
+\meta{oralpart}{oral1}
+\meta{oralpartlabel}{Oral 1 · Exposé}
+\meta{domain}{Analyse \& Topologie}
+\meta{levelscope}{CPGE · L2/L3}
+\meta{demos}{demo-weierstrass-bernstein, demo-dini, demo-interversion-derivee, demo-zeta-riemann-cinfini}
+\meta{exercises}{ex-agreg-sf-1, ex-agreg-ser-2}
+\meta{biblio}{Gourdon — Analyse; Zuily-Queffélec — Éléments d'analyse; Bibm@th}
+\begin{jury}
+\item Présenter clairement la hiérarchie CVN $\implies$ CVU $\implies$ CVS avec un contre-exemple pour chaque implication réciproque (dont une série de fonctions uniformément convergente mais non normalement convergente via Abel !).
+\item Insister sur la localisation sur tout compact $[a, b] \subset I$.
+\end{jury}
+\begin{planpart}[I. Modes de convergence et théorèmes d'interversion]
+\item Convergence simple, uniforme, normale ; complétude de $(\mathcal{B}(X, F), \|\cdot\|_\infty)$ et critère de Cauchy uniforme.
+\item Conservation de la continuité, double limite, intégration sur un segment et dérivation terme à terme.
+\end{planpart}
+\begin{planpart}[II. Critères fins de convergence uniforme]
+\item Théorème de Dini (suites monotones sur un compact) et transformation d'Abel uniforme (séries trigonométriques).
+\item Étude approfondie d'un exemple : fonction $\zeta$ de Riemann sur $]1, +\infty[$.
+\end{planpart}
+\begin{planpart}[III. Approximation uniforme]
+\item Théorème de Weierstrass par les polynômes de Bernstein (preuve probabiliste) et ouverture sur Stone--Weierstrass.
+\end{planpart}
+\begin{questions}
+\item Donner une suite de fonctions continues sur $[0, 1]$ qui converge simplement vers $0$ mais dont les intégrales ne tendent pas vers $0$.
+\item Pourquoi le théorème de Weierstrass n'est-il pas vrai sur $\R$ entier pour la norme uniforme ?
+\end{questions}
+\end{orallesson}
+
+\begin{orallesson}[Séries entières et séries de Fourier : propriétés analytiques et applications]
+\meta{id}{oral-agreg-243}
+\meta{concours}{agreg}
+\meta{code}{AG-243}
+\meta{oralpart}{oral1}
+\meta{oralpartlabel}{Oral 1 · Exposé}
+\meta{domain}{Analyse \& Topologie}
+\meta{levelscope}{CPGE · L3}
+\meta{demos}{demo-lemme-abel-se, demo-abel-radial, demo-unicite-dse, demo-parseval-fourier, demo-fejer}
+\meta{exercises}{ex-agreg-se-1, ex-agreg-four-1}
+\meta{biblio}{Gourdon — Analyse; Queffélec — Analyse; Bibm@th}
+\begin{jury}
+\item Mettre en regard les deux grandes théories de développements en séries (puissances $z^n$ vs harmoniques $e^{int}$) : régularité $\mathcal{C}^\infty$ et analyticité d'un côté, convergence $L^2$/Parseval et convergence ponctuelle de Dirichlet/Fejér de l'autre.
+\end{jury}
+\begin{planpart}[I. Séries entières : disque de convergence et analyticité]
+\item Lemme d'Abel, rayon de convergence, opérations (produit de Cauchy), dérivation terme à terme et développement en série entière via EDO.
+\item Formule de Cauchy sur le cercle, inégalités de Cauchy, théorème de Liouville et théorème radial d'Abel.
+\end{planpart}
+\begin{planpart}[II. Séries de Fourier : convergence $L^2$ et ponctuelle]
+\item Coefficients de Fourier, lemme de Riemann--Lebesgue, théorème de Fejér et identité de Parseval.
+\item Théorème de Dirichlet pour les fonctions $\mathcal{C}^1$ par morceaux et calculs de sommes de séries numériques ($\zeta(2), \zeta(4)$).
+\end{planpart}
+\begin{planpart}[III. Applications transversales]
+\item Inégalité de Wirtinger, inégalité isopérimétrique et séries génératrices en probabilités / combinatoire.
+\end{planpart}
+\begin{questions}
+\item Existe-t-il une fonction $\mathcal{C}^\infty$ sur $\R$ non développable en série entière en $0$ ? (Oui : $e^{-1/x^2}$ prolongée par $0$ en $0$).
+\item Quelle est la régularité minimale assurant la convergence normale de la série de Fourier ? ($f$ continue et $\mathcal{C}^1$ par morceaux, via Cauchy--Schwarz et Parseval sur $f'$).
+\end{questions}
+\end{orallesson}
+
+\begin{orallesson}[Convergences de variables aléatoires, loi des grands nombres et TCL]
+\meta{id}{oral-agreg-262}
+\meta{concours}{agreg}
+\meta{code}{AG-262}
+\meta{oralpart}{oral1}
+\meta{oralpartlabel}{Oral 1 · Exposé}
+\meta{domain}{Probabilités \& Statistiques}
+\meta{levelscope}{Terminale Spécialité · CPGE · L3}
+\meta{demos}{demo-borel-cantelli, demo-lfgn-l4, demo-tcl-levy, demo-slustky, demo-cochran}
+\meta{exercises}{ex-agreg-prob-1, ex-agreg-gauss-1, ex-agreg-tcl-1}
+\meta{biblio}{Ouvrard — Probabilités; Barbe & Ledoux — Probabilité; Bibm@th}
+\begin{jury}
+\item Maîtriser parfaitement le diagramme des implications entre modes de convergence ($\text{p.s.}, L^2, L^1, \P, \mathcal{L}$) avec un contre-exemple simple pour chaque flèche manquante (ex. machine à écrire pour $\P \not\Rightarrow \text{p.s.}$).
+\item Mettre en valeur les applications statistiques concrètes (estimateurs convergents, intervalles de confiance asymptotiques via Slutsky, méthode de Monte-Carlo).
+\end{jury}
+\begin{planpart}[I. Modes de convergence et outils de contrôle]
+\item Convergences p.s., en probabilité, dans $L^p$ et en loi ; tableau des implications et contre-exemples fondamentaux.
+\item Lemmes de Borel--Cantelli, fonction caractéristique et théorème de continuité de Lévy.
+\end{planpart}
+\begin{planpart}[II. Lois des grands nombres]
+\item Loi faible (Bienaymé--Tchebychev) et loi forte sous moment d'ordre 4 (preuve complète par Markov + Borel--Cantelli).
+\item Applications : polynômes de Bernstein (Weierstrass), intégration de Monte-Carlo et maximum de v.a. exponentielles.
+\end{planpart}
+\begin{planpart}[III. Théorème central limite et statistique asymptotique]
+\item Preuve du TCL via les fonctions caractéristiques et le théorème de Lévy ; lemme de Slutsky.
+\item Applications : limite de $e^{-n}\sum_{k=0}^n \frac{n^k}{k!}$, approximation normale de la loi binomiale et intervalles de confiance asymptotiques.
+\end{planpart}
+\begin{questions}
+\item Donner un exemple de suite qui converge en probabilité vers $0$ mais pas presque sûrement (et pas dans $L^1$).
+\item Que devient le comportement de $\frac{1}{n}\sum X_k$ pour des variables i.i.d. de loi de Cauchy (sans espérance) ? ($\frac{S_n}{n} \sim \mathcal{C}(1)$ pour tout $n$ !).
+\end{questions}
+\end{orallesson}
+
+\end{document}

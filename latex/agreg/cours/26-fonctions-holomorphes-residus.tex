@@ -1,0 +1,69 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Analyse complexe : fonctions holomorphes, formule de Cauchy et résidus}
+\concours{agreg}
+\chapterid{agreg-ch-26-holomorphe}
+\domain{Analyse}
+\level{L3}
+\order{26}
+\readingtime{35}
+\programref{Passerelle L3 / Agrég. interne · Fonctions holomorphes \& séries entières · Leçons 210, 215}
+\sourcelabel{Bibm@th, Exo7 L3 \& Rudin — Analyse complexe}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+\linkedmethods{m-agreg-residus-integrales}
+\linkedexercises{ex-agreg-holo-1,ex-agreg-holo-2,ex-agreg-holo-3}
+\linkeddemos{demo-cauchy-riemann,demo-formule-cauchy,demo-liouville-dalembert,demo-zeros-isoles,demo-theoreme-residus}
+
+\begin{document}
+\maketitle
+
+L'analyse complexe unifie les séries entières, le théorème de d'Alembert-Gauss et le calcul d'intégrales impropres réelles difficiles. Sa rigidité extraordinaire (toute fonction holomorphe est analytique et $\mathcal{C}^\infty$, principe des zéros isolés, théorème de Liouville) constitue un outil puissant de recul disciplinaire en L3 et à l'Agrégation interne.
+
+\begin{objectives}
+\item Caractériser l'holomorphie via les équations de Cauchy-Riemann et relier holomorphie et développement en série entière.
+\item Exploiter la formule intégrale de Cauchy, les inégalités de Cauchy, le théorème de Liouville (preuve rapide de d'Alembert-Gauss) et le principe des zéros isolés.
+\item Calculer le résidu en un pôle simple ou multiple et appliquer le théorème des résidus au calcul d'intégrales réelles.
+\end{objectives}
+
+\section{Holomorphie, équations de Cauchy-Riemann et formule de Cauchy}
+
+\begin{definition}[Fonction holomorphe et équations de Cauchy-Riemann]
+Soit $U$ un ouvert de $\C$. Une fonction $f : U \to \C$ est \textbf{holomorphe} (ou $\C$-dérivable) en $z_0 \in U$ si la limite $f'(z_0) = \lim_{h \to 0, h \in \C^*} \frac{f(z_0 + h) - f(z_0)}{h}$ existe. En écrivant $z = x + iy$ et $f(x + iy) = P(x, y) + i Q(x, y)$, $f$ est holomorphe en $z_0$ si et seulement si $f$ est $\R$-différentiable en $(x_0, y_0)$ et vérifie les \textbf{équations de Cauchy-Riemann} :
+$$\frac{\partial P}{\partial x} = \frac{\partial Q}{\partial y} \qquad \text{et} \qquad \frac{\partial P}{\partial y} = -\frac{\partial Q}{\partial x} \qquad \left(\text{soit } \frac{\partial f}{\partial \bar{z}} = 0\right).$$
+\end{definition}
+
+\begin{theorem}[Formule intégrale de Cauchy, analyticité et théorème de Liouville]
+Soit $f : U \to \C$ holomorphe sur un ouvert $U$ contenant le disque fermé $\overline{D}(a, R)$ ($R > 0$).
+\begin{enumerate}
+\item \textbf{Formule de Cauchy :} pour tout $z \in D(a, R)$ et tout $n \in \N$, $f$ est de classe $\mathcal{C}^\infty$ et
+$$f^{(n)}(z) = \frac{n!}{2i\pi} \int_{\partial D(a, R)} \frac{f(\zeta)}{(\zeta - z)^{n+1}}\,d\zeta.$$
+\item \textbf{Analyticité :} $f$ est développable en série entière sur $D(a, R)$ : $f(z) = \sum_{n=0}^{+\infty} \frac{f^{(n)}(a)}{n!}(z - a)^n$, avec les \textbf{inégalités de Cauchy} $|f^{(n)}(a)| \le \frac{n!}{R^n} \sup_{|\zeta - a| = R} |f(\zeta)|$.
+\item \textbf{Théorème de Liouville :} toute fonction entière (holomorphe sur $\C$) et bornée est constante.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Principe des zéros isolés et prolongement analytique]
+Soit $U \subset \C$ un ouvert \textbf{connexe} et $f, g : U \to \C$ holomorphes. Si l'ensemble $\{z \in U \mid f(z) = g(z)\}$ possède au moins un point d'accumulation dans $U$, alors $f = g$ sur tout $U$.
+\end{theorem}
+
+\section{Singularités isolées et théorème des résidus}
+
+\begin{theorem}[Théorème des résidus et formules pratiques]
+Soit $f$ holomorphe sur un ouvert simplement connexe $U$ privé d'un ensemble fini de singularités isolées $\{a_1, \dots, a_m\}$, et $\gamma$ un lacet simple positivement orienté dans $U \setminus \{a_1, \dots, a_m\}$ entourant ces points. Alors
+$$\int_\gamma f(z)\,dz = 2i\pi \sum_{k=1}^m \operatorname{Res}(f, a_k).$$
+\begin{itemize}
+\item Si $a$ est un \textbf{pôle simple} de $f = \frac{g}{h}$ ($h(a) = 0, h'(a) \neq 0$), alors $\operatorname{Res}(f, a) = \lim_{z \to a} (z - a)f(z) = \frac{g(a)}{h'(a)}$.
+\item Si $a$ est un \textbf{pôle d'ordre $m \ge 1$}, alors $\operatorname{Res}(f, a) = \frac{1}{(m-1)!} \lim_{z \to a} \frac{d^{m-1}}{dz^{m-1}}\!\left((z - a)^m f(z)\right)$.
+\end{itemize}
+\end{theorem}
+
+\begin{example}[Calcul de $\int_{-\infty}^{+\infty} \frac{dx}{1 + x^2} = \pi$ et de $\int_{-\infty}^{+\infty} \frac{\cos x}{1 + x^2}\,dx = \frac{\pi}{e}$]
+Pour $f(z) = \frac{e^{iz}}{1 + z^2}$ intégrée sur le demi-cercle supérieur de rayon $R > 1$, le seul pôle intérieur est $z = i$ (pôle simple) de résidu $\frac{e^{i \cdot i}}{2i} = \frac{e^{-1}}{2i}$. Par le lemme de Jordan, l'intégrale sur le demi-cercle tend vers $0$ quand $R \to +\infty$, d'où $\int_{-\infty}^{+\infty} \frac{e^{ix}}{1 + x^2}\,dx = 2i\pi \cdot \frac{e^{-1}}{2i} = \frac{\pi}{e}$. En prenant la partie réelle, $\int_{-\infty}^{+\infty} \frac{\cos x}{1 + x^2}\,dx = \frac{\pi}{e}$.
+\end{example}
+
+\begin{jury}[Vigilance du jury : connexité et fonctions non holomorphes]
+La fonction $z \mapsto \bar{z}$ ou $z \mapsto |z|^2$ est $\mathcal{C}^\infty$ au sens réel sur $\R^2$, mais n'est holomorphe sur aucun ouvert (elle viole Cauchy-Riemann). Dans le principe du prolongement analytique, l'hypothèse de \textbf{connexité} de $U$ est indispensable (une fonction localement constante peut valoir $0$ sur une composante connexe et $1$ sur une autre).
+\end{jury}
+
+\end{document}

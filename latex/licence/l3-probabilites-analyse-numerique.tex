@@ -1,0 +1,67 @@
+\documentclass[11pt,a4paper]{article}
+\input{../preamble}
+
+\title{Révisions L3 (S5--S6) — Probabilités générales, équations différentielles, calcul numérique et holomorphie}
+\concours{agreg}
+\chapterid{licence-l3-probas-num-holomorphe}
+\domain{Parcours Licence L3}
+\level{L3}
+\order{106}
+\readingtime{40}
+\programref{Exo7 L3 · Tronc commun L3 · Probabilités avancées, Cauchy-Lipschitz, Markov \& Numérique}
+\sourcelabel{Exo7 L3, Bibm@th \& Ouvrard — Synthèse L3 Probabilités & Analyse appliquée}
+\sourceurl{https://exo7.emath.fr/}
+\linkedmethods{m-agreg-newton-quadrature,m-agreg-residus-integrales}
+\linkedexercises{ex-l3-ed-1,ex-l3-prob-1,ex-l3-markov-1}
+\linkeddemos{demo-cauchy-lipschitz-lin,demo-tcl-levy,demo-lfgn-l4,demo-perron-frobenius-2x2,demo-liouville-dalembert}
+
+\begin{document}
+\maketitle
+
+Ce dernier module de révision L3 relie quatre grands chapitres transversaux fréquemment croisés dans les problèmes de 5 h et 6 h des concours : équations différentielles (Cauchy-Lipschitz, systèmes linéaires, stabilité), probabilités continues et théorèmes limites (fonctions caractéristiques, LFGN, TCL), chaînes de Markov finies et analyse complexe / numérique.
+
+\begin{objectives}
+\item Résoudre un système différentiel linéaire $X' = A X + B(t)$ via l'exponentielle de matrice et appliquer le lemme de Grönwall pour prouver l'unicité ou la globalité d'une solution.
+\item Identifier une loi à densité, manipuler les vecteurs gaussiens, calculer une fonction caractéristique et appliquer LFGN / TCL / Slutsky.
+\item Étudier la convergence asymptotique d'une chaîne de Markov finie (matrice stochastique, mesure invariante, théorème de Perron-Frobenius).
+\end{objectives}
+
+\section{Systèmes différentiels linéaires et lemme de Grönwall (L3)}
+
+\begin{theorem}[Cauchy-Lipschitz linéaire, exponentielle de matrice et Grönwall]
+\begin{enumerate}
+\item \textbf{Système linéaire à coefficients constants :} pour $A \in \M_n(\K)$ et $B \in \mathcal{C}^0(I, \K^n)$, l'unique solution de $X'(t) = A X(t) + B(t)$ vérifiant $X(t_0) = X_0$ est définie sur tout $I$ par la formule de Duhamel :
+$$X(t) = e^{(t - t_0)A} X_0 + \int_{t_0}^t e^{(t - s)A} B(s)\,ds.$$
+\item \textbf{Lemme de Grönwall :} si $u, v : [t_0, T] \to \R_+$ sont continues et $u(t) \le C + \int_{t_0}^t v(s) u(s)\,ds$ ($C \ge 0$), alors $u(t) \le C \exp\!\left(\int_{t_0}^t v(s)\,ds\right)$.
+\item \textbf{Équation de Bernoulli / non linéaire (explosion en temps fini) :} $y' = y^2$ avec $y(0) = 1$ a pour solution maximale $y(t) = \frac{1}{1 - t}$ sur $]-\infty, 1[$, qui explose en $t = 1$ (non globalement lipschitzienne).
+\end{enumerate}
+\end{theorem}
+
+\section{Probabilités L3 : fonctions caractéristiques, théorèmes limites et Markov}
+
+\begin{proposition}[Tableau de synthèse des lois continues et fonctions caractéristiques]
+\begin{itemize}
+\item \textbf{Uniforme $\mathcal{U}([a, b])$ :} densité $\frac{1}{b-a}\mathbf{1}_{[a,b]}$, $\E(X) = \frac{a+b}{2}$, $\V(X) = \frac{(b-a)^2}{12}$.
+\item \textbf{Exponentielle $\mathcal{E}(\lambda)$ ($\lambda > 0$) :} densité $\lambda e^{-\lambda x}\mathbf{1}_{x \ge 0}$, sans mémoire ($\P(X > s+t \mid X > s) = \P(X > t)$), $\E(X) = \frac{1}{\lambda}$, $\V(X) = \frac{1}{\lambda^2}$, $\varphi_X(t) = \frac{\lambda}{\lambda - it}$.
+\item \textbf{Normale $\mathcal{N}(\mu, \sigma^2)$ :} $\varphi_X(t) = \exp\!\left(i\mu t - \frac{\sigma^2 t^2}{2}\right)$. Toute combinaison linéaire de variables gaussiennes indépendantes est gaussienne.
+\item \textbf{Gamma $\Gamma(\alpha, \lambda)$ :} densité $\frac{\lambda^\alpha}{\Gamma(\alpha)} x^{\alpha - 1} e^{-\lambda x}\mathbf{1}_{x > 0}$ ; la somme de $n$ exponentielles $\mathcal{E}(\lambda)$ indépendantes suit $\Gamma(n, \lambda)$.
+\end{itemize}
+\end{proposition}
+
+\begin{theorem}[Théorèmes limites, chaînes de Markov et analyse complexe (L3)]
+\begin{enumerate}
+\item \textbf{LFGN et TCL :} pour une suite $(X_n)$ i.i.d. intégrable d'espérance $\mu$, $\bar{X}_n \xrightarrow{\text{p.s.}} \mu$ ; si $\V(X_1) = \sigma^2 \in ]0, +\infty[$, alors $\frac{\sqrt{n}(\bar{X}_n - \mu)}{\sigma} \xrightarrow{\mathcal{L}} \mathcal{N}(0, 1)$ (via le théorème de continuité de Lévy).
+\item \textbf{Chaînes de Markov finies :} toute matrice stochastique irréductible et apériodique $P$ admet une unique probabilité invariante $\pi$ (à composantes $> 0$), et $P^n \to \mathbf{1}\pi$ géométriquement.
+\item \textbf{Formule des résidus :} pour $f$ méromorphe sur un ouvert simplement connexe et un lacet positivement orienté $\gamma$ évitant les pôles, $\int_\gamma f(z)\,\mathrm{d}z = 2i\pi \sum_{a \in \operatorname{Int}(\gamma)} \Res(f, a)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{example}[Changement de variable en probabilités : loi de $\min(X, Y)$ et méthode de Box-Muller]
+Si $X \sim \mathcal{E}(\lambda)$ et $Y \sim \mathcal{E}(\mu)$ sont indépendantes, alors $\P(\min(X, Y) > t) = \P(X > t)\P(Y > t) = e^{-(\lambda + \mu)t}$, donc $\min(X, Y) \sim \mathcal{E}(\lambda + \mu)$ et $\P(X < Y) = \frac{\lambda}{\lambda + \mu}$. Si $U, V \sim \mathcal{U}(]0, 1[)$ sont indépendantes, alors $X = \sqrt{-2\ln U}\cos(2\pi V)$ et $Y = \sqrt{-2\ln U}\sin(2\pi V)$ sont indépendantes de loi $\mathcal{N}(0, 1)$ (algorithme de Box-Muller).
+\end{example}
+
+\begin{jury}[Vigilance du jury sur les convergences et systèmes dynamiques]
+Ne jamais oublier que la somme de deux variables normales \textbf{non indépendantes} n'est pas forcément normale (contre-exemple : $X \sim \mathcal{N}(0,1)$, $\eps$ indépendant uniforme sur $\{-1, 1\}$, $Y = \eps X$ suit $\mathcal{N}(0,1)$ mais $\P(X + Y = 0) = \frac{1}{2}$). C'est le caractère \textbf{vecteur gaussien} $(X, Y)$ qui garantit la normalité des combinaisons linéaires.
+\end{jury}
+
+\end{document}

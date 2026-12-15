@@ -1,0 +1,67 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Géométrie affine, barycentres, convexité et polyèdres}
+\concours{agreg}
+\chapterid{agreg-ch-08-geometrie-affine}
+\domain{Algèbre \& Géométrie}
+\order{8}
+\readingtime{30}
+\programref{Bibm@th Agrég. interne · Leçons 126, 127, 128}
+\sourcelabel{Bibm@th — Géométrie affine et convexité (Agrég. interne)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+\linkedmethods{m-agreg-barycentres-affine}
+\linkedexercises{ex-agreg-aff-1}
+\linkeddemos{demo-ceva-menelaus,demo-caratheodory,demo-separation-convexe}
+
+\begin{document}
+\maketitle
+
+La géométrie affine et convexe occupe une place essentielle à l'Agrégation interne : sous-espaces affines, coordonnées barycentriques, théorèmes de Thalès, Ménélaüs, Ceva, Desargues, enveloppe convexe (Carathéodory), séparation de convexes et théorème de Helly.
+
+\begin{objectives}
+\item Caractériser les applications affines par la conservation des barycentres et déterminer l'ensemble de leurs points fixes.
+\item Démontrer les théorèmes classiques de géométrie affine (Ceva, Ménélaüs, Thalès, Pappus/Desargues).
+\item Maîtriser la convexité en dimension finie (Carathéodory, projection sur un convexe fermé, séparation de Hahn-Banach géométrique).
+\end{objectives}
+
+\section{Barycentres, applications affines et théorèmes classiques}
+
+\begin{definition}[Espace affine, barycentres et applications affines]
+Un espace affine $(\mathcal{E}, E)$ est un ensemble non vide muni d'une action simplement transitive d'un espace vectoriel $E$. Pour toute famille de points pondérés $((A_i, \alpha_i))_{1 \le i \le k}$ de somme des masses $m = \sum_{i=1}^k \alpha_i \neq 0$, il existe un unique \textbf{barycentre} $G$ caractérisé par $\sum_{i=1}^k \alpha_i \overrightarrow{GA_i} = \vec{0}$. Une application $f : \mathcal{E} \to \mathcal{F}$ est \textbf{affine} si et seulement si elle conserve les barycentres ; sa partie linéaire $\vec{f} \in \mathcal{L}(E, F)$ vérifie $\overrightarrow{f(A)f(B)} = \vec{f}(\overrightarrow{AB})$.
+\end{definition}
+
+\begin{theorem}[Théorèmes de Ménélaüs et de Ceva]
+Soit $ABC$ un triangle non aplati et $A' \in (BC)$, $B' \in (CA)$, $C' \in (AB)$ trois points distincts des sommets.
+\begin{enumerate}
+\item \textbf{Ménélaüs :} $A', B', C'$ sont alignés $\iff$ $\frac{\overline{A'B}}{\overline{A'C}} \cdot \frac{\overline{B'C}}{\overline{B'A}} \cdot \frac{\overline{C'A}}{\overline{C'B}} = 1$.
+\item \textbf{Ceva :} les droites $(AA')$, $(BB')$ et $(CC')$ sont concourantes ou parallèles $\iff$ $\frac{\overline{A'B}}{\overline{A'C}} \cdot \frac{\overline{B'C}}{\overline{B'A}} \cdot \frac{\overline{C'A}}{\overline{C'B}} = -1$.
+\end{enumerate}
+\end{theorem}
+
+\section{Convexité en dimension finie}
+
+\begin{theorem}[Théorème de Carathéodory et théorème de Helly]
+\begin{enumerate}
+\item \textbf{Carathéodory :} dans un espace affine réel $\mathcal{E}$ de dimension $n$, tout point de l'enveloppe convexe $\operatorname{Conv}(A)$ d'une partie $A \subset \mathcal{E}$ est combinaison convexe d'au plus $n + 1$ points de $A$. En particulier, l'enveloppe convexe d'un compact de $\R^n$ est compacte.
+\item \textbf{Helly :} si $(C_i)_{1 \le i \le N}$ ($N \ge n+1$) est une famille finie de convexes de $\R^n$ telle que toute sous-famille de $n+1$ convexes ait une intersection non vide, alors $\bigcap_{i=1}^N C_i \neq \emptyset$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Projection sur un convexe fermé et séparation]
+Soit $C$ une partie convexe fermée non vide d'un espace euclidien $E$.
+\begin{enumerate}
+\item Pour tout $x \in E$, il existe un unique point $p_C(x) \in C$ minimisant $\|x - y\|$ pour $y \in C$, caractérisé par $\forall y \in C,\; \langle x - p_C(x), y - p_C(x) \rangle \le 0$. L'application $p_C$ est $1$-lipschitzienne.
+\item Si $K$ est un convexe compact et $C$ un convexe fermé disjoints, il existe un hyperplan affine les séparant strictement.
+\end{enumerate}
+\end{theorem}
+
+\begin{example}[Points fixes d'une application affine et groupe fini]
+Si $G$ est un sous-groupe fini du groupe affine $\operatorname{GA}(\mathcal{E})$, alors pour tout point $A \in \mathcal{E}$, l'isobarycentre $O = \frac{1}{|G|} \sum_{g \in G} g(A)$ est un point fixe commun à tous les éléments de $G$. En particulier, tout sous-groupe fini d'isométries affines fixe au moins un point.
+\end{example}
+
+\begin{jury}[Point de vigilance du jury]
+Attention : en dimension finie, l'enveloppe convexe d'un fermé n'est \textbf{pas} nécessairement fermée. Contre-exemple classique dans $\R^2$ : l'ensemble $A = \{(x, 1/x) \mid x > 0\} \cup \{(0, 0)\}$ est fermé dans $\R^2$, mais $(1, 0) \in \overline{\operatorname{Conv}(A)} \setminus \operatorname{Conv}(A)$ (limite des combinaisons convexes de $(0,0)$ et $(n, 1/n)$).
+\end{jury}
+
+\end{document}

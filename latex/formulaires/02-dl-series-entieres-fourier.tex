@@ -1,0 +1,71 @@
+\documentclass[11pt,a4paper]{article}
+\input{../preamble}
+
+\concours{commun}
+\chapterid{form-dl-series-fourier}
+\domain{Formulaire · Analyse asymptotique \& Séries}
+\order{2}
+\title{Développements limités, séries entières et séries de Fourier}
+\summary{Formulaire de référence Bibm@th : développements limités usuels en 0, rayons de convergence des séries entières classiques, équivalents remarquables et formules de Fourier.}
+\sourcelabel{Bibm@th — Formulaire des développements limités et séries}
+\sourceurl{https://www.bibmath.net/formulaire/index.php?action=affiche&quoi=dl}
+
+\begin{document}
+\maketitle
+
+\section{Développements limités usuels au voisinage de $0$}
+
+\begin{proposition}[Exponentielle, logarithme et puissance $(1+x)^\alpha$]
+Au voisinage de $x = 0$ :
+$$e^x = \sum_{k=0}^{n} \frac{x^k}{k!} + o(x^n) = 1 + x + \frac{x^2}{2} + \frac{x^3}{6} + o(x^3)$$
+$$\ln(1 + x) = \sum_{k=1}^{n} (-1)^{k-1}\frac{x^k}{k} + o(x^n) = x - \frac{x^2}{2} + \frac{x^3}{3} - \frac{x^4}{4} + o(x^4)$$
+$$(1 + x)^\alpha = 1 + \alpha x + \frac{\alpha(\alpha - 1)}{2!} x^2 + \dots + \frac{\alpha(\alpha - 1)\cdots(\alpha - n + 1)}{n!} x^n + o(x^n)$$
+$$\frac{1}{1 - x} = \sum_{k=0}^{n} x^k + o(x^n), \qquad \frac{1}{1 + x} = \sum_{k=0}^{n} (-1)^k x^k + o(x^n).$$
+\end{proposition}
+
+\begin{proposition}[Fonctions circulaires et hyperboliques]
+Au voisinage de $x = 0$ :
+$$\sin x = \sum_{k=0}^{n} (-1)^k \frac{x^{2k+1}}{(2k+1)!} + o(x^{2n+2}) = x - \frac{x^3}{6} + \frac{x^5}{120} + o(x^6)$$
+$$\cos x = \sum_{k=0}^{n} (-1)^k \frac{x^{2k}}{(2k)!} + o(x^{2n+1}) = 1 - \frac{x^2}{2} + \frac{x^4}{24} + o(x^5)$$
+$$\tan x = x + \frac{x^3}{3} + \frac{2x^5}{15} + o(x^6), \qquad \th x = x - \frac{x^3}{3} + \frac{2x^5}{15} + o(x^6)$$
+$$\sh x = \sum_{k=0}^{n} \frac{x^{2k+1}}{(2k+1)!} + o(x^{2n+2}), \qquad \ch x = \sum_{k=0}^{n} \frac{x^{2k}}{(2k)!} + o(x^{2n+1}).$$
+\end{proposition}
+
+\begin{proposition}[Fonctions réciproques usuelles]
+Au voisinage de $x = 0$ :
+$$\arctan x = \sum_{k=0}^{n} (-1)^k \frac{x^{2k+1}}{2k+1} + o(x^{2n+2}) = x - \frac{x^3}{3} + \frac{x^5}{5} + o(x^6)$$
+$$\argth x = \sum_{k=0}^{n} \frac{x^{2k+1}}{2k+1} + o(x^{2n+2}) = x + \frac{x^3}{3} + \frac{x^5}{5} + o(x^6)$$
+$$\arcsin x = x + \frac{x^3}{6} + \frac{3x^5}{40} + o(x^6), \qquad \argsh x = x - \frac{x^3}{6} + \frac{3x^5}{40} + o(x^6).$$
+\end{proposition}
+
+\section{Séries numériques et séries entières de référence}
+
+\begin{proposition}[Séries numériques de référence et développements asymptotiques]
+\begin{itemize}
+  \item Série géométrique : $\sum_{n=0}^{\infty} q^n = \dfrac{1}{1-q}$ si et seulement si $|q| < 1$.
+  \item Séries de Riemann : $\sum_{n \ge 1} \dfrac{1}{n^\alpha}$ converge si et seulement si $\alpha > 1$.
+  \item Séries de Bertrand : $\sum_{n \ge 2} \dfrac{1}{n^\alpha (\ln n)^\beta}$ converge ssi $(\alpha > 1)$ ou $(\alpha = 1 \text{ et } \beta > 1)$.
+  \item Série harmonique et formule de Stirling :
+\end{itemize}
+$$H_n = \sum_{k=1}^{n} \frac{1}{k} = \ln n + \gamma + \frac{1}{2n} + o\left(\frac{1}{n}\right), \qquad n! \sim \sqrt{2\pi n}\left(\frac{n}{e}\right)^n.$$
+\end{proposition}
+
+\begin{proposition}[Rayons de convergence des séries entières usuelles]
+\begin{itemize}
+  \item $R = +\infty$ : $e^z = \sum_{n=0}^\infty \dfrac{z^n}{n!}$, $\cos z = \sum_{n=0}^\infty \dfrac{(-1)^n z^{2n}}{(2n)!}$, $\sin z = \sum_{n=0}^\infty \dfrac{(-1)^n z^{2n+1}}{(2n+1)!}$, $\ch z$, $\sh z$.
+  \item $R = 1$ : $\dfrac{1}{1-z} = \sum_{n=0}^\infty z^n$, $\ln(1+z) = \sum_{n=1}^\infty \dfrac{(-1)^{n-1} z^n}{n}$, $(1+z)^\alpha = \sum_{n=0}^\infty \binom{\alpha}{n} z^n$, $\arctan z = \sum_{n=0}^\infty \dfrac{(-1)^n z^{2n+1}}{2n+1}$.
+  \item Sommes célèbres : $\sum_{n=1}^\infty \dfrac{1}{n^2} = \dfrac{\pi^2}{6}$, $\sum_{n=1}^\infty \dfrac{(-1)^{n-1}}{n} = \ln 2$, $\sum_{n=0}^\infty \dfrac{(-1)^n}{2n+1} = \dfrac{\pi}{4}$.
+\end{itemize}
+\end{proposition}
+
+\section{Séries de Fourier}
+
+\begin{theorem}[Coefficients, convergence de Dirichlet et égalité de Parseval]
+Soit $f : \R \to \C$ une fonction $T$-périodique (avec $\omega = \frac{2\pi}{T}$) continue par morceaux. Ses coefficients de Fourier sont :
+$$c_n(f) = \frac{1}{T}\int_{0}^{T} f(t) e^{-in\omega t}\,\mathrm{d}t \quad (n \in \Z)$$
+$$a_n(f) = \frac{2}{T}\int_{0}^{T} f(t)\cos(n\omega t)\,\mathrm{d}t, \qquad b_n(f) = \frac{2}{T}\int_{0}^{T} f(t)\sin(n\omega t)\,\mathrm{d}t.$$
+Si $f$ est de classe $\mathcal{C}^1$ par morceaux (Dirichlet), la série de Fourier converge en tout point $x$ vers $\frac{1}{2}\bigl(f(x^+) + f(x^-)\bigr)$. Dans tous les cas, l'égalité de Parseval donne :
+$$\frac{1}{T}\int_{0}^{T} |f(t)|^2\,\mathrm{d}t = \sum_{n=-\infty}^{+\infty} |c_n(f)|^2 = \frac{|a_0(f)|^2}{4} + \frac{1}{2}\sum_{n=1}^{+\infty} \bigl(|a_n(f)|^2 + |b_n(f)|^2\bigr).$$
+\end{theorem}
+
+\end{document}

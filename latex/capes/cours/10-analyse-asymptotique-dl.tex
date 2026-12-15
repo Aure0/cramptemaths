@@ -1,0 +1,74 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Analyse asymptotique, formules de Taylor et développements limités}
+\concours{capes}
+\chapterid{capes-ch-10-asymptotique-dl}
+\domain{Analyse}
+\order{10}
+\readingtime{30}
+\programref{Bibm@th CAPES · Analyse L1--L2 (Relations de comparaison, Taylor, DL)}
+\sourcelabel{Bibm@th — Analyse asymptotique et développements limités (CAPES)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=capes/index}
+\linkedmethods{m-capes-dl-limites}
+\linkedexercises{ex-capes-dl-1}
+\linkeddemos{demo-taylor-young,demo-taylor-reste-int}
+
+\begin{document}
+\maketitle
+
+Les relations de comparaison ($o$, $O$, $\sim$), les formules de Taylor (Young, Lagrange, reste intégral) et les développements limités sont les outils incontournables pour lever les formes indéterminées, étudier localement une courbe et déterminer la nature de séries.
+
+\begin{objectives}
+\item Manipuler correctement $o$, $O$ et $\sim$ (opérations autorisées et opérations interdites !).
+\item Connaître et appliquer les trois formules de Taylor et les développements limités usuels en $0$.
+\item Effectuer des sommes, produits, quotients, compositions et primitives de développements limités pour calculer des limites ou des asymptotes.
+\end{objectives}
+
+\section{Relations de comparaison ($o$, $O$, $\sim$)}
+
+\begin{definition}[Négligeabilité, domination et équivalence]
+Au voisinage de $a \in \overline{\R}$ :
+\begin{itemize}
+\item $f = o_a(g)$ s'il existe $\eps$ tendant vers $0$ en $a$ telle que $f = \eps g$ au voisinage de $a$.
+\item $f = O_a(g)$ s'il existe $M > 0$ telle que $|f| \le M|g|$ au voisinage de $a$.
+\item $f \sim_a g$ si $f - g = o_a(g)$.
+\end{itemize}
+\end{definition}
+
+\begin{proposition}[Opérations sur les équivalents]
+Les équivalents sont compatibles avec le produit, le quotient et les puissances fixes ($f \sim g \implies f^\alpha \sim g^\alpha$). \textbf{En général, on ne peut ni additionner deux équivalents, ni composer un équivalent à gauche par une fonction} (notamment $\exp$ ou $\ln$).
+\end{proposition}
+
+\begin{counterexample}[Danger de l'exponentielle d'un équivalent]
+En $+\infty$, $x + 1 \sim x$, mais $e^{x+1} = e \cdot e^x \not\sim e^x$ ! En revanche, si $u_n - v_n \to 0$, alors $e^{u_n} \sim e^{v_n}$.
+\end{counterexample}
+
+\section{Formules de Taylor et développements limités usuels}
+
+\begin{theorem}[Formule de Taylor-Young et Taylor avec reste intégral]
+\begin{enumerate}
+\item \textbf{Taylor-Young :} si $f$ est de classe $\mathcal{C}^n$ au voisinage de $a$ (ou $n$ fois dérivable en $a$), alors
+$$f(a + h) = \sum_{k=0}^n \frac{f^{(k)}(a)}{k!} h^k + o(h^n) \qquad (h \to 0).$$
+\item \textbf{Taylor avec reste intégral :} si $f$ est de classe $\mathcal{C}^{n+1}$ sur un intervalle $I$ contenant $a$ et $b$, alors
+$$f(b) = \sum_{k=0}^n \frac{f^{(k)}(a)}{k!} (b - a)^k + \int_a^b \frac{(b - t)^n}{n!} f^{(n+1)}(t)\,dt.$$
+\item \textbf{Inégalité de Taylor-Lagrange :} si de plus $|f^{(n+1)}(t)| \le M$ sur $[a, b]$, alors $\left|f(b) - \sum_{k=0}^n \frac{f^{(k)}(a)}{k!}(b-a)^k\right| \le M \frac{|b-a|^{n+1}}{(n+1)!}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proposition}[Formulaire des développements limités usuels en $0$]
+\begin{align*}
+e^x &= 1 + x + \frac{x^2}{2!} + \dots + \frac{x^n}{n!} + o(x^n) \\
+\cos x &= 1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \dots + (-1)^p \frac{x^{2p}}{(2p)!} + o(x^{2p+1}) \\
+\sin x &= x - \frac{x^3}{3!} + \frac{x^5}{5!} - \dots + (-1)^p \frac{x^{2p+1}}{(2p+1)!} + o(x^{2p+2}) \\
+\ln(1+x) &= x - \frac{x^2}{2} + \frac{x^3}{3} - \dots + (-1)^{n-1}\frac{x^n}{n} + o(x^n) \\
+(1+x)^\alpha &= 1 + \alpha x + \frac{\alpha(\alpha-1)}{2!} x^2 + \dots + \frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!} x^n + o(x^n) \\
+\frac{1}{1-x} &= 1 + x + x^2 + \dots + x^n + o(x^n), \qquad \arctan x = x - \frac{x^3}{3} + \frac{x^5}{5} - \dots + o(x^{2p+2})
+\end{align*}
+\end{proposition}
+
+\begin{jury}[Point de vigilance du jury]
+On peut toujours \textbf{primitiver} un DL terme à terme (ce qui augmente l'ordre de $1$), mais on ne peut \textbf{pas dériver} un DL sans savoir a priori que $f'$ possède un DL (par exemple si $f$ est $\mathcal{C}^n$). Contre-exemple : $f(x) = x^3 \sin(1/x^2)$ admet le $\mathrm{DL}_2(0)$ $f(x) = 0 + o(x^2)$ mais $f'(x)$ n'a même pas de limite en $0$.
+\end{jury}
+
+\end{document}

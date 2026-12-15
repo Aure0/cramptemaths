@@ -1,0 +1,234 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Exercices Agrégation Interne (Tome 4) — Déterminants, Dualité, Convexité, Exponentielle de matrices \& Markov}
+\concours{agreg}
+\domain{Exercices Agrégation}
+\sourcelabel{Bibm@th — Feuilles d'exercices Math Spé / Agrégation interne}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+
+\begin{document}
+\maketitle
+
+\begin{exercise}[Déterminant de Cauchy]
+\meta{id}{agreg-ex-27-1}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-determinants-classiques}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{difficulty}{3}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{agreg-m-vandermonde-blocs}
+Soient $a_1, \dots, a_n$ et $b_1, \dots, b_n$ des complexes tels que $a_i + b_j \ne 0$ pour tous $i, j$. Calculer le déterminant de Cauchy :
+$$C_n = \det\left(\frac{1}{a_i + b_j}\right)_{1 \le i,j \le n}.$$
+\begin{hint}
+Soustraire la dernière colonne aux $n-1$ premières colonnes, factoriser chaque ligne et chaque colonne, puis soustraire la dernière ligne aux $n-1$ premières lignes pour faire apparaître une relation de récurrence entre $C_n$ et $C_{n-1}$.
+\end{hint}
+\begin{solution}
+En effectuant $C_j \leftarrow C_j - C_n$ pour $1 \le j \le n-1$, le coefficient $(i,j)$ devient $\frac{1}{a_i + b_j} - \frac{1}{a_i + b_n} = \frac{b_n - b_j}{(a_i + b_j)(a_i + b_n)}$. On factorise $b_n - b_j$ dans la colonne $j$ ($1 \le j \le n-1$) et $\frac{1}{a_i + b_n}$ dans chaque ligne $i$ ($1 \le i \le n$). La dernière colonne est alors composée uniquement de $1$. En effectuant ensuite $L_i \leftarrow L_i - L_n$ pour $1 \le i \le n-1$, le coefficient $(i,j)$ devient $\frac{a_n - a_i}{(a_i + b_j)(a_n + b_j)}$ et la dernière colonne vaut $(0,\dots,0,1)^T$. On développe selon la dernière colonne et on factorise $\frac{a_n - a_i}{a_n + b_j}$, d'où :
+$$C_n = \frac{\prod_{k=1}^{n-1}(a_n - a_k)(b_n - b_k)}{(a_n + b_n)\prod_{k=1}^{n-1}(a_k + b_n)(a_n + b_k)}\, C_{n-1}.$$
+Par récurrence immédiate, $C_n = \dfrac{\prod_{1 \le i < j \le n}(a_j - a_i)(b_j - b_i)}{\prod_{1 \le i,j \le n}(a_i + b_j)}$.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[Hyperplans de $\M_n(\K)$ et matrice non inversible]
+\meta{id}{agreg-ex-27-2}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-determinants-classiques}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{difficulty}{3}
+\meta{examtype}{Oral}
+\meta{methods}{agreg-m-dualite-hyperplans}
+Montrer que tout hyperplan $H$ de $\M_n(\K)$ ($n \ge 2$) contient au moins une matrice inversible, et au moins une matrice non inversible non nulle.
+\begin{hint}
+Identifier toute forme linéaire sur $\M_n(\K)$ à $M \mapsto \tr(AM)$ pour une unique matrice $A \ne 0$, puis choisir $M$ adaptée à la forme réduite ou au rang de $A$.
+\end{hint}
+\begin{solution}
+L'application $A \mapsto (M \mapsto \tr(AM))$ est un isomorphisme de $\M_n(\K)$ sur $(\M_n(\K))^*$ (car $A \mapsto \tr(A\,{}^t B)$ est non dégénérée). Il existe donc $A \ne 0$ telle que $H = \{M \in \M_n(\K) \mid \tr(AM) = 0\}$. Par équivalence, il existe $P, Q \in \GL_n(\K)$ telles que $PAQ = J_r$ où $r = \rg(A) \ge 1$. Posons $M = Q N P$ : alors $\tr(AM) = \tr(J_r N) = \sum_{k=1}^r n_{k,k}$.
+1. Pour obtenir $M \in H \cap \GL_n(\K)$ : il suffit de choisir $N \in \GL_n(\K)$ de trace partielle $\sum_{k=1}^r n_{k,k} = 0$. Si $r = 1$, prendre la matrice de permutation qui échange les deux premiers vecteurs de base ($n_{1,1} = 0$). Si $r \ge 2$, prendre $N = \diag(1, \dots, 1, -(r-1), 1, \dots, 1)$ (inversible sur $\K$ de caractéristique $0$ ; en général, une permutation cyclique des $r$ premiers indices donne $n_{k,k} = 0$ pour tout $k \le r$ et $N \in \GL_n(\K)$).
+2. Pour obtenir $M \in H$ non nulle et non inversible : puisque $n \ge 2$, choisir $N = E_{1,2}$ (de rang $1$, diagonale nulle, donc $\tr(J_r N) = 0$).
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[Inégalité de Minkowski et comparaison des normes $\ell^p$]
+\meta{id}{agreg-ex-28-1}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-convexite-fonctions-speciales}
+\meta{domain}{Analyse}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{agreg-m-convexite-inegalites}
+Soit $x = (x_1, \dots, x_n) \in \C^n$. Pour tout $p \ge 1$, on note $\|x\|_p = \left(\sum_{k=1}^n |x_k|^p\right)^{1/p}$.
+\begin{enumerate}
+  \item Montrer que pour tous $1 \le p \le q$, $\|x\|_q \le \|x\|_p \le n^{\frac{1}{p} - \frac{1}{q}} \|x\|_q$.
+  \item En déduire que $\lim_{p \to +\infty} \|x\|_p = \|x\|_\infty = \max_{1 \le k \le n} |x_k|$.
+\end{enumerate}
+\begin{hint}
+Pour la première inégalité, se ramener par homogénéité au cas $\|x\|_p = 1$ (donc $|x_k| \le 1$). Pour la seconde, appliquer l'inégalité de Hölder à $\sum |x_k|^p \cdot 1$ avec les exposants conjugués $\frac{q}{p}$ et $\frac{q}{q-p}$.
+\end{hint}
+\begin{solution}
+1. Si $x = 0$, tout est nul. Sinon, par homogénéité, supposons $\|x\|_p = 1$. Alors $|x_k| \le 1$ pour tout $k$, donc $|x_k|^q \le |x_k|^p$ car $q \ge p$. En sommant, $\|x\|_q^q \le \|x\|_p^p = 1$, d'où $\|x\|_q \le 1 = \|x\|_p$.
+Pour la seconde inégalité (avec $p < q$), appliquons Hölder aux vecteurs $(|x_k|^p)$ et $(1, \dots, 1)$ avec les exposants conjugués $r = \frac{q}{p} > 1$ et $r' = \frac{q}{q-p}$ :
+$$\sum_{k=1}^n |x_k|^p \le \left(\sum_{k=1}^n |x_k|^q\right)^{p/q} \left(\sum_{k=1}^n 1\right)^{1 - p/q} = \|x\|_q^p \, n^{1 - p/q}.$$
+En élevant à la puissance $1/p$, on obtient $\|x\|_p \le n^{\frac{1}{p} - \frac{1}{q}} \|x\|_q$.
+2. On a toujours $\|x\|_\infty \le \|x\|_p \le n^{1/p} \|x\|_\infty$, et $n^{1/p} \to 1$ quand $p \to +\infty$, d'où $\lim_{p \to +\infty} \|x\|_p = \|x\|_\infty$ par encadrement.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[Inégalité de Karamata / concavité de $\ln\det$ sur $\mathcal{S}_n^{++}(\R)$]
+\meta{id}{agreg-ex-28-2}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-convexite-fonctions-speciales}
+\meta{domain}{Analyse}
+\meta{difficulty}{3}
+\meta{examtype}{Oral}
+\meta{methods}{agreg-m-convexite-inegalites}
+Montrer que pour toutes matrices symétriques définies positives $A, B \in \mathcal{S}_n^{++}(\R)$ et tout $t \in [0, 1]$ :
+$$\det\bigl(tA + (1-t)B\bigr) \ge (\det A)^t (\det B)^{1-t}.$$
+\begin{hint}
+Factoriser par $A^{1/2}$ à gauche et à droite pour se ramener au cas $A = I_n$ et $B$ diagonale à valeurs propres strictement positives, puis utiliser la concavité du logarithme.
+\end{hint}
+\begin{solution}
+Soit $S = A^{-1/2} \in \mathcal{S}_n^{++}(\R)$. La matrice $C = S B S$ appartient à $\mathcal{S}_n^{++}(\R)$, donc il existe $Q \in \Orth_n(\R)$ telle que $Q^{-1} C Q = \diag(\lambda_1, \dots, \lambda_n)$ avec $\lambda_k > 0$. Or :
+$$\det\bigl(tA + (1-t)B\bigr) = (\det A)\,\det\bigl(tI_n + (1-t)C\bigr) = (\det A)\prod_{k=1}^n \bigl(t + (1-t)\lambda_k\bigr).$$
+Comme $\ln$ est concave sur $]0, +\infty[$, on a pour chaque $k$ :
+$$\ln\bigl(t \cdot 1 + (1-t)\lambda_k\bigr) \ge t\ln(1) + (1-t)\ln(\lambda_k) = (1-t)\ln(\lambda_k).$$
+En sommant sur $k$ et en passant à l'exponentielle, $\prod_{k=1}^n \bigl(t + (1-t)\lambda_k\bigr) \ge (\det C)^{1-t} = (\det A)^{-(1-t)}(\det B)^{1-t}$. En multipliant par $\det A$, on conclut $\det(tA + (1-t)B) \ge (\det A)^t (\det B)^{1-t}$.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[Fonction Bêta d'Euler et lien avec $\Gamma$]
+\meta{id}{agreg-ex-28-3}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-convexite-fonctions-speciales}
+\meta{domain}{Analyse}
+\meta{difficulty}{3}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{agreg-m-gamma-euler-parametres}
+Pour $x > 0$ et $y > 0$, on définit la fonction Bêta par $B(x, y) = \int_0^1 t^{x-1}(1-t)^{y-1}\,\mathrm{d}t$.
+\begin{enumerate}
+  \item Justifier la convergence de $B(x, y)$ pour tous $x, y > 0$ et montrer que $B(x, y) = 2\int_0^{\pi/2} \cos^{2x-1}\theta \sin^{2y-1}\theta\,\mathrm{d}\theta$.
+  \item Montrer par le théorème de Fubini-Tonelli que $B(x, y) = \dfrac{\Gamma(x)\Gamma(y)}{\Gamma(x+y)}$.
+  \item En déduire la valeur de $\Gamma(1/2)$.
+\end{enumerate}
+\begin{hint}
+Pour la question 2, écrire $\Gamma(x)\Gamma(y) = \iint_{]0,+\infty[^2} u^{x-1} v^{y-1} e^{-(u+v)}\,\mathrm{d}u\,\mathrm{d}v$ puis effectuer le changement de variables $(u, v) = (s t, s(1-t))$ sur $]0,+\infty[ \times ]0,1[$.
+\end{hint}
+\begin{solution}
+1. En $0^+$, l'intégrande est équivalent à $t^{x-1}$ (intégrable car $x > 0$) ; en $1^-$, il est équivalent à $(1-t)^{y-1}$ (intégrable car $y > 0$). Le changement de variable $t = \cos^2\theta$ ($\theta \in [0, \pi/2]$) donne $\mathrm{d}t = -2\cos\theta\sin\theta\,\mathrm{d}\theta$ et $B(x,y) = 2\int_0^{\pi/2} \cos^{2x-1}\theta \sin^{2y-1}\theta\,\mathrm{d}\theta$.
+2. Par Fubini-Tonelli (fonctions positives), $\Gamma(x)\Gamma(y) = \iint_{]0,+\infty[^2} u^{x-1} v^{y-1} e^{-(u+v)}\,\mathrm{d}u\,\mathrm{d}v$. Le $\mathcal{C}^1$-difféomorphisme $\Phi(s, t) = (st, s(1-t))$ de $]0,+\infty[ \times ]0,1[$ sur $]0,+\infty[^2$ a pour jacobien $|\det D\Phi(s,t)| = s$. D'où :
+$$\Gamma(x)\Gamma(y) = \int_0^{+\infty} s^{x+y-1} e^{-s}\,\mathrm{d}s \int_0^1 t^{x-1}(1-t)^{y-1}\,\mathrm{d}t = \Gamma(x+y)\,B(x, y).$$
+3. Pour $x = y = \frac{1}{2}$, on obtient $\Gamma(1/2)^2 = \Gamma(1)\,B(1/2, 1/2) = 1 \cdot 2\int_0^{\pi/2} 1\,\mathrm{d}\theta = \pi$, et comme $\Gamma(1/2) > 0$, on a $\Gamma(1/2) = \sqrt{\pi}$.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[Exponentielle d'une matrice antisymétrique]
+\meta{id}{agreg-ex-29-1}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-exponentielle-matrices}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{agreg-m-calcul-exp-matrice}
+Soit $\mathcal{A}_n(\R) = \{A \in \M_n(\R) \mid {}^t A = -A\}$ l'espace des matrices antisymétriques réelles.
+\begin{enumerate}
+  \item Montrer que pour toute $A \in \mathcal{A}_n(\R)$, on a $\exp(A) \in \SO_n(\R)$.
+  \item Montrer réciproquement que $\exp : \mathcal{A}_n(\R) \to \SO_n(\R)$ est surjective.
+\end{enumerate}
+\begin{hint}
+Pour la surjectivité, utiliser le théorème de réduction des matrices de $\SO_n(\R)$ dans une base orthonormée en blocs $I_p$, $-I_{2q}$ et blocs de rotation $R(\theta_k) = \exp\begin{pmatrix} 0 & -\theta_k \\ \theta_k & 0 \end{pmatrix}$.
+\end{hint}
+\begin{solution}
+1. Si ${}^t A = -A$, alors ${}^t(\exp A) \exp(A) = \exp({}^t A)\exp(A) = \exp(-A)\exp(A) = I_n$ (car $-A$ et $A$ commutent), donc $\exp(A) \in \Orth_n(\R)$. De plus $\tr(A) = 0$, donc $\det(\exp A) = e^{\tr A} = 1$, d'où $\exp(A) \in \SO_n(\R)$.
+2. Soit $M \in \SO_n(\R)$. Il existe $P \in \Orth_n(\R)$ telle que $P^{-1} M P$ soit diagonale par blocs de taille $1$ (égaux à $+1$) et de taille $2$ de la forme $R(\theta_k) = \begin{pmatrix} \cos\theta_k & -\sin\theta_k \\ \sin\theta_k & \cos\theta_k \end{pmatrix}$ (les éventuelles valeurs propres $-1$ étant en nombre pair, on les regroupe par paires comme $R(\pi)$). Or $R(\theta) = \exp\begin{pmatrix} 0 & -\theta \\ \theta & 0 \end{pmatrix}$ et $1 = \exp(0)$. En formant la matrice antisymétrique bloc-diagonale $B$ correspondante et en posant $A = P B P^{-1} = P B {}^t P \in \mathcal{A}_n(\R)$, on obtient $\exp(A) = M$.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[Commutation et exponentielle d'un bloc de Jordan]
+\meta{id}{agreg-ex-29-2}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-exponentielle-matrices}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit}
+\meta{methods}{agreg-m-calcul-exp-matrice}
+Soit $A = \begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \\ 0 & 0 & 1 \end{pmatrix} \in \M_3(\R)$. Calculer $\exp(tA)$ pour tout $t \in \R$, puis déterminer toutes les solutions du système différentiel $X'(t) = A X(t)$.
+\begin{hint}
+Écrire $A = I_3 + N$ où $N$ est nilpotente d'indice $3$, puis appliquer $\exp(tA) = e^t (I_3 + tN + \frac{t^2}{2} N^2)$.
+\end{hint}
+\begin{solution}
+On pose $N = A - I_3 = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix}$. Alors $N^2 = \begin{pmatrix} 0 & 0 & 1 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}$ et $N^3 = 0$. Comme $I_3$ et $N$ commutent :
+$$\exp(tA) = e^t \left(I_3 + tN + \frac{t^2}{2} N^2\right) = e^t \begin{pmatrix} 1 & t & t^2/2 \\ 0 & 1 & t \\ 0 & 0 & 1 \end{pmatrix}.$$
+Les solutions de $X'(t) = A X(t)$ sont les fonctions $X(t) = \exp(tA) X_0$ pour $X_0 = {}^t(x_0, y_0, z_0) \in \R^3$, soit :
+$$x(t) = e^t\left(x_0 + t y_0 + \frac{t^2}{2} z_0\right), \quad y(t) = e^t(y_0 + t z_0), \quad z(t) = e^t z_0.$$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[Matrices réelles sans logarithme réel]
+\meta{id}{agreg-ex-29-3}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-exponentielle-matrices}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{difficulty}{3}
+\meta{examtype}{Oral}
+\meta{methods}{agreg-m-densite-matricielle}
+Montrer que la matrice $M = \begin{pmatrix} -1 & 1 \\ 0 & -1 \end{pmatrix} \in \GL_2^+(\R)$ n'appartient pas à $\exp(\M_2(\R))$, bien que $\det(M) = 1 > 0$.
+\begin{hint}
+Supposer $M = \exp(A)$ avec $A \in \M_2(\R)$, montrer que $A$ ne peut être diagonalisable sur $\C$ (sinon $M$ le serait) et analyser le cas d'une unique valeur propre réelle de $A$.
+\end{hint}
+\begin{solution}
+Supposons par l'absurde qu'il existe $A \in \M_2(\R)$ telle que $\exp(A) = M$.
+- Si $A$ était diagonalisable sur $\C$, alors $M = \exp(A)$ le serait aussi, ce qui est faux car $M$ n'est pas scalaire alors que $\Sp(M) = \{-1\}$.
+- Donc $A \in \M_2(\R)$ n'est pas diagonalisable sur $\C$, ce qui entraîne que son polynôme caractéristique possède une racine double $\lambda$. Comme $\chi_A \in \R[X]$ est de degré $2$, cette racine double est nécessairement réelle : $\lambda \in \R$.
+- Par trigonalisation, $\Sp(\exp A) = \{e^\lambda\} \subset ]0, +\infty[$, contradiction avec $\Sp(M) = \{-1\}$.
+Ainsi $M \notin \exp(\M_2(\R))$ : $\exp(\M_2(\R))$ est strictement inclus dans $\GL_2^+(\R)$.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[Marche aléatoire sur un cycle à 3 sommets et convergence]
+\meta{id}{agreg-ex-30-1}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-chaines-markov}
+\meta{domain}{Probabilités \& Statistiques}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{agreg-m-markov-invariante}
+Une particule se déplace sur un triangle $\{1, 2, 3\}$ : à chaque étape, elle reste sur place avec probabilité $1/2$ et saute vers chacun des deux autres sommets avec probabilité $1/4$.
+\begin{enumerate}
+  \item Écrire la matrice de transition $P$ et justifier l'existence et l'unicité d'une probabilité invariante $\pi$.
+  \item Calculer $P^n$ explicitement pour tout $n \in \N$ et vérifier que $P^n$ converge vers une limite à préciser.
+\end{enumerate}
+\begin{hint}
+Remarquer que $P = \frac{1}{4} I_3 + \frac{1}{4} J_3$ où $J_3$ est la matrice remplie de $1$ vérifiant $J_3^2 = 3 J_3$.
+\end{hint}
+\begin{solution}
+1. $P = \begin{pmatrix} 1/2 & 1/4 & 1/4 \\ 1/4 & 1/2 & 1/4 \\ 1/4 & 1/4 & 1/2 \end{pmatrix}$. Tous les coefficients sont strictement positifs, donc $P$ admet une unique probabilité invariante $\pi$. Comme $P$ est bistochastique (somme des colonnes égale à $1$), la loi uniforme $\pi = (1/3, 1/3, 1/3)$ convient.
+2. On écrit $P = \frac{1}{4} I_3 + \frac{3}{4} \Pi$ où $\Pi = \frac{1}{3} J_3$ vérifie $\Pi^2 = \Pi$ (projecteur de rang $1$). Comme $I_3$ et $\Pi$ commutent et $\Pi^k = \Pi$ pour tout $k \ge 1$ :
+$$P^n = \frac{1}{4^n} I_3 + \sum_{k=1}^{n} \binom{n}{k} \left(\frac{1}{4}\right)^{n-k} \left(\frac{3}{4}\right)^k \Pi = \frac{1}{4^n} I_3 + \left(1 - \frac{1}{4^n}\right)\Pi \xrightarrow[n \to +\infty]{} \Pi = \frac{1}{3} J_3.$$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[Diagonalisation de la matrice de covariance d'un vecteur gaussien]
+\meta{id}{agreg-ex-30-2}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-chaines-markov}
+\meta{domain}{Probabilités \& Statistiques}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{agreg-m-vecteurs-aleatoires-covariance}
+Soit $X = (X_1, X_2)^T$ un vecteur gaussien centré de matrice de covariance $\Sigma = \begin{pmatrix} 5 & 3 \\ 3 & 5 \end{pmatrix}$.
+\begin{enumerate}
+  \item Déterminer la loi de $2X_1 - X_2$.
+  \item Trouver une matrice orthogonale $Q \in \Orth_2(\R)$ telle que $Z = {}^t Q X$ ait des composantes indépendantes, et préciser leurs lois.
+\end{enumerate}
+\begin{hint}
+Utiliser $\Var({}^t u X) = {}^t u \Sigma u$, puis diagonaliser $\Sigma$ dans une base orthonormée de vecteurs propres.
+\end{hint}
+\begin{solution}
+1. $X$ étant gaussien centré, $Y = 2X_1 - X_2 = {}^t u X$ avec $u = (2, -1)^T$ suit une loi normale centrée de variance :
+$$\Var(Y) = {}^t u \Sigma u = \begin{pmatrix} 2 & -1 \end{pmatrix} \begin{pmatrix} 5 & 3 \\ 3 & 5 \end{pmatrix} \begin{pmatrix} 2 \\ -1 \end{pmatrix} = 20 - 12 + 5 = 13.$$
+Donc $2X_1 - X_2 \sim \mathcal{N}(0, 13)$.
+2. Les valeurs propres de $\Sigma$ sont $8$ (vecteur propre unitaire $v_1 = \frac{1}{\sqrt{2}}(1, 1)^T$) et $2$ (vecteur propre unitaire $v_2 = \frac{1}{\sqrt{2}}(1, -1)^T$). Avec $Q = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix} \in \Orth_2(\R)$, le vecteur gaussien centré $Z = {}^t Q X = \left(\frac{X_1+X_2}{\sqrt{2}}, \frac{X_1-X_2}{\sqrt{2}}\right)^T$ a pour matrice de covariance ${}^t Q \Sigma Q = \diag(8, 2)$, donc ses composantes sont indépendantes de lois $\mathcal{N}(0, 8)$ et $\mathcal{N}(0, 2)$.
+\end{solution}
+\end{exercise}
+
+\end{document}

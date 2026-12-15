@@ -1,0 +1,60 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Variables à densité, fonctions caractéristiques et vecteurs gaussiens}
+\concours{agreg}
+\chapterid{agreg-ch-21-densite-gaussiens}
+\domain{Probabilités \& Statistiques}
+\order{21}
+\readingtime{35}
+\programref{Bibm@th Agrég. interne · Lois continues et vecteurs gaussiens · Leçons 228, 229}
+\sourcelabel{Bibm@th — Lois à densité et vecteurs gaussiens (Agrég. interne)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+\linkedmethods{m-agreg-changement-variable-densite}
+\linkedexercises{ex-agreg-gauss-1}
+\linkeddemos{demo-convolution-densites,demo-box-muller,demo-cochran}
+
+\begin{document}
+\maketitle
+
+L'étude des lois à densité dans $\R$ et $\R^d$ (théorème de transfert, changement de variable jacobien, convolution de densités indépendantes, fonction caractéristique $\varphi_X(t) = \E(e^{itX})$) culmine avec les vecteurs gaussiens et le théorème de Cochran.
+
+\begin{objectives}
+\item Calculer la loi d'une transformée $\Phi(X, Y)$ par la méthode de la fonction test (transfert) et le jacobien, et la loi d'une somme par produit de convolution.
+\item Exploiter la fonction caractéristique $\varphi_X(t) = \E(e^{itX})$ (unicité, sommes indépendantes, moments, loi normale).
+\item Caractériser un vecteur gaussien, relier indépendance et décorrélation, et appliquer le théorème de Cochran.
+\end{objectives}
+
+\section{Transfert, convolution et fonction caractéristique}
+
+\begin{theorem}[Convolution et fonction caractéristique]
+\begin{enumerate}
+\item Si $X$ et $Y$ sont deux variables aléatoires réelles indépendantes de densités $f_X$ et $f_Y$, alors $X + Y$ admet pour densité le produit de convolution $(f_X * f_Y)(z) = \int_{-\infty}^{+\infty} f_X(t) f_Y(z - t)\,dt$.
+\item La \textbf{fonction caractéristique} $\varphi_X(t) = \E(e^{itX})$ est continue sur $\R$, vérifie $|\varphi_X(t)| \le \varphi_X(0) = 1$, caractérise la loi de $X$, et si $X \perp Y$, $\varphi_{X+Y}(t) = \varphi_X(t)\varphi_Y(t)$.
+\item Pour $X \sim \mathcal{N}(\mu, \sigma^2)$, $\varphi_X(t) = \exp\!\left(i\mu t - \frac{\sigma^2 t^2}{2}\right)$ (stabilité par addition indépendante).
+\end{enumerate}
+\end{theorem}
+
+\section{Vecteurs gaussiens et théorème de Cochran}
+
+\begin{definition}[Vecteur gaussien]
+Un vecteur aléatoire $X = (X_1, \dots, X_d)^T$ dans $\R^d$ est un \textbf{vecteur gaussien} si toute combinaison linéaire $\sum_{k=1}^d a_k X_k$ suit une loi normale (éventuellement dégénérée). Sa loi est entièrement déterminée par son vecteur moyenne $m = \E(X)$ et sa matrice de covariance $\Sigma = \big(\operatorname{Cov}(X_i, X_j)\big) \in \mathcal{S}_d^+(\R)$ :
+$$\varphi_X(t) = \E\big(e^{i\langle t, X\rangle}\big) = \exp\!\left(i\langle t, m\rangle - \frac{1}{2} \langle \Sigma t, t\rangle\right).$$
+\end{definition}
+
+\begin{theorem}[Indépendance dans un vecteur gaussien et théorème de Cochran]
+\begin{enumerate}
+\item Les composantes d'un \textbf{vecteur gaussien} sont mutuellement indépendantes si et seulement si elles sont deux à deux décorrélées ($\Sigma$ diagonale).
+\item \textbf{Théorème de Cochran :} si $X \sim \mathcal{N}(0, \sigma^2 I_n)$ et si $\R^n = E_1 \oplus^\perp \dots \oplus^\perp E_k$ est une décomposition en sous-espaces orthogonaux, alors les projetés orthogonaux $p_{E_1}(X), \dots, p_{E_k}(X)$ sont indépendants et $\frac{\|p_{E_j}(X)\|^2}{\sigma^2} \sim \chi^2(\dim E_j)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{counterexample}[Deux variables gaussiennes ne forment pas forcément un vecteur gaussien !]
+Soit $X \sim \mathcal{N}(0, 1)$ et $\eps$ indépendante de $X$ avec $\P(\eps = 1) = \P(\eps = -1) = \frac{1}{2}$. Alors $Y = \eps X$ suit aussi $\mathcal{N}(0, 1)$, $\operatorname{Cov}(X, Y) = 0$, mais $(X, Y)$ n'est pas gaussien car $\P(X + Y = 0) = \frac{1}{2}$ (donc $X+Y$ n'est pas gaussienne) et $X, Y$ ne sont pas indépendantes ($|X| = |Y|$).
+\end{counterexample}
+
+\begin{jury}[Point de vigilance du jury]
+Toujours justifier que $(X, Y)$ est un \textbf{vecteur gaussien} avant de déduire l'indépendance de $\operatorname{Cov}(X, Y) = 0$ !
+\end{jury}
+
+\end{document}

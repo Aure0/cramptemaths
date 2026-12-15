@@ -1,0 +1,73 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Polynômes à une indéterminée et fractions rationnelles}
+\concours{capes}
+\chapterid{capes-ch-04-polynomes}
+\domain{Algèbre \& Arithmétique}
+\order{4}
+\readingtime{25}
+\programref{Bibm@th CAPES · Algèbre L1--L2 \& Terminale Maths Expertes}
+\sourcelabel{Bibm@th — Polynômes et fractions rationnelles (CAPES)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=capes/index}
+\linkedmethods{m-capes-polynomes-racines}
+\linkedexercises{ex-capes-poly-1}
+\linkeddemos{demo-capes-taylor-poly,demo-capes-lagrange-interp}
+
+\begin{document}
+\maketitle
+
+L'anneau $\K[X]$ ($\K = \R$ ou $\C$) partage avec $\Z$ sa structure euclidienne (division, PGCD, Bézout, décomposition en irréductibles), tout en reliant l'algèbre à l'analyse via la dérivation formelle, les racines multiples et l'interpolation de Lagrange.
+
+\begin{objectives}
+\item Distinguer polynôme formel et fonction polynomiale, effectuer une division euclidienne et utiliser la formule de Taylor pour les polynômes.
+\item Caractériser la multiplicité d'une racine par les dérivées successives et relier coefficients et racines.
+\item Factoriser un polynôme dans $\C[X]$ et dans $\R[X]$ et décomposer une fraction rationnelle en éléments simples.
+\end{objectives}
+
+\section{Division euclidienne, racines et multiplicité}
+
+\begin{theorem}[Division euclidienne dans $\K[X]$]
+Pour tous $A, B \in \K[X]$ avec $B \neq 0$, il existe un unique couple $(Q, R) \in \K[X]^2$ tel que
+$$A = BQ + R \qquad \text{et} \qquad \deg(R) < \deg(B).$$
+\end{theorem}
+
+\begin{theorem}[Formule de Taylor et caractérisation des racines multiples]
+Soit $P \in \K[X]$ de degré $n$ et $a \in \K$. On dispose de la formule de Taylor polynomiale :
+$$P(X) = \sum_{k=0}^n \frac{P^{(k)}(a)}{k!}(X - a)^k.$$
+En conséquence, $a$ est racine de $P$ d'ordre de multiplicité $m \ge 1$ (c'est-à-dire $(X-a)^m \mid P$ et $(X-a)^{m+1} \nmid P$) si et seulement si
+$$P(a) = P'(a) = \dots = P^{(m-1)}(a) = 0 \qquad \text{et} \qquad P^{(m)}(a) \neq 0.$$
+\end{theorem}
+
+\begin{proof}
+Par linéarité, il suffit de vérifier la formule de Taylor pour $P(X) = X^d$, où $X^d = ((X-a)+a)^d = \sum_{k=0}^d \binom{d}{k} a^{d-k}(X-a)^k$ et $\frac{P^{(k)}(a)}{k!} = \binom{d}{k} a^{d-k}$. La caractérisation de la multiplicité s'en déduit immédiatement par unicité du quotient et du reste de la division par $(X-a)^{m+1}$.
+\end{proof}
+
+\begin{corollary}[Nombre de racines d'un polynôme non nul]
+Un polynôme $P \in \K[X]$ non nul de degré $n$ admet au plus $n$ racines dans $\K$ (comptées avec multiplicité). En particulier, un polynôme admettant une infinité de racines est le polynôme nul.
+\end{corollary}
+
+\section{Factorisation dans $\C[X]$ et $\R[X]$, interpolation et fractions rationnelles}
+
+\begin{theorem}[Théorème de d'Alembert-Gauss et factorisation]
+Tout polynôme non constant de $\C[X]$ admet au moins une racine dans $\C$.
+\begin{enumerate}
+\item Les polynômes irréductibles de $\C[X]$ sont exactement les polynômes de degré $1$.
+\item Les polynômes irréductibles de $\R[X]$ sont les polynômes de degré $1$ et les polynômes de degré $2$ à discriminant strictement négatif ($\Delta < 0$). Si $P \in \R[X]$ et $z \in \C$ est racine de multiplicité $m$, alors $\bar{z}$ l'est aussi.
+\end{enumerate}
+\end{theorem}
+
+\begin{proposition}[Interpolation de Lagrange]
+Soient $x_0, \dots, x_n \in \K$ deux à deux distincts et $y_0, \dots, y_n \in \K$. Il existe un unique polynôme $P \in \K_n[X]$ tel que $P(x_i) = y_i$ pour tout $i$, donné par :
+$$P(X) = \sum_{i=0}^n y_i L_i(X), \qquad L_i(X) = \prod_{\substack{0 \le j \le n \\ j \neq i}} \frac{X - x_j}{x_i - x_j}.$$
+\end{proposition}
+
+\begin{proposition}[Décomposition en éléments simples (cas des pôles simples)]
+Soit $F = \frac{P}{Q} \in \C(X)$ de partie entière $E$. Si $a$ est un pôle simple de $F$ ($Q(a) = 0, Q'(a) \neq 0$), le coefficient de $\frac{1}{X-a}$ dans la décomposition en éléments simples vaut $\frac{P(a)}{Q'(a)}$.
+\end{proposition}
+
+\begin{jury}[Point de vigilance du jury]
+Toujours vérifier que le polynôme est de degré $\le n$ avant de conclure qu'il est nul parce qu'il s'annule en $n+1$ points ! Ne pas oublier la partie entière $E$ lors d'une décomposition en éléments simples lorsque $\deg(P) \ge \deg(Q)$.
+\end{jury}
+
+\end{document}

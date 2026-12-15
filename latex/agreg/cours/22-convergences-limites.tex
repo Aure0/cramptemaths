@@ -1,0 +1,70 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Convergences stochastiques, lois des grands nombres, TCL et chaînes de Markov}
+\concours{agreg}
+\chapterid{agreg-ch-22-convergences-limites}
+\domain{Probabilités \& Statistiques}
+\order{22}
+\readingtime{35}
+\programref{Bibm@th Agrég. interne · Théorèmes limites et chaînes de Markov · Leçons 230, 231}
+\sourcelabel{Bibm@th — Convergences et théorèmes limites (Agrég. interne)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+\linkedmethods{m-agreg-convergences-probas}
+\linkedexercises{ex-agreg-tcl-1}
+\linkeddemos{demo-lfgn-l4,demo-tcl-levy,demo-slustky}
+
+\begin{document}
+\maketitle
+
+La hiérarchie des modes de convergence stochastique (presque sûre, $L^p$, en probabilité, en loi), la loi forte des grands nombres, le théorème central limite (via le théorème de continuité de Paul Lévy), le lemme de Slutsky et les chaînes de Markov forment le couronnement des probabilités à l'Agrégation interne.
+
+\begin{objectives}
+\item Connaître toutes les implications et contre-exemples entre convergence p.s., $L^2$, en probabilité et en loi.
+\item Démontrer la loi forte des grands nombres (cas $L^4$ par Borel-Cantelli) et le théorème central limite (par les fonctions caractéristiques).
+\item Appliquer le lemme de Slutsky, la méthode de Monte-Carlo et l'étude asymptotique des chaînes de Markov finies.
+\end{objectives}
+
+\section{Hiérarchie des convergences stochastiques}
+
+\begin{theorem}[Implications entre modes de convergence]
+Pour une suite de variables aléatoires réelles $(X_n)$ :
+$$\begin{cases} X_n \xrightarrow{\mathrm{p.s.}} X \\ X_n \xrightarrow{L^2} X \implies X_n \xrightarrow{L^1} X \end{cases} \implies X_n \xrightarrow{\P} X \implies X_n \xrightarrow{\mathcal{L}} X.$$
+De plus :
+\begin{itemize}
+\item Si $X_n \xrightarrow{\mathcal{L}} c$ (constante déterministe), alors $X_n \xrightarrow{\P} c$.
+\item \textbf{Critère suffisant de convergence p.s. :} si pour tout $\eps > 0$, $\sum_{n=0}^{+\infty} \P(|X_n - X| \ge \eps) < +\infty$, alors $X_n \xrightarrow{\mathrm{p.s.}} X$ (par le premier lemme de Borel-Cantelli).
+\item \textbf{Lemme de Slutsky :} si $X_n \xrightarrow{\mathcal{L}} X$ et $Y_n \xrightarrow{\P} c$, alors $X_n + Y_n \xrightarrow{\mathcal{L}} X + c$ et $X_n Y_n \xrightarrow{\mathcal{L}} cX$.
+\end{itemize}
+\end{theorem}
+
+\section{Loi forte des grands nombres et théorème central limite}
+
+\begin{theorem}[Loi forte des grands nombres (Kolmogorov) et TCL]
+Soit $(X_n)_{n \ge 1}$ une suite de variables aléatoires i.i.d.
+\begin{enumerate}
+\item \textbf{Loi forte :} si $X_1 \in L^1$ d'espérance $\mu$, alors $\overline{X}_n = \frac{1}{n}\sum_{k=1}^n X_k \xrightarrow{\mathrm{p.s.}} \mu$ (démonstration très rapide si $X_1 \in L^4$ en majorant $\E((\overline{X}_n - \mu)^4) = O(n^{-2})$ puis Markov et Borel-Cantelli).
+\item \textbf{Théorème central limite :} si $X_1 \in L^2$ de moyenne $\mu$ et variance $\sigma^2 > 0$, alors
+$$\sqrt{n}\frac{\overline{X}_n - \mu}{\sigma} \xrightarrow{\mathcal{L}} \mathcal{N}(0, 1).$$
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Pour le TCL (en supposant $\mu = 0, \sigma = 1$) : par indépendance et identique distribution, la fonction caractéristique de $Z_n = \frac{1}{\sqrt{n}}\sum_{k=1}^n X_k$ vaut $\varphi_{Z_n}(t) = \big(\varphi_{X_1}(t/\sqrt{n})\big)^n$. Comme $X_1 \in L^2$, $\varphi_{X_1}$ est $\mathcal{C}^2$ avec $\varphi_{X_1}(0)=1$, $\varphi_{X_1}'(0)=i\E(X_1)=0$, $\varphi_{X_1}''(0)=-\E(X_1^2)=-1$. Par Taylor-Young, $\varphi_{X_1}(t/\sqrt{n}) = 1 - \frac{t^2}{2n} + o(1/n)$, donc $\varphi_{Z_n}(t) \to e^{-t^2/2} = \varphi_{\mathcal{N}(0,1)}(t)$. Le théorème de continuité de Lévy conclut.
+\end{proof}
+
+\section{Chaînes de Markov finies et méthode de Monte-Carlo}
+
+\begin{proposition}[Chaînes de Markov finies et probabilités invariantes]
+Soit $P \in \M_N(\R_+)$ une matrice stochastique (chaque ligne somme à $1$). Si $(X_n)$ est une chaîne de Markov de transition $P$ et loi initiale $\mu_0$ (vecteur ligne), alors $\mu_n = \mu_0 P^n$. Si $P$ est irréductible et apériodique (ou s'il existe $k \ge 1$ tel que $P^k > 0$), il existe une unique probabilité invariante $\pi$ ($\pi P = \pi$) et $P^n$ converge vers la matrice dont toutes les lignes valent $\pi$.
+\end{proposition}
+
+\begin{example}[Intervalle de confiance asymptotique et Monte-Carlo]
+Pour approcher $I = \int_0^1 f(x)\,dx$ avec $f \in L^2([0,1])$, on tire $U_1, \dots, U_n$ i.i.d. uniformes sur $[0,1]$. Par la LFGN, $\hat{I}_n = \frac{1}{n}\sum_{k=1}^n f(U_k) \xrightarrow{\mathrm{p.s.}} I$, et par le TCL + Slutsky, un intervalle de confiance asymptotique au niveau $1-\alpha$ est $\left[\hat{I}_n - q_{1-\alpha/2}\frac{S_n}{\sqrt{n}},\, \hat{I}_n + q_{1-\alpha/2}\frac{S_n}{\sqrt{n}}\right]$.
+\end{example}
+
+\begin{jury}[Point de vigilance du jury]
+Savoir donner un contre-exemple simple montrant que $X_n \xrightarrow{\P} 0$ n'implique pas $X_n \xrightarrow{\mathrm{p.s.}} 0$ : prendre des variables indépendantes $X_n \sim \mathcal{B}(1/n)$ (par le second lemme de Borel-Cantelli, $\P(\limsup \{X_n = 1\}) = 1$ car $\sum \frac{1}{n} = +\infty$, donc $(X_n)$ ne converge pas p.s. vers $0$, bien que $\P(|X_n| > \eps) = \frac{1}{n} \to 0$).
+\end{jury}
+
+\end{document}

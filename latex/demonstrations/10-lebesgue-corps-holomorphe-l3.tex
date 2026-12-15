@@ -1,0 +1,674 @@
+\documentclass[11pt,a4paper]{article}
+\input{../preamble}
+
+\title{Collection de Démonstrations — Mesure de Lebesgue, Extensions de corps et Analyse complexe}
+\concours{agreg}
+\domain{Analyse \& Algèbre (L3 / Agrégation)}
+\sourcelabel{Bibm@th, Exo7, Briane-Pagès, Perrin \& Gourdon}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+
+\begin{document}
+\maketitle
+
+\begin{demonstration}[Théorème de convergence monotone (Beppo Levi)]
+\meta{id}{demo-beppo-levi}
+\meta{concours}{agreg}
+\meta{domain}{Analyse}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{7 min}
+\meta{keyidea}{Approcher la limite $f$ par une fonction étagée $s \le f$, fixer $\alpha \in ]0,1[$ et considérer la suite croissante d'ensembles mesurables $E_n = \{f_n \ge \alpha s\}$.}
+\meta{lessons}{AG-250, AG-236}
+\begin{statement}
+Soit $(X, \mathcal{A}, \mu)$ un espace mesuré et $(f_n)$ une suite croissante de fonctions mesurables à valeurs dans $[0, +\infty]$, convergeant simplement vers $f$. Alors $f$ est mesurable et :
+$$\int_X f\,d\mu = \lim_{n \to \infty} \int_X f_n\,d\mu.$$
+\end{statement}
+\begin{proof}
+\begin{step}[Inégalité triviale]
+La limite $f = \sup_n f_n$ est mesurable. Comme $0 \le f_n \le f_{n+1} \le f$, la suite $(\int_X f_n\,d\mu)$ est croissante et majorée par $\int_X f\,d\mu$, donc converge dans $[0, +\infty]$ vers $L \le \int_X f\,d\mu$.
+\end{step}
+\begin{step}[Approximation par une fonction étagée]
+Soit $s : X \to [0, +\infty[$ une fonction étagée mesurable telle que $0 \le s \le f$, et fixons $\alpha \in ]0, 1[$. Posons :
+$$E_n = \{x \in X \mid f_n(x) \ge \alpha s(x)\} \in \mathcal{A}.$$
+La suite $(E_n)$ est croissante (car $(f_n)$ l'est). De plus $\bigcup_{n=0}^\infty E_n = X$ : si $s(x) = 0$, $x \in E_0$ ; si $s(x) > 0$, alors $\alpha s(x) < s(x) \le f(x) = \lim f_n(x)$, donc $x \in E_n$ pour $n$ assez grand.
+\end{step}
+\begin{step}[Passage à la limite par continuité croissante de la mesure]
+Par positivité et monotonie de l'intégrale :
+$$\int_X f_n\,d\mu \ge \int_{E_n} f_n\,d\mu \ge \alpha \int_{E_n} s\,d\mu.$$
+Comme $s = \sum_{j=1}^k c_j \mathbf{1}_{A_j}$, on a $\int_{E_n} s\,d\mu = \sum_{j=1}^k c_j \mu(A_j \cap E_n) \xrightarrow[n\to\infty]{} \sum_{j=1}^k c_j \mu(A_j) = \int_X s\,d\mu$ par continuité croissante de $\mu$.
+Donc $L \ge \alpha \int_X s\,d\mu$. En faisant tendre $\alpha \to 1^-$ puis en prenant le supremum sur toutes les fonctions étagées $s \le f$, on obtient $L \ge \int_X f\,d\mu$, d'où l'égalité.
+\end{step}
+\end{proof}
+\begin{jury}
+\item En corollaire immédiat, déduire le théorème d'interversion série-intégrale pour des fonctions positives ($\int \sum u_n = \sum \int u_n$).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Lemme de Fatou]
+\meta{id}{demo-lemme-fatou}
+\meta{concours}{agreg}
+\meta{domain}{Analyse}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Appliquer le théorème de convergence monotone à la suite croissante $g_n = \inf_{k \ge n} f_k$.}
+\meta{lessons}{AG-250}
+\begin{statement}
+Soit $(f_n)$ une suite de fonctions mesurables à valeurs dans $[0, +\infty]$. Alors :
+$$\int_X \liminf_{n \to \infty} f_n\,d\mu \le \liminf_{n \to \infty} \int_X f_n\,d\mu.$$
+\end{statement}
+\begin{proof}
+\begin{step}[Construction de la suite croissante]
+Pour tout $n \in \N$, posons $g_n = \inf_{k \ge n} f_k$. Chaque $g_n$ est mesurable positive, la suite $(g_n)$ est croissante et converge simplement vers $\liminf_{n \to \infty} f_n$.
+\end{step}
+\begin{step}[Application de Beppo Levi]
+Pour tout $k \ge n$, $g_n \le f_k$, donc $\int_X g_n\,d\mu \le \int_X f_k\,d\mu$. En passant à la borne inférieure sur $k \ge n$ :
+$$\int_X g_n\,d\mu \le \inf_{k \ge n} \int_X f_k\,d\mu.$$
+En faisant tendre $n \to \infty$, le membre de gauche converge vers $\int_X \liminf f_n\,d\mu$ par le théorème de convergence monotone, et le membre de droite vers $\liminf \int_X f_n\,d\mu$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Toujours donner un exemple d'inégalité stricte : la bosse glissante $f_n = \mathbf{1}_{[n, n+1]}$ sur $\R$ vérifie $\int \liminf f_n = 0 < 1 = \liminf \int f_n$.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème de convergence dominée de Lebesgue]
+\meta{id}{demo-cvd-lebesgue}
+\meta{concours}{agreg}
+\meta{domain}{Analyse}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{5 min}
+\meta{keyidea}{Appliquer le lemme de Fatou à la suite de fonctions positives $2g - |f_n - f|$.}
+\meta{lessons}{AG-250, AG-236, AG-239}
+\begin{statement}
+Soit $(f_n)$ une suite de fonctions mesurables sur $(X, \mathcal{A}, \mu)$ à valeurs dans $\C$ convergeant $\mu$-presque partout vers $f$. S'il existe $g \in L^1(X, \mu)$ positive telle que $|f_n| \le g$ p.p. pour tout $n$, alors $f \in L^1(X, \mu)$ et $\int_X |f_n - f|\,d\mu \to 0$ (donc $\int_X f_n\,d\mu \to \int_X f\,d\mu$).
+\end{statement}
+\begin{proof}
+\begin{step}[Intégrabilité de $f$ et majoration de $|f_n - f|$]
+En modifiant les fonctions sur une réunion dénombrable de négligeables (encore négligeable), on suppose la convergence simple et $|f_n| \le g$ partout. Alors $|f| = \lim |f_n| \le g$, donc $f \in L^1$, et $|f_n - f| \le |f_n| + |f| \le 2g$.
+\end{step}
+\begin{step}[Application du lemme de Fatou]
+La suite $h_n = 2g - |f_n - f|$ est mesurable positive et converge simplement vers $2g$. Par le lemme de Fatou :
+$$\int_X 2g\,d\mu = \int_X \liminf_{n \to \infty} h_n\,d\mu \le \liminf_{n \to \infty} \int_X (2g - |f_n - f|)\,d\mu = \int_X 2g\,d\mu - \limsup_{n \to \infty} \int_X |f_n - f|\,d\mu.$$
+\end{step}
+\begin{step}[Conclusion]
+Comme $\int_X 2g\,d\mu < +\infty$, on peut le retrancher des deux membres : $\limsup_{n\to\infty} \int_X |f_n - f|\,d\mu \le 0$, donc $\int_X |f_n - f|\,d\mu \to 0$, et $|\int_X f_n - \int_X f| \le \int_X |f_n - f| \to 0$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Souligner pourquoi l'hypothèse $\int g < +\infty$ est indispensable à la dernière étape (impossibilité de simplifier $+\infty$ des deux côtés).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Inégalités de Hölder et de Minkowski dans $L^p$]
+\meta{id}{demo-holder-minkowski}
+\meta{concours}{agreg}
+\meta{domain}{Analyse}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{6 min}
+\meta{keyidea}{Établir l'inégalité de Young $ab \le \frac{a^p}{p} + \frac{b^q}{q}$ par concavité de $\ln$, l'intégrer sur les fonctions normalisées pour Hölder, puis décomposer $|f+g|^p = |f+g|\,|f+g|^{p-1}$ pour Minkowski.}
+\meta{lessons}{AG-250, AG-205}
+\begin{statement}
+Soient $p, q \in ]1, +\infty[$ conjugués ($\frac{1}{p} + \frac{1}{q} = 1$).
+\begin{enumerate}
+  \item (Hölder) Pour $f \in L^p$ et $g \in L^q$, $fg \in L^1$ et $\|fg\|_1 \le \|f\|_p \|g\|_q$.
+  \item (Minkowski) Pour $f, g \in L^p$, $f+g \in L^p$ et $\|f + g\|_p \le \|f\|_p + \|g\|_p$.
+\end{enumerate}
+\end{statement}
+\begin{proof}
+\begin{step}[Inégalité de Young]
+Pour $a, b > 0$, la concavité du logarithme donne :
+$$\ln(ab) = \frac{1}{p}\ln(a^p) + \frac{1}{q}\ln(b^q) \le \ln\left(\frac{a^p}{p} + \frac{b^q}{q}\right) \implies ab \le \frac{a^p}{p} + \frac{b^q}{q}.$$
+L'inégalité reste évidemment vraie si $a = 0$ ou $b = 0$.
+\end{step}
+\begin{step}[Inégalité de Hölder]
+Si $\|f\|_p = 0$ ou $\|g\|_q = 0$, $fg = 0$ p.p. et l'inégalité est triviale. Sinon, posons $\tilde{f} = |f|/\|f\|_p$ et $\tilde{g} = |g|/\|g\|_q$. Par Young point par point :
+$$\tilde{f}\tilde{g} \le \frac{\tilde{f}^p}{p} + \frac{\tilde{g}^q}{q}.$$
+En intégrant sur $X$, on obtient $\frac{\|fg\|_1}{\|f\|_p \|g\|_q} \le \frac{1}{p} + \frac{1}{q} = 1$, d'où Hölder.
+\end{step}
+\begin{step}[Inégalité de Minkowski]
+Comme $|f+g|^p \le 2^p(|f|^p + |g|^p)$, $f+g \in L^p$. Si $\|f+g\|_p = 0$, c'est trivial. Sinon, on écrit $|f+g|^p \le |f|\,|f+g|^{p-1} + |g|\,|f+g|^{p-1}$.
+Comme $(p-1)q = p$, $|f+g|^{p-1} \in L^q$ de norme $\|f+g\|_p^{p/q}$. En appliquant Hölder à chacun des deux termes :
+$$\|f+g\|_p^p \le (\|f\|_p + \|g\|_p) \|f+g\|_p^{p/q}.$$
+En divisant par $\|f+g\|_p^{p/q}$ (et puisque $p - p/q = 1$), on obtient $\|f+g\|_p \le \|f\|_p + \|g\|_p$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Signaler le cas d'égalité dans Hölder (lié à $a^p = b^q$ dans Young) : $|f|^p$ et $|g|^q$ sont proportionnelles p.p.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème de Riesz-Fischer : complétude des espaces $L^p$ ($1 \le p \le \infty$)]
+\meta{id}{demo-riesz-fischer}
+\meta{concours}{agreg}
+\meta{domain}{Analyse}
+\meta{exigibilite}{developpement}
+\meta{boardtime}{8 min}
+\meta{keyidea}{Extraire une sous-suite telle que $\sum \|f_{n_{k+1}} - f_{n_k}\|_p < \infty$, montrer la convergence p.p. et dans $L^p$ via Beppo Levi et Fatou.}
+\meta{lessons}{AG-250, AG-205}
+\begin{statement}
+Pour tout $p \in [1, +\infty]$, l'espace normé $(L^p(X, \mathcal{A}, \mu), \|\cdot\|_p)$ est complet (espace de Banach). De plus, de toute suite convergeant dans $L^p$, on peut extraire une sous-suite convergeant $\mu$-presque partout.
+\end{statement}
+\begin{proof}
+\begin{step}[Extraction d'une sous-suite à accroissements géométriques ($p < \infty$)]
+Soit $(f_n)$ une suite de Cauchy dans $L^p$. Il existe une extractrice $(n_k)$ telle que $\|f_{n_{k+1}} - f_{n_k}\|_p \le 2^{-k}$ pour tout $k \ge 0$. Posons $g_k = f_{n_k}$ et $h = |g_0| + \sum_{k=0}^\infty |g_{k+1} - g_k|$.
+\end{step}
+\begin{step}[Convergence presque partout]
+Posons $S_N = |g_0| + \sum_{k=0}^{N-1} |g_{k+1} - g_k|$. Par Minkowski, $\|S_N\|_p \le \|g_0\|_p + \sum_{k=0}^{N-1} 2^{-k} \le \|g_0\|_p + 2$.
+Par le théorème de convergence monotone appliqué à $S_N^p \uparrow h^p$, on obtient $\int_X h^p\,d\mu \le (\|g_0\|_p + 2)^p < +\infty$.
+Ainsi $h < +\infty$ p.p., donc la série $\sum (g_{k+1} - g_k)$ converge absolument p.p., ce qui implique que $g_k$ converge p.p. vers une fonction mesurable $f$ (avec $|f| \le h \in L^p$).
+\end{step}
+\begin{step}[Convergence dans $L^p$ de la sous-suite puis de la suite]
+Pour tout $k$, $|g_k - f|^p \le (2h)^p \in L^1$ et $|g_k - f|^p \to 0$ p.p. Par convergence dominée, $\|g_k - f\|_p \to 0$.
+Une suite de Cauchy possédant une valeur d'adhérence converge vers cette limite : $\|f_n - f\|_p \to 0$.
+Le cas $p = \infty$ se traite en retirant la réunion dénombrable des négligeables où $|f_n| > \|f_n\|_\infty$ ou $|f_n - f_m| > \|f_n - f_m\|_\infty$ : la suite converge alors uniformément hors d'un négligeable.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Le résultat d'extraction d'une sous-suite convergeant p.p. est un outil central en analyse et probabilités : il découle directement de la preuve ci-dessus !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Contre-exemple au théorème de Fubini sans hypothèse d'intégrabilité]
+\meta{id}{demo-fubini-contre-exemple}
+\meta{concours}{agreg}
+\meta{domain}{Analyse}
+\meta{exigibilite}{classique}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Intégrer $f(x, y) = \frac{x^2 - y^2}{(x^2 + y^2)^2}$ sur $]0, 1]^2$, dont les deux primitives explicites sont $\pm \frac{x}{x^2+y^2}$ et $\pm \frac{y}{x^2+y^2}$.}
+\meta{lessons}{AG-250}
+\begin{statement}
+La fonction $f(x, y) = \frac{x^2 - y^2}{(x^2 + y^2)^2}$ sur $]0, 1]^2$ vérifie :
+$$\int_0^1 \left(\int_0^1 f(x, y)\,dy\right) dx = \frac{\pi}{4} \neq -\frac{\pi}{4} = \int_0^1 \left(\int_0^1 f(x, y)\,dx\right) dy.$$
+\end{statement}
+\begin{proof}
+\begin{step}[Calcul de la première intégrale itérée]
+Pour $x \in ]0, 1]$ fixé, remarquons que $\frac{\partial}{\partial y}\left(\frac{y}{x^2 + y^2}\right) = \frac{(x^2 + y^2) - 2y^2}{(x^2 + y^2)^2} = \frac{x^2 - y^2}{(x^2 + y^2)^2} = f(x, y)$.
+On intègre donc explicitement :
+$$\int_0^1 f(x, y)\,dy = \left[\frac{y}{x^2 + y^2}\right]_0^1 = \frac{1}{1 + x^2}.$$
+Puis $\int_0^1 \frac{dx}{1 + x^2} = [\arctan x]_0^1 = \frac{\pi}{4}$.
+\end{step}
+\begin{step}[Calcul de la seconde intégrale et diagnostic]
+Par antisymétrie $f(y, x) = -f(x, y)$, l'autre intégrale itérée vaut $-\frac{\pi}{4}$.
+L'hypothèse de Fubini-Lebesgue est violée car $\iint_{]0,1]^2} |f(x, y)|\,dx\,dy = +\infty$ (en coordonnées polaires, $\int_0^1 \frac{dr}{r} = +\infty$).
+\end{step}
+\end{proof}
+\begin{jury}
+\item Toujours rappeler le réflexe Fubini-Tonelli : vérifier D'ABORD $\int (\int |f| \,dy)\,dx < \infty$ sur $|f| \ge 0$ avant d'intervertir les intégrales de $f$.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème de la base télescopique (multiplicativité des degrés)]
+\meta{id}{demo-base-telescopique}
+\meta{concours}{agreg}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Si $(e_i)$ est une $K$-base de $L$ et $(f_j)$ une $L$-base de $M$, montrer que la famille des produits $(e_i f_j)$ est libre et génératrice sur $K$.}
+\meta{lessons}{AG-155}
+\begin{statement}
+Soit $K \subset L \subset M$ une tour d'extensions finies de corps. Alors $M/K$ est finie et :
+$$[M : K] = [M : L]\,[L : K].$$
+\end{statement}
+\begin{proof}
+\begin{step}[Famille génératrice]
+Soient $(e_1, \dots, e_n)$ une $K$-base de $L$ et $(f_1, \dots, f_m)$ une $L$-base de $M$.
+Pour tout $x \in M$, il existe $\lambda_1, \dots, \lambda_m \in L$ tels que $x = \sum_{j=1}^m \lambda_j f_j$. Chaque $\lambda_j \in L$ s'écrit $\lambda_j = \sum_{i=1}^n a_{i,j} e_i$ avec $a_{i,j} \in K$, d'où $x = \sum_{i,j} a_{i,j} (e_i f_j)$. La famille $(e_i f_j)$ engendre $M$ sur $K$.
+\end{step}
+\begin{step}[Liberté et conclusion]
+Supposons $\sum_{i,j} a_{i,j} e_i f_j = 0$ avec $a_{i,j} \in K$. On regroupe par $f_j$ : $\sum_{j=1}^m \left(\sum_{i=1}^n a_{i,j} e_i\right) f_j = 0$.
+Comme chaque parenthèse appartient à $L$ et que $(f_j)$ est $L$-libre, on a $\sum_{i=1}^n a_{i,j} e_i = 0$ pour tout $j$.
+Comme $(e_i)$ est $K$-libre, $a_{i,j} = 0$ pour tous $i, j$. Ainsi $(e_i f_j)$ est une $K$-base de $M$ de cardinal $nm$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Enchaîner directement avec le corollaire fondamental : si $x \in M$ est algébrique sur $K$, son degré $[K(x):K]$ divise $[M:K]$.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Existence du corps de rupture d'un polynôme irréductible]
+\meta{id}{demo-corps-rupture}
+\meta{concours}{agreg}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{5 min}
+\meta{keyidea}{Quotienter l'anneau principal $K[X]$ par l'idéal maximal $(P)$ et exhiber la racine $\alpha = \overline{X}$ dans $L = K[X]/(P)$.}
+\meta{lessons}{AG-155, AG-107}
+\begin{statement}
+Soit $K$ un corps et $P \in K[X]$ un polynôme irréductible de degré $d \ge 1$. Alors $L = K[X]/(P)$ est une extension de $K$ de degré $d$ dans laquelle $P$ admet une racine $\alpha = \overline{X}$, et $L = K(\alpha) = K[\alpha]$.
+\end{statement}
+\begin{proof}
+\begin{step}[Structure de corps de $L = K[X]/(P)$]
+Comme $K[X]$ est un anneau principal et $P$ est irréductible, l'idéal $(P)$ est maximal dans $K[X]$ : en effet si $(P) \subsetneq (Q)$, alors $Q \mid P$ et $Q$ n'est pas associé à $P$, donc $Q$ est inversible (constante non nulle) et $(Q) = K[X]$.
+Le quotient $L = K[X]/(P)$ est donc un corps. Le morphisme canonique $K \hookrightarrow K[X] \twoheadrightarrow L$ est injectif (un morphisme de corps est toujours injectif), ce qui identifie $K$ à un sous-corps de $L$.
+\end{step}
+\begin{step}[Base et racine $\alpha = \overline{X}$]
+Notons $\alpha = \overline{X} \in L$. Pour tout $A \in K[X]$, la division euclidienne $A = PQ + R$ ($\deg R < d$) montre que $\overline{A} = \overline{R} = R(\alpha)$, et $\overline{R} = 0 \iff P \mid R \iff R = 0$.
+Ainsi $(1, \alpha, \dots, \alpha^{d-1})$ est une $K$-base de $L$, d'où $[L : K] = d$ et $L = K[\alpha] = K(\alpha)$.
+Enfin $P(\alpha) = \overline{P(X)} = 0$ dans $L$, donc $\alpha$ est racine de $P$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Par récurrence sur $\deg(P)$, on en déduit l'existence d'un corps de décomposition pour tout polynôme non constant.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème de Wantzel (caractérisation des nombres constructibles)]
+\meta{id}{demo-wantzel-constructible}
+\meta{concours}{agreg}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{exigibilite}{developpement}
+\meta{boardtime}{8 min}
+\meta{keyidea}{Traduire les intersections droite-droite, droite-cercle et cercle-cercle en équations linéaires ou quadratiques, ce qui engendre une tour d'extensions de degré $2$.}
+\meta{lessons}{AG-155}
+\begin{statement}
+Un réel $x$ est constructible à la règle et au compas (à partir de $\{0, 1\}$) si et seulement s'il existe une tour finie de sous-corps $\Q = K_0 \subset K_1 \subset \dots \subset K_r \subset \R$ telle que $[K_{i+1} : K_i] = 2$ pour tout $i$ et $x \in K_r$.
+En particulier, tout nombre constructible est algébrique sur $\Q$ et son degré $[\Q(x) : \Q]$ est une puissance de $2$.
+\end{statement}
+\begin{proof}
+\begin{step}[Sens direct : équations des constructions élémentaires]
+À l'étape $n$, notons $K_n \subset \R$ le corps engendré par les coordonnées des points déjà construits.
+Une droite passant par deux points de $K_n^2$ a une équation $ax + by + c = 0$ à coefficients dans $K_n$, et un cercle de centre et rayon issus de $K_n^2$ a une équation $x^2 + y^2 + \alpha x + \beta y + \gamma = 0$ à coefficients dans $K_n$.
+L'intersection de deux droites donne un point de $K_n^2$. L'intersection d'une droite et d'un cercle (ou de deux cercles, qui s'y ramène en soustrayant leurs équations) revient à résoudre une équation du second degré à coefficients dans $K_n$, dont les racines appartiennent à $K_n(\sqrt{\delta})$ avec $\delta \in K_n, \delta \ge 0$, extension de degré $1$ ou $2$ sur $K_n$.
+Par récurrence, tout point constructible a ses coordonnées dans un corps $K_r$ obtenu par une tour d'extensions quadratiques.
+\end{step}
+\begin{step}[Réciproque : constructibilité des opérations et racines carrées]
+Par le théorème de Thalès, si $a, b$ sont constructibles, $a+b$, $a-b$, $ab$ et $a/b$ ($b \neq 0$) le sont aussi (l'ensemble des constructibles est un sous-corps de $\R$).
+Si $d > 0$ est constructible, le demi-cercle de diamètre $[A, B]$ de longueur $d + 1$ coupe la perpendiculaire en $H$ (avec $AH = d, HB = 1$) en un point $M$ vérifiant $HM^2 = AH \cdot HB = d$, donc $\sqrt{d}$ est constructible.
+Par récurrence sur la tour $K_{i+1} = K_i(\sqrt{d_i})$, tous les éléments de $K_r$ sont constructibles.
+\end{step}
+\begin{step}[Condition nécessaire sur le degré]
+Par le théorème de la base télescopique, $[K_r : \Q] = 2^r$. Comme $\Q \subset \Q(x) \subset K_r$, le degré $[\Q(x) : \Q]$ divise $2^r$, c'est donc une puissance de $2$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Bien insister sur le fait que la condition « degré puissance de $2$ » est nécessaire mais PAS suffisante (un polynôme irréductible de degré $4$ de groupe de Galois $\mathfrak{S}_4$ a des racines non constructibles).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Impossibilité de la duplication du cube et de la trisection de $\pi/3$]
+\meta{id}{demo-duplication-cube}
+\meta{concours}{agreg}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Exhiber des polynômes minimaux de degré $3$ (qui n'est pas une puissance de $2$) sur $\Q$ grâce à l'absence de racines rationnelles.}
+\meta{lessons}{AG-155, AG-107}
+\begin{statement}
+Les nombres $\sqrt[3]{2}$ et $\cos(\pi/9)$ ne sont pas constructibles à la règle et au compas. Ainsi la duplication du cube et la trisection de l'angle $\pi/3$ sont impossibles.
+\end{statement}
+\begin{proof}
+\begin{step}[Duplication du cube]
+Doubler le volume du cube unité revient à construire $\sqrt[3]{2}$, racine de $P(X) = X^3 - 2 \in \Q[X]$.
+Par le critère d'Eisenstein en $p = 2$ (ou en vérifiant que les racines rationnelles possibles $\pm 1, \pm 2$ n'annulent pas $P$), $P$ est irréductible dans $\Q[X]$.
+Donc $[\Q(\sqrt[3]{2}) : \Q] = 3$, qui n'est pas une puissance de $2$. Par Wantzel, $\sqrt[3]{2}$ n'est pas constructible.
+\end{step}
+\begin{step}[Trisection de l'angle $\pi/3$]
+Trisecter $\pi/3$ revient à construire $\alpha = 2\cos(\pi/9)$. D'après $\cos(3\theta) = 4\cos^3\theta - 3\cos\theta$ appliquée à $\theta = \pi/9$, $\cos(\pi/3) = 1/2$ donne $\alpha^3 - 3\alpha - 1 = 0$.
+Le polynôme $Q(X) = X^3 - 3X - 1$ est de degré $3$ et ses seules racines rationnelles éventuelles ($\pm 1$) ne l'annulent pas : il est irréductible sur $\Q$.
+Donc $[\Q(\alpha) : \Q] = 3 \notin \{2^k\}$, et $\cos(\pi/9)$ n'est pas constructible.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Compléter avec la quadrature du cercle : $\sqrt{\pi}$ n'est même pas algébrique sur $\Q$ (théorème de Lindemann, 1882).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Cardinal et construction des corps finis $\F_q$ ($q = p^n$)]
+\meta{id}{demo-corps-fini-cardinal}
+\meta{concours}{agreg}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{6 min}
+\meta{keyidea}{Le sous-corps premier d'un corps fini est $\F_p$, donc $|K| = p^n$ ; réciproquement, les racines de $X^q - X$ dans son corps de décomposition sur $\F_p$ forment un corps de cardinal $q$.}
+\meta{lessons}{AG-155, AG-107}
+\begin{statement}
+Le cardinal de tout corps fini $K$ est une puissance $q = p^n$ d'un nombre premier $p$ (sa caractéristique). Réciproquement, pour tout $q = p^n$, il existe un corps fini $\F_q$ à $q$ éléments, unique à isomorphisme près.
+\end{statement}
+\begin{proof}
+\begin{step}[Cardinal d'un corps fini]
+Le noyau du morphisme canonique $\Z \to K$ ($k \mapsto k \cdot 1_K$) est un idéal premier non nul (car $K$ est fini et intègre), donc de la forme $p\Z$ avec $p$ premier.
+Son image est un sous-corps isomorphe à $\F_p = \Z/p\Z$. Ainsi $K$ est un $\F_p$-espace vectoriel de dimension finie $n = [K : \F_p]$, d'où $|K| = p^n$.
+\end{step}
+\begin{step}[Existence d'un corps à $q = p^n$ éléments]
+Considérons le polynôme $P(X) = X^q - X \in \F_p[X]$ et un corps de décomposition $L$ de $P$ sur $\F_p$.
+Sa dérivée formelle vaut $P'(X) = q X^{q-1} - 1 = -1$ dans $\F_p[X]$ (car $p \mid q$). Ainsi $P$ et $P'$ sont premiers entre eux : toutes les racines de $P$ dans $L$ sont simples, donc l'ensemble $E = \{x \in L \mid x^q = x\}$ a exactement $q$ éléments.
+Comme le morphisme de Frobenius $\Phi : x \mapsto x^p$ est un automorphisme de corps, $\Phi^n(x) = x^q$ l'est aussi, et l'ensemble $E = \mathrm{Fix}(\Phi^n)$ de ses points fixes est un sous-corps de $L$ de cardinal $q$.
+\end{step}
+\begin{step}[Unicité à isomorphisme près]
+Si $K$ est un corps de cardinal $q$, son groupe multiplicatif $K^\times$ a ordre $q-1$, donc $x^{q-1} = 1$ pour $x \neq 0$, et $x^q = x$ pour tout $x \in K$. Ainsi $K$ est un corps de décomposition de $X^q - X$ sur $\F_p$ ; par unicité du corps de décomposition à isomorphisme près, $K \simeq \F_q$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item En corollaire immédiat, $\F_{p^m}$ se plonge dans $\F_{p^n}$ si et seulement si $m \mid n$.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Équations de Cauchy-Riemann pour les fonctions holomorphes]
+\meta{id}{demo-cauchy-riemann}
+\meta{concours}{agreg}
+\meta{domain}{Analyse complexe}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Identifier la $\C$-linéarité de la différentielle $df(z_0)$ à la commutation avec la multiplication par $i$ sur $\R^2$.}
+\meta{lessons}{AG-245, AG-214}
+\begin{statement}
+Soit $f = P + iQ : U \to \C$ définie sur un ouvert $U \subset \C \simeq \R^2$. Alors $f$ est holomorphe en $z_0 = (x_0, y_0)$ si et seulement si $f$ est $\R$-différentiable en $(x_0, y_0)$ et vérifie les équations de Cauchy-Riemann :
+$$\frac{\partial P}{\partial x}(z_0) = \frac{\partial Q}{\partial y}(z_0) \quad \text{et} \quad \frac{\partial P}{\partial y}(z_0) = -\frac{\partial Q}{\partial x}(z_0).$$
+\end{statement}
+\begin{proof}
+\begin{step}[Lien entre $\C$-dérivabilité et $\R$-différentiabilité]
+$f$ est $\C$-dérivable en $z_0$ de dérivée $a + ib \in \C$ ssi $f(z_0 + h) = f(z_0) + (a+ib)h + o(h)$.
+Cela équivaut à ce que $f$ soit $\R$-différentiable en $z_0$ et que sa différentielle $L = df(z_0)$ soit la multiplication par $a + ib$, c'est-à-dire de matrice $\begin{pmatrix} a & -b \\ b & a \end{pmatrix}$ dans la base canonique $(1, i)$ de $\R^2$.
+\end{step}
+\begin{step}[Identification matricielle]
+La matrice jacobienne de $(P, Q)$ en $(x_0, y_0)$ est $J = \begin{pmatrix} \partial_x P & \partial_y P \\ \partial_x Q & \partial_y Q \end{pmatrix}$.
+Elle est de la forme $\begin{pmatrix} a & -b \\ b & a \end{pmatrix}$ si et seulement si $\partial_x P = \partial_y Q$ et $\partial_y P = -\partial_x Q$, auquel cas $f'(z_0) = \partial_x P + i \partial_x Q = \frac{\partial f}{\partial x}(z_0)$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item En déduire immédiatement que si $f$ est $\mathcal{C}^2$, alors $P$ et $Q$ sont harmoniques ($\Delta P = \Delta Q = 0$) grâce au théorème de Schwarz.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Formule intégrale de Cauchy sur un disque]
+\meta{id}{demo-formule-cauchy}
+\meta{concours}{agreg}
+\meta{domain}{Analyse complexe}
+\meta{exigibilite}{developpement}
+\meta{boardtime}{7 min}
+\meta{keyidea}{Considérer la fonction continue $g(z) = \frac{f(z) - f(z_0)}{z - z_0}$ prolongée par $f'(z_0)$ en $z_0$ et appliquer le théorème de Cauchy (homotopie de cercles).}
+\meta{lessons}{AG-245}
+\begin{statement}
+Soit $f$ holomorphe sur un ouvert $U \subset \C$ contenant le disque fermé $\overline{D}(a, R)$. Pour tout $z_0 \in D(a, R)$ :
+$$f(z_0) = \frac{1}{2i\pi} \int_{\partial D(a, R)} \frac{f(\zeta)}{\zeta - z_0}\,d\zeta,$$
+où le cercle $\partial D(a, R)$ est parcouru une fois dans le sens direct.
+\end{statement}
+\begin{proof}
+\begin{step}[Déformation du contour autour de $z_0$]
+Soit $r > 0$ assez petit pour que $\overline{D}(z_0, r) \subset D(a, R)$. La fonction $\zeta \mapsto \frac{f(\zeta)}{\zeta - z_0}$ est holomorphe sur l'ouvert $U \setminus \{z_0\}$.
+Par le théorème de Cauchy (version homotopie entre les deux lacets homotopes dans $U \setminus \{z_0\}$, ou découpage par deux segments) :
+$$\int_{\partial D(a, R)} \frac{f(\zeta)}{\zeta - z_0}\,d\zeta = \int_{\partial D(z_0, r)} \frac{f(\zeta)}{\zeta - z_0}\,d\zeta.$$
+\end{step}
+\begin{step}[Calcul sur le petit cercle et passage à la limite $r \to 0^+$]
+En paramétrant $\partial D(z_0, r)$ par $\zeta(t) = z_0 + r e^{it}$ ($t \in [0, 2\pi]$, $d\zeta = i r e^{it}\,dt$) :
+$$\frac{1}{2i\pi} \int_{\partial D(z_0, r)} \frac{f(\zeta)}{\zeta - z_0}\,d\zeta = \frac{1}{2\pi} \int_0^{2\pi} f(z_0 + r e^{it})\,dt.$$
+Comme $f$ est continue en $z_0$, pour tout $\eps > 0$ il existe $r > 0$ tel que $|f(z_0 + r e^{it}) - f(z_0)| \le \eps$ pour tout $t \in [0, 2\pi]$.
+On obtient $\left|\frac{1}{2\pi}\int_0^{2\pi} f(z_0 + r e^{it})\,dt - f(z_0)\right| \le \eps$. Le membre de gauche ne dépendant pas de $r$, il est nul, d'où la formule de Cauchy.
+\end{step}
+\end{proof}
+\begin{jury}
+\item En développant $\frac{1}{\zeta - z_0} = \frac{1}{\zeta - a} \sum_{n=0}^\infty \left(\frac{z_0 - a}{\zeta - a}\right)^n$ en série géométrique normalement convergente sur le cercle, on obtient immédiatement l'analyticité de toute fonction holomorphe !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème de Liouville et théorème de d'Alembert-Gauss]
+\meta{id}{demo-liouville-dalembert}
+\meta{concours}{agreg}
+\meta{domain}{Analyse complexe}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{5 min}
+\meta{keyidea}{Majorer les coefficients de Taylor $a_n = \frac{1}{2i\pi}\int_{|z|=R} \frac{f(z)}{z^{n+1}}dz$ par $M/R^n \to 0$ pour $n \ge 1$, puis appliquer Liouville à $1/P$.}
+\meta{lessons}{AG-107, AG-245}
+\begin{statement}
+\begin{enumerate}
+  \item (Liouville) Toute fonction entière ($f \in \mathcal{H}(\C)$) et bornée sur $\C$ est constante.
+  \item (d'Alembert-Gauss) Tout polynôme non constant $P \in \C[X]$ admet au moins une racine dans $\C$.
+\end{enumerate}
+\end{statement}
+\begin{proof}
+\begin{step}[Inégalités de Cauchy et théorème de Liouville]
+Soit $f$ entière vérifiant $|f(z)| \le M$ pour tout $z \in \C$. Son développement en série entière en $0$, $f(z) = \sum_{n=0}^\infty a_n z^n$, a un rayon de convergence infini, et pour tout $R > 0$ et tout $n \ge 1$ :
+$$|a_n| = \left|\frac{1}{2i\pi} \int_{|z|=R} \frac{f(z)}{z^{n+1}}\,dz\right| \le \frac{1}{2\pi} \cdot 2\pi R \cdot \frac{M}{R^{n+1}} = \frac{M}{R^n}.$$
+En faisant tendre $R \to +\infty$, on obtient $a_n = 0$ pour tout $n \ge 1$. Donc $f(z) = a_0$ est constante.
+\end{step}
+\begin{step}[Déduction de d'Alembert-Gauss]
+Supposons par l'absurde que $P \in \C[X]$ de degré $d \ge 1$ ne s'annule jamais sur $\C$. Alors $f = 1/P$ est holomorphe sur $\C$.
+Comme $|P(z)| \to +\infty$ lorsque $|z| \to +\infty$, il existe $R > 0$ tel que $|P(z)| \ge 1$ (donc $|f(z)| \le 1$) pour $|z| \ge R$.
+Sur le compact $\overline{D}(0, R)$, $f$ est continue donc bornée. Ainsi $f$ est entière et bornée sur $\C$, donc constante par Liouville, ce qui contredit $\deg P \ge 1$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Preuve la plus rapide et la plus appréciée en 5 minutes au tableau ; maîtriser aussi la version purement élémentaire (minimum de $|P|$ atteint sur un compact + argument de perturbation locale).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Principe des zéros isolés et prolongement analytique]
+\meta{id}{demo-zeros-isoles}
+\meta{concours}{agreg}
+\meta{domain}{Analyse complexe}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{5 min}
+\meta{keyidea}{Montrer que l'ensemble $A = \{z \in U \mid \forall n \in \N, f^{(n)}(z) = 0\}$ est à la fois ouvert (par analyticité) et fermé (par continuité des dérivées) dans l'ouvert connexe $U$.}
+\meta{lessons}{AG-245}
+\begin{statement}
+Soit $f$ holomorphe sur un ouvert connexe $U \subset \C$. Si l'ensemble $Z(f) = \{z \in U \mid f(z) = 0\}$ admet un point d'accumulation dans $U$, alors $f$ est identiquement nulle sur $U$.
+\end{statement}
+\begin{proof}
+\begin{step}[Ensemble des zéros d'ordre infini]
+Posons $A = \{z \in U \mid \forall n \in \N, \; f^{(n)}(z) = 0\} = \bigcap_{n=0}^\infty (f^{(n)})^{-1}(\{0\})$.
+Comme chaque $f^{(n)}$ est continue sur $U$, $A$ est une intersection de fermés relatifs de $U$, donc $A$ est fermé dans $U$.
+\end{step}
+\begin{step}[$A$ est ouvert et non vide]
+Si $a \in A$, $f$ est développable en série entière sur un disque $D(a, r) \subset U$ avec tous les coefficients $f^{(n)}(a)/n! = 0$, donc $f \equiv 0$ sur $D(a, r)$, d'où $D(a, r) \subset A$ : $A$ est ouvert dans $U$.
+Soit $z_0 \in U$ un point d'accumulation de $Z(f)$ et $(z_k)$ une suite de points de $Z(f) \setminus \{z_0\}$ tendant vers $z_0$. Si $z_0 \notin A$, il existe un plus petit entier $m \ge 1$ tel que $a_m = f^{(m)}(z_0)/m! \neq 0$, et sur un petit disque $D(z_0, r)$, $f(z) = (z - z_0)^m g(z)$ avec $g$ continue et $g(z_0) = a_m \neq 0$.
+Pour $k$ assez grand, $z_k \neq z_0$ et $g(z_k) \neq 0$, donc $f(z_k) \neq 0$, contradiction. Ainsi $z_0 \in A \neq \emptyset$.
+\end{step}
+\begin{step}[Conclusion par connexité]
+$A$ est ouvert, fermé et non vide dans l'ouvert connexe $U$, donc $A = U$, et en particulier $f \equiv 0$ sur $U$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Contre-exemple essentiel sur l'hypothèse « dans $U$ » : $f(z) = \sin(\pi/z)$ sur $\C^*$ s'annule en $1/n \to 0 \notin \C^*$, mais n'est pas identiquement nulle !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème des résidus (cas d'un ouvert simplement connexe)]
+\meta{id}{demo-theoreme-residus}
+\meta{concours}{agreg}
+\meta{domain}{Analyse complexe}
+\meta{exigibilite}{developpement}
+\meta{boardtime}{6 min}
+\meta{keyidea}{Retrancher à $f$ les parties singulières $P_k(z)$ en chaque pôle $a_k$ pour obtenir une fonction holomorphe $g$, puis intégrer terme à terme $(z - a_k)^{-m}$.}
+\meta{lessons}{AG-245}
+\begin{statement}
+Soit $U \subset \C$ un ouvert simplement connexe, $S = \{a_1, \dots, a_r\} \subset U$ fini, et $f$ holomorphe sur $U \setminus S$. Pour tout lacet $\gamma$ tracé dans $U \setminus S$ :
+$$\frac{1}{2i\pi} \int_\gamma f(z)\,dz = \sum_{k=1}^r \mathrm{Ind}_\gamma(a_k) \, \mathrm{Res}(f, a_k).$$
+\end{statement}
+\begin{proof}
+\begin{step}[Extraction des parties principales de Laurent]
+Autour de chaque singularité isolée $a_k$, $f$ admet un développement de Laurent $f(z) = \sum_{n=-\infty}^{+\infty} c_{k,n} (z - a_k)^n$.
+Notons $P_k(z) = \sum_{n=1}^{\infty} \frac{c_{k,-n}}{(z - a_k)^n}$ la partie principale de $f$ en $a_k$, qui est une fonction holomorphe sur $\C \setminus \{a_k\}$ (série entière en $1/(z-a_k)$ de rayon infini).
+\end{step}
+\begin{step}[Suppression des singularités]
+La fonction $g(z) = f(z) - \sum_{k=1}^r P_k(z)$ est holomorphe sur $U \setminus S$ et possède des singularités effaçables en chaque $a_k$ (elle y reste bornée), donc se prolonge en une fonction holomorphe sur tout $U$.
+Comme $U$ est simplement connexe, le théorème de Cauchy donne $\int_\gamma g(z)\,dz = 0$.
+\end{step}
+\begin{step}[Intégration des parties principales]
+Ainsi $\int_\gamma f(z)\,dz = \sum_{k=1}^r \int_\gamma P_k(z)\,dz$. Sur le compact image de $\gamma$ (qui évite $a_k$), la série définissant $P_k$ converge uniformément, ce qui autorise l'interversion somme-intégrale.
+Pour $n \ge 2$, $(z - a_k)^{-n}$ possède une primitive $-\frac{1}{(n-1)(z-a_k)^{n-1}}$ sur $\C \setminus \{a_k\}$, donc son intégrale le long du lacet fermé $\gamma$ est nulle.
+Seul survit le terme $n = 1$ : $\frac{1}{2i\pi} \int_\gamma \frac{c_{k,-1}}{z - a_k}\,dz = \mathrm{Ind}_\gamma(a_k) \, c_{k,-1} = \mathrm{Ind}_\gamma(a_k) \, \mathrm{Res}(f, a_k)$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Accompagner immédiatement d'une application au calcul d'une intégrale réelle (ex. $\int_{-\infty}^{+\infty} \frac{dx}{1+x^4} = \frac{\pi}{\sqrt{2}}$) en justifiant proprement la décroissance sur le demi-cercle via le lemme de Jordan.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Décomposition polaire de $\GL_n(\R)$]
+\meta{id}{demo-decomposition-polaire}
+\meta{concours}{agreg}
+\meta{domain}{Algèbre linéaire \& Géométrie}
+\meta{exigibilite}{developpement}
+\meta{boardtime}{7 min}
+\meta{keyidea}{Extraire l'unique racine carrée symétrique définie positive $S = \sqrt{M^\top M}$ via le théorème spectral, puis poser $O = M S^{-1}$ et montrer l'homéomorphisme par continuité de la racine carrée.}
+\meta{lessons}{AG-157, AG-154}
+\begin{statement}
+L'application $\Phi : O_n(\R) \times \mathcal{S}_n^{++}(\R) \to \GL_n(\R)$, $(O, S) \mapsto OS$, est un homéomorphisme.
+\end{statement}
+\begin{proof}
+\begin{step}[Existence et unicité de la racine carrée dans $\mathcal{S}_n^{++}(\R)$]
+Soit $A \in \mathcal{S}_n^{++}(\R)$. Par le théorème spectral, $A = P \operatorname{diag}(\lambda_1, \dots, \lambda_n) P^\top$ avec $P \in O_n(\R)$ et $\lambda_i > 0$. La matrice $S = P \operatorname{diag}(\sqrt{\lambda_1}, \dots, \sqrt{\lambda_n}) P^\top \in \mathcal{S}_n^{++}(\R)$ vérifie $S^2 = A$.
+Unicité : si $T \in \mathcal{S}_n^{++}(\R)$ vérifie $T^2 = A$, alors $T$ commute avec $A$, donc stabilise chaque sous-espace propre $\Ker(A - \lambda_i I_n)$ ; sur cet espace, $T$ est diagonalisable de valeurs propres positives de carré $\lambda_i$, donc $T = \sqrt{\lambda_i}\id = S$.
+\end{step}
+\begin{step}[Bijectivité de $\Phi$]
+Si $M = OS$ avec $O \in O_n(\R)$ et $S \in \mathcal{S}_n^{++}(\R)$, alors $M^\top M = S^\top O^\top O S = S^2$. Comme $M \in \GL_n(\R)$, $M^\top M \in \mathcal{S}_n^{++}(\R)$ : par unicité de la racine carrée, $S = \sqrt{M^\top M}$ puis $O = MS^{-1}$ sont uniques.
+Réciproquement, pour tout $M \in \GL_n(\R)$, en posant $S = \sqrt{M^\top M}$ et $O = M S^{-1}$, on vérifie $O^\top O = S^{-1} M^\top M S^{-1} = S^{-1} S^2 S^{-1} = I_n$, donc $O \in O_n(\R)$ et $OS = M$.
+\end{step}
+\begin{step}[Bicontinuité (homéomorphisme)]
+$\Phi$ est polynomiale donc continue. Pour montrer que $\Phi^{-1}$ est continue, soit $(M_k) = (O_k S_k)$ convergeant vers $M = OS$ dans $\GL_n(\R)$.
+Comme $O_n(\R)$ est compact et $\|S_k\|_F^2 = \tr(S_k^2) = \tr(M_k^\top M_k) \to \tr(M^\top M)$, la suite $(O_k, S_k)$ est bornée dans $O_n(\R) \times \mathcal{S}_n^+(\R)$.
+Si $(O_\infty, S_\infty)$ en est une valeur d'adhérence, alors $O_\infty S_\infty = M \in \GL_n(\R)$, donc $S_\infty \in \mathcal{S}_n^{++}(\R)$ ; par injectivité de $\Phi$, $(O_\infty, S_\infty) = (O, S)$. Bornée avec une unique valeur d'adhérence, $(O_k, S_k)$ converge vers $(O, S)$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Conséquence topologique immédiate : $\GL_n(\R)$ a le même nombre de composantes connexes que $O_n(\R)$ (deux, selon le signe du déterminant), puisque $\mathcal{S}_n^{++}(\R)$ est convexe donc connexe par arcs.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème de projection orthogonale sur un convexe fermé d'un espace de Hilbert]
+\meta{id}{demo-projection-hilbert}
+\meta{concours}{agreg}
+\meta{domain}{Topologie \& Analyse fonctionnelle}
+\meta{exigibilite}{classique}
+\meta{boardtime}{7 min}
+\meta{keyidea}{Utiliser l'identité du parallélogramme sur une suite minimisante pour montrer qu'elle est de Cauchy dans l'espace complet $H$, puis caractériser la projection par un argument de convexité.}
+\meta{lessons}{AG-208, AG-250}
+\begin{statement}
+Soit $H$ un espace de Hilbert réel et $C \subset H$ un convexe fermé non vide. Pour tout $x \in H$, il existe un unique point $p_C(x) \in C$ tel que $\|x - p_C(x)\| = d(x, C) = \inf_{y \in C} \|x - y\|$. De plus, $z = p_C(x)$ est caractérisé dans $C$ par l'inégalité variationnelle $\langle x - z, y - z \rangle \le 0$ pour tout $y \in C$.
+\end{statement}
+\begin{proof}
+\begin{step}[Existence par suite minimisante et identité du parallélogramme]
+Notons $d = d(x, C)$ et choisissons une suite $(y_n)$ de $C$ telle que $\|x - y_n\| \to d$. Pour tous $m, n \in \N$, par convexité, $\frac{y_m + y_n}{2} \in C$, donc $\|x - \frac{y_m+y_n}{2}\| \ge d$.
+L'identité du parallélogramme appliquée à $u = x - y_m$ et $v = x - y_n$ donne :
+$$\|y_m - y_n\|^2 = 2\|x - y_m\|^2 + 2\|x - y_n\|^2 - 4\left\|x - \frac{y_m + y_n}{2}\right\|^2 \le 2\|x - y_m\|^2 + 2\|x - y_n\|^2 - 4d^2.$$
+Le membre de droite tend vers $0$ quand $m, n \to +\infty$ : la suite $(y_n)$ est donc de Cauchy dans $H$ complet. Elle converge vers un point $z \in C$ (car $C$ est fermé) qui vérifie $\|x - z\| = d$.
+\end{step}
+\begin{step}[Unicité et caractérisation variationnelle]
+Si $z, z' \in C$ réalisent le minimum $d$, la même identité du parallélogramme donne $\|z - z'\|^2 \le 2d^2 + 2d^2 - 4d^2 = 0$, donc $z = z'$.
+Soit $z = p_C(x)$ et $y \in C$. Pour tout $t \in ]0, 1]$, $(1-t)z + ty = z + t(y-z) \in C$, donc
+$$\|x - z\|^2 \le \|x - z - t(y - z)\|^2 = \|x - z\|^2 - 2t\langle x - z, y - z\rangle + t^2\|y - z\|^2.$$
+En simplifiant par $t > 0$ puis en faisant $t \to 0^+$, on obtient $\langle x - z, y - z \rangle \le 0$.
+Réciproquement, si $z \in C$ vérifie cette inégalité pour tout $y \in C$, alors $\|x - y\|^2 = \|x - z\|^2 + 2\langle x - z, z - y\rangle + \|z - y\|^2 \ge \|x - z\|^2$, donc $z = p_C(x)$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Lorsque $C = F$ est un sous-espace vectoriel fermé, remplacer $y$ par $z \pm w$ ($w \in F$) transforme l'inégalité en $\langle x - p_F(x), w \rangle = 0$ : c'est la projection orthogonale, clé du théorème de représentation de Riesz et des séries de Fourier dans $L^2$.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Classification des sous-groupes additifs de $(\Z, +)$]
+\meta{id}{demo-sous-groupes-z}
+\meta{concours}{capes,agreg}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Prendre le plus petit élément strictement positif $a$ d'un sous-groupe non trivial $H$ et appliquer la division euclidienne dans $\Z$.}
+\meta{lessons}{CAPES-L15, AG-101}
+\begin{statement}
+Les sous-groupes du groupe additif $(\Z, +)$ sont exactement les ensembles $a\Z$ pour $a \in \N$.
+\end{statement}
+\begin{proof}
+\begin{step}[Vérification que $a\Z$ est un sous-groupe]
+Pour tout $a \in \N$, $0 = a \cdot 0 \in a\Z$, et pour tous $u, v \in \Z$, $au - av = a(u - v) \in a\Z$. Donc $a\Z$ est bien un sous-groupe de $(\Z, +)$.
+\end{step}
+\begin{step}[Réciproque par division euclidienne]
+Soit $H$ un sous-groupe de $(\Z, +)$. Si $H = \{0\}$, alors $H = 0\Z$.
+Sinon, il existe $x \in H \setminus \{0\}$ ; comme $-x \in H$, l'ensemble $H \cap \N^*$ est une partie non vide de $\N$, donc possède un plus petit élément $a \ge 1$.
+Par stabilité par addition et passage à l'opposé, $a\Z \subset H$.
+Inversement, soit $n \in H$. La division euclidienne de $n$ par $a$ s'écrit $n = aq + r$ avec $q \in \Z$ et $0 \le r < a$. Comme $n \in H$ et $aq \in a\Z \subset H$, on a $r = n - aq \in H$. Par minimalité de $a$ dans $H \cap \N^*$, on obtient nécessairement $r = 0$, donc $n = aq \in a\Z$. Ainsi $H = a\Z$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Résultat fondamental du programme CAPES/L1 : il entraîne en deux lignes l'identité de Bézout ($a\Z + b\Z = d\Z$) et l'existence du PPCM ($a\Z \cap b\Z = m\Z$).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Procédé d'orthonormalisation de Gram-Schmidt]
+\meta{id}{demo-gram-schmidt}
+\meta{concours}{capes,agreg}
+\meta{domain}{Algèbre linéaire \& Euclidiens}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{5 min}
+\meta{keyidea}{Construire par récurrence le $k$-ième vecteur en retranchant à $x_k$ sa projection orthogonale sur $\Vect(e_1, \dots, e_{k-1})$, puis normaliser.}
+\meta{lessons}{CAPES-L06, AG-157}
+\begin{statement}
+Soit $(E, \langle \cdot, \cdot \rangle)$ un espace préhilbertien réel et $(x_1, \dots, x_n)$ une famille libre de $E$. Il existe une unique famille orthonormée $(e_1, \dots, e_n)$ telle que, pour tout $k \in \{1, \dots, n\}$,
+$$\Vect(e_1, \dots, e_k) = \Vect(x_1, \dots, x_k) \quad \text{et} \quad \langle x_k, e_k \rangle > 0.$$
+\end{statement}
+\begin{proof}
+\begin{step}[Construction par récurrence]
+Pour $k = 1$, $x_1 \neq 0$ car la famille est libre, donc $e_1 = \frac{x_1}{\|x_1\|}$ convient et est unique (le seul choix de signe donnant $\langle x_1, e_1\rangle = \|x_1\| > 0$).
+Supposons $(e_1, \dots, e_{k-1})$ construite. Posons
+$$v_k = x_k - \sum_{i=1}^{k-1} \langle x_k, e_i \rangle e_i.$$
+Comme $x_k \notin \Vect(x_1, \dots, x_{k-1}) = \Vect(e_1, \dots, e_{k-1})$, le vecteur $v_k$ est non nul. De plus, pour tout $j \le k-1$, $\langle v_k, e_j \rangle = \langle x_k, e_j \rangle - \langle x_k, e_j \rangle = 0$.
+En posant $e_k = \frac{v_k}{\|v_k\|}$, la famille $(e_1, \dots, e_k)$ est orthonormée, engendre le même sous-espace que $(x_1, \dots, x_k)$ et vérifie $\langle x_k, e_k \rangle = \langle v_k, e_k \rangle = \|v_k\| > 0$.
+\end{step}
+\begin{step}[Unicité et interprétation matricielle $QR$]
+Si $e'_k$ satisfait les mêmes conditions, $e'_k$ est unitaire dans $\Vect(e_1, \dots, e_k) \cap \Vect(e_1, \dots, e_{k-1})^\perp = \R e_k$, donc $e'_k = \pm e_k$, et la condition $\langle x_k, e'_k \rangle > 0$ fixe $e'_k = e_k$.
+Matriciellement, pour toute matrice $A \in \GL_n(\R)$, appliquer Gram-Schmidt aux colonnes de $A$ fournit la décomposition unique $A = QR$ avec $Q \in O_n(\R)$ et $R$ triangulaire supérieure à diagonale strictement positive.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Montrer son application immédiate aux polynômes orthogonaux (Legendre sur $[-1,1]$) et à la décomposition $QR$ très demandée à l'Agrégation interne.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème de Cayley : plongement d'un groupe dans un groupe symétrique]
+\meta{id}{demo-cayley-groupe}
+\meta{concours}{capes,agreg}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{3 min}
+\meta{keyidea}{Faire agir $G$ sur lui-même par translations à gauche $L_g : x \mapsto gx$.}
+\meta{lessons}{CAPES-L15, AG-101}
+\begin{statement}
+Tout groupe $G$ est isomorphe à un sous-groupe du groupe symétrique $\mathfrak{S}(G)$ des bijections de $G$. En particulier, tout groupe fini d'ordre $n$ est isomorphe à un sous-groupe de $\mathfrak{S}_n$.
+\end{statement}
+\begin{proof}
+\begin{step}[Morphisme de translations à gauche]
+Pour tout $g \in G$, définissons $L_g : G \to G$ par $L_g(x) = gx$.
+Comme $L_g \circ L_{g^{-1}} = L_{g^{-1}} \circ L_g = \id_G$, $L_g$ est une bijection de $G$, donc $L_g \in \mathfrak{S}(G)$.
+De plus, par associativité, $L_{gh}(x) = (gh)x = g(hx) = (L_g \circ L_h)(x)$, donc $\Phi : G \to \mathfrak{S}(G)$, $g \mapsto L_g$, est un morphisme de groupes.
+\end{step}
+\begin{step}[Injectivité et conclusion]
+Si $g \in \Ker \Phi$, alors $L_g = \id_G$, donc en évaluant en l'élément neutre $e$, $g = ge = L_g(e) = e$.
+Ainsi $\Phi$ est injectif et induit un isomorphisme de $G$ sur le sous-groupe $\Im \Phi \subset \mathfrak{S}(G)$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Application classique : montrer qu'un groupe fini d'ordre $2m$ ($m$ impair) possède un sous-groupe distingué d'indice $2$ en composant $\Phi$ avec la signature sur $\mathfrak{S}_{2m}$ !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Convergence d'une chaîne de Markov régulière à deux états (Perron-Frobenius $2\times 2$)]
+\meta{id}{demo-perron-frobenius-2x2}
+\meta{concours}{capes,agreg}
+\meta{domain}{Probabilités \& Algèbre linéaire}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{5 min}
+\meta{keyidea}{Diagonaliser explicitement la matrice stochastique $P = \begin{pmatrix} 1-a & a \\ b & 1-b \end{pmatrix}$ pour exprimer $P^n$ et sa limite.}
+\meta{lessons}{CAPES-L12, AG-264}
+\begin{statement}
+Soit $P = \begin{pmatrix} 1-a & a \\ b & 1-b \end{pmatrix}$ avec $a, b \in ]0, 1]$ et $(a, b) \neq (1, 1)$. Alors $P$ admet une unique probabilité invariante $\pi = \left(\frac{b}{a+b}, \frac{a}{a+b}\right)$, et pour toute loi initiale $\mu_0$ :
+$$\mu_0 P^n \xrightarrow[n\to\infty]{} \pi \quad \text{à vitesse géométrique } |1 - a - b|^n.$$
+\end{statement}
+\begin{proof}
+\begin{step}[Éléments propres de $P$]
+La somme de chaque ligne vaut $1$, donc $1$ est valeur propre de $P$ associée au vecteur colonne $\mathbf{1} = \binom{1}{1}$.
+La trace valant $\tr(P) = 2 - a - b$, la seconde valeur propre est $\lambda = 1 - a - b$. Les hypothèses $a, b \in ]0, 1]$ et $(a,b) \neq (1,1)$ garantissent $|\lambda| = |1 - a - b| < 1$, donc $\lambda \neq 1$ et $P$ est diagonalisable.
+\end{step}
+\begin{step}[Puissances $P^n$ et probabilité invariante]
+On vérifie que $\pi = \left(\frac{b}{a+b}, \frac{a}{a+b}\right)$ est vecteur propre à gauche pour $1$ ($\pi P = \pi$), de coordonnées strictement positives et de somme $1$.
+Posons $\Pi = \mathbf{1}\pi = \frac{1}{a+b}\begin{pmatrix} b & a \\ b & a \end{pmatrix}$ (projecteur sur $\mathrm{Vect}(\mathbf{1})$ parallèlement à $\Ker(\pi)$) et $Q = I_2 - \Pi$. On a $P = \Pi + \lambda Q$, avec $\Pi^2 = \Pi$, $Q^2 = Q$ et $\Pi Q = Q \Pi = 0$.
+Par récurrence immédiate :
+$$P^n = \Pi + (1 - a - b)^n (I_2 - \Pi).$$
+\end{step}
+\begin{step}[Convergence vers $\pi$]
+Comme $|1 - a - b| < 1$, $P^n \to \Pi$ lorsque $n \to \infty$. Pour toute loi initiale $\mu_0 = (p, 1-p)$, $\mu_0 \Pi = \pi$, d'où $\mu_0 P^n \to \pi$ avec $\|\mu_0 P^n - \pi\| = O(|1-a-b|^n)$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Contre-exemple fondamental lorsque $(a, b) = (1, 1)$ : $P = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ est périodique de période $2$ ; $P^n$ ne converge pas bien que $\pi = (1/2, 1/2)$ reste l'unique mesure invariante.
+\end{jury}
+\end{demonstration}
+
+\end{document}

@@ -1,0 +1,66 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Espaces probabilisés, indépendance, Borel-Cantelli et fonctions génératrices}
+\concours{agreg}
+\chapterid{agreg-ch-20-probas-discretes}
+\domain{Probabilités \& Statistiques}
+\order{20}
+\readingtime{35}
+\programref{Bibm@th Agrég. interne · Probabilités discrètes · Leçons 225, 226, 227}
+\sourcelabel{Bibm@th — Espaces probabilisés et variables discrètes (Agrég. interne)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+\linkedmethods{m-agreg-borel-cantelli-fg}
+\linkedexercises{ex-agreg-prob-1}
+\linkeddemos{demo-borel-cantelli,demo-fonction-generatrice-somme}
+
+\begin{document}
+\maketitle
+
+Les probabilités à l'Agrégation interne s'appuient sur la $\sigma$-additivité (continuité monotone, lemmes de Borel-Cantelli), la théorie des variables aléatoires discrètes infinies, les fonctions génératrices (processus de Galton-Watson, sommes de variables indépendantes) et les inégalités de concentration.
+
+\begin{objectives}
+\item Exploiter la continuité monotone d'une probabilité et les deux lemmes de Borel-Cantelli.
+\item Utiliser les fonctions génératrices $G_X(s) = \E(s^X)$ pour identifier une loi, calculer les moments factoriels et étudier une somme aléatoire.
+\item Maîtriser les inégalités probabilistes (Markov, Bienaymé-Tchebychev, Cauchy-Schwarz, Jensen).
+\end{objectives}
+
+\section{Continuité monotone et lemmes de Borel-Cantelli}
+
+\begin{theorem}[Lemmes de Borel-Cantelli]
+Soit $(A_n)_{n \ge 0}$ une suite d'événements d'un espace probabilisé $(\Omega, \mathcal{A}, \P)$ et $\limsup_{n} A_n = \bigcap_{n \ge 0} \bigcup_{k \ge n} A_k$ l'événement « une infinité de $A_n$ se réalisent ».
+\begin{enumerate}
+\item \textbf{Premier lemme (sans indépendance) :} si $\sum_{n=0}^{+\infty} \P(A_n) < +\infty$, alors $\P(\limsup_n A_n) = 0$.
+\item \textbf{Deuxième lemme (avec indépendance mutuelle) :} si les $(A_n)$ sont mutuellement indépendants et si $\sum_{n=0}^{+\infty} \P(A_n) = +\infty$, alors $\P(\limsup_n A_n) = 1$.
+\end{enumerate}
+\end{theorem}
+
+\section{Fonctions génératrices et moments}
+
+\begin{theorem}[Fonction génératrice d'une variable aléatoire à valeurs dans $\N$]
+Soit $X : \Omega \to \N$. Sa fonction génératrice $G_X(s) = \E(s^X) = \sum_{n=0}^{+\infty} \P(X = n) s^n$ est une série entière de rayon $R \ge 1$, continue sur $[-1, 1]$ et $\mathcal{C}^\infty$ sur $]-1, 1[$.
+\begin{enumerate}
+\item $G_X$ caractérise entièrement la loi de $X$ ($\P(X = n) = \frac{G_X^{(n)}(0)}{n!}$).
+\item $X$ admet une espérance finie $\iff G_X'(1^-) < +\infty$, et alors $\E(X) = G_X'(1^-)$ et $\E(X(X-1)) = G_X''(1^-)$.
+\item Si $X$ et $Y$ sont indépendantes, $G_{X+Y}(s) = G_X(s) G_Y(s)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proposition}[Inégalités de Markov, Bienaymé-Tchebychev et Jensen]
+Soit $X$ une variable aléatoire réelle :
+\begin{enumerate}
+\item \textbf{Markov :} si $X \ge 0$ et $a > 0$, alors $\P(X \ge a) \le \frac{\E(X)}{a}$.
+\item \textbf{Bienaymé-Tchebychev :} si $X \in L^2$ et $\eps > 0$, alors $\P(|X - \E(X)| \ge \eps) \le \frac{\V(X)}{\eps^2}$.
+\item \textbf{Jensen :} si $\varphi : I \to \R$ est convexe et $X, \varphi(X) \in L^1$, alors $\varphi(\E(X)) \le \E(\varphi(X))$.
+\end{enumerate}
+\end{proposition}
+
+\begin{example}[Processus de Galton-Watson]
+Si $Z_0 = 1$ et $Z_{n+1} = \sum_{k=1}^{Z_n} X_{n,k}$ où les $X_{n,k}$ sont i.i.d. de fonction génératrice $G$, alors $G_{Z_n} = G^{\circ n}$ et la probabilité d'extinction $q = \P(\exists n,\, Z_n = 0)$ est le plus petit point fixe de $G$ dans $[0,1]$ ($q = 1$ ssi $G'(1^-) \le 1$ dans le cas non dégénéré).
+\end{example}
+
+\begin{jury}[Point de vigilance du jury]
+Ne jamais oublier l'hypothèse d'\textbf{indépendance mutuelle} dans le second lemme de Borel-Cantelli ! Contre-exemple : si $A_n = A$ pour tout $n$ avec $\P(A) = \frac{1}{2}$, alors $\sum \P(A_n) = +\infty$, mais $\P(\limsup A_n) = \P(A) = \frac{1}{2} \neq 1$.
+\end{jury}
+
+\end{document}

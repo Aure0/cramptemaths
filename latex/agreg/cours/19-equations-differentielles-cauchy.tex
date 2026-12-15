@@ -1,0 +1,64 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Équations différentielles : Cauchy-Lipschitz, systèmes linéaires et stabilité}
+\concours{agreg}
+\chapterid{agreg-ch-19-equadiff}
+\domain{Analyse \& Topologie}
+\order{19}
+\readingtime{35}
+\programref{Bibm@th Agrég. interne · Équations différentielles · Leçons 220, 221, 222}
+\sourcelabel{Bibm@th — Équations différentielles (Agrég. interne)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+\linkedmethods{m-agreg-systeme-diff-exp}
+\linkedexercises{ex-agreg-ed-1}
+\linkeddemos{demo-cauchy-lipschitz-lin,demo-gronwall,demo-wronskien-liouville}
+
+\begin{document}
+\maketitle
+
+La théorie des équations différentielles à l'Agrégation interne articule le théorème de Cauchy-Lipschitz (linéaire et non linéaire), le lemme de Grönwall, les systèmes différentiels linéaires (résolvante, exponentielle de matrice, wronskien, formule de Duhamel) et l'étude qualitative (solutions maximales, explosion en temps fini, stabilité).
+
+\begin{objectives}
+\item Appliquer Cauchy-Lipschitz linéaire et non linéaire (unicité des trajectoires, solutions maximales, théorème de sortie de tout compact).
+\item Résoudre un système linéaire $X' = AX + B(t)$ via $\exp(tA)$ (réduction / Dunford) et la formule de Duhamel.
+\item Exploiter le lemme de Grönwall, le wronskien et la formule de Liouville, ainsi que les intégrales premières.
+\end{objectives}
+
+\section{Cauchy-Lipschitz, Grönwall et systèmes linéaires}
+
+\begin{theorem}[Théorème de Cauchy-Lipschitz linéaire et lemme de Grönwall]
+\begin{enumerate}
+\item \textbf{Cauchy-Lipschitz linéaire :} soient $A \in \mathcal{C}^0(I, \mathcal{L}(E))$ et $B \in \mathcal{C}^0(I, E)$ ($\dim E = n$). Pour tout $(t_0, X_0) \in I \times E$, le problème $X' = A(t)X + B(t)$, $X(t_0) = X_0$ admet une unique solution définie sur tout l'intervalle $I$. L'espace des solutions homogènes est de dimension $n$.
+\item \textbf{Système à coefficients constants :} la solution de $X' = AX + B(t)$ avec $X(t_0) = X_0$ est donnée par la \textbf{formule de Duhamel} :
+$$X(t) = e^{(t-t_0)A} X_0 + \int_{t_0}^t e^{(t-s)A} B(s)\,ds.$$
+\item \textbf{Lemme de Grönwall :} si $u, \varphi \in \mathcal{C}^0([t_0, T], \R_+)$ vérifient $u(t) \le C + \int_{t_0}^t \varphi(s)u(s)\,ds$, alors $u(t) \le C \exp\!\left(\int_{t_0}^t \varphi(s)\,ds\right)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proposition}[Stabilité des systèmes linéaires autonomes $X' = AX$]
+Soit $A \in \M_n(\C)$. Toutes les solutions de $X' = AX$ tendent vers $0$ en $+\infty$ (stabilité asymptotique) si et seulement si $\forall \lambda \in \Sp(A),\; \operatorname{Re}(\lambda) < 0$. Toutes les solutions sont bornées sur $\R_+$ si et seulement si $\forall \lambda \in \Sp(A),\; \operatorname{Re}(\lambda) \le 0$ et les valeurs propres imaginaires pures sont racines simples du polynôme minimal $\mu_A$.
+\end{proposition}
+
+\section{Wronskien, équations non linéaires et solutions maximales}
+
+\begin{theorem}[Wronskien, Liouville et Cauchy-Lipschitz non linéaire]
+\begin{enumerate}
+\item \textbf{Formule de Liouville :} si $(X_1, \dots, X_n)$ sont solutions de $X' = A(t)X$, le wronskien $W(t) = \det(X_1(t), \dots, X_n(t))$ vérifie $W'(t) = \tr(A(t)) W(t)$, donc $W(t) = W(t_0)\exp\!\left(\int_{t_0}^t \tr(A(s))\,ds\right)$.
+\item \textbf{Cauchy-Lipschitz non linéaire :} si $f : U \subset \R \times E \to E$ est continue et localement lipschitzienne par rapport à $y$, par tout point $(t_0, y_0) \in U$ passe une unique \textbf{solution maximale} définie sur un intervalle ouvert $]t^-, t^+[$. Si $t^+ < +\infty$, la courbe $(t, y(t))$ sort de tout compact de $U$ quand $t \to (t^+)^-$.
+\end{enumerate}
+\end{theorem}
+
+\begin{example}[Existence globale par intégrale première : le pendule non linéaire]
+Pour $\theta'' + \sin\theta = 0$, l'énergie mécanique $E(t) = \frac{1}{2}\theta'(t)^2 - \cos\theta(t)$ vérifie $E'(t) = \theta'(t)(\theta''(t) + \sin\theta(t)) = 0$, donc est constante égale à $E_0$. On en déduit $|\theta'(t)| \le \sqrt{2(|E_0| + 1)} = M$, puis $|\theta(t)| \le |\theta(0)| + M|t|$ sur l'intervalle maximal $]t^-, t^+[$. Si $t^+ < +\infty$, la trajectoire $(\theta(t), \theta'(t))$ reste dans un compact de $\R^2$, contradiction avec le théorème de sortie de tout compact : toutes les solutions maximales sont donc globales sur $\R$.
+\end{example}
+
+\begin{counterexample}[Explosion en temps fini d'une équation autonome régulière]
+L'équation $y' = y^2$ avec $y(0) = 1$ a pour solution maximale $y(t) = \frac{1}{1-t}$ définie seulement sur $]-\infty, 1[$ bien que $f(t, y) = y^2$ soit $\mathcal{C}^\infty$ sur $\R^2$.
+\end{counterexample}
+
+\begin{jury}[Point de vigilance du jury]
+Pour montrer qu'une solution maximale d'une équation non linéaire est \textbf{globale} (définie sur $\R$), établir une estimation a priori bornant $\|y(t)\|$ sur tout intervalle borné (via Grönwall ou une intégrale première / fonction de Liapounov), puis invoquer le théorème de sortie de tout compact !
+\end{jury}
+
+\end{document}

@@ -1,0 +1,67 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Courbes paramétrées, courbure, longueur d'arc et surfaces}
+\concours{agreg}
+\chapterid{agreg-ch-10-courbes-surfaces}
+\domain{Algèbre \& Géométrie}
+\order{10}
+\readingtime{25}
+\programref{Bibm@th Agrég. interne · Géométrie différentielle élémentaire \& Leçons 132, 224}
+\sourcelabel{Bibm@th — Courbes paramétrées et géométrie différentielle (Agrég. interne)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+\linkedmethods{m-agreg-courbe-stationnaire-courbure}
+\linkedexercises{ex-agreg-courbe-1}
+\linkeddemos{demo-frenet-courbure,demo-inegalite-isoperimetrique}
+
+\begin{document}
+\maketitle
+
+L'étude métrique et locale des courbes paramétrées du plan et de l'espace (points réguliers et stationnaires, longueur d'arc, repère de Frenet, courbure, enveloppes, inégalité isopérimétrique) et des surfaces de $\R^3$ (plan tangent, vecteurs normaux) relie analyse différentielle et géométrie.
+
+\begin{objectives}
+\item Étudier un point stationnaire d'une courbe plane (premiers vecteurs dérivés indépendants $\gamma^{(p)}(t_0), \gamma^{(q)}(t_0)$ : allure ordinaire, inflexion, rebroussement de 1re ou 2e espèce).
+\item Calculer l'abscisse curviligne, la longueur d'un arc, le repère de Frenet $(\vec{T}, \vec{N})$ et la courbure algébrique $\kappa$.
+\item Déterminer le plan tangent à une surface paramétrée ou définie implicitement par $F(x, y, z) = 0$.
+\end{objectives}
+
+\section{Étude locale, longueur d'arc et repère de Frenet}
+
+\begin{definition}[Arc régulier, longueur et repère de Frenet dans $\R^3$]
+Un arc $\gamma \in \mathcal{C}^k(I, \R^d)$ ($k \ge 1$) est \textbf{régulier} en $t_0$ si $\gamma'(t_0) \neq \vec{0}$, et \textbf{birégulier} si $(\gamma'(t_0), \gamma''(t_0))$ est libre. Dans $\R^3$ pour un arc birégulier paramétré par l'abscisse curviligne $s$, on définit $\vec{T} = \gamma'(s)$, $\vec{N} = \frac{\vec{T}'}{\|\vec{T}'\|}$, la \textbf{courbure} $\kappa = \|\vec{T}'\| > 0$, la binormale $\vec{B} = \vec{T} \wedge \vec{N}$ et la \textbf{torsion} $\tau$ par $\vec{B}' = -\tau \vec{N}$ ($\vec{N}' = -\kappa \vec{T} + \tau \vec{B}$).
+\end{definition}
+
+\begin{proposition}[Classification d'un point d'une courbe plane $\gamma \in \mathcal{C}^\infty(I, \R^2)$]
+En $t_0$, notons $p \ge 1$ le plus petit entier tel que $\gamma^{(p)}(t_0) \neq \vec{0}$ et $q > p$ le plus petit entier tel que $(\gamma^{(p)}(t_0), \gamma^{(q)}(t_0))$ soit libre. La tangente en $t_0$ est dirigée par $\gamma^{(p)}(t_0)$, et selon la parité de $(p, q)$ :
+\begin{itemize}
+\item $p$ impair, $q$ pair : point ordinaire (concavité du côté de $\gamma^{(q)}(t_0)$) ;
+\item $p$ impair, $q$ impair : point d'inflexion ;
+\item $p$ pair, $q$ impair : rebroussement de 1re espèce ;
+\item $p$ pair, $q$ pair : rebroussement de 2e espèce.
+\end{itemize}
+\end{proposition}
+
+\begin{theorem}[Abscisse curviligne, formules de Frenet planes et courbure]
+Pour un arc régulier $\gamma : [a, b] \to \R^2$ de classe $\mathcal{C}^2$, la longueur de l'arc est $L = \int_a^b \|\gamma'(t)\|\,dt$, et l'abscisse curviligne est $s(t) = \int_{t_0}^t \|\gamma'(u)\|\,du$. Dans le paramétrage par $s$, $\vec{T}(s) = \frac{d\gamma}{ds}$ est unitaire, $\vec{N}(s)$ complète $(\vec{T}, \vec{N})$ en base orthonormée directe, et :
+$$\frac{d\vec{T}}{ds} = \kappa \vec{N}, \qquad \frac{d\vec{N}}{ds} = -\kappa \vec{T}, \qquad \kappa(t) = \frac{\det(\gamma'(t), \gamma''(t))}{\|\gamma'(t)\|^3}.$$
+\end{theorem}
+
+\begin{example}[Longueur d'une arche de cycloïde et courbure de l'hélice circulaire]
+Pour la cycloïde $\gamma(t) = R(t - \sin t, 1 - \cos t)$ ($t \in [0, 2\pi]$), on a $\|\gamma'(t)\| = R\sqrt{2(1 - \cos t)} = 2R\sin(t/2)$, d'où la longueur d'une arche $L = \int_0^{2\pi} 2R\sin(t/2)\,dt = 8R$. Pour l'hélice circulaire $\gamma(t) = (R\cos t, R\sin t, h t)$, la courbure $\kappa = \frac{R}{R^2 + h^2}$ et la torsion $\tau = \frac{h}{R^2 + h^2}$ sont toutes deux constantes.
+\end{example}
+
+\section{Surfaces et plan tangent}
+
+\begin{proposition}[Plan tangent à une surface de $\R^3$ (implicite ou paramétrée)]
+\begin{enumerate}
+\item Pour une surface de niveau $\Sigma = \{(x,y,z) \in U \mid F(x,y,z) = 0\}$ où $F \in \mathcal{C}^1(U, \R)$, en tout point régulier $M_0$ ($\nabla F(M_0) \neq \vec{0}$), le gradient $\nabla F(M_0)$ est orthogonal au plan tangent $T_{M_0}\Sigma$, d'équation :
+$$\frac{\partial F}{\partial x}(M_0)(x - x_0) + \frac{\partial F}{\partial y}(M_0)(y - y_0) + \frac{\partial F}{\partial z}(M_0)(z - z_0) = 0.$$
+\item Pour une surface paramétrée $(u, v) \mapsto \Phi(u, v) \in \R^3$ régulière en $(u_0, v_0)$ ($\partial_u\Phi \wedge \partial_v\Phi \neq \vec{0}$), le plan tangent est dirigé par $(\partial_u\Phi(u_0,v_0), \partial_v\Phi(u_0,v_0))$ et de vecteur normal $\partial_u\Phi \wedge \partial_v\Phi$.
+\end{enumerate}
+\end{proposition}
+
+\begin{jury}[Point de vigilance du jury]
+Vérifier que la courbe est bien \textbf{régulière} ($\|\gamma'(t)\| \neq 0$) avant d'utiliser la formule de la courbure ou le paramétrage par abscisse curviligne ! De même, pour une surface implicite $F(x, y, z) = 0$, la condition $\nabla F(M_0) \neq \vec{0}$ est indispensable (penser au cône $x^2 + y^2 - z^2 = 0$ en l'origine).
+\end{jury}
+
+\end{document}

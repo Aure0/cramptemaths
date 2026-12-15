@@ -1,0 +1,68 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Dénombrement, probabilités conditionnelles et variables aléatoires discrètes}
+\concours{capes}
+\chapterid{capes-ch-16-probas-discretes}
+\domain{Géométrie \& Probabilités}
+\order{16}
+\readingtime{30}
+\programref{Bibm@th CAPES · Lycée Spécialité \& L1--L2 Probabilités discrètes}
+\sourcelabel{Bibm@th — Dénombrement et probabilités discrètes (CAPES)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=capes/index}
+\linkedmethods{m-capes-bayes-totales,m-capes-va-discrete}
+\linkedexercises{ex-capes-proba-1}
+\linkeddemos{demo-capes-bayes,demo-capes-bienayme-tchebychev,demo-lois-binomiale-poisson}
+
+\begin{document}
+\maketitle
+
+Le dénombrement, le conditionnement (probabilités totales, formule de Bayes) et les variables aléatoires discrètes (espérance, variance, lois binomiale, géométrique et de Poisson, inégalité de Bienaymé-Tchebychev) sont essentiels au CAPES.
+
+\begin{objectives}
+\item Dénombrer sans confusion entre $p$-listes, arrangements, permutations et combinaisons (formule de Pascal, formule du crible).
+\item Appliquer les formules des probabilités composées, des probabilités totales et de Bayes, et distinguer indépendance deux à deux et indépendance mutuelle.
+\item Calculer espérance, variance et covariance de variables aléatoires discrètes et connaître les lois discrètes usuelles.
+\end{objectives}
+
+\section{Dénombrement et probabilités conditionnelles}
+
+\begin{proposition}[Formules combinatoires fondamentales]
+Dans un ensemble fini $E$ de cardinal $n$ : le nombre de $p$-uplets est $n^p$, le nombre d'arrangements (listes sans répétition) est $A_n^p = \frac{n!}{(n-p)!}$, et le nombre de parties à $p$ éléments est $\binom{n}{p} = \frac{n!}{p!(n-p)!}$.
+On dispose de la formule de Pascal $\binom{n}{p} + \binom{n}{p+1} = \binom{n+1}{p+1}$, de la formule du binôme $(a+b)^n = \sum_{k=0}^n \binom{n}{k} a^k b^{n-k}$ et de la formule de Vandermonde $\sum_{k=0}^r \binom{m}{k}\binom{n}{r-k} = \binom{m+n}{r}$.
+\end{proposition}
+
+\begin{theorem}[Formule des probabilités totales et formule de Bayes]
+Soit $(A_i)_{i \in I}$ un système complet d'événements de probabilités non nulles. Pour tout événement $B$ :
+$$\P(B) = \sum_{i \in I} \P(A_i)\,\P(B \mid A_i).$$
+Si $\P(B) > 0$, alors pour tout $k \in I$ :
+$$\P(A_k \mid B) = \frac{\P(A_k)\,\P(B \mid A_k)}{\sum_{i \in I} \P(A_i)\,\P(B \mid A_i)}.$$
+\end{theorem}
+
+\section{Variables aléatoires discrètes et lois usuelles}
+
+\begin{proposition}[Espérance, variance et formule de König-Huygens]
+Si $X$ est une variable aléatoire discrète à valeurs dans $X(\Omega)$ telle que $\sum_{x} |x|\P(X=x) < +\infty$, son espérance est $\E(X) = \sum_{x} x\P(X=x)$ (linéaire, même sans indépendance !). Si $\E(X^2) < +\infty$ :
+$$\V(X) = \E\big((X - \E(X))^2\big) = \E(X^2) - \E(X)^2, \qquad \V(aX + b) = a^2\V(X).$$
+Si $X$ et $Y$ sont indépendantes, $\E(XY) = \E(X)\E(Y)$ et $\V(X+Y) = \V(X) + \V(Y)$.
+\end{proposition}
+
+\begin{proposition}[Tableau des lois discrètes usuelles]
+\begin{itemize}
+\item \textbf{Binomiale} $\mathcal{B}(n, p)$ : $\P(X=k) = \binom{n}{k} p^k (1-p)^{n-k}$ ($0 \le k \le n$), $\E(X) = np$, $\V(X) = np(1-p)$.
+\item \textbf{Géométrique} $\mathcal{G}(p)$ : $\P(X=k) = p(1-p)^{k-1}$ ($k \ge 1$), $\E(X) = \frac{1}{p}$, $\V(X) = \frac{1-p}{p^2}$ (loi sans mémoire).
+\item \textbf{Poisson} $\mathcal{P}(\lambda)$ : $\P(X=k) = e^{-\lambda} \frac{\lambda^k}{k!}$ ($k \in \N$), $\E(X) = \lambda$, $\V(X) = \lambda$ (limite de $\mathcal{B}(n, \lambda/n)$).
+\end{itemize}
+\end{proposition}
+
+\begin{theorem}[Inégalités de Markov et de Bienaymé-Tchebychev]
+Si $X \ge 0$ admet une espérance, pour tout $a > 0$, $\P(X \ge a) \le \frac{\E(X)}{a}$.
+Si $X$ admet une variance, pour tout $\eps > 0$ :
+$$\P(|X - \E(X)| \ge \eps) \le \frac{\V(X)}{\eps^2}.$$
+\end{theorem}
+
+\begin{jury}[Point de vigilance du jury]
+Toujours distinguer \textbf{incompatibilité} ($A \cap B = \emptyset$) et \textbf{indépendance} ($\P(A \cap B) = \P(A)\P(B)$) : deux événements de probabilités non nulles qui sont incompatibles ne sont \textbf{jamais} indépendants !
+\end{jury}
+
+\end{document}

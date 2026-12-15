@@ -1,0 +1,89 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\concours{agreg}
+\chapterid{agreg-ch-exponentielle-matrices}
+\domain{Algèbre \& Géométrie}
+\level{L3}
+\order{29}
+\title{Topologie de $\M_n(\K)$, exponentielle de matrices et groupes classiques}
+\programref{Agrégation interne — Algèbre linéaire, topologie matricielle & groupes classiques (Bibm@th)}
+\readingtime{40}
+\summary{Ouverts denses de $\M_n(\K)$, exponentielle de matrices et calcul par Dunford, surjectivité de $\exp : \M_n(\C) \to \GL_n(\C)$, groupes orthogonaux et unitaires, et décomposition polaire.}
+\linkedmethods{agreg-m-calcul-exp-matrice, agreg-m-densite-matricielle}
+\linkedexercises{agreg-ex-29-1, agreg-ex-29-2, agreg-ex-29-3}
+\linkeddemos{demo-bib-densite-gln-diag, demo-bib-det-exp-trace, demo-bib-exp-surjective-glnc, demo-bib-decomposition-polaire}
+\sourcelabel{Bibm@th — Topologie des matrices, exponentielle et groupes classiques}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+
+\begin{document}
+\maketitle
+
+\begin{objectives}
+  \item Exploiter la densité de $\GL_n(\K)$ dans $\M_n(\K)$ et des matrices diagonalisables dans $\M_n(\C)$ pour prolonger des identités continues.
+  \item Calculer $\exp(A)$ via la réduction (diagonalisation ou décomposition de Dunford) et démontrer $\det(\exp A) = e^{\tr A}$.
+  \item Connaître l'image de $\exp$ sur $\M_n(\C)$ et $\M_n(\R)$, ainsi que ses propriétés sur les matrices symétriques et antisymétriques.
+  \item Maîtriser la compacité de $\Orth_n(\R)$ et $\mathrm{U}_n(\C)$, la connexité de $\SO_n(\R)$ et la décomposition polaire de $\GL_n(\R)$.
+\end{objectives}
+
+\section{Topologie de $\M_n(\K)$ et arguments de densité}
+
+\begin{theorem}[Densité de $\GL_n(\K)$ et des matrices diagonalisables]
+Sur l'espace vectoriel normé de dimension finie $\M_n(\K)$ ($\K = \R$ ou $\C$) :
+\begin{enumerate}
+  \item $\GL_n(\K)$ est un ouvert dense dans $\M_n(\K)$.
+  \item L'ensemble $\mathcal{D}_n(\C)$ des matrices diagonalisables de $\M_n(\C)$ (et même l'ouvert des matrices à $n$ valeurs propres distinctes) est dense dans $\M_n(\C)$.
+  \item En revanche, $\mathcal{D}_n(\R)$ n'est pas dense dans $\M_n(\R)$ pour $n \ge 2$ (la matrice de rotation $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ n'est pas limite de matrices réelles diagonalisables).
+\end{enumerate}
+\end{theorem}
+
+\begin{example}[Identité de Cayley-Hamilton ou $\chi_{AB} = \chi_{BA}$ par densité]
+Pour toutes $A, B \in \M_n(\K)$, les matrices $AB$ et $BA$ ont même polynôme caractéristique. Preuve immédiate : si $A \in \GL_n(\K)$, alors $BA = A^{-1}(AB)A$ est semblable à $AB$ donc $\chi_{AB} = \chi_{BA}$. Les applications $A \mapsto \chi_{AB}$ et $A \mapsto \chi_{BA}$ étant continues et égales sur l'ouvert dense $\GL_n(\K)$, elles coïncident sur $\M_n(\K)$.
+\end{example}
+
+\section{Exponentielle de matrices}
+
+\begin{definition}[Série exponentielle dans $\M_n(\K)$]
+Muni d'une norme d'algèbre $\|\cdot\|$ (telle que $\|AB\| \le \|A\|\,\|B\|$), l'espace $\M_n(\K)$ est complet et la série $\sum_{k=0}^{+\infty} \frac{A^k}{k!}$ converge absolument pour toute matrice $A \in \M_n(\K)$. On pose :
+$$\exp(A) = e^A = \sum_{k=0}^{+\infty} \frac{A^k}{k!}.$$
+\end{definition}
+
+\begin{theorem}[Propriétés algébriques et différentielles de l'exponentielle]
+Pour toutes $A, B \in \M_n(\K)$ et toute $P \in \GL_n(\K)$ :
+\begin{enumerate}
+  \item Si $AB = BA$, alors $\exp(A + B) = \exp(A)\exp(B)$. En particulier, $\exp(A) \in \GL_n(\K)$ d'inverse $\exp(-A)$.
+  \item $\exp(P A P^{-1}) = P \exp(A) P^{-1}$ et $\exp({}^t A) = {}^t(\exp A)$.
+  \item $\det(\exp A) = e^{\tr(A)}$.
+  \item L'application $t \mapsto \exp(tA)$ est de classe $\mathcal{C}^\infty$ sur $\R$ et vérifie $\frac{\mathrm{d}}{\mathrm{d}t}\exp(tA) = A\exp(tA) = \exp(tA)A$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Surjectivité sur $\GL_n(\C)$ et homéomorphisme sur $\mathcal{S}_n(\R)$]
+\begin{enumerate}
+  \item L'application $\exp : \M_n(\C) \to \GL_n(\C)$ est surjective (toute matrice inversible complexe possède au moins un logarithme matriciel).
+  \item Sur $\M_n(\R)$, l'image $\exp(\M_n(\R))$ est exactement l'ensemble des carrés de $\GL_n(\R)$, strictement contenu dans $\GL_n^+(\R)$ pour $n \ge 2$.
+  \item La restriction $\exp : \mathcal{S}_n(\R) \to \mathcal{S}_n^{++}(\R)$ est un homéomorphisme (et même un $\mathcal{C}^\infty$-difféomorphisme) de l'espace des matrices symétriques réelles sur l'ouvert des matrices symétriques définies positives.
+\end{enumerate}
+\end{theorem}
+
+\section{Groupes classiques et décomposition polaire}
+
+\begin{proposition}[Propriétés topologiques des groupes classiques]
+\begin{itemize}
+  \item $\Orth_n(\R) = \{M \in \M_n(\R) \mid {}^t M M = I_n\}$ et $\mathrm{U}_n(\C) = \{M \in \M_n(\C) \mid M^* M = I_n\}$ sont compacts.
+  \item $\SO_n(\R)$ et $\mathrm{U}_n(\C)$ sont connexes par arcs ; $\Orth_n(\R)$ possède exactement deux composantes connexes ($\det = +1$ et $\det = -1$).
+  \item $\GL_n(\C)$ et $\SL_n(\R)$ sont connexes par arcs, tandis que $\GL_n(\R)$ a deux composantes connexes ($\GL_n^+(\R)$ et $\GL_n^-(\R)$).
+\end{itemize}
+\end{proposition}
+
+\begin{theorem}[Décomposition polaire]
+L'application
+$$\Phi : \Orth_n(\R) \times \mathcal{S}_n^{++}(\R) \longrightarrow \GL_n(\R), \qquad (O, S) \longmapsto OS$$
+est un homéomorphisme. En particulier, toute matrice $M \in \GL_n(\R)$ s'écrit de manière unique $M = OS$ avec $O \in \Orth_n(\R)$ et $S \in \mathcal{S}_n^{++}(\R)$, où $S = \sqrt{{}^t M M}$ et $O = M S^{-1}$.
+\end{theorem}
+
+\begin{jury}[Piège classique sur $\exp(A+B)$]
+Ne jamais écrire $\exp(A+B) = \exp(A)\exp(B)$ sans vérifier explicitement que $A$ et $B$ commutent ! En revanche, dans la décomposition de Dunford $A = D + N$ ($D$ diagonalisable, $N$ nilpotente, $DN = ND$), la commutation est garantie et donne $\exp(A) = \exp(D)\sum_{k=0}^{n-1} \frac{N^k}{k!}$.
+\end{jury}
+
+\end{document}

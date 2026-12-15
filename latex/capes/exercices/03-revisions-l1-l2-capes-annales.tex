@@ -1,0 +1,370 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Exercices CAPES Externe \& Révisions L1--L2 (Tome 3) — Courbes, 2 variables, Structures, Didactique \& Annales}
+\concours{capes}
+\domain{Exercices CAPES \& L1--L2}
+\sourcelabel{Bibm@th CAPES, Exo7 L1--L2 \& capes-math.org}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=capes/index}
+
+\begin{document}
+\maketitle
+
+\begin{exercise}[Folium de Descartes : étude d'une courbe paramétrée]
+\meta{id}{ex-capes-courbe-1}
+\meta{concours}{capes}
+\meta{chapterid}{capes-ch-19-courbes}
+\meta{domain}{Géométrie}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-courbe-etude}
+On considère la courbe paramétrée définie pour $t \in \R \setminus \{-1\}$ par
+$$x(t) = \frac{3t}{1 + t^3}, \qquad y(t) = \frac{3t^2}{1 + t^3}.$$
+\begin{enumerate}
+\item Montrer que la courbe est symétrique par rapport à la droite $y = x$.
+\item Déterminer les tangentes en $t = 0$ et lorsque $t \to \pm\infty$, puis les points à tangente horizontale ou verticale.
+\item Étudier la branche infinie quand $t \to -1$ et préciser la position de la courbe par rapport à son asymptote.
+\end{enumerate}
+\begin{hint}
+Calculer $x(1/t)$ et $y(1/t)$ pour la symétrie.
+\end{hint}
+\begin{hint}
+Pour $t \to -1$, poser $t = -1 + h$ ou calculer directement $x(t) + y(t) = \frac{3t(1+t)}{(1+t)(1-t+t^2)}$.
+\end{hint}
+\begin{solution}
+1. Pour $t \neq 0, -1$, $x(1/t) = \frac{3/t}{1 + 1/t^3} = \frac{3t^2}{1 + t^3} = y(t)$ et $y(1/t) = x(t)$ : la courbe est symétrique par rapport à la première bissectrice $y = x$.
+2. En $t = 0$, $x(t) \sim 3t$ et $y(t) \sim 3t^2$, donc le point $(0, 0)$ a pour tangente l'axe $(Ox)$ ; par symétrie ($t \to \pm\infty$), l'origine est un point double muni aussi de la tangente verticale $(Oy)$. On a $x'(t) = \frac{3(1 - 2t^3)}{(1 + t^3)^2}$ (s'annule en $t = 2^{-1/3}$, tangente verticale) et $y'(t) = \frac{3t(2 - t^3)}{(1 + t^3)^2}$ (s'annule en $t = 2^{1/3}$, tangente horizontale).
+3. Quand $t \to -1$, $x(t), y(t) \to \pm\infty$ avec $\frac{y(t)}{x(t)} = t \to -1$. Or $x(t) + y(t) = \frac{3t(1+t)}{(1+t)(1 - t + t^2)} = \frac{3t}{1 - t + t^2} \to \frac{-3}{3} = -1$. La droite $x + y + 1 = 0$ est donc asymptote oblique. De plus $x(t) + y(t) + 1 = \frac{(t + 1)^2}{1 - t + t^2} > 0$, donc la courbe est toujours au-dessus de son asymptote.
+\end{solution}
+\begin{jury}
+Le folium de Descartes est un grand classique du CAPES car il combine symétrie non triviale ($t \mapsto 1/t$), point double à l'origine et asymptote oblique factorisable.
+\end{jury}
+\end{exercise}
+
+\begin{exercise}[Longueur d'une cardioïde et étude d'un point de rebroussement]
+\meta{id}{ex-capes-courbe-2}
+\meta{concours}{capes}
+\meta{chapterid}{capes-ch-19-courbes}
+\meta{domain}{Géométrie}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit}
+\meta{methods}{m-capes-courbe-etude}
+Soit la cardioïde paramétrée en polaires par $r(\theta) = 1 + \cos\theta$ ($\theta \in [-\pi, \pi]$), soit $x(\theta) = (1 + \cos\theta)\cos\theta$ et $y(\theta) = (1 + \cos\theta)\sin\theta$.
+\begin{enumerate}
+\item Déterminer la nature du point stationnaire en $\theta = \pi$.
+\item Calculer la longueur totale de la cardioïde.
+\end{enumerate}
+\begin{hint}
+Poser $\theta = \pi + h$ et effectuer un DL à l'ordre $3$ de $x(\pi + h)$ et $y(\pi + h)$.
+\end{hint}
+\begin{hint}
+En coordonnées polaires, $\|\gamma'(\theta)\| = \sqrt{r(\theta)^2 + r'(\theta)^2} = \sqrt{2 + 2\cos\theta} = 2\left|\cos(\theta/2)\right|$.
+\end{hint}
+\begin{solution}
+1. Avec $\theta = \pi + h$, $1 + \cos(\pi + h) = 1 - \cos h = \frac{h^2}{2} + o(h^3)$. Ainsi $x(\pi + h) = -\frac{h^2}{2} + o(h^3)$ et $y(\pi + h) = -\frac{h^3}{2} + o(h^3)$, donc $(p, q) = (2, 3)$ : l'origine est un point de rebroussement de première espèce à tangente horizontale.
+2. $\|\gamma'(\theta)\| = \sqrt{(1 + \cos\theta)^2 + \sin^2\theta} = \sqrt{2 + 2\cos\theta} = 2\cos(\theta/2)$ sur $[-\pi, \pi]$. Donc $L = \int_{-\pi}^\pi 2\cos(\theta/2)\,d\theta = [4\sin(\theta/2)]_{-\pi}^\pi = 8$.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[Extrema sur un compact de $\R^2$ (Programme CAPES L3)]
+\meta{id}{ex-capes-2var-1}
+\meta{concours}{capes}
+\meta{chapterid}{capes-ch-20-multivar}
+\meta{domain}{Analyse}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-extrema-2var}
+Déterminer le maximum et le minimum globaux de $f(x, y) = x^2 + y^2 - 2x - 2y + 1$ sur le disque fermé $D = \{(x, y) \in \R^2 \mid x^2 + y^2 \le 4\}$.
+\begin{hint}
+Chercher les points critiques à l'intérieur du disque ouvert, puis paramétrer le bord par $(2\cos\theta, 2\sin\theta)$.
+\end{hint}
+\begin{solution}
+$f$ est continue sur le compact $D$, donc atteint son minimum et son maximum.
+À l'intérieur ($\mathring{D}$) : $\nabla f(x, y) = (2x - 2, 2y - 2) = (0, 0) \iff (x, y) = (1, 1)$, qui appartient bien à $\mathring{D}$ car $1^2 + 1^2 = 2 < 4$. Comme $f(x, y) = (x - 1)^2 + (y - 1)^2 - 1$, $f(1, 1) = -1$ est le minimum global sur tout $\R^2$ (donc sur $D$).
+Sur le bord $\partial D$ ($x = 2\cos\theta, y = 2\sin\theta$) : $g(\theta) = 4 - 4(\cos\theta + \sin\theta) + 1 = 5 - 4\sqrt{2}\cos(\theta - \pi/4)$. Le maximum est atteint pour $\cos(\theta - \pi/4) = -1$ (i.e. $\theta = -3\pi/4$, point $(-\sqrt{2}, -\sqrt{2})$) et vaut $5 + 4\sqrt{2}$.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[Continuité, différentiabilité et plan tangent d'une fonction de deux variables]
+\meta{id}{ex-capes-2var-2}
+\meta{concours}{capes}
+\meta{chapterid}{capes-ch-20-multivar}
+\meta{domain}{Analyse}
+\meta{difficulty}{3}
+\meta{examtype}{Écrit}
+\meta{methods}{m-capes-extrema-2var}
+Soit $f : \R^2 \to \R$ définie par $f(x, y) = \frac{x^3 - y^3}{x^2 + y^2}$ si $(x, y) \neq (0, 0)$ et $f(0, 0) = 0$.
+\begin{enumerate}
+\item Montrer que $f$ est continue en $(0, 0)$ et admet des dérivées partielles en $(0, 0)$.
+\item $f$ est-elle différentiable en $(0, 0)$ ?
+\end{enumerate}
+\begin{hint}
+Passer en polaires pour la continuité ; calculer $\frac{f(h, 0) - f(0,0)}{h}$ et tester le DL d'ordre $1$ le long de la droite $y = x$.
+\end{hint}
+\begin{solution}
+1. En polaires, $|f(r\cos\theta, r\sin\theta)| = r|\cos^3\theta - \sin^3\theta| \le 2r \to 0$, donc $f$ est continue en $(0, 0)$. De plus $f(h, 0) = h$ et $f(0, k) = -k$, donc $\partial_x f(0, 0) = 1$ et $\partial_y f(0, 0) = -1$.
+2. Si $f$ était différentiable en $(0, 0)$, on aurait $f(h, k) = h - k + o(\sqrt{h^2 + k^2})$. Or pour $h = k = t > 0$, $f(t, t) = 0$ (compatible), mais pour $h = t > 0$ et $k = -t$, $f(t, -t) = \frac{2t^3}{2t^2} = t$, tandis que $h - k = 2t$, donc $\frac{f(t, -t) - (h - k)}{\sqrt{2}t} = -\frac{1}{\sqrt{2}} \not\to 0$. Donc $f$ n'est pas différentiable en $(0, 0)$.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[Sous-groupes d'un groupe cyclique et indicatrice d'Euler]
+\meta{id}{ex-capes-grp-1}
+\meta{concours}{capes}
+\meta{chapterid}{capes-ch-21-structures}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-groupe-sousgroupe}
+Soit $G$ un groupe cyclique d'ordre $n \ge 1$.
+\begin{enumerate}
+\item Montrer que pour tout diviseur $d$ de $n$, $G$ possède un unique sous-groupe d'ordre $d$.
+\item En déduire l'identité arithmétique $\sum_{d \mid n} \varphi(d) = n$.
+\end{enumerate}
+\begin{hint}
+Partitionner $G$ selon l'ordre exact de chaque élément.
+\end{hint}
+\begin{solution}
+1. Identifions $G$ à $\Z/n\Z$. Pour $d \mid n$, le sous-groupe engendré par $\overline{n/d}$ a pour ordre $d$. Réciproquement, tout sous-groupe $H$ d'ordre $d$ est formé d'éléments vérifiant $dx = 0$ dans $\Z/n\Z$, qui sont exactement les multiples de $\overline{n/d}$ (au nombre de $d$), d'où $H = \langle \overline{n/d} \rangle$.
+2. L'ordre de tout élément $x \in G$ divise $n$ (Lagrange). Les éléments d'ordre exact $d$ sont exactement les générateurs de l'unique sous-groupe cyclique d'ordre $d$, au nombre de $\varphi(d)$. En sommant sur tous les diviseurs $d$ de $n$, on obtient $|G| = n = \sum_{d \mid n} \varphi(d)$.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[Ordre et signature d'une permutation de $\mathfrak{S}_8$]
+\meta{id}{ex-capes-grp-2}
+\meta{concours}{capes}
+\meta{chapterid}{capes-ch-21-structures}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{difficulty}{1}
+\meta{examtype}{Écrit}
+\meta{methods}{m-capes-groupe-sousgroupe}
+Décomposer $\sigma = \begin{pmatrix} 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\ 3 & 5 & 6 & 4 & 8 & 1 & 2 & 7 \end{pmatrix} \in \mathfrak{S}_8$ en produit de cycles disjoints, calculer son ordre, sa signature et $\sigma^{2026}$.
+\begin{hint}
+Suivre l'orbite de $1$, puis de $2$, et rappeler que l'ordre est le $\operatorname{ppcm}$ des longueurs des cycles.
+\end{hint}
+\begin{solution}
+On trouve $\sigma = (1\; 3\; 6)(2\; 5\; 8\; 7)$ (4 est fixe). L'ordre de $\sigma$ est $\operatorname{ppcm}(3, 4) = 12$. Sa signature est $(-1)^{3-1}(-1)^{4-1} = (+1)(-1) = -1$. Comme $2026 = 12 \times 168 + 10 \equiv -2 \pmod{12}$, $\sigma^{2026} = \sigma^{-2} = (1\; 3\; 6)(2\; 8)(5\; 7)$.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[Didactique : analyse d'erreurs sur les probabilités conditionnelles (Écrit 2)]
+\meta{id}{ex-capes-didac-1}
+\meta{concours}{capes}
+\meta{chapterid}{capes-ch-22-didactique}
+\meta{domain}{Didactique \& Algorithmique}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-erreur-eleve}
+Dans un lycée, un test de dépistage a une sensibilité de $98\%$ ($\P_M(T) = 0{,}98$) et une spécificité de $95\%$ ($\P_{\overline{M}}(\overline{T}) = 0{,}95$) pour une maladie touchant $1\%$ de la population ($\P(M) = 0{,}01$). Un élève conclut : « Si le test est positif, la probabilité d'être malade est $98\%$. »
+\begin{enumerate}
+\item Calculer la vraie probabilité $\P_T(M)$.
+\item Analyser l'erreur de l'élève et proposer une remédiation didactique adaptée en classe de Première.
+\end{enumerate}
+\begin{hint}
+Utiliser la formule de Bayes ou un tableau d'effectifs sur $10\,000$ personnes.
+\end{hint}
+\begin{solution}
+1. Par la formule des probabilités totales, $\P(T) = 0{,}01 \times 0{,}98 + 0{,}99 \times 0{,}05 = 0{,}0098 + 0{,}0495 = 0{,}0593$. Donc $\P_T(M) = \frac{0{,}0098}{0{,}0593} \approx 16{,}5\%$ (et non $98\%$ !).
+2. L'élève confond $\P_M(T)$ et $\P_T(M)$ (sophisme du procureur / inversion du conditionnement) et néglige le taux de base (prévalence faible). Remédiation (changement de registre de Duval) : passer par un tableau à double entrée en fréquences naturelles sur $10\,000$ individus ($100$ malades dont $98$ positifs ; $9\,900$ sains dont $495$ faux positifs) : l'élève voit immédiatement que sur $593$ tests positifs, seuls $98$ sont malades.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[Didactique : variables didactiques d'un problème de géométrie au collège]
+\meta{id}{ex-capes-didac-2}
+\meta{concours}{capes}
+\meta{chapterid}{capes-ch-22-didactique}
+\meta{domain}{Didactique \& Algorithmique}
+\meta{difficulty}{2}
+\meta{examtype}{Oral}
+\meta{methods}{m-capes-erreur-eleve}
+On demande à des élèves de 4\textsuperscript{e} de vérifier si un triangle de côtés $6\text{ cm}$, $8\text{ cm}$ et $10\text{ cm}$ est rectangle, puis de même pour $7\text{ cm}$, $9\text{ cm}$ et $11{,}4\text{ cm}$. Identifier les variables didactiques et les erreurs attendues.
+\begin{hint}
+Observer le rôle de l'approximation décimale ($11{,}4^2 = 129{,}96 \neq 130$) et du recours au dessin instrumenté.
+\end{hint}
+\begin{solution}
+Variables didactiques : (1) valeurs exactes entières (triplet pythagoricien $(6,8,10)$) vs valeur décimale très proche de $\sqrt{130} \approx 11{,}40175$ ; (2) présence ou absence d'une figure à l'échelle. Dans le second cas, l'équerre donne visuellement un angle droit : l'élève comprend la nécessité du calcul exact (contraposée du théorème de Pythagore) et ne peut se fier au dessin. Erreurs attendues : arrondir $\sqrt{130}$ à $11{,}4$ et conclure à tort que le triangle est rectangle, ou confondre réciproque et contraposée.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[Algorithme Python : dichotomie et complexité]
+\meta{id}{ex-capes-py-1}
+\meta{concours}{capes}
+\meta{chapterid}{capes-ch-22-didactique}
+\meta{domain}{Didactique \& Algorithmique}
+\meta{difficulty}{1}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-algo-python}
+On souhaite approcher l'unique solution $\alpha \in [1, 2]$ de $x^3 + x - 3 = 0$ à $10^{-6}$ près par dichotomie. Combien d'itérations suffisent ? Prouver la correction de l'algorithme.
+\begin{hint}
+Résoudre $2^{-n} \le 10^{-6}$ en utilisant $2^{10} = 1024 > 10^3$.
+\end{hint}
+\begin{solution}
+$f(x) = x^3 + x - 3$ est continue, strictement croissante ($f'(x) = 3x^2 + 1 > 0$), $f(1) = -1 < 0$ et $f(2) = 7 > 0$. Par le TVI strictement monotone, il existe une unique racine $\alpha \in ]1, 2[$. Après $n$ étapes, $b_n - a_n = 2^{-n}$. Comme $2^{20} = (1024)^2 > 10^6$, $20$ itérations suffisent pour obtenir un encadrement de largeur $< 10^{-6}$ (et $19$ itérations suffisent si on renvoie le milieu $\frac{a_n + b_n}{2}$). L'invariant $f(a_k) \le 0 < f(b_k)$ garantit la correction.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[Méthode de Monte-Carlo en Python et intervalle de confiance]
+\meta{id}{ex-capes-py-2}
+\meta{concours}{capes}
+\meta{chapterid}{capes-ch-22-didactique}
+\meta{domain}{Didactique \& Algorithmique}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-algo-python}
+On tire $n$ points indépendants $(X_k, Y_k)$ uniformément dans $[0, 1]^2$ et on note $F_n = \frac{1}{n}\sum_{k=1}^n \mathbf{1}_{X_k^2 + Y_k^2 \le 1}$.
+\begin{enumerate}
+\item Quelle est la loi de $n F_n$ et son espérance ?
+\item Par Bienaymé-Tchebychev, déterminer un nombre minimal de tirages $n$ pour que $\P(|4F_n - \pi| \ge 0{,}01) \le 0{,}05$.
+\end{enumerate}
+\begin{hint}
+Utiliser $\V(F_n) = \frac{p(1-p)}{n} \le \frac{1}{4n}$.
+\end{hint}
+\begin{solution}
+1. $n F_n \sim \mathcal{B}(n, p)$ avec $p = \pi/4$, donc $\E(4F_n) = \pi$ et $\V(4F_n) = \frac{16 p(1-p)}{n} \le \frac{4}{n}$.
+2. Par Bienaymé-Tchebychev, $\P(|4F_n - \pi| \ge 0{,}01) \le \frac{\V(4F_n)}{10^{-4}} \le \frac{4 \times 10^4}{n}$. Pour que cette borne soit $\le 0{,}05$, il suffit de prendre $n \ge 8 \times 10^5$ (ce qui illustre la lenteur de Monte-Carlo en $O(1/\sqrt{n})$ par rapport aux quadratures déterministes).
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[Révision L1 : somme double et télescopage]
+\meta{id}{ex-l1-logique-1}
+\meta{concours}{capes}
+\meta{chapterid}{licence-l1-algebre-analyse}
+\meta{domain}{Parcours Licence L1}
+\meta{difficulty}{1}
+\meta{examtype}{Écrit}
+\meta{methods}{m-capes-l1-sommes-recurrence}
+Calculer pour tout $n \ge 1$ la somme double $S_n = \sum_{1 \le i \le j \le n} \frac{i}{j}$ et la somme $T_n = \sum_{k=1}^n k \cdot k!$.
+\begin{hint}
+Pour $S_n$, sommer d'abord sur $i$ de $1$ à $j$. Pour $T_n$, écrire $k \cdot k! = (k + 1)! - k!$.
+\end{hint}
+\begin{solution}
+$S_n = \sum_{j=1}^n \frac{1}{j} \sum_{i=1}^j i = \sum_{j=1}^n \frac{1}{j} \cdot \frac{j(j+1)}{2} = \frac{1}{2}\sum_{j=1}^n (j + 1) = \frac{n(n+3)}{4}$.
+Pour $T_n$, comme $k \cdot k! = (k + 1 - 1)k! = (k + 1)! - k!$, le télescopage donne immédiatement $T_n = (n + 1)! - 1$.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[Révision L1 : congruences et théorème de Fermat]
+\meta{id}{ex-l1-arith-1}
+\meta{concours}{capes}
+\meta{chapterid}{licence-l1-geom-arith-probas}
+\meta{domain}{Parcours Licence L1}
+\meta{difficulty}{1}
+\meta{examtype}{Écrit}
+\meta{methods}{m-capes-l1-sommes-recurrence}
+Montrer que pour tout entier $n \in \Z$, $n^7 - n$ est divisible par $42$.
+\begin{hint}
+Factoriser $42 = 2 \times 3 \times 7$ (premiers deux à deux) et appliquer le petit théorème de Fermat.
+\end{hint}
+\begin{solution}
+Comme $2, 3, 7$ sont deux à deux premiers entre eux, il suffit de montrer que $2$, $3$ et $7$ divisent $n^7 - n$.
+Par le petit théorème de Fermat : $n^7 \equiv n \pmod{7}$. De plus $n^7 - n = n(n^6 - 1)$ ; modulo $2$, $n^2 \equiv n$ donc $n^7 \equiv n \pmod{2}$ ; modulo $3$, $n^3 \equiv n$ donc $n^7 = (n^3)^2 n \equiv n^3 \equiv n \pmod{3}$. Par corollaire de Gauss, $42 \mid (n^7 - n)$.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[Révision L1 : somme de cosinus et racines de l'unité]
+\meta{id}{ex-l1-complexes-1}
+\meta{concours}{capes}
+\meta{chapterid}{licence-l1-algebre-analyse}
+\meta{domain}{Parcours Licence L1}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit}
+\meta{methods}{m-capes-l1-sommes-recurrence}
+Calculer $\sum_{k=0}^{n-1} \cos\!\left(\frac{2k\pi}{n}\right)$ et le produit $\prod_{k=1}^{n-1} \sin\!\left(\frac{k\pi}{n}\right)$ pour tout $n \ge 2$.
+\begin{hint}
+Utiliser la factorisation $X^n - 1 = (X - 1)\prod_{k=1}^{n-1}(X - e^{2ik\pi/n})$ évaluée en $X = 1$.
+\end{hint}
+\begin{solution}
+La somme vaut $\operatorname{Re}\!\left(\sum_{k=0}^{n-1} \omega^k\right) = 0$ (avec $\omega = e^{2i\pi/n} \neq 1$).
+Pour le produit : $\frac{X^n - 1}{X - 1} = 1 + X + \dots + X^{n-1} = \prod_{k=1}^{n-1}(X - e^{2ik\pi/n})$. En évaluant en $X = 1$ et en prenant le module : $n = \prod_{k=1}^{n-1} |1 - e^{2ik\pi/n}| = \prod_{k=1}^{n-1} 2\sin\!\left(\frac{k\pi}{n}\right) = 2^{n-1} \prod_{k=1}^{n-1} \sin\!\left(\frac{k\pi}{n}\right)$, d'où $\prod_{k=1}^{n-1} \sin\!\left(\frac{k\pi}{n}\right) = \frac{n}{2^{n-1}}$.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[Révision L1 : suite récurrente $u_{n+1} = \frac{1}{2}(u_n + \frac{a}{u_n})$]
+\meta{id}{ex-l1-suites-1}
+\meta{concours}{capes}
+\meta{chapterid}{licence-l1-algebre-analyse}
+\meta{domain}{Parcours Licence L1}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-l2-series-int-comp}
+Soit $a > 0$ et la suite définie par $u_0 > 0$ et $u_{n+1} = \frac{1}{2}\!\left(u_n + \frac{a}{u_n}\right)$. Étudier sa monotonie, sa convergence et sa vitesse de convergence.
+\begin{hint}
+Comparer $u_{n+1} - \sqrt{a} = \frac{(u_n - \sqrt{a})^2}{2 u_n} \ge 0$.
+\end{hint}
+\begin{solution}
+Par récurrence, $u_n > 0$ pour tout $n$. Pour $n \ge 0$, $u_{n+1} - \sqrt{a} = \frac{(u_n - \sqrt{a})^2}{2u_n} \ge 0$, donc $u_n \ge \sqrt{a}$ pour tout $n \ge 1$. De plus $u_{n+1} - u_n = \frac{a - u_n^2}{2u_n} \le 0$ dès $n \ge 1$ : la suite est décroissante et minorée par $\sqrt{a}$, donc converge vers $\ell \ge \sqrt{a}$ vérifiant $\ell = \frac{1}{2}(\ell + a/\ell)$, soit $\ell = \sqrt{a}$. La relation $0 \le u_{n+1} - \sqrt{a} \le \frac{1}{2\sqrt{a}}(u_n - \sqrt{a})^2$ assure une convergence quadratique.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[Révision L1 : développement limité et limite avec exponentielle]
+\meta{id}{ex-l1-dl-1}
+\meta{concours}{capes}
+\meta{chapterid}{licence-l1-algebre-analyse}
+\meta{domain}{Parcours Licence L1}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit}
+\meta{methods}{m-capes-l2-series-int-comp}
+Déterminer $\lim_{x \to 0} \left(\frac{\sin x}{x}\right)^{1/x^2}$ et un développement asymptotique à deux termes de $u_n = \left(1 + \frac{1}{n}\right)^n$ en $+\infty$.
+\begin{hint}
+Passer à la forme exponentielle $\exp(\frac{1}{x^2}\ln(\frac{\sin x}{x}))$ et développer à l'ordre $2$ dans le logarithme.
+\end{hint}
+\begin{solution}
+$\frac{\sin x}{x} = 1 - \frac{x^2}{6} + o(x^2)$, donc $\ln\!\left(\frac{\sin x}{x}\right) = -\frac{x^2}{6} + o(x^2)$ et $\frac{1}{x^2}\ln\!\left(\frac{\sin x}{x}\right) \to -\frac{1}{6}$. Par continuité de $\exp$, la limite vaut $e^{-1/6}$.
+De même $n\ln(1 + 1/n) = n\left(\frac{1}{n} - \frac{1}{2n^2} + o(n^{-2})\right) = 1 - \frac{1}{2n} + o(1/n)$, d'où $u_n = e \cdot e^{-1/(2n) + o(1/n)} = e - \frac{e}{2n} + o(1/n)$.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[Révision L2 : diagonalisation d'une matrice à paramètre]
+\meta{id}{ex-l2-lin-1}
+\meta{concours}{capes}
+\meta{chapterid}{licence-l2-algebre-lin-bilin}
+\meta{domain}{Parcours Licence L2}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-diagonalisation}
+Pour quelles valeurs de $a \in \R$ la matrice $M_a = \begin{pmatrix} 1 & a & 1 \\ 0 & 1 & a \\ 0 & 0 & 2 \end{pmatrix}$ est-elle diagonalisable sur $\R$ ?
+\begin{hint}
+Les valeurs propres sont sur la diagonale : $1$ (multiplicité $2$) et $2$ (multiplicité $1$). Calculer $\rg(M_a - I_3)$.
+\end{hint}
+\begin{solution}
+$\chi_{M_a}(X) = (X - 1)^2(X - 2)$ est scindé sur $\R$. $M_a$ est diagonalisable ssi $\dim \Ker(M_a - I_3) = 2$, c'est-à-dire $\rg(M_a - I_3) = 1$. Or $M_a - I_3 = \begin{pmatrix} 0 & a & 1 \\ 0 & 0 & a \\ 0 & 0 & 1 \end{pmatrix}$ : si $a \neq 0$, les colonnes 2 et 3 sont indépendantes donc le rang vaut $2$ ; si $a = 0$, la seule colonne non nulle est $(1, 0, 1)^T$, donc le rang vaut $1$. Conclusion : $M_a$ est diagonalisable si et seulement si $a = 0$.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[Révision L2 : projection orthogonale et distance dans $\R_2[X]$]
+\meta{id}{ex-l2-eucl-1}
+\meta{concours}{capes}
+\meta{chapterid}{licence-l2-algebre-lin-bilin}
+\meta{domain}{Parcours Licence L2}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit}
+\meta{methods}{m-capes-gram-schmidt}
+On munit $\R_2[X]$ du produit scalaire $\langle P, Q \rangle = \int_{-1}^1 P(t)Q(t)\,dt$. Construire une base orthonormée (polynômes de Legendre) et calculer $\inf_{(a, b) \in \R^2} \int_{-1}^1 (t^2 - at - b)^2\,dt$.
+\begin{hint}
+Remarquer que $1$ et $t$ sont déjà orthogonaux par parité !
+\end{hint}
+\begin{solution}
+$\|1\|^2 = 2$ donc $e_0 = \frac{1}{\sqrt{2}}$ ; $\langle t, 1 \rangle = 0$ et $\|t\|^2 = \frac{2}{3}$ donc $e_1 = \sqrt{\frac{3}{2}}\,t$. Le projeté orthogonal de $t^2$ sur $\Vect(1, t)$ vaut $\langle t^2, e_0 \rangle e_0 + \langle t^2, e_1 \rangle e_1 = \frac{2/3}{\sqrt{2}}\frac{1}{\sqrt{2}} + 0 = \frac{1}{3}$. Donc le minimum vaut $\|t^2 - \frac{1}{3}\|^2 = \int_{-1}^1 (t^4 - \frac{2}{3}t^2 + \frac{1}{9})\,dt = \frac{2}{5} - \frac{4}{9} + \frac{2}{9} = \frac{8}{45}$, et $e_2 = \sqrt{\frac{45}{8}}(t^2 - \frac{1}{3})$.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[Révision L2 : intégrale impropre à paramètre $\alpha$]
+\meta{id}{ex-l2-int-1}
+\meta{concours}{capes}
+\meta{chapterid}{licence-l2-analyse-series-diff}
+\meta{domain}{Parcours Licence L2}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-l2-series-int-comp}
+Déterminer les réels $\alpha \in \R$ pour lesquels l'intégrale $I(\alpha) = \int_0^{+\infty} \frac{1 - \cos t}{t^\alpha}\,dt$ est convergente.
+\begin{hint}
+Couper en $t = 1$ et étudier séparément le comportement en $0^+$ (via $1 - \cos t \sim t^2/2$) et en $+\infty$ (attention à $\alpha > 1$ vs $\alpha \le 1$).
+\end{hint}
+\begin{solution}
+La fonction est continue et positive sur $]0, +\infty[$.
+En $0^+$ : $\frac{1 - \cos t}{t^\alpha} \sim \frac{1}{2 t^{\alpha - 2}}$, intégrable ssi $\alpha - 2 < 1 \iff \alpha < 3$.
+En $+\infty$ : si $\alpha > 1$, $0 \le \frac{1 - \cos t}{t^\alpha} \le \frac{2}{t^\alpha}$ qui est intégrable. Si $\alpha \le 1$, comme $1 - \cos t = 2\sin^2(t/2)$, sur chaque intervalle $[2k\pi + \pi/2, 2k\pi + 3\pi/2]$ on a $1 - \cos t \ge 1$, donc l'intégrale diverge (par comparaison avec $\sum k^{-\alpha}$).
+Conclusion : $I(\alpha)$ converge si et seulement si $\alpha \in ]1, 3[$.
+\end{solution}
+\end{exercise}
+
+\end{document}

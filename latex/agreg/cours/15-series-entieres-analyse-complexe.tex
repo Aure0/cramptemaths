@@ -1,0 +1,57 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Séries entières, analyticité et fonctions holomorphes}
+\concours{agreg}
+\chapterid{agreg-ch-15-series-entieres}
+\domain{Analyse \& Topologie}
+\order{15}
+\readingtime{35}
+\programref{Bibm@th Agrég. interne · Séries entières · Leçons 211, 212}
+\sourcelabel{Bibm@th — Séries entières (Agrég. interne)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+\linkedmethods{m-agreg-rayon-convergence,m-agreg-dse-equadiff}
+\linkedexercises{ex-agreg-se-1}
+\linkeddemos{demo-lemme-abel-se,demo-abel-radial,demo-unicite-dse}
+
+\begin{document}
+\maketitle
+
+Les séries entières $\sum a_n z^n$ assurent une régularité remarquable ($\mathcal{C}^\infty$ et même analytique sur le disque ouvert de convergence), avec un comportement subtil sur le bord gouverné par le théorème radial d'Abel, et offrent un outil puissant de résolution d'équations différentielles.
+
+\begin{objectives}
+\item Calculer le rayon de convergence $R$ (lemme d'Abel, d'Alembert, Cauchy-Hadamard, opérations sur les séries entières).
+\item Exploiter la convergence normale sur tout disque fermé $|z| \le r < R$, la dérivation terme à terme et l'unicité des coefficients.
+\item Développer une fonction en série entière (via dérivées, primitives, ou équation différentielle) et appliquer le théorème radial d'Abel.
+\end{objectives}
+
+\section{Rayon de convergence et régularité}
+
+\begin{theorem}[Lemme d'Abel et disque de convergence]
+Pour toute série entière $\sum a_n z^n$, il existe un unique $R \in [0, +\infty]$ (le \textbf{rayon de convergence}) tel que :
+\begin{itemize}
+\item si $|z| < R$, la série converge absolument ; de plus elle converge \textbf{normalement} sur tout disque fermé $\overline{D}(0, r)$ avec $r < R$ ;
+\item si $|z| > R$, la suite $(a_n z^n)$ n'est pas bornée (divergence grossière).
+\end{itemize}
+La somme $f(x) = \sum_{n=0}^{+\infty} a_n x^n$ est de classe $\mathcal{C}^\infty$ sur $]-R, R[$, ses séries dérivées ont le même rayon $R$, et $a_n = \frac{f^{(n)}(0)}{n!}$ (unicité du développement).
+\end{theorem}
+
+\begin{theorem}[Théorème radial d'Abel]
+Si la série entière réelle $\sum a_n x^n$ a un rayon de convergence $R \in ]0, +\infty[$ et si la série numérique $\sum a_n R^n$ converge, alors la série de fonctions $\sum a_n x^n$ converge \textbf{uniformément} sur $[0, R]$, et en particulier :
+$$\lim_{x \to R^-} \sum_{n=0}^{+\infty} a_n x^n = \sum_{n=0}^{+\infty} a_n R^n.$$
+\end{theorem}
+
+\begin{example}[Sommes célèbres par le théorème radial d'Abel]
+De $\ln(1+x) = \sum_{n=1}^{+\infty} \frac{(-1)^{n-1}}{n} x^n$ ($R=1$) et $\arctan x = \sum_{n=0}^{+\infty} \frac{(-1)^n}{2n+1} x^{2n+1}$ ($R=1$), la convergence en $x=1$ par le CSSA implique par Abel radial :
+$$\sum_{n=1}^{+\infty} \frac{(-1)^{n-1}}{n} = \ln 2, \qquad \sum_{n=0}^{+\infty} \frac{(-1)^n}{2n+1} = \frac{\pi}{4}.$$
+\end{example}
+
+\begin{counterexample}[Fonction $\mathcal{C}^\infty$ non développable en série entière]
+La fonction $f(x) = e^{-1/x^2}$ pour $x \neq 0$ et $f(0) = 0$ est $\mathcal{C}^\infty$ sur $\R$ et vérifie $f^{(n)}(0) = 0$ pour tout $n \in \N$. Sa série de Taylor en $0$ est identiquement nulle, donc ne coïncide avec $f$ sur aucun voisinage de $0$.
+\end{counterexample}
+
+\begin{jury}[Point de vigilance du jury]
+Pour appliquer d'Alembert au calcul de $R$, il faut supposer $a_n \neq 0$ à partir d'un certain rang. Pour des séries lacunaires comme $\sum a_n z^{2n}$, revenir directement à la règle de d'Alembert sur la série numérique $|a_n z^{2n}|$ (ou substituer $Z = z^2$ puis prendre $\sqrt{R_Z}$) !
+\end{jury}
+
+\end{document}

@@ -1,0 +1,69 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Limites, continuité, TVI et théorème de la bijection}
+\concours{capes}
+\chapterid{capes-ch-08-continuite}
+\domain{Analyse}
+\order{8}
+\readingtime{25}
+\programref{Bibm@th CAPES · Terminale Spécialité \& L1 Analyse}
+\sourcelabel{Bibm@th — Limites et continuité (CAPES)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=capes/index}
+\linkedmethods{m-capes-tvi-bijection}
+\linkedexercises{ex-capes-cont-1}
+\linkeddemos{demo-capes-tvi,demo-bornes-atteintes,demo-heine-unif}
+
+\begin{document}
+\maketitle
+
+La continuité sur un intervalle et sur un segment est au cœur du lycée et du CAPES : théorème des valeurs intermédiaires, théorème des bornes atteintes, théorème de la bijection monotone et théorème de Heine.
+
+\begin{objectives}
+\item Maîtriser la définition $\eps$--$\eta$ et la caractérisation séquentielle des limites et de la continuité.
+\item Démontrer et appliquer le TVI, le théorème des bornes atteintes et le théorème de la bijection monotone.
+\item Distinguer continuité, continuité uniforme et caractère lipschitzien (théorème de Heine).
+\end{objectives}
+
+\section{Limites et caractérisation séquentielle}
+
+\begin{theorem}[Caractérisation séquentielle de la continuité]
+Soit $f : I \to \R$ et $a \in I$. Alors $f$ est continue en $a$ si et seulement si pour toute suite $(x_n)$ d'éléments de $I$ convergeant vers $a$, la suite $(f(x_n))$ converge vers $f(a)$.
+\end{theorem}
+
+\begin{example}[Prouver la non-continuité ou non-existence de limite]
+La fonction $x \mapsto \sin(1/x)$ n'a pas de limite en $0$, car pour $x_n = \frac{1}{n\pi} \to 0$ on a $\sin(1/x_n) = 0$, tandis que pour $y_n = \frac{1}{\frac{\pi}{2} + 2n\pi} \to 0$ on a $\sin(1/y_n) = 1$.
+\end{example}
+
+\section{Grands théorèmes de continuité sur un intervalle et un segment}
+
+\begin{theorem}[Théorème des valeurs intermédiaires (TVI)]
+Soit $f : [a, b] \to \R$ continue. Pour tout réel $y$ compris entre $f(a)$ et $f(b)$, il existe au moins un réel $c \in [a, b]$ tel que $f(c) = y$. En particulier, l'image d'un intervalle par une fonction continue est un intervalle.
+\end{theorem}
+
+\begin{proof}
+Par dichotomie (en supposant $f(a) \le y \le f(b)$) : on construit deux suites adjacentes $(a_n)$ et $(b_n)$ avec $a_0 = a$, $b_0 = b$ et $f(a_n) \le y \le f(b_n)$. Au rang $n$, on pose $m_n = \frac{a_n+b_n}{2}$ ; si $f(m_n) \le y$ on prend $(a_{n+1}, b_{n+1}) = (m_n, b_n)$, sinon $(a_n, m_n)$. On a $b_n - a_n = \frac{b-a}{2^n} \to 0$, donc $(a_n)$ et $(b_n)$ convergent vers un même $c \in [a,b]$. Par continuité de $f$ en $c$, $f(c) \le y$ et $f(c) \ge y$, d'où $f(c) = y$.
+\end{proof}
+
+\begin{theorem}[Théorème des bornes atteintes (Weierstrass)]
+Toute fonction continue $f : [a, b] \to \R$ sur un segment est bornée et atteint ses bornes : il existe $c, d \in [a, b]$ tels que $f(c) = \min_{[a,b]} f$ et $f(d) = \max_{[a,b]} f$. En particulier, l'image d'un segment par une fonction continue est un segment.
+\end{theorem}
+
+\begin{theorem}[Théorème de la bijection monotone]
+Si $f : I \to \R$ est continue et strictement monotone sur un intervalle $I$, alors $f$ réalise une bijection de $I$ sur l'intervalle $J = f(I)$, et sa réciproque $f^{-1} : J \to I$ est continue et strictement monotone de même sens que $f$.
+\end{theorem}
+
+\begin{theorem}[Théorème de Heine]
+Toute fonction continue sur un segment $[a, b]$ est uniformément continue sur $[a, b]$ :
+$$\forall \eps > 0,\; \exists \eta > 0,\; \forall (x, y) \in [a, b]^2,\; |x - y| \le \eta \implies |f(x) - f(y)| \le \eps.$$
+\end{theorem}
+
+\begin{counterexample}[Importance de l'hypothèse de segment]
+La fonction $x \mapsto x^2$ est continue sur $\R$ mais pas uniformément continue sur $\R$. La fonction $x \mapsto \frac{1}{x}$ est continue sur $]0, 1]$ mais non bornée et non uniformément continue.
+\end{counterexample}
+
+\begin{jury}[Point de vigilance du jury]
+Au lycée, on dit souvent « corollaire du TVI » pour le théorème de la bijection : au CAPES, ne jamais omettre de vérifier \textbf{continuité} + \textbf{stricte monotonie} + \textbf{calcul des bornes/limites} pour justifier l'existence et l'unicité de la solution de $f(x) = k$.
+\end{jury}
+
+\end{document}

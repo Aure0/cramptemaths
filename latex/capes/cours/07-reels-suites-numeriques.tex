@@ -1,0 +1,75 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Nombres réels, suites numériques et suites récurrentes}
+\concours{capes}
+\chapterid{capes-ch-07-suites}
+\domain{Analyse}
+\order{7}
+\readingtime{30}
+\programref{Bibm@th CAPES · Lycée (Première/Terminale) \& L1 Analyse réelle}
+\sourcelabel{Bibm@th — Réels et suites numériques (CAPES)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=capes/index}
+\linkedmethods{m-capes-suite-recurrente,m-capes-cesaro-adjacentes}
+\linkedexercises{ex-capes-suite-1,ex-capes-suite-2}
+\linkeddemos{demo-capes-suites-adjacentes,demo-bolzano-weierstrass,demo-cesaro,demo-densite-q}
+
+\begin{document}
+\maketitle
+
+La propriété de la borne supérieure de $\R$ fonde toute l'analyse réelle : convergence monotone, suites adjacentes, théorème de Bolzano-Weierstrass et étude fine des suites récurrentes $u_{n+1} = f(u_n)$.
+
+\begin{objectives}
+\item Exploiter la propriété de la borne supérieure, la densité de $\Q$ et $\R \setminus \Q$ dans $\R$, et le caractère archimédien de $\R$.
+\item Appliquer les théorèmes de convergence (encadrement, monotonie, suites adjacentes, Bolzano-Weierstrass, Cesàro).
+\item Étudier complètement une suite récurrente $u_{n+1} = f(u_n)$ (intervalle stable, monotonie ou suites extraites $u_{2n}, u_{2n+1}$, point fixe).
+\end{objectives}
+
+\section{Borne supérieure et densité dans $\R$}
+
+\begin{theorem}[Propriété de la borne supérieure]
+Toute partie non vide et majorée $A$ de $\R$ admet une borne supérieure $\sup A$ (le plus petit des majorants). Elle est caractérisée par :
+$$M = \sup A \iff \begin{cases} \forall a \in A,\; a \le M, \\ \forall \eps > 0,\; \exists a \in A,\; M - \eps < a \le M. \end{cases}$$
+\end{theorem}
+
+\begin{proposition}[Densité de $\Q$ dans $\R$]
+Pour tous réels $x < y$, il existe $r \in \Q$ tel que $x < r < y$ (et de même un irrationnel). En particulier, tout réel est limite d'une suite de rationnels (par exemple ses approximations décimales $d_n = \frac{\lfloor 10^n x \rfloor}{10^n}$).
+\end{proposition}
+
+\section{Convergence des suites numériques}
+
+\begin{theorem}[Convergence monotone et suites adjacentes]
+\begin{enumerate}
+\item Toute suite croissante majorée converge vers $\sup_{n \in \N} u_n$ ; toute suite décroissante minorée converge vers $\inf_{n \in \N} u_n$.
+\item Deux suites $(u_n)$ et $(v_n)$ sont \textbf{adjacentes} si $(u_n)$ est croissante, $(v_n)$ est décroissante et $v_n - u_n \to 0$. Elles convergent alors vers une même limite $\ell$, et pour tout $n \in \N$, $u_n \le \ell \le v_n$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Théorème de Bolzano-Weierstrass]
+De toute suite réelle (ou complexe) bornée, on peut extraire une sous-suite convergente.
+\end{theorem}
+
+\begin{proposition}[Théorème de Cesàro]
+Si une suite réelle $(u_n)_{n \ge 1}$ converge vers $\ell \in \R$, alors la suite de ses moyennes arithmétiques $v_n = \frac{1}{n} \sum_{k=1}^n u_k$ converge aussi vers $\ell$.
+\end{proposition}
+
+\begin{counterexample}[La réciproque de Cesàro est fausse]
+Pour $u_n = (-1)^n$, la suite $(u_n)$ diverge, mais $\frac{1}{n}\sum_{k=1}^n (-1)^k \to 0$.
+\end{counterexample}
+
+\section{Suites récurrentes $u_{n+1} = f(u_n)$}
+
+\begin{proposition}[Protocole d'étude d'une suite récurrente]
+Soit $f : I \to I$ continue sur un intervalle stable $I$ et $u_0 \in I$.
+\begin{enumerate}
+\item Si $(u_n)$ converge vers $\ell \in I$, alors $f(\ell) = \ell$ (théorème du point fixe).
+\item Si $f$ est \textbf{croissante} sur $I$, alors $(u_n)$ est monotone (de même sens que le signe de $u_1 - u_0$).
+\item Si $f$ est \textbf{décroissante} sur $I$, alors $f \circ f$ est croissante : les suites extraites $(u_{2n})$ et $(u_{2n+1})$ sont monotones de sens contraires.
+\end{enumerate}
+\end{proposition}
+
+\begin{jury}[Point de vigilance du jury]
+Si $I$ n'est pas fermé, la limite $\ell$ de $(u_n)$ peut appartenir à l'adhérence $\overline{I} \setminus I$ où $f$ n'est pas définie ou pas continue ! Toujours vérifier l'appartenance de $\ell$ au domaine de continuité de $f$.
+\end{jury}
+
+\end{document}

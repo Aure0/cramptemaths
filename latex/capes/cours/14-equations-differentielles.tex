@@ -1,0 +1,70 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Équations différentielles linéaires d'ordre 1 et 2}
+\concours{capes}
+\chapterid{capes-ch-14-equadiff}
+\domain{Analyse}
+\order{14}
+\readingtime{25}
+\programref{Bibm@th CAPES · Terminale Spécialité \& L1--L2 Équations différentielles}
+\sourcelabel{Bibm@th — Équations différentielles (CAPES)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=capes/index}
+\linkedmethods{m-capes-equadiff-varconst}
+\linkedexercises{ex-capes-ed-1}
+\linkeddemos{demo-capes-ed-ordre1,demo-ed-ordre2-cc}
+
+\begin{document}
+\maketitle
+
+Les équations différentielles linéaires constituent un pont privilégié entre mathématiques et modélisation (physique, biologie, refroidissement de Newton, oscillateurs) au lycée comme à l'écrit et à l'oral du CAPES.
+
+\begin{objectives}
+\item Résoudre toute équation différentielle linéaire d'ordre 1 $y' + a(x)y = b(x)$ par résolution homogène et variation de la constante.
+\item Résoudre toute équation différentielle linéaire d'ordre 2 à coefficients constants $ay'' + by' + cy = d(x)$ et appliquer le principe de superposition.
+\item Gérer les problèmes de Cauchy (conditions initiales) et le raccordement éventuel en un point singulier.
+\end{objectives}
+
+\section{Équations linéaires du premier ordre}
+
+\begin{definition}[Structure affine de l'ensemble des solutions]
+Une équation différentielle linéaire d'ordre $1$ normalisée sur un intervalle $I$ s'écrit $y' + a(x)y = b(x)$ avec $a, b \in \mathcal{C}^0(I, \K)$. L'ensemble des solutions de l'équation homogène $(E_0) : y' + a(x)y = 0$ est un sous-espace vectoriel de $\mathcal{C}^1(I, \K)$ de dimension $1$, et l'ensemble des solutions de $(E)$ est l'espace affine $y_p + \mathcal{S}_0$ pour toute solution particulière $y_p$.
+\end{definition}
+
+\begin{theorem}[Résolution de $y' + a(x)y = b(x)$]
+Soient $a, b : I \to \K$ continues sur un intervalle $I$ et $A$ une primitive de $a$ sur $I$.
+\begin{enumerate}
+\item L'ensemble des solutions de l'équation homogène $y' + a(x)y = 0$ est la droite vectorielle $\{x \mapsto C e^{-A(x)} \mid C \in \K\}$.
+\item \textbf{Variation de la constante :} en cherchant une solution particulière sous la forme $y_p(x) = C(x) e^{-A(x)}$, on obtient $C'(x) = b(x) e^{A(x)}$, d'où $y_p(x) = \left(\int_{x_0}^x b(t) e^{A(t)}\,dt\right) e^{-A(x)}$.
+\item \textbf{Problème de Cauchy :} pour tout $(x_0, y_0) \in I \times \K$, il existe une unique solution sur $I$ vérifiant $y(x_0) = y_0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Multiplions $y'(x) + a(x)y(x) = b(x)$ par le facteur intégrant non nul $e^{A(x)}$ : l'équation équivaut à $(y(x)e^{A(x)})' = b(x)e^{A(x)}$. En intégrant entre $x_0$ et $x$, on obtient $y(x)e^{A(x)} - y(x_0)e^{A(x_0)} = \int_{x_0}^x b(t)e^{A(t)}\,dt$, ce qui prouve à la fois l'existence et l'unicité de la solution au problème de Cauchy.
+\end{proof}
+
+\section{Équations linéaires d'ordre 2 à coefficients constants}
+
+\begin{theorem}[Équation $ay'' + by' + cy = 0$ sur $\R$ ($a \neq 0$)]
+Soit $\Delta = b^2 - 4ac$ le discriminant de l'équation caractéristique $ar^2 + br + c = 0$. L'espace des solutions réelles est de dimension $2$ :
+\begin{itemize}
+\item Si $\Delta > 0$ (deux racines réelles distinctes $r_1, r_2$) : $y(x) = \lambda e^{r_1 x} + \mu e^{r_2 x}$.
+\item Si $\Delta = 0$ (racine double $r_0$) : $y(x) = (\lambda x + \mu) e^{r_0 x}$.
+\item Si $\Delta < 0$ (racines conjuguées $\alpha \pm i\omega$, $\omega > 0$) : $y(x) = e^{\alpha x}(\lambda \cos(\omega x) + \mu \sin(\omega x))$.
+\end{itemize}
+\end{theorem}
+
+\begin{proposition}[Second membre exponentiel-polynôme $P(x)e^{mx}$]
+Pour $ay'' + by' + cy = P(x)e^{mx}$, il existe une solution particulière de la forme $Q(x)e^{mx}$ où $\deg(Q) = \deg(P)$ si $m$ n'est pas racine caractéristique, $\deg(Q) = \deg(P) + 1$ si $m$ est racine simple, et $\deg(Q) = \deg(P) + 2$ si $m$ est racine double.
+\end{proposition}
+
+\begin{example}[Oscillateur harmonique et principe de superposition]
+Pour $y'' + \omega^2 y = \cos(\omega x)$ ($\omega > 0$), $i\omega$ est racine simple de $r^2 + \omega^2 = 0$. En passant aux complexes $z'' + \omega^2 z = e^{i\omega x}$, on cherche $z_p(x) = \alpha x e^{i\omega x}$, ce qui donne $2i\omega \alpha = 1$, soit $y_p(x) = \operatorname{Re}\!\left(\frac{x}{2i\omega}e^{i\omega x}\right) = \frac{x}{2\omega}\sin(\omega x)$ (phénomène de résonance).
+\end{example}
+
+\begin{jury}[Point de vigilance du jury]
+Toujours préciser l'\textbf{intervalle de résolution} ! Pour une équation non normalisée comme $xy' - y = 0$, la résolution se fait séparément sur $]-\infty, 0[$ et $]0, +\infty[$ ($y(x) = C_1 x$ sur $\R_-^*$ et $C_2 x$ sur $\R_+^*$) avant d'étudier l'existence d'un prolongement $\mathcal{C}^1$ en $0$ (ici $C_1 = C_2$).
+\end{jury}
+
+\end{document}

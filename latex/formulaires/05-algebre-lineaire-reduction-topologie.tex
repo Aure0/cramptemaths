@@ -1,0 +1,73 @@
+\documentclass[11pt,a4paper]{article}
+\input{../preamble}
+
+\concours{commun}
+\chapterid{form-algebre-reduction-topologie}
+\domain{Formulaire · Algèbre linéaire, Réduction \& Topologie}
+\order{5}
+\title{Matrices, déterminants, réduction, euclidien et topologie}
+\summary{Formulaire de référence MPSI/MP/MP* (inspiré de Bibm@th et Bertault) : rang, trace, déterminants classiques, critères de réduction, espaces euclidiens et normes usuelles.}
+\sourcelabel{Bibm@th — Formulaire d'algèbre linéaire, réduction et topologie}
+\sourceurl{https://www.bibmath.net/formulaire/index.php}
+
+\begin{document}
+\maketitle
+
+\section{Matrices, rang, trace et déterminants classiques}
+
+\begin{proposition}[Trace, rang et inverse par comatrice]
+Pour $A, B \in \M_n(\K)$ et $u \in \mathcal{L}(E)$ en dimension finie $n$ :
+$$\tr(AB) = \tr(BA), \qquad \rg(u) + \dim\Ker(u) = \dim E, \qquad A \cdot {}^t\operatorname{Com}(A) = \det(A)\, I_n.$$
+Pour $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ inversible ($\Delta = ad - bc \neq 0$) :
+$$A^{-1} = \frac{1}{ad - bc} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}.$$
+\end{proposition}
+
+\begin{proposition}[Déterminants de référence]
+\begin{itemize}
+  \item \textbf{Matrice triangulaire par blocs :} $\det\begin{pmatrix} A & C \\ 0 & B \end{pmatrix} = \det(A)\det(B)$.
+  \item \textbf{Déterminant de Vandermonde :} $\det\bigl(x_i^{j-1}\bigr)_{1 \le i,j \le n} = \prod_{1 \le i < j \le n} (x_j - x_i)$.
+  \item \textbf{Déterminant de Cauchy :} $\det\left(\frac{1}{a_i + b_j}\right)_{1 \le i, j \le n} = \dfrac{\prod_{1 \le i < j \le n}(a_j - a_i)(b_j - b_i)}{\prod_{i,j=1}^n (a_i + b_j)}$.
+  \item \textbf{Déterminant de Gram :} $G(x_1, \dots, x_p) = \det\bigl(\langle x_i, x_j \rangle\bigr) \ge 0$, nul ssi $(x_1, \dots, x_p)$ est liée, et $d(x, \Vect(x_1,\dots,x_p))^2 = \frac{G(x, x_1, \dots, x_p)}{G(x_1, \dots, x_p)}$.
+\end{itemize}
+\end{proposition}
+
+\section{Réduction des endomorphismes}
+
+\begin{proposition}[Polynôme caractéristique, minimal et critères]
+Pour $u \in \mathcal{L}(E)$ ($\dim E = n$), en posant $\chi_u(X) = \det(X I_n - A) = X^n - \tr(A) X^{n-1} + \dots + (-1)^n \det(A)$ :
+\begin{itemize}
+  \item \textbf{Cayley-Hamilton :} $\chi_u(u) = 0$, donc $\mu_u \mid \chi_u$ et $\Sp(u) = \{\text{racines de } \mu_u\} = \{\text{racines de } \chi_u\}$.
+  \item \textbf{Trigonalisable :} $\chi_u$ scindé sur $\K$ $\iff \mu_u$ scindé sur $\K$.
+  \item \textbf{Diagonalisable :} $\mu_u$ scindé à racines simples $\iff \sum_{\lambda \in \Sp(u)} \dim E_\lambda = n$.
+  \item \textbf{Dunford ($\chi_u$ scindé) :} $u = d + n$ unique avec $d$ diagonalisable, $n$ nilpotent, $dn = nd$ (et $d, n \in \K[u]$).
+  \item \textbf{Somme / produit des valeurs propres :} si $\chi_u = \prod_{k=1}^n (X - \lambda_k)$, alors $\tr(u) = \sum_{k=1}^n \lambda_k$ et $\det(u) = \prod_{k=1}^n \lambda_k$.
+\end{itemize}
+\end{proposition}
+
+\section{Espaces euclidiens, hermitiens et isométries}
+
+\begin{proposition}[Identités métriques et projection orthogonale]
+Dans un espace préhilbertien réel (ou complexe) :
+$$|\langle x, y \rangle| \le \|x\|\,\|y\| \quad \text{(Cauchy-Schwarz)}, \qquad \|x + y\|^2 + \|x - y\|^2 = 2\bigl(\|x\|^2 + \|y\|^2\bigr) \quad \text{(parallélogramme)}.$$
+Si $(e_1, \dots, e_p)$ est une base orthonormée de $F$, alors la projection orthogonale sur $F$ vaut $p_F(x) = \sum_{k=1}^p \langle x, e_k \rangle e_k$ et $d(x, F)^2 = \|x\|^2 - \sum_{k=1}^p |\langle x, e_k \rangle|^2$.
+\end{proposition}
+
+\begin{proposition}[Matrices orthogonales en dimension 2 et 3]
+\begin{itemize}
+  \item \textbf{Rotation plane ($\SO_2(\R)$) :} $R(\theta) = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}$ ($\tr = 2\cos\theta$, $\det = 1$).
+  \item \textbf{Réflexion plane ($\Orth_2(\R) \setminus \SO_2(\R)$) :} $S(\theta) = \begin{pmatrix} \cos\theta & \sin\theta \\ \sin\theta & -\cos\theta \end{pmatrix}$ ($\tr = 0$, $\det = -1$).
+  \item \textbf{Rotation spatiale ($\SO_3(\R)$) :} $\tr(R) = 1 + 2\cos\theta$, axe $\Ker(R - I_3)$, signe de $\sin\theta$ donné par $\det(u, x, R(x))$ pour $x \perp u$.
+\end{itemize}
+\end{proposition}
+
+\section{Normes usuelles et topologie des EVN}
+
+\begin{proposition}[Comparaison des normes sur $\K^n$ et normes subordonnées]
+Pour tout $x = (x_1, \dots, x_n) \in \K^n$ :
+$$\|x\|_\infty \le \|x\|_2 \le \|x\|_1 \le \sqrt{n}\,\|x\|_2 \le n\,\|x\|_\infty.$$
+Pour une matrice $A = (a_{i,j}) \in \M_n(\K)$, les normes opérateurs subordonnées valent :
+$$\|A\|_1 = \max_{1 \le j \le n} \sum_{i=1}^n |a_{i,j}|, \qquad \|A\|_\infty = \max_{1 \le i \le n} \sum_{j=1}^n |a_{i,j}|, \qquad \|A\|_2 = \sqrt{\rho(A^* A)}.$$
+Pour tout $A \in \M_n(\C)$ et toute norme d'algèbre $\|\cdot\|$, $\rho(A) \le \|A\|$ et $\rho(A) = \lim_{k \to +\infty} \|A^k\|^{1/k}$ (formule de Gelfand).
+\end{proposition}
+
+\end{document}

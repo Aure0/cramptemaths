@@ -1,0 +1,112 @@
+% ============================================================================
+% MathConcours — Préambule LaTeX partagé (CC BY-SA 4.0)
+% Compilable avec pdflatex, lualatex ou xelatex
+% ============================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+
+% Raccourcis mathématiques standards
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\F}{\mathbb{F}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\V}{\mathbb{V}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Vect}{\operatorname{Vect}}
+\newcommand{\Ker}{\operatorname{Ker}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\rg}{\operatorname{rg}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\card}{\operatorname{Card}}
+\newcommand{\pgcd}{\operatorname{pgcd}}
+\newcommand{\ppcm}{\operatorname{ppcm}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\sh}{\operatorname{sh}}
+\renewcommand{\th}{\operatorname{th}}
+\newcommand{\argch}{\operatorname{argch}}
+\newcommand{\argsh}{\operatorname{argsh}}
+\newcommand{\argth}{\operatorname{argth}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Orth}{\mathrm{O}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ds}{\displaystyle}
+
+% Métadonnées structurées (ignorées par pdflatex, lues par le compilateur web)
+\newcommand{\concours}[1]{}
+\newcommand{\chapterid}[1]{}
+\newcommand{\domain}[1]{}
+\newcommand{\level}[1]{}
+\newcommand{\order}[1]{}
+\newcommand{\programref}[1]{}
+\newcommand{\sourceurl}[1]{}
+\newcommand{\sourcelabel}[1]{}
+\newcommand{\readingtime}[1]{}
+\newcommand{\linkedmethods}[1]{}
+\newcommand{\linkedexercises}[1]{}
+\newcommand{\linkeddemos}[1]{}
+\newcommand{\linkedlessons}[1]{}
+\newcommand{\difficulty}[1]{}
+\newcommand{\examtype}[1]{}
+\newcommand{\exigibilite}[1]{}
+\newcommand{\boardtime}[1]{}
+\newcommand{\oralpart}[1]{}
+\newcommand{\lessoncode}[1]{}
+\newcommand{\levelscope}[1]{}
+\newcommand{\meta}[2]{}
+\newcommand{\summary}[1]{\par\smallskip\noindent\textit{#1}\par\medskip}
+
+% Environnements pédagogiques
+\theoremstyle{definition}
+\newtheorem{definition}{Définition}[section]
+\newtheorem{example}[definition]{Exemple}
+\newtheorem{counterexample}[definition]{Contre-exemple}
+\newtheorem{remark}[definition]{Remarque}
+\newtheorem{exercise}{Exercice}
+
+\theoremstyle{plain}
+\newtheorem{theorem}[definition]{Théorème}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{lemma}[definition]{Lemme}
+\newtheorem{corollary}[definition]{Corollaire}
+
+\newenvironment{objectives}{\begin{tcolorbox}[title=Attendus du programme,colback=blue!3,colframe=blue!45!black]\begin{itemize}}{\end{itemize}\end{tcolorbox}}
+\newenvironment{jury}[1][Attention jury]{\begin{tcolorbox}[title=#1,colback=amber!5,colframe=orange!60!black]}{\end{tcolorbox}}
+\newenvironment{method}[1][Méthode]{\begin{tcolorbox}[title=#1,colback=blue!2,colframe=blue!55!black]}{\end{tcolorbox}}
+\newenvironment{workedexample}[1][Exercice type résolu]{\begin{tcolorbox}[title=#1,colback=gray!4,colframe=gray!50]}{\end{tcolorbox}}
+\newenvironment{hint}[1][Indice]{\par\smallskip\noindent\textbf{#1.} }{\par\smallskip}
+\newenvironment{solution}[1][Corrigé]{\par\smallskip\noindent\textbf{#1.} }{\par\smallskip}
+\newenvironment{demonstration}[1][Démonstration]{\begin{tcolorbox}[title=#1,colback=gray!3,colframe=blue!45!black]}{\end{tcolorbox}}
+\newenvironment{altproof}[1][Autre démonstration]{\par\smallskip\noindent\textbf{#1.}\ }{\hfill$\square$\par\smallskip}
+\newenvironment{statement}{\par\smallskip\noindent\textbf{Énoncé.}\ }{\par\smallskip}
+\newenvironment{step}[1][Étape]{\par\smallskip\noindent\textbf{#1.}\ }{\par\smallskip}
+\newenvironment{orallesson}[1][Leçon d'oral]{\begin{tcolorbox}[title=#1,colback=teal!3,colframe=teal!55!black]}{\end{tcolorbox}}
+\newenvironment{planpart}[1][Partie]{\par\smallskip\noindent\textbf{#1}\par}{\par\smallskip}
+\newenvironment{questions}{\par\smallskip\noindent\textbf{Questions classiques du jury}\par}{\par\smallskip}
+\newenvironment{revision}[1][Fiche de révision]{\begin{tcolorbox}[title=#1,colback=gray!3,colframe=black!60]}{\end{tcolorbox}}

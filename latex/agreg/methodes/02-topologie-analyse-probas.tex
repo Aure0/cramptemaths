@@ -1,0 +1,432 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Fiches Méthodes Agrégation Interne — Topologie, Analyse et Probabilités}
+\concours{agreg}
+\domain{Analyse \& Topologie}
+\sourcelabel{Bibm@th — Fiches méthodes Agrégation interne Analyse, Topologie \& Probabilités}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+
+\begin{document}
+\maketitle
+
+\section{Topologie, compacité, connexité et complétude}
+
+\begin{method}[Étudier la continuité et calculer la norme d'une application linéaire entre EVN]
+\meta{id}{m-agreg-continuite-app-lineaire}
+\meta{chapterid}{agreg-ch-11-topologie-evn}
+\meta{domain}{Analyse \& Topologie}
+\meta{whentouse}{Pour démontrer qu'un opérateur linéaire $u : (E, \|\cdot\|_E) \to (F, \|\cdot\|_F)$ en dimension infinie est continu (ou discontinu) et calculer $\|u\|_{\mathrm{op}}$.}
+\meta{exercises}{ex-agreg-topo-1}
+\begin{enumerate}
+\item \textbf{Majoration (continuité)} : chercher $C \ge 0$ tel que $\forall x \in E,\; \|u(x)\|_F \le C \|x\|_E$. Cela prouve simultanément la continuité de $u$ et l'inégalité $\|u\|_{\mathrm{op}} \le C$.
+\item \textbf{Minoration (calcul exact de $\|u\|_{\mathrm{op}}$)} : exhiber un vecteur $x_0 \neq 0$ atteignant l'égalité $\|u(x_0)\|_F = C \|x_0\|_E$, ou une suite $(x_n)$ de vecteurs non nuls telle que $\frac{\|u(x_n)\|_F}{\|x_n\|_E} \to C$.
+\item \textbf{Discontinuité} : construire une suite $(x_n)$ de norme $1$ telle que $\|u(x_n)\|_F \to +\infty$ (ex. $P_n(t) = t^n$ pour la dérivation sur $(\mathcal{C}^1([0,1]), \|\cdot\|_\infty)$).
+\end{enumerate}
+\begin{workedexample}
+Sur $E = \mathcal{C}([0,1], \R)$ muni de $\|\cdot\|_\infty$, calculer la norme de $\varphi(f) = \int_0^{1/2} f(t)\,dt - \int_{1/2}^1 f(t)\,dt$.
+\begin{solution}
+Pour tout $f \in E$, $|\varphi(f)| \le \int_0^1 |f(t)|\,dt \le \|f\|_\infty$, donc $\varphi$ est continue et $\|\varphi\| \le 1$.
+La fonction signe $\mathbf{1}_{[0,1/2]} - \mathbf{1}_{]1/2,1]}$ n'est pas continue, mais on l'approche par des fonctions continues affines par morceaux $f_n$ valant $1$ sur $[0, \frac{1}{2}-\frac{1}{n}]$ et $-1$ sur $[\frac{1}{2}+\frac{1}{n}, 1]$ avec $\|f_n\|_\infty = 1$. Alors $\varphi(f_n) = 1 - \frac{1}{n} \to 1$, d'où $\|\varphi\| = 1$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne pas croire que la norme d'opérateur est toujours atteinte en dimension infinie : dans l'exemple ci-dessus, $|\varphi(f)| < \|f\|_\infty$ pour toute $f \in E \setminus \{0\}$ !
+\end{jury}
+\end{method}
+
+\begin{method}[Montrer qu'un sous-ensemble est dense dans un EVN (Weierstrass, matrices inversibles)]
+\meta{id}{m-agreg-densite-evn}
+\meta{chapterid}{agreg-ch-11-topologie-evn}
+\meta{domain}{Analyse \& Topologie}
+\meta{whentouse}{Pour prouver la densité d'un sous-espace ($\GL_n(\K)$ dans $\M_n(\K)$, matrices diagonalisables dans $\M_n(\C)$, polynômes dans $\mathcal{C}([a,b])$) et étendre une identité par continuité.}
+\meta{exercises}{ex-agreg-topo-1}
+\begin{enumerate}
+\item \textbf{Densité séquentielle} : fixer $x \in E$ et construire explicitement une suite $(x_k)$ d'éléments de $A$ qui converge vers $x$ (ex. $A_k = A - \frac{1}{k} I_n$ est inversible pour $k$ grand car le spectre de $A$ est fini).
+\item \textbf{Extension d'une identité par densité} : pour prouver $F(x) = G(x)$ sur $E$, vérifier que $F$ et $G$ sont continues sur $E$ et coïncident sur une partie dense $A$ (ex. $\chi_{AB} = \chi_{BA}$ d'abord pour $A \in \GL_n(\K)$).
+\item \textbf{Théorème de Weierstrass} : toute fonction continue sur $[a,b]$ est limite uniforme de polynômes (utile pour prouver la nullité d'une fonction continue à moments nuls $\int_a^b t^n f(t)\,dt = 0$).
+\end{enumerate}
+\begin{workedexample}
+Montrer que pour toutes $A, B \in \M_n(\C)$, $\chi_{AB} = \chi_{BA}$.
+\begin{solution}
+Si $A \in \GL_n(\C)$, alors $BA = A^{-1}(AB)A$ est semblable à $AB$, donc $\chi_{AB} = \chi_{BA}$.
+Pour $A \in \M_n(\C)$ quelconque, la suite $A_k = A - \frac{1}{k} I_n$ appartient à $\GL_n(\C)$ pour $k$ assez grand et converge vers $A$. Les applications $M \mapsto \chi_{MB}$ et $M \mapsto \chi_{BM}$ étant continues (polynomiales en les coefficients), on obtient $\chi_{AB} = \chi_{BA}$ par passage à la limite.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Attention : l'ensemble des matrices diagonalisables est dense dans $\M_n(\C)$, mais \textbf{pas} dans $\M_n(\R)$ (la matrice $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ a un voisinage formé de matrices à discriminant $< 0$).
+\end{jury}
+\end{method}
+
+\begin{method}[Exploiter la compacité et le théorème du point fixe de Banach--Picard]
+\meta{id}{m-agreg-compacite-banach}
+\meta{chapterid}{agreg-ch-12-compacite-completude}
+\meta{domain}{Analyse \& Topologie}
+\meta{whentouse}{Pour prouver qu'une suite bornée en dimension finie converge (unicité de la valeur d'adhérence), qu'une fonction atteint son minimum, ou qu'une équation admet un unique point fixe.}
+\meta{exercises}{ex-agreg-comp-1, ex-agreg-comp-2}
+\begin{enumerate}
+\item \textbf{Unicité de la valeur d'adhérence} : dans un compact $K$, une suite $(x_n)$ qui admet une unique valeur d'adhérence $\ell$ converge vers $\ell$ (raisonner par l'absurde en extrayant une sous-suite hors d'une boule $B(\ell, \varepsilon)$).
+\item \textbf{Existence d'un extremum global sur $\R^n$} : si $f : \R^n \to \R$ est continue et coercive ($\lim_{\|x\|\to\infty} f(x) = +\infty$), se restreindre à une boule fermée $\overline{B}(0, R)$ (compacte en dimension finie) où $f(x) \ge f(0)$ au-dehors.
+\item \textbf{Point fixe de Banach--Picard} : exhiber un espace métrique \textbf{complet} $(X, d)$ (ou fermé d'un Banach) et prouver que $T(X) \subset X$ est $k$-lipschitzienne avec $k < 1$ (ou qu'une itérée $T^p$ l'est).
+\end{enumerate}
+\begin{workedexample}
+Soit $f : \R^n \to \R$ continue telle que $\lim_{\|x\|\to+\infty} f(x) = +\infty$. Montrer que $f$ admet un minimum global sur $\R^n$.
+\begin{solution}
+Par définition de la limite $+\infty$, il existe $R > 0$ tel que $\|x\| > R \implies f(x) \ge f(0)$.
+La boule fermée $K = \overline{B}(0, R)$ est compacte dans $\R^n$ (fermée bornée en dimension finie). $f$ étant continue sur $K$, elle y atteint son minimum en un point $x_0 \in K$. Pour $\|x\| > R$, $f(x) \ge f(0) \ge f(x_0)$ car $0 \in K$. Donc $x_0$ est un minimum global sur $\R^n$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne jamais oublier de vérifier la \textbf{stabilité} $T(X) \subset X$ et la \textbf{complétude} de $X$ avant d'appliquer Banach--Picard, et le fait que $k < 1$ soit une constante \emph{uniforme} ($d(Tx,Ty) < d(x,y)$ ne suffit pas sans compacité).
+\end{jury}
+\end{method}
+
+\begin{method}[Prouver ou réfuter la connexité (image continue, arcs, composantes)]
+\meta{id}{m-agreg-connexite-arcs}
+\meta{chapterid}{agreg-ch-12-compacite-completude}
+\meta{domain}{Analyse \& Topologie}
+\meta{whentouse}{Pour montrer que deux espaces ne sont pas homéomorphes, qu'une fonction localement constante est constante, ou étudier la connexité de groupes de matrices ($SO_n(\R)$, $\GL_n(\C)$).}
+\meta{exercises}{ex-agreg-comp-2}
+\begin{enumerate}
+\item \textbf{Connexité par arcs} : relier tout point $x \in A$ à un point fixe $x_0$ par un chemin continu $\gamma : [0,1] \to A$ (ex. utiliser la forme réduite orthogonale de $M \in SO_n(\R)$ pour faire tendre continuement les angles $\theta_k$ vers $0$).
+\item \textbf{Non-connexité} : exhiber une application continue $f : A \to \R$ dont l'image n'est pas un intervalle (ex. $\det : O_n(\R) \to \{-1, 1\}$).
+\item \textbf{Non-homéomorphisme} : retirer un point (ou deux) et comparer le nombre de composantes connexes (ex. $\R$ et $\R^2$ ne sont pas homéomorphes car $\R \setminus \{0\}$ n'est pas connexe alors que $\R^2 \setminus \{0\}$ l'est).
+\end{enumerate}
+\begin{workedexample}
+Montrer que $\GL_n(\C)$ est connexe par arcs.
+\begin{solution}
+Soient $A, B \in \GL_n(\C)$. Considérons le polynôme $P(z) = \det((1-z)A + zB) \in \C[z]$. Comme $P(0) = \det A \neq 0$, $P$ est non nul et n'a qu'un nombre fini de racines dans $\C$.
+Le plan $\C$ privé d'un nombre fini de points étant connexe par arcs, il existe un chemin continu $\gamma : [0,1] \to \C \setminus P^{-1}(\{0\})$ reliant $0$ à $1$. Alors $t \mapsto (1-\gamma(t))A + \gamma(t)B$ est un chemin continu dans $\GL_n(\C)$ de $A$ à $B$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Rappel : connexe par arcs $\implies$ connexe, mais la réciproque est fausse en général (courbe $\{(x, \sin(1/x))\} \cup (\{0\}\times[-1,1])$), sauf pour les ouverts d'un EVN.
+\end{jury}
+\end{method}
+
+\section{Suites, séries numériques, séries de fonctions et Fourier}
+
+\begin{method}[Trouver un équivalent d'une suite récurrente lente ou d'un reste de série]
+\meta{id}{m-agreg-equiv-suite-lente}
+\meta{chapterid}{agreg-ch-13-suites-series}
+\meta{domain}{Analyse \& Topologie}
+\meta{whentouse}{Pour déterminer l'équivalent d'une suite vérifiant $u_{n+1} = u_n - c u_n^\alpha + o(u_n^\alpha)$ ($\alpha > 1$) ou d'une somme partielle / reste de série à termes positifs.}
+\meta{exercises}{ex-agreg-ser-1}
+\begin{enumerate}
+\item \textbf{Suite récurrente lente} : poser $v_n = u_n^\beta$ avec $\beta = 1 - \alpha < 0$ afin que $v_{n+1} - v_n = u_n^\beta\left((1 - c u_n^{\alpha-1} + o)^\beta - 1\right) \to -\beta c = c(\alpha - 1) > 0$.
+\item Appliquer le théorème de Cesàro : $v_n \sim c(\alpha - 1) n$, d'où $u_n \sim \big(c(\alpha - 1)n\big)^{-1/(\alpha-1)}$.
+\item \textbf{Sommation des relations de comparaison} : si $u_n \sim v_n > 0$, alors en cas de divergence $\sum_{k=0}^n u_k \sim \sum_{k=0}^n v_k$, et en cas de convergence $\sum_{k=n+1}^\infty u_k \sim \sum_{k=n+1}^\infty v_k$.
+\end{enumerate}
+\begin{workedexample}
+Soit $u_0 \in ]0, \pi[$ et $u_{n+1} = \sin(u_n)$. Trouver un équivalent de $u_n$.
+\begin{solution}
+$(u_n)$ est décroissante positive et converge vers $0$. Or $u_{n+1} = u_n - \frac{u_n^3}{6} + o(u_n^3)$ ($\alpha = 3$).
+On pose $v_n = u_n^{-2}$ :
+$$v_{n+1} - v_n = u_n^{-2}\left(\left(1 - \frac{u_n^2}{6} + o(u_n^2)\right)^{-2} - 1\right) = u_n^{-2}\left(\frac{u_n^2}{3} + o(u_n^2)\right) \xrightarrow[n\to\infty]{} \frac{1}{3}.$$
+Par Cesàro, $u_n^{-2} \sim \frac{n}{3}$, d'où $u_n \sim \sqrt{\frac{3}{n}}$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Bien vérifier que $u_n > 0$ avant d'élever à une puissance réelle négative, et préciser le signe constant pour la sommation d'équivalents.
+\end{jury}
+\end{method}
+
+\begin{method}[Utiliser une transformation d'Abel pour une série semi-convergente]
+\meta{id}{m-agreg-transformation-abel}
+\meta{chapterid}{agreg-ch-13-suites-series}
+\meta{domain}{Analyse \& Topologie}
+\meta{whentouse}{Pour démontrer la convergence d'une série trigonométrique $\sum a_n e^{in\theta}$ ou $\sum a_n b_n$ lorsque $(a_n)$ décroît vers $0$ et que les sommes partielles $B_n = \sum_{k=0}^n b_k$ sont bornées.}
+\meta{exercises}{ex-agreg-ser-2}
+\begin{enumerate}
+\item Poser $B_n = \sum_{k=0}^n b_k$ (avec $B_{-1} = 0$) et vérifier que $(B_n)$ est bornée par une constante $M$ (souvent via la somme géométrique pour $b_k = e^{ik\theta}$, $\theta \notin 2\pi\Z$).
+\item Écrire la \textbf{sommation par parties d'Abel} :
+$$\sum_{k=0}^{N} a_k b_k = \sum_{k=0}^{N} a_k (B_k - B_{k-1}) = a_N B_N + \sum_{k=0}^{N-1} (a_k - a_{k+1}) B_k.$$
+\item Vérifier que $a_N B_N \to 0$ (car $a_N \to 0$ et $|B_N| \le M$) et que la série $\sum (a_k - a_{k+1}) B_k$ converge absolument : $|(a_k - a_{k+1})B_k| \le M(a_k - a_{k+1})$ (série télescopique convergente).
+\end{enumerate}
+\begin{workedexample}
+Montrer que pour tout $\theta \in ]0, 2\pi[$, la série $\sum_{n \ge 1} \frac{e^{in\theta}}{n}$ converge.
+\begin{solution}
+Pour $b_n = e^{in\theta}$, $|B_n| = \left|\frac{e^{i\theta}(1-e^{in\theta})}{1-e^{i\theta}}\right| \le \frac{1}{|\sin(\theta/2)|} = M$.
+Par transformation d'Abel avec $a_n = \frac{1}{n}$ (décroissante vers $0$) : $a_N B_N \to 0$ et $\sum |(a_k - a_{k+1})B_k| \le M \sum (\frac{1}{k} - \frac{1}{k+1}) = M < +\infty$. La série converge donc (et même uniformément sur $[\delta, 2\pi-\delta]$).
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item La transformation d'Abel est aussi le moyen le plus propre de prouver la convergence uniforme (sans convergence normale) d'une série de fonctions sur un compact.
+\end{jury}
+\end{method}
+
+\begin{method}[Prouver la continuité ou la classe $\mathcal{C}^k$ d'une somme de série de fonctions]
+\meta{id}{m-agreg-cvu-interversion}
+\meta{chapterid}{agreg-ch-14-suites-fonctions}
+\meta{domain}{Analyse \& Topologie}
+\meta{whentouse}{Pour étudier la régularité et les limites aux bornes d'une fonction définie par une série $S(x) = \sum_{n=0}^{+\infty} u_n(x)$ (ex. fonction $\zeta$ de Riemann).}
+\meta{exercises}{ex-agreg-sf-1}
+\begin{enumerate}
+\item \textbf{Localisation} : la continuité et la dérivabilité sont des propriétés locales ; travailler sur tout segment $[a,b] \subset I$ (convergence normale sur tout compact, souvent beaucoup plus facile que sur $I$ entier !).
+\item \textbf{Continuité} : vérifier que chaque $u_n$ est continue sur $[a,b]$ et montrer la convergence normale ($\sum \|u_n\|_{\infty, [a,b]} < +\infty$) ou uniforme sur $[a,b]$.
+\item \textbf{Classe $\mathcal{C}^1$ (ou $\mathcal{C}^k$)} : vérifier la convergence simple de $\sum u_n$ sur $I$ et la convergence uniforme (ou normale) de $\sum u_n'$ sur tout segment $[a,b] \subset I$.
+\item \textbf{Interversion limite--somme en une borne} : montrer la convergence uniforme sur un voisinage de la borne (ou appliquer la convergence dominée discrète).
+\end{enumerate}
+\begin{workedexample}
+Montrer que $\zeta(x) = \sum_{n=1}^{+\infty} \frac{1}{n^x}$ est de classe $\mathcal{C}^\infty$ sur $]1, +\infty[$.
+\begin{solution}
+Soit $a > 1$ et $k \in \N$. Pour $u_n(x) = n^{-x}$, $u_n^{(k)}(x) = (-\ln n)^k n^{-x}$.
+Pour tout $x \in [a, +\infty[$, $|u_n^{(k)}(x)| \le \frac{(\ln n)^k}{n^a}$, terme général d'une série convergente (série de Bertrand avec $a > 1$).
+La série des dérivées $k$-ièmes converge donc normalement sur $[a, +\infty[$ pour tout $a > 1$ et tout $k \in \N$. Ainsi $\zeta \in \mathcal{C}^\infty(]1, +\infty[)$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne pas oublier de vérifier la convergence simple de $\sum u_n$ en au moins un point (et de toutes les dérivées d'ordre inférieur) lorsqu'on applique le théorème de dérivation terme à terme.
+\end{jury}
+\end{method}
+
+\begin{method}[Calculer le rayon de convergence et étudier le comportement au bord d'une série entière]
+\meta{id}{m-agreg-rayon-convergence}
+\meta{chapterid}{agreg-ch-15-series-entieres}
+\meta{domain}{Analyse \& Topologie}
+\meta{whentouse}{Pour déterminer le rayon de convergence $R$ d'une série entière $\sum a_n z^n$ et calculer sa limite au bord $x \to R^-$ (théorème radial d'Abel).}
+\meta{exercises}{ex-agreg-se-1}
+\begin{enumerate}
+\item \textbf{Règle de d'Alembert} : si $a_n \neq 0$ à partir d'un certain rang et $\left|\frac{a_{n+1}}{a_n}\right| \to \ell$, alors $R = \frac{1}{\ell}$. Si des termes s'annulent (ex. $\sum a_n z^{2n}$), appliquer d'Alembert directement sur $|u_{n+1}(z)/u_n(z)|$.
+\item \textbf{Comparaison / équivalents} : si $a_n = O(b_n)$, alors $R_a \ge R_b$ ; si $|a_n| \sim |b_n|$, alors $R_a = R_b$ ; multiplier par un polynôme en $n$ ne change pas $R$.
+\item \textbf{Définition directe} : utiliser $R = \sup\{r \ge 0 \mid (a_n r^n) \text{ bornée}\}$ (très efficace pour les coefficients définis par récurrence ou les suites bornées).
+\item \textbf{Bord réel ($x \to R^-$)} : si la série numérique $\sum a_n R^n$ converge, le théorème radial d'Abel assure que $S$ est continue sur $[0, R]$ et $\lim_{x \to R^-} S(x) = \sum_{n=0}^{+\infty} a_n R^n$.
+\end{enumerate}
+\begin{workedexample}
+Calculer $\sum_{n=1}^{+\infty} \frac{(-1)^{n-1}}{n}$.
+\begin{solution}
+La série entière $\sum_{n \ge 1} \frac{(-1)^{n-1}}{n} x^n$ a pour rayon $R = 1$ et pour somme $\ln(1+x)$ sur $]-1, 1[$.
+En $x = 1$, la série numérique $\sum_{n \ge 1} \frac{(-1)^{n-1}}{n}$ converge par le CSSA. Le théorème radial d'Abel donne alors $\sum_{n=1}^{+\infty} \frac{(-1)^{n-1}}{n} = \lim_{x \to 1^-} \ln(1+x) = \ln 2$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne pas confondre la continuité sur le disque ouvert $D(0,R)$ (automatique) avec la continuité en un point du bord $|z|=R$ (qui exige Abel radial).
+\end{jury}
+\end{method}
+
+\begin{method}[Développer en série entière via une équation différentielle]
+\meta{id}{m-agreg-dse-equadiff}
+\meta{chapterid}{agreg-ch-15-series-entieres}
+\meta{domain}{Analyse \& Topologie}
+\meta{whentouse}{Pour trouver le développement en série entière d'une fonction ($e^x, (1+x)^\alpha, \arcsin x, \arctan x$) ou résoudre une EDO à coefficients polynomiaux autour de $0$.}
+\meta{exercises}{ex-agreg-se-1}
+\begin{enumerate}
+\item \textbf{Analyse} : supposer $f(x) = \sum_{n=0}^{+\infty} a_n x^n$ de rayon $R > 0$, dériver terme à terme et substituer dans l'équation différentielle.
+\item Décaler les indices pour regrouper tous les termes sous la forme $\sum_{n=0}^{+\infty} c_n x^n = 0$, puis identifier les coefficients ($c_n = 0$ par unicité du DSE) pour obtenir une relation de récurrence sur $(a_n)$.
+\item Résoudre explicitement la récurrence en utilisant les conditions initiales $a_0 = f(0)$, $a_1 = f'(0)$, etc.
+\item \textbf{Synthèse (INDISPENSABLE)} : calculer le rayon de convergence $R$ de la série obtenue, vérifier que $R > 0$, et invoquer l'unicité du problème de Cauchy pour conclure que la somme coïncide avec $f$ sur $]-R, R[$.
+\end{enumerate}
+\begin{workedexample}
+Développer en série entière $f(x) = (1+x)^\alpha$ ($\alpha \in \R$) sur $]-1, 1[$.
+\begin{solution}
+$f$ est l'unique solution sur $]-1, 1[$ de $(1+x)y' = \alpha y$ avec $y(0) = 1$.
+En posant $y(x) = \sum_{n=0}^{+\infty} a_n x^n$, on obtient $(n+1)a_{n+1} + n a_n = \alpha a_n$, soit $a_{n+1} = \frac{\alpha - n}{n+1} a_n$. Avec $a_0 = 1$, $a_n = \frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}$.
+Synthèse : si $\alpha \notin \N$, $\left|\frac{a_{n+1}}{a_n}\right| \to 1$ donc $R = 1$. La somme $S$ vérifie le même problème de Cauchy sur $]-1,1[$, donc $S = f$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Oublier l'étape de synthèse (vérifier $R > 0$ et conclure par Cauchy--Lipschitz) est l'une des erreurs les plus sanctionnées à l'agrégation interne.
+\end{jury}
+\end{method}
+
+\begin{method}[Calculer des séries numériques via Dirichlet et Parseval (séries de Fourier)]
+\meta{id}{m-agreg-fourier-parseval}
+\meta{chapterid}{agreg-ch-16-fourier-hilbert}
+\meta{domain}{Analyse \& Topologie}
+\meta{whentouse}{Pour calculer la somme exacte de $\sum \frac{1}{n^2}$, $\sum \frac{1}{n^4}$, $\sum \frac{(-1)^n}{n^2}$ ou $\sum \frac{1}{n^2 + a^2}$ à l'aide des séries de Fourier.}
+\meta{exercises}{ex-agreg-four-1}
+\begin{enumerate}
+\item Choisir une fonction $f$ $2\pi$-périodique (souvent polynomiale ou exponentielle sur $[-\pi,\pi]$ ou $[0,2\pi]$) présentant une parité simple pour annuler soit les $a_n$ soit les $b_n$.
+\item Calculer les coefficients de Fourier $a_n, b_n$ (ou $c_n$) par intégration par parties.
+\item \textbf{Formule de Parseval} : $\frac{1}{2\pi}\int_{-\pi}^{\pi} |f(t)|^2\,dt = \sum_{n \in \Z} |c_n|^2 = \frac{|a_0|^2}{4} + \frac{1}{2}\sum_{n=1}^{+\infty} (|a_n|^2 + |b_n|^2)$ (valable pour toute $f$ continue par morceaux !).
+\item \textbf{Théorème de Dirichlet} : si $f$ est $\mathcal{C}^1$ par morceaux, évaluer la série de Fourier en un point $x_0$ de continuité pour obtenir $f(x_0) = \frac{a_0}{2} + \sum_{n=1}^{+\infty} (a_n \cos(nx_0) + b_n \sin(nx_0))$.
+\end{enumerate}
+\begin{workedexample}
+Calculer $\sum_{n=1}^{+\infty} \frac{1}{n^2}$ et $\sum_{n=1}^{+\infty} \frac{1}{n^4}$ avec $f(t) = t^2$ sur $[-\pi, \pi]$, $2\pi$-périodique.
+\begin{solution}
+$f$ est paire, continue et $\mathcal{C}^1$ par morceaux sur $\R$, donc $b_n = 0$, $a_0 = \frac{2\pi^2}{3}$, et deux IPP donnent $a_n = \frac{4(-1)^n}{n^2}$ pour $n \ge 1$.
+En $t = \pi$, Dirichlet donne $\pi^2 = \frac{\pi^2}{3} + 4 \sum_{n=1}^{+\infty} \frac{1}{n^2}$, d'où $\sum_{n=1}^{+\infty} \frac{1}{n^2} = \frac{\pi^2}{6}$.
+Parseval donne $\frac{1}{2\pi}\int_{-\pi}^{\pi} t^4\,dt = \frac{\pi^4}{5} = \frac{\pi^4}{9} + \frac{1}{2}\sum_{n=1}^{+\infty} \frac{16}{n^4}$, d'où $\sum_{n=1}^{+\infty} \frac{1}{n^4} = \frac{\pi^4}{90}$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Bien vérifier les hypothèses de Dirichlet ($\mathcal{C}^1$ par morceaux, et prendre la demi-somme des limites à gauche et à droite en un point de discontinuité).
+\end{jury}
+\end{method}
+
+\section{Intégration à paramètres, calcul différentiel, EDO et probabilités}
+
+\begin{method}[Étudier une intégrale à paramètre (continuité, dérivabilité, limite par TCD)]
+\meta{id}{m-agreg-tcd-parametre}
+\meta{chapterid}{agreg-ch-17-integration-parametres}
+\meta{domain}{Analyse \& Topologie}
+\meta{whentouse}{Pour montrer qu'une fonction $F(x) = \int_I f(x,t)\,dt$ est continue, $\mathcal{C}^1$, $\mathcal{C}^\infty$ (fonction $\Gamma$, transformée de Fourier/Laplace) ou calculer $\lim_{x\to x_0} F(x)$.}
+\meta{exercises}{ex-agreg-int-1, ex-agreg-int-2}
+\begin{enumerate}
+\item \textbf{Localiser le paramètre} : travailler sur un compact $[a,b]$ (ou $[a, +\infty[$) contenant $x$ afin de trouver une fonction dominante $\varphi(t)$ \emph{indépendante de $x$}.
+\item \textbf{Continuité} : vérifier (i) $x \mapsto f(x,t)$ continue pour presque tout $t$, (ii) $t \mapsto f(x,t)$ mesurable/continue par morceaux, (iii) domination $|f(x,t)| \le \varphi(t)$ avec $\varphi \in L^1(I)$.
+\item \textbf{Classe $\mathcal{C}^1$ (Leibniz)} : vérifier l'intégrabilité de $t \mapsto f(x,t)$, l'existence et la continuité en $x$ de $\frac{\partial f}{\partial x}(x,t)$, et la domination $\left|\frac{\partial f}{\partial x}(x,t)\right| \le \psi(t)$ avec $\psi \in L^1(I)$ sur $[a,b]$.
+\item \textbf{Calcul exact} : souvent, on dérive $F(x)$ sous le signe intégral pour obtenir une équation différentielle simple vérifiée par $F$ (ex. transformée de Fourier de la gaussienne).
+\end{enumerate}
+\begin{workedexample}
+Calculer $F(x) = \int_0^{+\infty} e^{-t^2} \cos(xt)\,dt$ pour $x \in \R$.
+\begin{solution}
+$f(x,t) = e^{-t^2}\cos(xt)$ est dérivable en $x$ avec $\left|\frac{\partial f}{\partial x}(x,t)\right| = |-t e^{-t^2}\sin(xt)| \le t e^{-t^2} \in L^1(\R_+)$.
+Donc $F$ est $\mathcal{C}^1$ sur $\R$ et une IPP donne $F'(x) = -\int_0^{+\infty} t e^{-t^2}\sin(xt)\,dt = \left[\frac{1}{2}e^{-t^2}\sin(xt)\right]_0^{+\infty} - \frac{x}{2}\int_0^{+\infty} e^{-t^2}\cos(xt)\,dt = -\frac{x}{2}F(x)$.
+Ainsi $F(x) = F(0) e^{-x^2/4} = \frac{\sqrt{\pi}}{2} e^{-x^2/4}$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item L'hypothèse de domination doit impérativement fournir une fonction $\varphi(t)$ qui ne dépend \textbf{pas} du paramètre $x$ (d'où l'intérêt de restreindre $x$ à un segment $[a,b]$).
+\end{jury}
+\end{method}
+
+\begin{method}[Rechercher et classifier les extrema d'une fonction de plusieurs variables (hessienne)]
+\meta{id}{m-agreg-extrema-hessienne}
+\meta{chapterid}{agreg-ch-18-calcul-diff}
+\meta{domain}{Analyse \& Topologie}
+\meta{whentouse}{Pour déterminer les extrema locaux ou globaux d'une fonction $f : U \subset \R^n \to \R$ de classe $\mathcal{C}^2$ sur un ouvert.}
+\meta{exercises}{ex-agreg-diff-1}
+\begin{enumerate}
+\item \textbf{Points critiques} : résoudre $\nabla f(x) = 0$ (annulation simultanée de toutes les dérivées partielles premières).
+\item \textbf{Matrice hessienne} : calculer $H_f(a) = \left(\frac{\partial^2 f}{\partial x_i \partial x_j}(a)\right)$ en chaque point critique $a$ (symétrique par le théorème de Schwarz).
+\item \textbf{Conclusion à l'ordre 2} : si $H_f(a) \in S_n^{++}(\R)$, minimum local strict ; si $-H_f(a) \in S_n^{++}(\R)$, maximum local strict ; si $H_f(a)$ a deux valeurs propres de signes opposés (en dimension $2$, $\det H_f(a) < 0$), point selle (ni min ni max).
+\item \textbf{Cas douteux} ($\det H_f(a) = 0$, valeurs propres de même signe dont $0$) : étudier directement le signe de $f(a+h) - f(a)$ le long de courbes bien choisies ou par factorisation.
+\end{enumerate}
+\begin{workedexample}
+Étudier les extrema locaux de $f(x,y) = x^3 + y^3 - 3xy$ sur $\R^2$.
+\begin{solution}
+$\nabla f(x,y) = (3x^2 - 3y, 3y^2 - 3x) = (0,0) \iff y = x^2$ et $x^4 - x = 0$, soit les points critiques $(0,0)$ et $(1,1)$.
+$H_f(x,y) = \begin{pmatrix} 6x & -3 \\ -3 & 6y \end{pmatrix}$.
+En $(0,0)$ : $\det H_f(0,0) = -9 < 0$, donc $(0,0)$ est un point selle.
+En $(1,1)$ : $\det H_f(1,1) = 36 - 9 = 27 > 0$ et $\tr H_f(1,1) = 12 > 0$, donc $H_f(1,1) \in S_2^{++}(\R)$ : $(1,1)$ est un minimum local strict (non global car $f(x,0) = x^3 \to -\infty$).
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Sur un domaine fermé borné (compact à bord), ne jamais oublier d'étudier aussi les extrema sur la \textbf{frontière} (où $\nabla f$ n'a aucune raison de s'annuler).
+\end{jury}
+\end{method}
+
+\begin{method}[Optimiser sous contrainte via les multiplicateurs de Lagrange]
+\meta{id}{m-agreg-extrema-lies}
+\meta{chapterid}{agreg-ch-18-calcul-diff}
+\meta{domain}{Analyse \& Topologie}
+\meta{whentouse}{Pour maximiser ou minimiser $f(x)$ sous contraintes d'égalité $g_1(x) = \dots = g_p(x) = 0$ (ex. quotient de Rayleigh, inégalité de Hadamard).}
+\meta{exercises}{ex-agreg-diff-1}
+\begin{enumerate}
+\item Vérifier d'abord l'existence d'un extremum global (souvent par compacité de l'ensemble admissible $\Gamma = \{x \mid g_1(x) = \dots = g_p(x) = 0\}$ et continuité de $f$).
+\item Vérifier la \textbf{condition de qualification} : les différentielles $(dg_1(a), \dots, dg_p(a))$ (ou gradients) sont linéairement indépendantes en tout point $a \in \Gamma$.
+\item Appliquer le théorème des extrema liés : en un extremum $a \in \Gamma$, il existe $\lambda_1, \dots, \lambda_p \in \R$ tels que $\nabla f(a) = \sum_{i=1}^p \lambda_i \nabla g_i(a)$.
+\item Résoudre le système formé par cette relation et les contraintes $g_i(a) = 0$, puis comparer les valeurs de $f$ aux points candidats.
+\end{enumerate}
+\begin{workedexample}
+Maximiser $f(x_1, \dots, x_n) = x_1 \cdots x_n$ sur le compact $K = \{x \in (\R_+)^n \mid x_1 + \dots + x_n = S\}$ ($S > 0$).
+\begin{solution}
+$f$ est continue sur le compact $K$, donc atteint son maximum en un point $a \in K$. Comme $f > 0$ sur l'intérieur de $K$ et $f = 0$ au bord, $a$ vérifie $a_i > 0$ pour tout $i$.
+La contrainte $g(x) = \sum x_i - S = 0$ a pour gradient $(1,\dots,1) \neq 0$. Par Lagrange, il existe $\lambda \in \R$ tel que $\forall i,\; \frac{f(a)}{a_i} = \lambda$, d'où $a_1 = \dots = a_n = \frac{S}{n}$ (ce qui redémontre l'inégalité arithmético-géométrique !).
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Les multiplicateurs de Lagrange ne donnent qu'une \textbf{condition nécessaire} : c'est la compacité de $\Gamma$ (ou une convexité) qui garantit l'existence de l'extremum.
+\end{jury}
+\end{method}
+
+\begin{method}[Résoudre un système différentiel linéaire $X' = AX + B(t)$]
+\meta{id}{m-agreg-systeme-diff-exp}
+\meta{chapterid}{agreg-ch-19-equadiff}
+\meta{domain}{Analyse \& Topologie}
+\meta{whentouse}{Pour résoudre un système différentiel autonome $X' = AX$, calculer le flot $e^{tA}$, ou appliquer la formule de Duhamel avec second membre.}
+\meta{exercises}{ex-agreg-ed-1}
+\begin{enumerate}
+\item \textbf{Réduction de $A$} : si $A = P D P^{-1}$ est diagonalisable, poser $Y = P^{-1} X$ pour découpler le système en $n$ équations scalaires $y_i' = \lambda_i y_i$, puis revenir par $X = PY$.
+\item \textbf{Cas non diagonalisable} : utiliser la décomposition de Dunford $A = D + N$ ou trigonaliser $A$ pour résoudre en remontant depuis la dernière composante.
+\item \textbf{Second membre (Duhamel)} : la solution de $X' = AX + B(t)$ avec $X(t_0) = X_0$ est donnée par
+$$X(t) = e^{(t-t_0)A} X_0 + \int_{t_0}^{t} e^{(t-s)A} B(s)\,ds.$$
+\item \textbf{Stabilité} : toutes les solutions de $X' = AX$ tendent vers $0$ en $+\infty$ ssi toutes les valeurs propres complexes de $A$ vérifient $\operatorname{Re}(\lambda) < 0$.
+\end{enumerate}
+\begin{workedexample}
+Résoudre $X' = \begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix} X$ avec $X(0) = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$.
+\begin{solution}
+On remarque $A = I_2 + J$ avec $J = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ ($J^2 = -I_2$) qui commute avec $I_2$.
+Ainsi $e^{tA} = e^t e^{tJ} = e^t \begin{pmatrix} \cos t & -\sin t \\ \sin t & \cos t \end{pmatrix}$, d'où $X(t) = e^t \begin{pmatrix} \cos t \\ \sin t \end{pmatrix}$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Pour une matrice réelle à valeurs propres complexes conjuguées $\alpha \pm i\beta$, trouver un vecteur propre complexe $V$ associé à $\alpha + i\beta$ et prendre $\operatorname{Re}(e^{(\alpha+i\beta)t} V)$ et $\operatorname{Im}(e^{(\alpha+i\beta)t} V)$ pour obtenir directement une base réelle de solutions !
+\end{jury}
+\end{method}
+
+\begin{method}[Exploiter Borel--Cantelli et les fonctions génératrices]
+\meta{id}{m-agreg-borel-cantelli-fg}
+\meta{chapterid}{agreg-ch-20-probas-discretes}
+\meta{domain}{Probabilités \& Statistiques}
+\meta{whentouse}{Pour prouver une convergence presque sûre ou un événement asymptotique ($\limsup A_n$), ou pour déterminer la loi d'une somme de variables entières indépendantes et les processus de Galton--Watson.}
+\meta{exercises}{ex-agreg-prob-1}
+\begin{enumerate}
+\item \textbf{Premier lemme de Borel--Cantelli} : si $\sum \P(A_n) < +\infty$, alors $\P(\limsup A_n) = 0$ (aucune indépendance requise !). Application typique : pour prouver $X_n \xrightarrow{\text{p.s.}} X$, montrer que $\forall \varepsilon > 0,\; \sum \P(|X_n - X| > \varepsilon) < +\infty$ (souvent via Markov à l'ordre $2$ ou $4$).
+\item \textbf{Second lemme de Borel--Cantelli} : si les $(A_n)$ sont \textbf{mutuellement indépendantes} et $\sum \P(A_n) = +\infty$, alors $\P(\limsup A_n) = 1$.
+\item \textbf{Fonctions génératrices} : pour $X$ à valeurs dans $\N$, $G_X(s) = \E(s^X)$ caractérise la loi, donne $\E(X) = G_X'(1^-)$, $\E(X(X-1)) = G_X''(1^-)$, et vérifie $G_{X+Y}(s) = G_X(s)G_Y(s)$ pour $X \perp\!\!\!\perp Y$.
+\end{enumerate}
+\begin{workedexample}
+Montrer que si $X \sim \mathcal{P}(\lambda)$ et $Y \sim \mathcal{P}(\mu)$ sont indépendantes, alors $X + Y \sim \mathcal{P}(\lambda + \mu)$.
+\begin{solution}
+Pour tout $s \in \R$, $G_X(s) = \sum_{k=0}^\infty e^{-\lambda}\frac{(\lambda s)^k}{k!} = e^{\lambda(s-1)}$ et $G_Y(s) = e^{\mu(s-1)}$.
+Par indépendance, $G_{X+Y}(s) = G_X(s)G_Y(s) = e^{(\lambda+\mu)(s-1)}$, qui est la fonction génératrice de $\mathcal{P}(\lambda + \mu)$. Par injectivité de $X \mapsto G_X$, $X + Y \sim \mathcal{P}(\lambda + \mu)$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne jamais oublier l'hypothèse d'indépendance mutuelle dans le second lemme de Borel--Cantelli (indépendance deux à deux ne suffit pas sans argument supplémentaire).
+\end{jury}
+\end{method}
+
+\begin{method}[Calculer la loi d'un couple par changement de variable (théorème de transfert / jacobien)]
+\meta{id}{m-agreg-changement-variable-densite}
+\meta{chapterid}{agreg-ch-21-densite-gaussiens}
+\meta{domain}{Probabilités \& Statistiques}
+\meta{whentouse}{Pour déterminer la loi jointe de $(U, V) = \Phi(X, Y)$ (somme, quotient, coordonnées polaires de Box--Muller) et tester l'indépendance de $U$ et $V$.}
+\meta{exercises}{ex-agreg-gauss-1}
+\begin{enumerate}
+\item \textbf{Méthode de la fonction test} : fixer une fonction mesurable bornée (ou positive) $h : \R^2 \to \R$ et écrire $\E[h(U, V)] = \iint_{\Omega} h(\Phi(x,y)) f_{X,Y}(x,y)\,dx\,dy$.
+\item Vérifier que $\Phi : \Omega \to \Omega'$ est un $\mathcal{C}^1$-difféomorphisme, inverser $(x,y) = \Phi^{-1}(u,v)$ et calculer la valeur absolue du jacobien $|J_{\Phi^{-1}}(u,v)| = \left|\det D\Phi^{-1}(u,v)\right|$.
+\item Effectuer le changement de variable dans l'intégrale : $\E[h(U,V)] = \iint_{\Omega'} h(u,v) f_{X,Y}(\Phi^{-1}(u,v)) |J_{\Phi^{-1}}(u,v)|\,du\,dv$, et lire directement la densité $f_{U,V}(u,v)$ sur $\Omega'$ ($0$ ailleurs).
+\item \textbf{Indépendance} : $U$ et $V$ sont indépendantes ssi la densité jointe $f_{U,V}(u,v)$ se factorise en $g(u)k(v)$ sur $\R^2$ (attention à ce que le support $\Omega'$ soit bien un produit cartésien !).
+\end{enumerate}
+\begin{workedexample}
+Soient $X, Y \sim \mathcal{E}(\lambda)$ indépendantes. Montrer que $U = X + Y$ et $V = \frac{X}{X+Y}$ sont indépendantes et identifier leurs lois.
+\begin{solution}
+$\Phi(x,y) = \left(x+y, \frac{x}{x+y}\right)$ est un $\mathcal{C}^1$-difféomorphisme de $]0,+\infty[^2$ sur $]0,+\infty[ \times ]0,1[$, d'inverse $\Phi^{-1}(u,v) = (uv, u(1-v))$, de jacobien $\det\begin{pmatrix} v & u \\ 1-v & -u \end{pmatrix} = -u$, donc $|J| = u$.
+Ainsi $f_{U,V}(u,v) = \lambda^2 e^{-\lambda u} \cdot u \cdot \mathbf{1}_{]0,+\infty[}(u) \cdot \mathbf{1}_{]0,1[}(v)$.
+La densité se factorise en une fonction de $u$ et une fonction de $v$ : $U$ et $V$ sont indépendantes, $U \sim \Gamma(2, \lambda)$ et $V \sim \mathcal{U}(]0,1[)$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Piège classique : ne pas oublier l'indicatrice du domaine image $\Omega'$ ! Une densité $e^{-u} \mathbf{1}_{0 < v < u}$ ne se factorise pas car le domaine n'est pas un rectangle.
+\end{jury}
+\end{method}
+
+\begin{method}[Identifier et démontrer un mode de convergence en probabilités (p.s., $L^2$, proba, loi)]
+\meta{id}{m-agreg-convergences-probas}
+\meta{chapterid}{agreg-ch-22-convergences-limites}
+\meta{domain}{Probabilités \& Statistiques}
+\meta{whentouse}{Pour choisir le bon théorème limite (LFGN, LGN faible, TCL, Slutsky, Lévy) et démontrer la convergence d'une suite de variables aléatoires.}
+\meta{exercises}{ex-agreg-tcl-1}
+\begin{enumerate}
+\item \textbf{Hiérarchie des convergences} : $\text{p.s.} \implies \text{proba} \implies \text{loi}$, et $L^2 \implies L^1 \implies \text{proba} \implies \text{loi}$. De plus, la convergence en loi vers une constante $c$ équivaut à la convergence en probabilité vers $c$.
+\item \textbf{Convergence en $L^2$ ou en probabilité} : calculer $\E[(X_n - X)^2] = \V(X_n) + (\E[X_n] - c)^2 \to 0$ (ou utiliser l'inégalité de Bienaymé--Tchebychev).
+\item \textbf{Convergence presque sûre} : invoquer la LFGN pour une moyenne empirique i.i.d. intégrable, ou le premier lemme de Borel--Cantelli (via Markov d'ordre $2$ ou $4$).
+\item \textbf{Convergence en loi} : calculer la fonction caractéristique $\varphi_{X_n}(t) = \E[e^{itX_n}]$ et appliquer le théorème de continuité de Lévy, ou utiliser les fonctions de répartition, le TCL et le lemme de Slutsky.
+\end{enumerate}
+\begin{workedexample}
+Soient $(X_n)$ i.i.d. de loi $\mathcal{U}([0,1])$ et $M_n = \max(X_1, \dots, X_n)$. Montrer que $n(1 - M_n) \xrightarrow{\mathcal{L}} \mathcal{E}(1)$.
+\begin{solution}
+Posons $Z_n = n(1 - M_n) \ge 0$. Pour tout $t > 0$ et $n > t$ :
+$$\P(Z_n > t) = \P\!\left(M_n < 1 - \frac{t}{n}\right) = \prod_{k=1}^{n} \P\!\left(X_k < 1 - \frac{t}{n}\right) = \left(1 - \frac{t}{n}\right)^n \xrightarrow[n\to\infty]{} e^{-t}.$$
+Ainsi $F_{Z_n}(t) \to (1 - e^{-t})\mathbf{1}_{t \ge 0}$, fonction de répartition de $\mathcal{E}(1)$, continue sur $\R$. Donc $Z_n \xrightarrow{\mathcal{L}} \mathcal{E}(1)$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Attention : si $X_n \xrightarrow{\mathcal{L}} X$ et $Y_n \xrightarrow{\mathcal{L}} Y$, on ne peut PAS conclure que $X_n + Y_n \xrightarrow{\mathcal{L}} X + Y$ en général, sauf si $Y$ est une constante (Slutsky) ou si $(X_n, Y_n)$ sont indépendantes !
+\end{jury}
+\end{method}
+
+\end{document}

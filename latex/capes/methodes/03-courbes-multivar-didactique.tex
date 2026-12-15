@@ -1,0 +1,182 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Fiches Méthodes CAPES Externe (Tome 3) — Courbes, 2 variables, Structures, Didactique \& L1--L2}
+\concours{capes}
+\domain{Méthodologie}
+\sourcelabel{Bibm@th CAPES \& Exo7 — Fiches méthodes complémentaires}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=capes/index}
+
+\begin{document}
+\maketitle
+
+\begin{method}[Étudier et tracer une courbe paramétrée $t \mapsto (x(t), y(t))$]
+\meta{id}{m-capes-courbe-etude}
+\meta{concours}{capes}
+\meta{chapterid}{capes-ch-19-courbes}
+\meta{domain}{Géométrie}
+\meta{whentouse}{Pour mener l'étude complète (symétries, points stationnaires, branches infinies et tracé) d'un arc paramétré plan.}
+\meta{exercises}{ex-capes-courbe-1,ex-capes-courbe-2}
+\begin{enumerate}
+\item Déterminer le domaine de définition commun $\mathcal{D}$ de $x(t)$ et $y(t)$.
+\item Réduire $\mathcal{D}$ par périodicité puis par symétries ($t \mapsto -t$, $t \mapsto \pi - t$, $t \mapsto 1/t$, etc.) en nommant explicitement la transformation géométrique.
+\item Calculer $x'(t)$ et $y'(t)$, repérer les points à tangente verticale ($x'=0, y'\neq 0$), horizontale ($y'=0, x'\neq 0$) et les points stationnaires ($x'=y'=0$).
+\item Étudier chaque point stationnaire via un DL pour obtenir $(p, q)$ et la nature (inflexion ou rebroussement).
+\item Étudier les branches infinies, dresser le tableau de variations conjoint, placer les points remarquables et tracer.
+\end{enumerate}
+\begin{workedexample}
+Étudier l'astroïde $x(t) = \cos^3 t$, $y(t) = \sin^3 t$.
+\begin{solution}
+Périodicité $2\pi$ ; $t \mapsto -t$ donne une symétrie par rapport à $(Ox)$ (on réduit à $[0, \pi]$) ; $t \mapsto \pi - t$ donne une symétrie par rapport à $(Oy)$ (on réduit à $[0, \pi/2]$) ; $t \mapsto \frac{\pi}{2} - t$ échange $x$ et $y$ (symétrie par rapport à $y = x$, on réduit à $[0, \pi/4]$). Sur $[0, \pi/4]$, $x'(t) = -3\cos^2 t\sin t \le 0$ et $y'(t) = 3\sin^2 t\cos t \ge 0$. En $t = 0$, $x(t) = 1 - \frac{3}{2}t^2 + o(t^2)$ et $y(t) = t^3 + o(t^3)$ : $(p, q) = (2, 3)$, donc $(1, 0)$ est un point de rebroussement de première espèce à tangente horizontale.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne pas oublier de compléter le tracé final par toutes les symétries utilisées lors de la réduction du domaine !
+\end{jury}
+\end{method}
+
+\begin{method}[Rechercher les extrema locaux et globaux d'une fonction de deux variables]
+\meta{id}{m-capes-extrema-2var}
+\meta{concours}{capes}
+\meta{chapterid}{capes-ch-20-multivar}
+\meta{domain}{Analyse}
+\meta{whentouse}{Pour trouver et qualifier les points critiques d'une fonction $f(x, y)$ de classe $\mathcal{C}^2$ sur un ouvert ou un compact de $\R^2$.}
+\meta{exercises}{ex-capes-2var-1,ex-capes-2var-2}
+\begin{enumerate}
+\item Justifier la classe $\mathcal{C}^2$ de $f$ sur l'ouvert $U$ (polynôme, composée de fonctions usuelles).
+\item Calculer $\frac{\partial f}{\partial x}$ et $\frac{\partial f}{\partial y}$ et résoudre le système $\nabla f(x, y) = (0, 0)$ pour obtenir tous les points critiques.
+\item En chaque point critique $a$, calculer $r = \partial_{xx} f(a)$, $s = \partial_{xy} f(a)$, $t = \partial_{yy} f(a)$ et le déterminant hessien $\Delta = rt - s^2$.
+\item Conclure : $\Delta > 0$ donne un minimum ($r > 0$) ou maximum ($r < 0$) local strict ; $\Delta < 0$ donne un point selle ; $\Delta = 0$ impose une étude directe de $f(a + h) - f(a)$.
+\item Sur un compact $K$, étudier en plus la restriction de $f$ au bord $\partial K$ et comparer toutes les valeurs trouvées.
+\end{enumerate}
+\begin{workedexample}
+Déterminer les extrema locaux de $f(x, y) = x^3 + y^3 - 3xy$ sur $\R^2$.
+\begin{solution}
+$\partial_x f = 3(x^2 - y) = 0$ et $\partial_y f = 3(y^2 - x) = 0$ donnent $y = x^2$ et $x^4 - x = 0$, soit deux points critiques : $(0, 0)$ et $(1, 1)$. On a $r = 6x$, $s = -3$, $t = 6y$, donc $rt - s^2 = 36xy - 9$. En $(0, 0)$, $rt - s^2 = -9 < 0$ : point col. En $(1, 1)$, $rt - s^2 = 27 > 0$ et $r = 6 > 0$ : minimum local strict valant $-1$ (non global car $f(x, 0) = x^3 \to -\infty$).
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Un minimum local unique n'est pas nécessairement global en dimension $2$ ! Toujours vérifier le comportement à l'infini avant d'affirmer qu'un extremum est global.
+\end{jury}
+\end{method}
+
+\begin{method}[Montrer qu'une partie est un sous-groupe et déterminer son ordre ou un isomorphisme]
+\meta{id}{m-capes-groupe-sousgroupe}
+\meta{concours}{capes}
+\meta{chapterid}{capes-ch-21-structures}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{whentouse}{Pour vérifier qu'un ensemble muni d'une loi est un groupe/sous-groupe, ou reconnaître un groupe fini via Lagrange et les morphismes.}
+\meta{exercises}{ex-capes-grp-1,ex-capes-grp-2}
+\begin{enumerate}
+\item Reconnaître si $H$ est le noyau $\Ker(\varphi)$ ou l'image $\Im(\varphi)$ d'un morphisme de groupes : c'est la méthode la plus rapide !
+\item Sinon, vérifier les trois axiomes : $H \subset G$, $e \in H$, et $\forall x, y \in H,\; x \star y^{-1} \in H$.
+\item Pour étudier l'ordre d'un élément $g \in G$ fini : tester uniquement les diviseurs de $|G|$ (théorème de Lagrange).
+\item Pour prouver un isomorphisme $G \simeq G'$, construire un morphisme explicite $\varphi$, vérifier $\Ker(\varphi) = \{e\}$ et comparer les cardinaux en fini.
+\end{enumerate}
+\begin{workedexample}
+Montrer que $SL_n(\R) = \{M \in GL_n(\R) \mid \det(M) = 1\}$ est un sous-groupe distingué de $GL_n(\R)$.
+\begin{solution}
+L'application $\det : (GL_n(\R), \times) \to (\R^*, \times)$ est un morphisme de groupes car $\det(AB) = \det(A)\det(B)$. Comme $SL_n(\R) = \Ker(\det)$, c'est immédiatement un sous-groupe distingué de $GL_n(\R)$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne jamais oublier de vérifier que le groupe ambiant $G$ est bien un groupe pour la loi considérée (ex. $(\M_n(\R), \times)$ n'est pas un groupe, il faut travailler dans $GL_n(\R)$).
+\end{jury}
+\end{method}
+
+\begin{method}[Analyser une production d'élève et proposer une remédiation (Écrit 2 \& Oral CAPES)]
+\meta{id}{m-capes-erreur-eleve}
+\meta{concours}{capes}
+\meta{chapterid}{capes-ch-22-didactique}
+\meta{domain}{Didactique \& Algorithmique}
+\meta{whentouse}{Face à une copie d'élève à l'écrit 2 disciplinaire appliqué ou à une question didactique à l'oral du CAPES.}
+\meta{exercises}{ex-capes-didac-1,ex-capes-didac-2}
+\begin{enumerate}
+\item \textbf{Repérer les réussites :} valoriser d'abord ce que l'élève a compris (démarche, choix d'un modèle, calcul partiel juste).
+\item \textbf{Identifier l'erreur avec précision :} distinguer une simple erreur de calcul d'une erreur conceptuelle récurrente.
+\item \textbf{Formuler une hypothèse sur son origine :} obstacle didactique/épistémologique (linéarité abusive, confusion aire/périmètre, confusion $\P_A(B)$ et $\P_B(A)$), ou difficulté de conversion de registre (Duval).
+\item \textbf{Proposer une remédiation ciblée :} contre-exemple numérique simple, changement de registre (graphique/arbre pondéré/géométrique), puis exercice de consolidation à variable didactique adaptée.
+\end{enumerate}
+\begin{workedexample}
+Un élève de Première écrit : « Si $f'(x) \ge 0$ sur $]-\infty, 0[ \cup ]0, +\infty[$, alors $f$ est croissante sur $\R^*$. » Analyser.
+\begin{solution}
+Réussite : l'élève connaît le lien entre signe de la dérivée et sens de variation. Erreur : oubli de l'hypothèse de \textbf{connexité (intervalle)} du domaine. Remédiation : contre-exemple de $f(x) = -1/x$ qui vérifie $f'(x) = 1/x^2 > 0$ sur $\R^*$ alors que $f(-1) = 1 > -1 = f(1)$, appuyé par le registre graphique (hyperbole).
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Éviter les formules vagues (« réexpliquer le cours à l'élève ») : proposer une situation concrète qui met l'élève face à une contradiction l'amenant à corriger sa conception.
+\end{jury}
+\end{method}
+
+\begin{method}[Écrire, prouver et commenter un algorithme Python au lycée et aux concours]
+\meta{id}{m-capes-algo-python}
+\meta{concours}{capes}
+\meta{chapterid}{capes-ch-22-didactique}
+\meta{domain}{Didactique \& Algorithmique}
+\meta{whentouse}{Pour rédiger une fonction Python propre (seuil, dichotomie, rectangles, Euler, Monte-Carlo) et justifier sa terminaison et sa correction.}
+\meta{exercises}{ex-capes-py-1,ex-capes-py-2}
+\begin{enumerate}
+\item Spécifier les entrées (types, préconditions mathématiques) et la sortie attendue.
+\item Initialiser proprement les accumulateurs et variables de boucle avant le \texttt{for} ou le \texttt{while}.
+\item Prouver la \textbf{terminaison} de toute boucle \texttt{while} à l'aide d'un variant entier décroissant ou d'une suite tendant vers $0$ (ex. $(b - a)/2^k < \eps$).
+\item Prouver la \textbf{correction} à l'aide d'un invariant de boucle (ex. $f(a)f(b) \le 0$ à chaque étape de la dichotomie) et discuter la précision flottante / complexité.
+\end{enumerate}
+\begin{workedexample}
+Justifier la terminaison et la précision de la dichotomie \texttt{while b - a > eps:} sur $[a, b]$.
+\begin{solution}
+À l'itération $k$, la longueur de l'intervalle vaut $b_k - a_k = \frac{b_0 - a_0}{2^k} \to 0$. Donc la boucle termine exactement au plus petit entier $N$ tel que $\frac{b_0 - a_0}{2^N} \le \eps$, soit $N = \lceil \log_2((b_0 - a_0)/\eps) \rceil$. L'invariant $f(a_k)f(b_k) \le 0$ assure $\alpha \in [a_N, b_N]$, donc le milieu $\frac{a_N + b_N}{2}$ approche $\alpha$ à $\frac{\eps}{2}$ près.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item En Python, rappeler que \texttt{range(n)} parcourt $0, 1, \dots, n-1$ (et non $n$), et distinguer la division euclidienne \texttt{//} de la division flottante \texttt{/}.
+\end{jury}
+\end{method}
+
+\begin{method}[Calculer une somme finie ou prouver une formule par récurrence (Socle L1)]
+\meta{id}{m-capes-l1-sommes-recurrence}
+\meta{concours}{capes}
+\meta{chapterid}{licence-l1-algebre-analyse}
+\meta{domain}{Parcours Licence L1}
+\meta{whentouse}{Pour calculer une somme $\sum_{k=a}^b u_k$ (télescopage, changement d'indice, binôme, dérivation) ou rédiger une récurrence irréprochable.}
+\meta{exercises}{ex-l1-logique-1,ex-l1-complexes-1,ex-l1-arith-1}
+\begin{enumerate}
+\item Chercher d'abord une \textbf{somme télescopique} $u_k = v_{k+1} - v_k$ (souvent par décomposition en éléments simples ou identité trigonométrique).
+\item Reconnaître une somme géométrique, binomiale, ou dérivée d'une somme géométrique ($\sum k x^{k-1} = \left(\sum x^k\right)'$).
+\item Pour une somme double $\sum_{1 \le i \le j \le n} a_{i,j}$, dessiner le triangle d'indices pour intervertir proprement les deux sommes.
+\item En récurrence : énoncer clairement la propriété $\mathcal{P}(n)$ (sans quantificateur sur $n$ !), vérifier l'initialisation, puis prouver l'hérédité en indiquant précisément où l'hypothèse de récurrence est utilisée.
+\end{enumerate}
+\begin{workedexample}
+Calculer $S_n = \sum_{k=1}^n \frac{1}{k(k+1)(k+2)}$.
+\begin{solution}
+On écrit $\frac{1}{k(k+1)(k+2)} = \frac{1}{2}\left(\frac{1}{k(k+1)} - \frac{1}{(k+1)(k+2)}\right)$. Par télescopage, $S_n = \frac{1}{2}\left(\frac{1}{1 \cdot 2} - \frac{1}{(n+1)(n+2)}\right) = \frac{1}{4} - \frac{1}{2(n+1)(n+2)}$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item En récurrence double ($u_{n+2}$ dépend de $u_{n+1}$ et $u_n$), il faut impérativement initialiser aux \textbf{deux} premiers rangs ($n = 0$ et $n = 1$).
+\end{jury}
+\end{method}
+
+\begin{method}[Étudier la nature d'une série ou d'une intégrale impropre par comparaison (Socle L2)]
+\meta{id}{m-capes-l2-series-int-comp}
+\meta{concours}{capes}
+\meta{chapterid}{licence-l2-analyse-series-diff}
+\meta{domain}{Parcours Licence L2}
+\meta{whentouse}{Pour déterminer rapidement si une série numérique ou une intégrale généralisée converge, converge absolument ou diverge.}
+\meta{exercises}{ex-l2-int-1,ex-l1-suites-1,ex-l1-dl-1}
+\begin{enumerate}
+\item Vérifier d'abord la condition nécessaire (terme général $\to 0$ pour une série) et repérer toutes les bornes singulières (pour une intégrale).
+\item Si le signe est constant au voisinage de la singularité : chercher un \textbf{équivalent} simple (souvent via un DL) pour se ramener à une série/intégrale de Riemann ou de Bertrand, ou appliquer le critère $t^\alpha f(t) \to 0$.
+\item Si le signe varie : tester d'abord la \textbf{convergence absolue} ($|u_n|$ ou $|f(t)|$). En cas d'échec, utiliser le critère spécial des séries alternées (Leibniz), un DL à un ordre supérieur ou une intégration par parties (Abel).
+\end{enumerate}
+\begin{workedexample}
+Nature de $\int_0^{+\infty} \frac{\ln(1 + t)}{t^{3/2}}\,dt$.
+\begin{solution}
+La fonction est continue et positive sur $]0, +\infty[$. En $0^+$, $\frac{\ln(1+t)}{t^{3/2}} \sim \frac{t}{t^{3/2}} = \frac{1}{t^{1/2}}$, intégrable en $0$ (Riemann, $1/2 < 1$). En $+\infty$, $t^{5/4} \frac{\ln(1+t)}{t^{3/2}} = \frac{\ln(1+t)}{t^{1/4}} \to 0$, donc $f(t) = o(t^{-5/4})$ intégrable en $+\infty$ ($5/4 > 1$). L'intégrale converge.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne jamais oublier de couper l'intégrale en un point intermédiaire (ex. $\int_0^1 + \int_1^{+\infty}$) lorsque les deux bornes sont impropres !
+\end{jury}
+\end{method}
+
+\end{document}

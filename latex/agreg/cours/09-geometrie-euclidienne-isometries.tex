@@ -1,0 +1,55 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Géométrie euclidienne : isométries, $O(2)$, $O(3)$, similitudes et angles}
+\concours{agreg}
+\chapterid{agreg-ch-09-isometries}
+\domain{Algèbre \& Géométrie}
+\order{9}
+\readingtime{35}
+\programref{Bibm@th Agrég. interne · Leçons 129, 130, 131}
+\sourcelabel{Bibm@th — Isométries et géométrie euclidienne (Agrég. interne)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+\linkedmethods{m-agreg-classifier-isometrie-r3}
+\linkedexercises{ex-agreg-iso-1}
+\linkeddemos{demo-cartan-dieudonne,demo-so3-connexe,demo-classification-isometries-r3}
+
+\begin{document}
+\maketitle
+
+L'étude géométrique et algébrique des isométries affines et vectorielles (Cartan-Dieudonné, classification dans $\R^2$ et $\R^3$, vissages, groupes finis d'isométries, similitudes directes et indirectes, angles orientés et cocyclicité) fait le lien entre algèbre linéaire et géométrie classique.
+
+\begin{objectives}
+\item Démontrer le théorème de Cartan-Dieudonné (génération de $O(E)$ par au plus $n$ réflexions).
+\item Classifier complètement les isométries affines de $\R^2$ et $\R^3$ (translation, rotation, vissage, réflexion, symétrie glissée, antirotation) et déterminer leurs éléments caractéristiques.
+\item Étudier la connexité de $\SO_n(\R)$ et les groupes d'isométries des polygones et polyèdres réguliers.
+\end{objectives}
+
+\section{Théorème de Cartan-Dieudonné et groupe $\SO(3)$}
+
+\begin{theorem}[Théorème de Cartan-Dieudonné]
+Dans un espace euclidien $E$ de dimension $n$, tout endomorphisme orthogonal $u \in O(E)$ est la composée d'au plus $n$ réflexions hyperplanes. Plus précisément, le nombre minimal de réflexions est $p = n - \dim\Ker(u - \id_E)$, ou $p + 2$ dans certains cas particuliers ? Non : dans un espace euclidien réel (où la forme est définie positive), $u$ est produit d'au plus $n - \dim\Ker(u - \id_E)$ réflexions !
+\end{theorem}
+
+\begin{theorem}[Classification des éléments de $O_3(\R)$ et $\SO_3(\R)$]
+\begin{enumerate}
+\item Tout $u \in \SO_3(\R) \setminus \{\id\}$ est une \textbf{rotation} d'axe $D = \Ker(u - \id)$ et d'angle $\theta$ vérifiant $\tr(u) = 1 + 2\cos\theta$. Le sens de $\theta$ (pour un vecteur unitaire $\vec{k}$ dirigeant $D$) est donné par le signe de $\det(\vec{x}, u(\vec{x}), \vec{k})$ pour $\vec{x} \notin D$.
+\item Tout $u \in O_3(\R) \setminus \SO_3(\R)$ est la composée commutative d'une rotation d'axe $D = \Ker(u + \id)$ et de la réflexion par rapport au plan $D^\perp$ (antirotation / réflexion si $\theta = 0$, symétrie centrale si $\theta = \pi$).
+\end{enumerate}
+\end{theorem}
+
+\section{Isométries affines de $\R^3$ et cocyclicité}
+
+\begin{proposition}[Forme canonique d'une isométrie affine]
+Toute isométrie affine $f$ d'un espace affine euclidien $\mathcal{E}$ se décompose de manière \textbf{unique} sous la forme $f = t_{\vec{v}} \circ g = g \circ t_{\vec{v}}$ où $g$ est une isométrie affine ayant au moins un point fixe et $\vec{v} \in \Ker(\vec{f} - \id)$. En dimension $3$, les déplacements sans point fixe sont les \textbf{translations} et les \textbf{vissages}.
+\end{proposition}
+
+\begin{proposition}[Angles inscrits et cocyclicité]
+Quatre points distincts $A, B, C, D$ du plan euclidien orienté sont alignés ou cocycliques si et seulement si les angles de droites vérifient $(\overrightarrow{CA}, \overrightarrow{CB}) \equiv (\overrightarrow{DA}, \overrightarrow{DB}) \pmod \pi$, ce qui équivaut en affixes complexes à $\frac{c-a}{c-b} : \frac{d-a}{d-b} \in \R$ (birapport réel).
+\end{proposition}
+
+\begin{jury}[Point de vigilance du jury]
+Pour déterminer le \textbf{signe} de l'angle d'une rotation dans $\R^3$, la trace $1 + 2\cos\theta$ ne suffit jamais ! Il faut orienter l'axe par un vecteur unitaire $\vec{k}$, choisir un vecteur $x \perp \vec{k}$ non nul et calculer le produit mixte $\det(x, u(x), \vec{k}) = \|x\|^2 \sin\theta$.
+\end{jury}
+
+\end{document}

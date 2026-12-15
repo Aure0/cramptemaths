@@ -1,0 +1,65 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Structures algébriques fondamentales : groupes, anneaux et corps}
+\concours{capes}
+\chapterid{capes-ch-21-structures}
+\domain{Algèbre \& Arithmétique}
+\level{L2}
+\order{21}
+\readingtime{30}
+\programref{Tronc commun L1--L3 · Bibm@th CAPES · Groupes, $\Z/n\Z$, permutations et morphismes}
+\sourcelabel{Bibm@th \& Exo7 — Groupes, anneaux et corps}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=capes/index}
+\linkedmethods{m-capes-groupe-sousgroupe}
+\linkedexercises{ex-capes-grp-1,ex-capes-grp-2}
+\linkeddemos{demo-lagrange,demo-sous-groupes-z,demo-cayley-groupe}
+
+\begin{document}
+\maketitle
+
+Les structures algébriques (groupes, sous-groupes, morphismes, groupe symétrique $\mathfrak{S}_n$, anneaux $\Z/n\Z$ et $\K[X]$) offrent un cadre unificateur pour l'arithmétique, les isométries géométriques, les permutations et l'algèbre linéaire exigibles au CAPES externe.
+
+\begin{objectives}
+\item Caractériser un sous-groupe, connaître les sous-groupes de $(\Z, +)$ et appliquer le théorème de Lagrange dans un groupe fini.
+\item Manipuler les morphismes de groupes (noyau, image, injectivité) et décomposer une permutation de $\mathfrak{S}_n$ en produit de cycles disjoints et de transpositions.
+\item Distinguer anneau intègre, inversibles, idéaux de $\Z$ et caractériser les corps $\Z/p\Z$.
+\end{objectives}
+
+\section{Groupes, sous-groupes et ordre d'un élément}
+
+\begin{definition}[Groupe, sous-groupe et morphisme]
+Un couple $(G, \star)$ est un \textbf{groupe} si $\star$ est associative, possède un neutre $e$ et tout élément $x \in G$ possède un symétrique $x^{-1}$. Une partie $H \subset G$ est un \textbf{sous-groupe} ssi $e \in H$ (ou $H \neq \emptyset$) et $\forall x, y \in H,\, x \star y^{-1} \in H$. Une application $\varphi : G \to G'$ est un \textbf{morphisme} si $\varphi(x \star y) = \varphi(x) \cdot \varphi(y)$ ; elle est injective ssi $\Ker(\varphi) = \{e\}$.
+\end{definition}
+
+\begin{theorem}[Sous-groupes de $(\Z, +)$ et théorème de Lagrange]
+\begin{enumerate}
+\item Les sous-groupes de $(\Z, +)$ sont exactement les $n\Z$ pour $n \in \N$.
+\item \textbf{Théorème de Lagrange :} si $G$ est un groupe fini et $H$ un sous-groupe de $G$, alors $|H|$ divise $|G|$. En particulier, l'ordre $d = \min\{k \ge 1 \mid x^k = e\}$ de tout élément $x \in G$ divise $|G|$, et $x^{|G|} = e$.
+\item \textbf{Théorème de Cayley :} tout groupe fini $G$ d'ordre $n$ est isomorphe à un sous-groupe du groupe symétrique $\mathfrak{S}_n$.
+\end{enumerate}
+\end{theorem}
+
+\begin{example}[Groupes fondamentaux à connaître pour le CAPES]
+$(\Z/n\Z, +)$ est cyclique d'ordre $n$ et ses générateurs sont les $\overline{k}$ avec $\pgcd(k, n) = 1$ (au nombre de $\varphi(n)$). Le groupe des racines $n$-ièmes de l'unité $(\mathbb{U}_n, \times)$ lui est isomorphe via $\overline{k} \mapsto e^{2ik\pi/n}$. Le groupe diédral $D_n$ des isométries d'un polygone régulier à $n$ côtés est non abélien d'ordre $2n$ pour $n \ge 3$.
+\end{example}
+
+\section{Groupe symétrique $\mathfrak{S}_n$, anneaux et corps}
+
+\begin{proposition}[Décomposition dans $\mathfrak{S}_n$ et signature]
+Toute permutation $\sigma \in \mathfrak{S}_n$ se décompose de façon unique (à l'ordre près) en produit de cycles à supports disjoints ; son ordre est le $\operatorname{ppcm}$ des longueurs de ces cycles. Tout $k$-cycle se décompose en $k - 1$ transpositions, donc la signature $\varepsilon : \mathfrak{S}_n \to \{-1, 1\}$ est l'unique morphisme non trivial, de noyau le groupe alterné $\mathfrak{A}_n$ (d'ordre $n!/2$ pour $n \ge 2$).
+\end{proposition}
+
+\begin{theorem}[Anneau $\Z/n\Z$ et caractérisation des inversibles]
+Dans l'anneau commutatif unitaire $(\Z/n\Z, +, \times)$ ($n \ge 2$) :
+\begin{enumerate}
+\item Une classe $\overline{a}$ est inversible si et seulement si $\pgcd(a, n) = 1$. Ainsi $|(\Z/n\Z)^\times| = \varphi(n)$ et le théorème de Lagrange redonne le \textbf{théorème d'Euler} : $a^{\varphi(n)} \equiv 1 \pmod{n}$.
+\item $\Z/n\Z$ est un corps $\iff \Z/n\Z$ est intègre $\iff n$ est un nombre premier.
+\end{enumerate}
+\end{theorem}
+
+\begin{jury}[Vigilance du jury]
+La réciproque du théorème de Lagrange est \textbf{fausse} ! Le contre-exemple incontournable est le groupe alterné $\mathfrak{A}_4$ d'ordre $12$, qui ne possède aucun sous-groupe d'ordre $6$. En revanche, la réciproque est vraie pour les groupes cycliques (un unique sous-groupe de chaque ordre $d \mid n$).
+\end{jury}
+
+\end{document}

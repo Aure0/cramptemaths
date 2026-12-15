@@ -1,0 +1,60 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Groupes, quotients, actions de groupes et groupe symétrique}
+\concours{agreg}
+\chapterid{agreg-ch-01-groupes}
+\domain{Algèbre \& Géométrie}
+\order{1}
+\readingtime{35}
+\programref{Bibm@th Agrég. interne · Leçons 101, 102, 104, 108}
+\sourcelabel{Bibm@th — Groupes et actions (Agrégation interne)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+\linkedmethods{m-agreg-action-burnside,m-agreg-ordre-symetrique}
+\linkedexercises{ex-agreg-grp-1,ex-agreg-grp-2}
+\linkeddemos{demo-lagrange,demo-cauchy-groupe,demo-burnside,demo-an-simple}
+
+\begin{document}
+\maketitle
+
+La théorie des groupes (Lagrange, sous-groupes distingués, premier théorème d'isomorphisme, actions de groupes, équation aux classes, formule de Burnside et structure du groupe symétrique $\mathfrak{S}_n$) forme le premier bloc fondamental de l'Agrégation interne.
+
+\begin{objectives}
+\item Classifier les sous-groupes de $(\Z,+)$ et des groupes cycliques $\Z/n\Z$, et appliquer le théorème de Lagrange et ses limites.
+\item Exploiter le premier théorème d'isomorphisme et les actions de groupes (orbite-stabilisateur, équation aux classes, Burnside, théorème de Cauchy).
+\item Décomposer toute permutation en cycles disjoints, calculer son ordre et sa signature, et connaître la généricité de $\mathfrak{S}_n$ et $\mathfrak{A}_n$.
+\end{objectives}
+
+\section{Groupes, sous-groupes distingués et quotients}
+
+\begin{theorem}[Théorème de Lagrange et groupes cycliques]
+Soit $G$ un groupe fini. L'ordre de tout sous-groupe $H$ de $G$ divise $|G|$, et plus précisément $|G| = [G : H] \cdot |H|$. En particulier, l'ordre de tout élément $g \in G$ divise $|G|$ et $g^{|G|} = e$.
+Si $G$ est cyclique d'ordre $n$, alors pour tout diviseur $d$ de $n$, il existe un \textbf{unique} sous-groupe de $G$ d'ordre $d$ (il est cyclique) ; le nombre de générateurs de $G$ vaut $\varphi(n)$ (indicatrice d'Euler).
+\end{theorem}
+
+\begin{theorem}[Premier théorème d'isomorphisme]
+Soit $f : G \to G'$ un morphisme de groupes. Alors $\Ker(f)$ est un sous-groupe distingué de $G$ ($\forall g \in G,\; g\Ker(f)g^{-1} = \Ker(f)$) et $f$ induit un isomorphisme de groupes :
+$$G / \Ker(f) \xrightarrow{\;\sim\;} \Im(f).$$
+\end{theorem}
+
+\section{Actions de groupes et groupe symétrique}
+
+\begin{theorem}[Formule orbite-stabilisateur et formule de Burnside]
+Soit $G$ un groupe fini agissant sur un ensemble fini $X$. Pour tout $x \in X$, $|\mathcal{O}(x)| = [G : \mathrm{Stab}_G(x)] = \frac{|G|}{|\mathrm{Stab}_G(x)|}$.
+Le nombre d'orbites $|X/G|$ est donné par la \textbf{formule de Burnside} :
+$$|X/G| = \frac{1}{|G|} \sum_{g \in G} |\mathrm{Fix}(g)|, \qquad \mathrm{Fix}(g) = \{x \in X \mid g \cdot x = x\}.$$
+\end{theorem}
+
+\begin{theorem}[Décomposition en cycles disjoints et signature dans $\mathfrak{S}_n$]
+Toute permutation $\sigma \in \mathfrak{S}_n$ se décompose de manière unique (à l'ordre près) en produit de cycles à supports disjoints ; l'ordre de $\sigma$ est le $\operatorname{ppcm}$ des longueurs de ces cycles. La signature $\varepsilon : \mathfrak{S}_n \to \{-1, 1\}$ est l'unique morphisme non trivial (pour $n \ge 2$) ; un $p$-cycle a pour signature $(-1)^{p-1}$. Le groupe $\mathfrak{S}_n$ est engendré par les transpositions, et $\mathfrak{A}_n = \Ker(\varepsilon)$ est engendré par les $3$-cycles (pour $n \ge 3$) et simple pour $n \ge 5$.
+\end{theorem}
+
+\begin{counterexample}[Réciproque fausse de Lagrange]
+Le groupe alterné $\mathfrak{A}_4$ est d'ordre $12$, mais ne possède aucun sous-groupe d'ordre $6$ (un tel sous-groupe serait distingué d'indice $2$ et contiendrait les carrés de tous les éléments, donc tous les $3$-cycles qui sont au nombre de $8$, contradiction).
+\end{counterexample}
+
+\begin{jury}[Attendus du jury de l'Agrégation interne]
+Ne pas réduire la leçon 101 ou 102 à un catalogue d'énoncés : donner des applications géométriques (groupes d'isométries des polyèdres réguliers, tétraèdre $\mathfrak{A}_4$, cube $\mathfrak{S}_4$) et arithmétiques (Euler, Wilson, $n = \sum_{d \mid n} \varphi(d)$).
+\end{jury}
+
+\end{document}

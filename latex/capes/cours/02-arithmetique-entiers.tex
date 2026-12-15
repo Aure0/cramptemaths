@@ -1,0 +1,85 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Arithmétique dans $\Z$}
+\concours{capes}
+\chapterid{capes-ch-02-arithmetique}
+\domain{Algèbre \& Arithmétique}
+\order{2}
+\readingtime{30}
+\programref{Bibm@th CAPES · Mathématiques Expertes Terminale \& Licence L1--L2}
+\sourcelabel{Bibm@th — Arithmétique dans Z (CAPES)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=capes/index}
+\linkedmethods{m-capes-diophantienne,m-capes-congruences}
+\linkedexercises{ex-capes-arith-1,ex-capes-arith-2}
+\linkeddemos{demo-capes-euclide-premiers,demo-capes-bezout,demo-capes-fermat,demo-capes-fta}
+
+\begin{document}
+\maketitle
+
+L'arithmétique élémentaire dans $\Z$ est présente à tous les niveaux du secondaire (cycle 4, option Maths Expertes en Terminale) ainsi qu'aux deux épreuves écrites et à l'oral du CAPES externe.
+
+\begin{objectives}
+\item Démontrer et utiliser la division euclidienne dans $\Z$ et l'algorithme d'Euclide étendu.
+\item Appliquer les théorèmes de Bézout et de Gauss pour résoudre les équations diophantiennes $ax + by = c$.
+\item Maîtriser le calcul modulaire dans $\Z/n\Z$, le petit théorème de Fermat et la décomposition en facteurs premiers.
+\end{objectives}
+
+\section{Division euclidienne, PGCD et PPCM}
+
+\begin{theorem}[Division euclidienne dans $\Z$]
+Pour tous $a \in \Z$ et $b \in \N^*$, il existe un unique couple $(q, r) \in \Z \times \N$ tel que
+$$a = bq + r \qquad \text{et} \qquad 0 \le r < b.$$
+\end{theorem}
+
+\begin{proof}
+Existence : l'ensemble $E = \{a - bk \mid k \in \Z\} \cap \N$ est non vide (si $a \ge 0$, $a \in E$ ; si $a < 0$, $a - ba = a(1-b) \ge 0 \in E$). Soit $r = \min E = a - bq$. Si $r \ge b$, alors $0 \le r - b = a - b(q+1) \in E$ et $r - b < r$, contredisant la minimalité de $r$. Unicité : si $bq + r = bq' + r'$, alors $b(q-q') = r' - r$ avec $|r' - r| < b$, d'où $q = q'$ et $r = r'$.
+\end{proof}
+
+\begin{theorem}[Identité de Bézout et théorème de Gauss]
+Soient $a, b \in \Z$ non tous deux nuls et $d = \gcd(a, b)$.
+\begin{enumerate}
+\item Il existe $(u, v) \in \Z^2$ tel que $au + bv = d$. En particulier, $\gcd(a,b) = 1 \iff \exists (u,v) \in \Z^2,\; au + bv = 1$.
+\item \textbf{Lemme de Gauss :} si $a \mid bc$ et $\gcd(a,b) = 1$, alors $a \mid c$.
+\item Si $a \mid n$, $b \mid n$ et $\gcd(a,b) = 1$, alors $ab \mid n$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+L'ensemble $I = \{au + bv \mid (u,v) \in \Z^2\} \cap \N^*$ est non vide, donc admet un minimum $d_0 = au_0 + bv_0 > 0$. La division euclidienne de $a$ par $d_0$ donne un reste $r = a - qd_0 \in I \cup \{0\}$ avec $0 \le r < d_0$, donc $r = 0$ et $d_0 \mid a$ (et de même $d_0 \mid b$). Tout diviseur commun à $a$ et $b$ divise $au_0 + bv_0 = d_0$, d'où $d_0 = \gcd(a,b)$. Pour Gauss : $au + bv = 1 \implies acu + bcv = c$ ; comme $a \mid acu$ et $a \mid bc$, on obtient $a \mid c$.
+\end{proof}
+
+\begin{proposition}[Lien entre PGCD et PPCM]
+Pour tous entiers non nuls $a, b \in \Z^*$, $\gcd(a,b) \cdot \operatorname{ppcm}(a,b) = |ab|$.
+\end{proposition}
+
+\section{Nombres premiers et congruences}
+
+\begin{theorem}[Théorème fondamental de l'arithmétique]
+Tout entier $n \ge 2$ s'écrit de manière unique, à l'ordre des facteurs près, comme produit de nombres premiers :
+$$n = \prod_{p \in \mathcal{P}} p^{v_p(n)},$$
+où la valuation $p$-adique $v_p(n) \in \N$ est nulle sauf pour un nombre fini de nombres premiers $p$.
+\end{theorem}
+
+\begin{proposition}[Calcul par les valuations $p$-adiques]
+Pour $a, b \in \N^*$ : $a \mid b \iff \forall p \in \mathcal{P},\; v_p(a) \le v_p(b)$. De plus,
+$$v_p(\gcd(a,b)) = \min(v_p(a), v_p(b)), \qquad v_p(\operatorname{ppcm}(a,b)) = \max(v_p(a), v_p(b)).$$
+\end{proposition}
+
+\begin{theorem}[Petit théorème de Fermat]
+Soit $p$ un nombre premier. Pour tout $a \in \Z$, $a^p \equiv a \pmod p$. Si de plus $p \nmid a$, alors $a^{p-1} \equiv 1 \pmod p$.
+\end{theorem}
+
+\begin{proof}
+Pour $a \in \N$, récurrence sur $a$ grâce à la formule du binôme : $(a+1)^p = a^p + 1 + \sum_{k=1}^{p-1} \binom{p}{k} a^k$. Or pour $1 \le k \le p-1$, $p \mid \binom{p}{k}$ car $k\binom{p}{k} = p\binom{p-1}{k-1}$ et $\gcd(p, k) = 1$ (lemme de Gauss). Donc $(a+1)^p \equiv a^p + 1 \equiv a + 1 \pmod p$. Le cas $a < 0$ s'en déduit en ajoutant un multiple de $p$. Si $p \nmid a$, on simplifie $a(a^{p-1} - 1) \equiv 0 \pmod p$ par Gauss.
+\end{proof}
+
+\begin{counterexample}[Réciproque fausse de Fermat : nombres de Carmichael]
+$561 = 3 \times 11 \times 17$ n'est pas premier, mais vérifie $a^{561} \equiv a \pmod{561}$ pour tout $a \in \Z$.
+\end{counterexample}
+
+\begin{jury}[Point de vigilance du jury du CAPES]
+Une équation de congruence $ax \equiv b \pmod n$ ne se simplifie par $a$ que si $\gcd(a, n) = 1$ ! Par exemple $2x \equiv 2 \pmod 6$ admet les solutions $x \equiv 1 \pmod 3$, c'est-à-dire $x \equiv 1$ ou $4 \pmod 6$.
+\end{jury}
+
+\end{document}

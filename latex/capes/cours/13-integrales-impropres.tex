@@ -1,0 +1,68 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Intégrales impropres (généralisées) et fonctions définies par une intégrale}
+\concours{capes}
+\chapterid{capes-ch-13-integrales-impropres}
+\domain{Analyse}
+\order{13}
+\readingtime{30}
+\programref{Bibm@th CAPES · Analyse L2--L3 (Intégrales généralisées)}
+\sourcelabel{Bibm@th — Intégrales impropres (CAPES)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=capes/index}
+\linkedmethods{m-capes-integrale-impropre}
+\linkedexercises{ex-capes-impropre-1}
+\linkeddemos{demo-gauss-integrale,demo-dirichlet-int}
+
+\begin{document}
+\maketitle
+
+Les intégrales généralisées sur un intervalle semi-ouvert ou infini interviennent constamment en analyse et en probabilités continues (lois à densité, fonction Gamma, intégrale de Gauss).
+
+\begin{objectives}
+\item Déterminer la nature d'une intégrale impropre en repérant toutes les bornes problématiques et en appliquant les critères de comparaison.
+\item Connaître les intégrales de Riemann en $0$, en un point fini et en $+\infty$, ainsi que l'intégrale de Bertrand et de Gauss.
+\item Appliquer l'IPP et le changement de variable dans le cadre des intégrales généralisées.
+\end{objectives}
+
+\section{Définition et intégrales de référence}
+
+\begin{definition}[Convergence d'une intégrale impropre]
+Soit $f : [a, b[ \to \C$ continue par morceaux ($b \in ]a, +\infty]$). On dit que $\int_a^b f(t)\,dt$ \textbf{converge} si la limite $\lim_{x \to b^-} \int_a^x f(t)\,dt$ existe et est finie. Pour un intervalle ouvert $]a, b[$, on choisit $c \in ]a, b[$ et on exige la convergence séparée de $\int_a^c f$ et $\int_c^b f$.
+\end{definition}
+
+\begin{theorem}[Intégrales de Riemann et de référence]
+\begin{itemize}
+\item En $+\infty$ ($a > 0$) : $\int_a^{+\infty} \frac{dt}{t^\alpha}$ converge $\iff \alpha > 1$.
+\item En $0^+$ ($b > 0$) : $\int_0^b \frac{dt}{t^\alpha}$ converge $\iff \alpha < 1$.
+\item En $0^+$ : $\int_0^1 \ln(t)\,dt = -1$ (converge).
+\item En $+\infty$ : $\int_0^{+\infty} e^{-\lambda t}\,dt = \frac{1}{\lambda}$ ($\lambda > 0$) et $\int_{-\infty}^{+\infty} e^{-t^2}\,dt = \sqrt{\pi}$ (intégrale de Gauss).
+\end{itemize}
+\end{theorem}
+
+\section{Critères de convergence et techniques de calcul}
+
+\begin{theorem}[Comparaison pour les fonctions positives et convergence absolue]
+\begin{enumerate}
+\item Si $0 \le f \le g$ sur $[a, b[$ (ou $f = O(g)$ au voisinage de $b$), la convergence de $\int_a^b g$ implique celle de $\int_a^b f$.
+\item Si $f, g \ge 0$ et $f \sim_b g$, alors $\int_a^b f$ et $\int_a^b g$ sont de même nature.
+\item Toute fonction absolument intégrable ($\int_a^b |f(t)|\,dt < +\infty$) est intégrable (son intégrale converge).
+\end{enumerate}
+\end{theorem}
+
+\begin{proposition}[Changement de variable et IPP en intégrale impropre]
+\begin{enumerate}
+\item Si $\varphi : ]\alpha, \beta[ \to ]a, b[$ est un $\mathcal{C}^1$-difféomorphisme strictement croissant, alors $\int_a^b f(x)\,dx$ et $\int_\alpha^\beta f(\varphi(t))\varphi'(t)\,dt$ sont de même nature et égales en cas de convergence.
+\item Si $u, v \in \mathcal{C}^1([a, b[)$ et si $\lim_{t \to b^-} u(t)v(t)$ existe et est finie, alors $\int_a^b u'v$ et $\int_a^b uv'$ sont de même nature et $\int_a^b u'v = [uv]_a^b - \int_a^b uv'$.
+\end{enumerate}
+\end{proposition}
+
+\begin{counterexample}[Une fonction intégrable sur $\R_+$ ne tend pas forcément vers $0$ !]
+Construire une fonction continue positive $f$ constituée de pics triangulaires de hauteur $1$ et de base $2^{-n}$ centrés en $n \in \N^*$ : $\int_0^{+\infty} f(t)\,dt = \sum_{n=1}^{+\infty} \frac{1}{2^{n+1}} = \frac{1}{2} < +\infty$, pourtant $f(n) = 1 \not\to 0$.
+\end{counterexample}
+
+\begin{jury}[Point de vigilance du jury]
+Toujours \textbf{couper l'intégrale} s'il y a deux bornes problématiques (ex. $\int_0^{+\infty} \frac{dt}{t^\alpha(1+t)}$ doit être étudiée en $0^+$ ET en $+\infty$ séparément). Ne jamais écrire $\int_{-\infty}^{+\infty} f = \lim_{A \to +\infty} \int_{-A}^A f$ (la valeur principale peut exister pour $f(t) = t$ alors que l'intégrale diverge !).
+\end{jury}
+
+\end{document}

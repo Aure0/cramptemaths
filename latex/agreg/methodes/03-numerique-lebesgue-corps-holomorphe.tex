@@ -1,0 +1,178 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Fiches Méthodes Agrégation Interne (Tome 3) — Numérique, Lebesgue, Extensions de corps \& Résidus}
+\concours{agreg}
+\domain{Méthodologie}
+\sourcelabel{Bibm@th Agrég. interne \& Exo7 L3 — Fiches méthodes complémentaires}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+
+\begin{document}
+\maketitle
+
+\begin{method}[Analyser la convergence de Newton-Raphson et des quadratures composites]
+\meta{id}{m-agreg-newton-quadrature}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-23-numerique}
+\meta{domain}{Analyse numérique}
+\meta{whentouse}{Pour prouver la convergence quadratique d'une suite $x_{n+1} = x_n - f(x_n)/f'(x_n)$ ou majorer l'erreur d'une formule de quadrature (trapèzes, Simpson).}
+\meta{exercises}{ex-agreg-num-1,ex-agreg-num-2}
+\begin{enumerate}
+\item Pour Newton : écrire $x_{n+1} - \alpha = \frac{f'(x_n)(x_n - \alpha) - (f(x_n) - f(\alpha))}{f'(x_n)}$ puis appliquer Taylor-Lagrange à l'ordre $2$ entre $x_n$ et $\alpha$.
+\item En déduire $|x_{n+1} - \alpha| \le \frac{M_2}{2 m_1} |x_n - \alpha|^2$ sur un voisinage où $|f'| \ge m_1 > 0$ et $|f''| \le M_2$.
+\item Si $f$ est convexe strictement croissante, montrer directement par convexité que $x_n \ge \alpha$ et que $(x_n)$ est décroissante.
+\item Pour une quadrature élémentaire sur $[a, b]$ : déterminer le degré d'exactitude $d$ (tester $1, x, x^2, \dots$) puis utiliser le noyau de Peano ou une IPP sur $\int_a^b \varphi(t) f^{(d+1)}(t)\,dt$.
+\end{enumerate}
+\begin{workedexample}
+Montrer que la suite de Héron $x_{n+1} = \frac{1}{2}(x_n + \frac{2}{x_n})$ ($x_0 = 2$) approche $\sqrt{2}$ quadratiquement.
+\begin{solution}
+$x_{n+1} - \sqrt{2} = \frac{(x_n - \sqrt{2})^2}{2 x_n}$. Par récurrence $x_n \ge \sqrt{2} > 1$, donc $0 \le x_{n+1} - \sqrt{2} \le \frac{1}{2\sqrt{2}}(x_n - \sqrt{2})^2$, ce qui donne une convergence quadratique globale dès $x_0 > 0$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Si $\alpha$ est racine \textbf{multiple} de $f$ ($f'(\alpha) = 0$), la convergence de Newton n'est plus quadratique mais seulement linéaire !
+\end{jury}
+\end{method}
+
+\begin{method}[Construire un polynôme d'interpolation de Lagrange et majorer l'erreur]
+\meta{id}{m-agreg-interpolation-lagrange}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-23-numerique}
+\meta{domain}{Analyse numérique}
+\meta{whentouse}{Pour interpoler une fonction ou des données en $n + 1$ points distincts et choisir des nœuds minimisant l'erreur uniforme.}
+\meta{exercises}{ex-agreg-num-2}
+\begin{enumerate}
+\item Écrire les polynômes de base $L_k(X) = \prod_{j \neq k} \frac{X - x_j}{x_k - x_j}$ (ou utiliser les différences divisées de Newton si on ajoute un point).
+\item Pour majorer $|f(x) - P(x)|$, appliquer la formule d'erreur $\frac{\|f^{(n+1)}\|_\infty}{(n+1)!} \prod_{k=0}^n |x - x_k|$.
+\item Sur $[-1, 1]$, utiliser les racines du polynôme de Tchebychev $T_{n+1}(x) = \cos((n+1)\arccos x)$, qui vérifie $\|T_{n+1}\|_\infty = 1$ avec coefficient dominant $2^n$, d'où $\max_{[-1,1]} \prod |x - x_k| = 2^{-n}$.
+\end{enumerate}
+\begin{workedexample}
+Majorer l'erreur d'interpolation de $\sin$ sur $[-1, 1]$ en $5$ nœuds de Tchebychev.
+\begin{solution}
+Ici $n = 4$ ($5$ points), $\|f^{(5)}\|_\infty = \|\cos\|_\infty = 1$, et $\max_{[-1,1]} \prod_{k=0}^4 |x - x_k| = 2^{-4} = \frac{1}{16}$. L'erreur uniforme est donc majorée par $\frac{1}{5! \cdot 16} = \frac{1}{1920} < 5{,}3 \times 10^{-4}$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne pas oublier que l'unicité du polynôme d'interpolation tient au degré $\le n$ (un polynôme de degré $\le n$ ayant $n + 1$ racines distinctes est nul).
+\end{jury}
+\end{method}
+
+\begin{method}[Factoriser une matrice symétrique définie positive (Cholesky) ou générale (LU)]
+\meta{id}{m-agreg-lu-cholesky}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-23-numerique}
+\meta{domain}{Analyse numérique}
+\meta{whentouse}{Pour prouver qu'une matrice est définie positive, résoudre efficacement $AX = B$ ou estimer un déterminant.}
+\meta{exercises}{ex-agreg-num-3}
+\begin{enumerate}
+\item Vérifier que tous les mineurs principaux dominants $\Delta_k = \det(A_k)$ sont non nuls (pour LU) ou strictement positifs (critère de Sylvester pour Cholesky).
+\item Pour Cholesky ($A = L L^T$), identifier colonne par colonne : $\ell_{j,j} = \sqrt{a_{j,j} - \sum_{k < j} \ell_{j,k}^2}$ puis $\ell_{i,j} = \frac{1}{\ell_{j,j}}\!\left(a_{i,j} - \sum_{k < j} \ell_{i,k}\ell_{j,k}\right)$ pour $i > j$.
+\item Pour résoudre $AX = B$, résoudre deux systèmes triangulaires $LY = B$ (descente) puis $L^T X = Y$ (remontée), en $O(n^2)$ opérations.
+\end{enumerate}
+\begin{workedexample}
+Factorisation de Cholesky de $A = \begin{pmatrix} 4 & 2 \\ 2 & 5 \end{pmatrix}$.
+\begin{solution}
+$\Delta_1 = 4 > 0$, $\Delta_2 = 16 > 0$, donc $A \in \mathcal{S}_2^{++}(\R)$. On trouve $\ell_{11} = 2$, $\ell_{21} = \frac{2}{2} = 1$, $\ell_{22} = \sqrt{5 - 1^2} = 2$, d'où $L = \begin{pmatrix} 2 & 0 \\ 1 & 2 \end{pmatrix}$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Préciser que $\det(A) = (\det L)^2 = \prod_{i=1}^n \ell_{i,i}^2 > 0$, ce qui fournit un algorithme numériquement stable pour le calcul de déterminants symétriques définis positifs.
+\end{jury}
+\end{method}
+
+\begin{method}[Passer à la limite sous le signe intégral (Beppo Levi, Fatou, CVD, Fubini)]
+\meta{id}{m-agreg-lebesgue-cvd}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-24-lebesgue}
+\meta{domain}{Analyse}
+\meta{whentouse}{Pour calculer $\lim_{n \to \infty} \int f_n\,d\mu$, permuter $\sum$ et $\int$, ou permuter deux intégrales.}
+\meta{exercises}{ex-agreg-leb-1,ex-agreg-leb-2}
+\begin{enumerate}
+\item Si les fonctions sont positives et forment une suite croissante (ou une série à termes positifs) : appliquer \textbf{Beppo Levi} (aucune domination requise !).
+\item Si les fonctions changent de signe ou ne sont pas monotones : chercher une fonction dominante $g \in L^1$ indépendante de $n$ telle que $|f_n| \le g$ p.p. et appliquer la \textbf{convergence dominée de Lebesgue}.
+\item Pour une série de fonctions $\sum u_n$ non positives : vérifier $\sum_{n=0}^{+\infty} \int |u_n|\,d\mu < +\infty$ (théorème d'intégration terme à terme de Fubini-Lebesgue).
+\item Pour intervertir deux intégrales : vérifier d'abord la finitude de $\iint |f|\,d\mu d\nu$ via \textbf{Tonelli}, puis conclure par \textbf{Fubini}.
+\end{enumerate}
+\begin{workedexample}
+Calculer $\lim_{n \to \infty} \int_0^n \left(1 - \frac{t}{n}\right)^n t^{\alpha - 1}\,dt$ pour $\alpha > 0$.
+\begin{solution}
+On pose $f_n(t) = \mathbf{1}_{[0, n]}(t)\left(1 - \frac{t}{n}\right)^n t^{\alpha - 1}$. Pour tout $t > 0$, $f_n(t) \to e^{-t} t^{\alpha - 1}$. De plus, comme $\ln(1 - u) \le -u$ sur $[0, 1[$, on a $0 \le f_n(t) \le e^{-t} t^{\alpha - 1} \in L^1(\R_+)$. Par convergence dominée, la limite vaut $\int_0^{+\infty} e^{-t} t^{\alpha - 1}\,dt = \Gamma(\alpha)$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Toujours penser à l'indicatrice $\mathbf{1}_{[0, n]}(t)$ pour ramener une intégrale à borne variable $\int_0^n$ sur un domaine fixe $\R_+$ avant d'appliquer la CVD !
+\end{jury}
+\end{method}
+
+\begin{method}[Utiliser les inégalités de Hölder, Cauchy-Schwarz et Minkowski dans $L^p$]
+\meta{id}{m-agreg-lp-holder}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-24-lebesgue}
+\meta{domain}{Analyse}
+\meta{whentouse}{Pour comparer les normes $L^p$ sur un espace de mesure finie, prouver la log-convexité de $p \mapsto \|f\|_p$ ou majorer une intégrale produit.}
+\meta{exercises}{ex-agreg-leb-3}
+\begin{enumerate}
+\item Identifier les exposants conjugués $(p, q)$ vérifiant $\frac{1}{p} + \frac{1}{q} = 1$ (avec $1/\infty = 0$).
+\item Sur un espace de mesure finie ($\mu(X) < +\infty$) et $1 \le r < s \le +\infty$, appliquer Hölder à $|f|^r \cdot 1$ avec exposants $p = s/r$ et $q = \frac{s}{s-r}$ pour obtenir $\|f\|_r \le \mu(X)^{\frac{1}{r} - \frac{1}{s}} \|f\|_s$ (d'où $L^s \subset L^r$).
+\item Pour prouver l'interpolation $\|f\|_r \le \|f\|_p^\theta \|f\|_q^{1-\theta}$ avec $\frac{1}{r} = \frac{\theta}{p} + \frac{1-\theta}{q}$, écrire $|f|^r = |f|^{\theta r} |f|^{(1-\theta)r}$ et appliquer Hölder avec $\frac{p}{\theta r}$ et $\frac{q}{(1-\theta)r}$.
+\end{enumerate}
+\begin{workedexample}
+Montrer que sur $[0, 1]$, $\|f\|_1 \le \|f\|_2 \le \|f\|_\infty$ et que $\lim_{p \to \infty} \|f\|_p = \|f\|_\infty$.
+\begin{solution}
+Par Cauchy-Schwarz, $\int_0^1 |f|\cdot 1 \le \|f\|_2 \cdot \|1\|_2 = \|f\|_2$, et $\int_0^1 |f|^2 \le \|f\|_\infty^2$. Pour la limite, $\|f\|_p \le \|f\|_\infty$, et pour tout $\eps > 0$, $A_\eps = \{|f| \ge \|f\|_\infty - \eps\}$ vérifie $\mu(A_\eps) > 0$, d'où $\|f\|_p \ge (\|f\|_\infty - \eps) \mu(A_\eps)^{1/p} \to \|f\|_\infty - \eps$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Attention au sens des inclusions : sur $[0, 1]$ (mesure finie), $L^\infty \subset L^2 \subset L^1$ ; sur $\N$ (mesure de comptage), c'est l'inverse $\ell^1 \subset \ell^2 \subset \ell^\infty$ ; sur $\R$, aucune inclusion entre $L^1(\R)$ et $L^2(\R)$ !
+\end{jury}
+\end{method}
+
+\begin{method}[Calculer le degré d'une extension de corps et appliquer le théorème de Wantzel]
+\meta{id}{m-agreg-corps-degre-wantzel}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-25-extensions}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{whentouse}{Pour calculer $[K(\alpha, \beta) : K]$, trouver un polynôme minimal ou prouver qu'un nombre réel n'est pas constructible à la règle et au compas.}
+\meta{exercises}{ex-agreg-ext-1,ex-agreg-ext-2,ex-agreg-ext-3}
+\begin{enumerate}
+\item Trouver un polynôme annulateur unitaire $P \in K[X]$ de $\alpha$.
+\item Prouver que $P$ est \textbf{irréductible} dans $K[X]$ (critère d'Eisenstein, réduction modulo $p$, ou absence de racine rationnelle si $\deg P \in \{2, 3\}$). Alors $P = \Pi_{\alpha, K}$ et $[K(\alpha) : K] = \deg P$.
+\item Pour une extension composée $K(\alpha, \beta)$, appliquer la base télescopique $[K(\alpha, \beta) : K] = [K(\alpha, \beta) : K(\alpha)] \cdot [K(\alpha) : K]$.
+\item Pour prouver la non-constructibilité d'un nombre $x$, montrer que $[\Q(x) : \Q]$ n'est pas une puissance de $2$ (Wantzel).
+\end{enumerate}
+\begin{workedexample}
+Prouver que $\cos(2\pi/7)$ n'est pas constructible (donc l'heptagone régulier ne l'est pas).
+\begin{solution}
+Soit $\zeta = e^{2i\pi/7}$ et $x = 2\cos(2\pi/7) = \zeta + \zeta^{-1}$. Comme $\sum_{k=0}^6 \zeta^k = 0$, en divisant par $\zeta^3$ on obtient $x^3 + x^2 - 2x - 1 = 0$. Le polynôme $P(X) = X^3 + X^2 - 2X - 1$ n'a aucune racine rationnelle (les seules candidates $\pm 1$ vérifient $P(1) = -1, P(-1) = 1$), donc il est irréductible sur $\Q$. Ainsi $[\Q(\cos(2\pi/7)) : \Q] = 3 \neq 2^k$, impossible par Wantzel.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Pour un polynôme de degré $4$, l'absence de racine rationnelle ne suffit PAS à prouver l'irréductibilité sur $\Q$ : il faut aussi écarter une factorisation en deux facteurs de degré $2$ (ex. $X^4 + 4 = (X^2 - 2X + 2)(X^2 + 2X + 2)$).
+\end{jury}
+\end{method}
+
+\begin{method}[Calculer une intégrale réelle par le théorème des résidus]
+\meta{id}{m-agreg-residus-integrales}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-26-holomorphe}
+\meta{domain}{Analyse}
+\meta{whentouse}{Pour calculer $\int_{-\infty}^{+\infty} R(x)\,dx$, $\int_{-\infty}^{+\infty} R(x)\cos(\omega x)\,dx$ ou $\int_0^{2\pi} R(\cos\theta, \sin\theta)\,d\theta$.}
+\meta{exercises}{ex-agreg-holo-1,ex-agreg-holo-2,ex-agreg-holo-3}
+\begin{enumerate}
+\item Choisir la fonction méromorphe $f(z)$ (remplacer $\cos(\omega x)$ par $e^{i\omega z}$ si $\omega > 0$) et un lacet fermé $\gamma_R$ adapté (demi-cercle supérieur $[-R, R] \cup C_R^+$ ou cercle unité pour les intégrales trigonométriques).
+\item Recenser tous les pôles de $f$ situés \textbf{strictement à l'intérieur} du contour $\gamma_R$ et calculer chaque résidu.
+\item Appliquer le théorème des résidus : $\int_{\gamma_R} f(z)\,dz = 2i\pi \sum \operatorname{Res}(f, a_k)$.
+\item Montrer que la contribution de l'arc $C_R^+$ tend vers $0$ quand $R \to +\infty$ (inégalité $ML$ si $|f(z)| = O(1/|z|^2)$, ou lemme de Jordan pour $e^{i\omega z} g(z)$ avec $g(z) \to 0$).
+\end{enumerate}
+\begin{workedexample}
+Calculer $I = \int_{-\infty}^{+\infty} \frac{dx}{(1 + x^2)^2}$.
+\begin{solution}
+Sur le demi-cercle supérieur, $f(z) = \frac{1}{(z - i)^2(z + i)^2}$ a un unique pôle double en $z = i$. Son résidu vaut $\left.\frac{d}{dz}\!\left(\frac{1}{(z + i)^2}\right)\right|_{z=i} = \frac{-2}{(2i)^3} = \frac{1}{4i}$. L'intégrale sur $C_R^+$ est majorée par $\frac{\pi R}{(R^2 - 1)^2} \to 0$, d'où $I = 2i\pi \cdot \frac{1}{4i} = \frac{\pi}{2}$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Vérifier toujours l'\textbf{orientation positive} (sens trigonométrique) du lacet et s'assurer qu'aucun pôle ne se trouve sur le contour lui-même !
+\end{jury}
+\end{method}
+
+\end{document}

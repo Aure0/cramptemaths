@@ -1,0 +1,382 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Fiches Méthodes Agrégation Interne — Algèbre et Géométrie}
+\concours{agreg}
+\domain{Algèbre \& Géométrie}
+\sourcelabel{Bibm@th — Fiches méthodes Agrégation interne Algèbre \& Géométrie}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+
+\begin{document}
+\maketitle
+
+\section{Groupes, anneaux, corps et polynômes}
+
+\begin{method}[Exploiter une action de groupe (orbites, équation aux classes, Burnside)]
+\meta{id}{m-agreg-action-burnside}
+\meta{chapterid}{agreg-ch-01-groupes}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{whentouse}{Pour dénombrer des configurations à symétrie près (colliers, coloriages), étudier le centre d'un $p$-groupe, ou prouver la simplicité/structure d'un groupe fini.}
+\meta{exercises}{ex-agreg-grp-1}
+\begin{enumerate}
+\item Définir explicitement le groupe $G$, l'ensemble $X$ et la loi d'action $(g,x) \mapsto g \cdot x$, en vérifiant $e \cdot x = x$ et $(gh)\cdot x = g \cdot (h \cdot x)$.
+\item Relier orbite et stabilisateur : $|G \cdot x| = [G : \operatorname{Stab}_G(x)] = \frac{|G|}{|\operatorname{Stab}_G(x)|}$ (en particulier, le cardinal d'une orbite divise $|G|$).
+\item \textbf{Équation aux classes} (pour l'action par conjugaison de $G$ sur lui-même) : $|G| = |Z(G)| + \sum [G : C_G(x_i)]$ ; pour un $p$-groupe non trivial, en déduire $p \mid |Z(G)|$ donc $Z(G) \neq \{e\}$.
+\item \textbf{Formule de Burnside} : le nombre d'orbites vaut $\frac{1}{|G|} \sum_{g \in G} |\operatorname{Fix}(g)|$. Classer les éléments $g \in G$ par type de conjugaison pour calculer $|\operatorname{Fix}(g)|$ rapidement.
+\end{enumerate}
+\begin{workedexample}
+Combien existe-t-il de colliers de $6$ perles bicolores à rotation près ?
+\begin{solution}
+Le groupe cyclique $G = \Z/6\Z$ agit sur l'ensemble $X$ des $2^6 = 64$ coloriages.
+L'identité fixe $2^6 = 64$ coloriages ; les $2$ rotations d'ordre $6$ ($k=1,5$) fixent $2^1 = 2$ coloriages ; les $2$ rotations d'ordre $3$ ($k=2,4$) fixent $2^2 = 4$ coloriages ; la rotation d'ordre $2$ ($k=3$) fixe $2^3 = 8$ coloriages.
+Par Burnside, le nombre de colliers est $\frac{1}{6}(64 + 2\times 2 + 2\times 4 + 8) = \frac{84}{6} = 14$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne pas confondre l'action du groupe cyclique (rotations seules) et celle du groupe diédral $D_n$ (rotations + retournements).
+\end{jury}
+\end{method}
+
+\begin{method}[Calculer dans le groupe symétrique $\mathfrak{S}_n$ (décomposition, ordre, signature, conjugaison)]
+\meta{id}{m-agreg-ordre-symetrique}
+\meta{chapterid}{agreg-ch-01-groupes}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{whentouse}{Pour déterminer l'ordre, la signature, le centralisateur ou la classe de conjugaison d'une permutation, ou étudier $\mathfrak{A}_n$.}
+\meta{exercises}{ex-agreg-grp-2}
+\begin{enumerate}
+\item Décomposer $\sigma \in \mathfrak{S}_n$ en produit de \textbf{cycles à supports disjoints} $c_1 \cdots c_r$ de longueurs $\ell_1, \dots, \ell_r$ (ces cycles commutent).
+\item En déduire immédiatement l'ordre : $\operatorname{ord}(\sigma) = \operatorname{ppcm}(\ell_1, \dots, \ell_r)$, et la signature : $\varepsilon(\sigma) = \prod_{i=1}^r (-1)^{\ell_i - 1}$.
+\item Deux permutations sont conjuguées dans $\mathfrak{S}_n$ ssi elles ont la même structure cyclique ; pour un $p$-cycle $(a_1 \dots a_p)$, $\tau (a_1 \dots a_p) \tau^{-1} = (\tau(a_1) \dots \tau(a_p))$.
+\item Pour étudier $\mathfrak{A}_n$ ($n \ge 3$), utiliser le fait que $\mathfrak{A}_n$ est engendré par les $3$-cycles (et pour $n \ge 5$, tous les $3$-cycles sont conjugués dans $\mathfrak{A}_n$).
+\end{enumerate}
+\begin{workedexample}
+Déterminer l'ordre et la signature de $\sigma = (1\;3\;5\;2)(4\;6\;7)(1\;4) \in \mathfrak{S}_7$.
+\begin{solution}
+Attention, les cycles ne sont pas disjoints : on calcule les images successives ($1 \mapsto 4 \mapsto 6 \mapsto 7 \mapsto 4$... non : $1 \mapsto 4 \mapsto 6$, $6 \mapsto 7$, $7 \mapsto 4 \mapsto 4$... recomposons de droite à gauche) : $1 \mapsto 4 \mapsto 6$, $6 \mapsto 7$, $7 \mapsto 4$, $4 \mapsto 1 \mapsto 3$, $3 \mapsto 5$, $5 \mapsto 2$, $2 \mapsto 1$.
+Ainsi $\sigma = (1\;6\;7\;4\;3\;5\;2)$ est un $7$-cycle ! Son ordre est $7$ et sa signature est $(-1)^{7-1} = +1$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne jamais calculer l'ordre avant d'avoir rendu les supports des cycles strictement disjoints !
+\end{jury}
+\end{method}
+
+\begin{method}[Appliquer le théorème chinois dans $\Z/n\Z$ et calculer l'indicatrice d'Euler]
+\meta{id}{m-agreg-chinois}
+\meta{chapterid}{agreg-ch-02-anneaux-corps}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{whentouse}{Pour résoudre un système de congruences, dénombrer les solutions d'une équation polynomiale modulo $n$ ou calculer $(\Z/n\Z)^\times$.}
+\meta{exercises}{ex-agreg-ann-1}
+\begin{enumerate}
+\item Factoriser $n = \prod_{i=1}^r p_i^{\alpha_i}$ en facteurs premiers ; par le théorème chinois, l'anneau $\Z/n\Z$ est isomorphe à $\prod_{i=1}^r \Z/p_i^{\alpha_i}\Z$.
+\item Pour résoudre $x \equiv a_i \pmod{m_i}$ ($m_i$ deux à deux premiers entre eux), poser $M = \prod m_i$, $M_i = M/m_i$, calculer l'inverse $y_i$ de $M_i$ modulo $m_i$ (Bézout) et écrire $x \equiv \sum a_i M_i y_i \pmod M$.
+\item Pour compter les solutions de $P(x) \equiv 0 \pmod n$, compter les solutions $N_i$ modulo chaque $p_i^{\alpha_i}$ et multiplier : $N = \prod N_i$.
+\item Pour les inversibles, $(\Z/n\Z)^\times \simeq \prod (\Z/p_i^{\alpha_i}\Z)^\times$, d'où la multiplicativité de $\varphi(n)$ et la formule $\varphi(n) = n \prod_{p \mid n}(1 - 1/p)$.
+\end{enumerate}
+\begin{workedexample}
+Déterminer le nombre de solutions de $x^2 \equiv 1 \pmod{24}$.
+\begin{solution}
+Comme $24 = 8 \times 3$ avec $\gcd(8,3)=1$, $\Z/24\Z \simeq \Z/8\Z \times \Z/3\Z$.
+Dans $\Z/3\Z$ (corps), $x^2 \equiv 1$ a $2$ solutions ($\pm 1$). Dans $\Z/8\Z$, les carrés impairs vérifient tous $x^2 \equiv 1 \pmod 8$, donc $4$ solutions ($1,3,5,7$).
+Par le théorème chinois, il y a exactement $2 \times 4 = 8$ solutions modulo $24$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Bien noter que $(\Z/p^\alpha\Z)^\times$ est cyclique pour tout $p$ premier impair, mais $(\Z/8\Z)^\times \simeq (\Z/2\Z)^2$ n'est pas cyclique.
+\end{jury}
+\end{method}
+
+\begin{method}[Construire et manipuler un corps fini $\F_q$ et son groupe multiplicatif]
+\meta{id}{m-agreg-corps-finis}
+\meta{chapterid}{agreg-ch-02-anneaux-corps}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{whentouse}{Pour construire $\F_{p^n}$, factoriser $X^{p^n} - X$ sur $\F_p$, ou étudier les carrés et sommes de carrés dans $\F_q$.}
+\meta{exercises}{ex-agreg-ann-2}
+\begin{enumerate}
+\item Pour construire $\F_{p^n}$, trouver un polynôme irréductible $P \in \F_p[X]$ de degré $n$ ; alors $\F_p[X]/(P) \simeq \F_{p^n}$ (de dimension $n$ sur $\F_p$).
+\item Utiliser la cyclicité de $\F_q^\times$ (d'ordre $q-1$) et le morphisme de Frobenius $\operatorname{Frob} : x \mapsto x^p$ (automorphisme de $\F_q$ fixant $\F_p$).
+\item Pour les carrés en caractéristique $p \neq 2$ : $x \mapsto x^2$ est un endomorphisme de $\F_q^\times$ de noyau $\{\pm 1\}$, donc il y a $\frac{q-1}{2}$ carrés non nuls, caractérisés par le critère d'Euler $x^{(q-1)/2} = 1$.
+\item Les sous-corps de $\F_{p^n}$ sont exactement les $\F_{p^d}$ pour $d \mid n$, et $X^{p^n} - X$ est le produit de tous les polynômes unitaires irréductibles sur $\F_p$ de degré divisant $n$.
+\end{enumerate}
+\begin{workedexample}
+Montrer que tout élément de $\F_q$ ($q$ impair) est somme de deux carrés dans $\F_q$.
+\begin{solution}
+Soit $S = \{x^2 \mid x \in \F_q\}$. Comme $0 \in S$ et qu'il y a $\frac{q-1}{2}$ carrés non nuls, $|S| = \frac{q+1}{2}$.
+Pour tout $a \in \F_q$, l'ensemble $a - S = \{a - y^2 \mid y \in \F_q\}$ a aussi pour cardinal $\frac{q+1}{2}$.
+Puisque $|S| + |a - S| = q + 1 > |\F_q|$, les deux ensembles ne peuvent être disjoints : il existe $x, y \in \F_q$ tels que $x^2 = a - y^2$, soit $a = x^2 + y^2$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Toujours vérifier la caractéristique $p \neq 2$ avant d'écrire $|\{\pm 1\}| = 2$ (en caractéristique $2$, le Frobenius $x \mapsto x^2$ est bijectif donc tout élément est un carré).
+\end{jury}
+\end{method}
+
+\begin{method}[Tester l'irréductibilité d'un polynôme dans $\Q[X]$ (Gauss, Eisenstein, réduction mod $p$)]
+\meta{id}{m-agreg-eisenstein-irred}
+\meta{chapterid}{agreg-ch-03-polynomes}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{whentouse}{Pour prouver qu'un polynôme à coefficients entiers ou rationnels est irréductible dans $\Q[X]$ (ex. polynômes cyclotomiques $\Phi_p$).}
+\meta{exercises}{ex-agreg-poly-1}
+\begin{enumerate}
+\item \textbf{Chasser les dénominateurs} et rendre $P \in \Z[X]$ primitif : par le lemme de Gauss, $P$ est irréductible dans $\Q[X]$ ssi il est irréductible dans $\Z[X]$.
+\item \textbf{Petits degrés ($\deg P \le 3$)} : $P$ est irréductible sur $\Q$ ssi il n'a pas de racine rationnelle (test des racines $r/s$ avec $r \mid a_0$ et $s \mid a_n$).
+\item \textbf{Critère d'Eisenstein} : chercher un nombre premier $p$ tel que $p \nmid a_n$, $p \mid a_i$ pour $i < n$, et $p^2 \nmid a_0$. Penser au décalage $P(X+k)$ (notamment $P(X+1)$ pour $\Phi_p$).
+\item \textbf{Réduction modulo $p$} : si $p \nmid a_n$ et si $\overline{P} \in \F_p[X]$ est irréductible dans $\F_p[X]$, alors $P$ est irréductible dans $\Q[X]$.
+\end{enumerate}
+\begin{workedexample}
+Montrer que $P(X) = X^4 + X^3 + X^2 + X + 1$ ($\Phi_5$) est irréductible dans $\Q[X]$.
+\begin{solution}
+$P$ est irréductible ssi $Q(X) = P(X+1)$ l'est. Or $P(X) = \frac{X^5 - 1}{X - 1}$, donc
+$$Q(X) = \frac{(X+1)^5 - 1}{X} = X^4 + 5X^3 + 10X^2 + 10X + 5.$$
+Le critère d'Eisenstein s'applique avec $p = 5$ ($5 \nmid 1$, $5 \mid 5, 10, 10, 5$ et $25 \nmid 5$). Donc $Q$ et $P$ sont irréductibles dans $\Q[X]$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item La réciproque de la réduction modulo $p$ est fausse : $X^4 + 1$ est irréductible dans $\Q[X]$ mais réductible modulo tout nombre premier $p$ !
+\end{jury}
+\end{method}
+
+\section{Algèbre linéaire, réduction et bilinéarité}
+
+\begin{method}[Utiliser la dualité, les hyperplans et les bases duales]
+\meta{id}{m-agreg-dualite-hyperplans}
+\meta{chapterid}{agreg-ch-04-algebre-lineaire}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{whentouse}{Pour caractériser un sous-espace par équations linéaires, étudier l'indépendance de formes linéaires, ou construire l'interpolation de Lagrange comme base duale.}
+\meta{exercises}{ex-agreg-lin-1}
+\begin{enumerate}
+\item Identifier un hyperplan $H$ comme noyau d'une forme linéaire non nulle $\varphi \in E^*$ (unique à un scalaire non nul près).
+\item Utiliser le lien entre liberté de formes linéaires et dimension de l'intersection de leurs noyaux : $(\varphi_1, \dots, \varphi_p)$ est libre dans $E^*$ ssi $\dim\!\left(\bigcap_{i=1}^p \Ker \varphi_i\right) = n - p$.
+\item Pour montrer que $\psi \in \Vect(\varphi_1, \dots, \varphi_p)$, prouver simplement l'inclusion $\bigcap_{i=1}^p \Ker \varphi_i \subset \Ker \psi$.
+\item Pour obtenir la base antéduale d'une base $(\varphi_1, \dots, \varphi_n)$ de $E^*$, résoudre $\varphi_i(e_j) = \delta_{ij}$ (ex. polynômes de Lagrange pour les évaluations $\varphi_i(P) = P(a_i)$).
+\end{enumerate}
+\begin{workedexample}
+Soient $\varphi, \psi \in E^*$ telles que $\forall x \in E,\; \varphi(x)\psi(x) = 0$. Montrer que $\varphi = 0$ ou $\psi = 0$.
+\begin{solution}
+L'hypothèse se réécrit $E = \Ker \varphi \cup \Ker \psi$. Or un espace vectoriel sur un corps infini (et même un groupe) ne peut être réunion de deux sous-espaces stricts : donc $\Ker \varphi = E$ ou $\Ker \psi = E$, c'est-à-dire $\varphi = 0$ ou $\psi = 0$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item En dimension infinie, $E$ n'est pas isomorphe à $E^*$ : ne jamais écrire $\dim E^* = \dim E$ sans hypothèse de dimension finie.
+\end{jury}
+\end{method}
+
+\begin{method}[Calculer un déterminant par blocs ou via le complément de Schur]
+\meta{id}{m-agreg-det-blocs}
+\meta{chapterid}{agreg-ch-04-algebre-lineaire}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{whentouse}{Pour calculer $\det \begin{pmatrix} A & B \\ C & D \end{pmatrix}$ lorsque $A$ est inversible ou lorsque deux blocs commutent.}
+\meta{exercises}{ex-agreg-lin-1}
+\begin{enumerate}
+\item \textbf{Cas triangulaire par blocs} : $\det\begin{pmatrix} A & B \\ 0 & D \end{pmatrix} = \det(A)\det(D)$ si $A$ et $D$ sont carrés.
+\item \textbf{Complément de Schur} ($A$ inversible) : factoriser $\begin{pmatrix} A & B \\ C & D \end{pmatrix} = \begin{pmatrix} I & 0 \\ C A^{-1} & I \end{pmatrix} \begin{pmatrix} A & B \\ 0 & D - C A^{-1} B \end{pmatrix}$, d'où $\det = \det(A)\det(D - C A^{-1} B)$.
+\item \textbf{Cas commutatif} ($AC = CA$ ou $CD = DC$) : si $A$ et $C$ commutent, $\det\begin{pmatrix} A & B \\ C & D \end{pmatrix} = \det(AD - CB)$ (prouvé d'abord pour $A$ inversible puis par argument de densité ou polynomial en $A + tI$).
+\end{enumerate}
+\begin{workedexample}
+Pour $A, B \in \M_n(\R)$, montrer que $\det\begin{pmatrix} A & -B \\ B & A \end{pmatrix} = |\det(A + iB)|^2 \ge 0$.
+\begin{solution}
+Effectuons les opérations par blocs dans $\M_{2n}(\C)$ : $L_1 \leftarrow L_1 + i L_2$ puis $C_2 \leftarrow C_2 - i C_1$ :
+$$\det\begin{pmatrix} A & -B \\ B & A \end{pmatrix} = \det\begin{pmatrix} A + iB & iA - B \\ B & A \end{pmatrix} = \det\begin{pmatrix} A + iB & 0 \\ B & A - iB \end{pmatrix} = \det(A+iB)\det(A-iB) = |\det(A+iB)|^2.$$
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Attention : $\det\begin{pmatrix} A & B \\ C & D \end{pmatrix} = \det(AD - BC)$ est \textbf{FAUX} en général si les blocs ne commutent pas !
+\end{jury}
+\end{method}
+
+\begin{method}[Calculer la décomposition de Dunford $A = D + N$ et l'exponentielle $\exp(tA)$]
+\meta{id}{m-agreg-dunford}
+\meta{chapterid}{agreg-ch-05-reduction}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{whentouse}{Pour calculer $A^k$, $\exp(tA)$, ou résoudre un système différentiel $X' = AX$ lorsque $A$ n'est pas diagonalisable mais a son polynôme caractéristique scindé.}
+\meta{exercises}{ex-agreg-red-1}
+\begin{enumerate}
+\item Calculer $\chi_A(X) = \prod_{i=1}^r (X - \lambda_i)^{m_i}$ et déterminer les sous-espaces caractéristiques $N_i = \Ker(A - \lambda_i I)^{m_i}$ (dont la somme est directe égale à $\K^n$ par le lemme des noyaux).
+\item \textbf{Approche matricielle} : dans une base adaptée à $\bigoplus N_i$, $A$ est diagonale par blocs $A_i = \lambda_i I_{m_i} + N_i$ ($N_i$ nilpotente). En revenant dans la base canonique via $P$, on obtient $D = P \operatorname{diag}(\lambda_i I_{m_i}) P^{-1}$ et $N = A - D$.
+\item \textbf{Approche polynomiale} : utiliser Bézout sur les polynômes $(X-\lambda_i)^{m_i}$ pour exprimer les projecteurs spectraux $p_i \in \K[A]$, puis $D = \sum \lambda_i p_i$.
+\item Puisque $DN = ND$ et $N^p = 0$, on calcule immédiatement $\exp(tA) = \exp(tD)\exp(tN) = \exp(tD)\sum_{k=0}^{p-1} \frac{t^k}{k!} N^k$.
+\end{enumerate}
+\begin{workedexample}
+Calculer $\exp(tA)$ pour $A = \begin{pmatrix} 2 & 1 & 0 \\ 0 & 2 & 1 \\ 0 & 0 & 2 \end{pmatrix}$.
+\begin{solution}
+On écrit $A = 2I_3 + N$ avec $N = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix}$. $2I_3$ et $N$ commutent, et $N^2 = E_{1,3}$, $N^3 = 0$.
+Donc $\exp(tA) = e^{2t}\left(I_3 + tN + \frac{t^2}{2}N^2\right) = e^{2t}\begin{pmatrix} 1 & t & t^2/2 \\ 0 & 1 & t \\ 0 & 0 & 1 \end{pmatrix}$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Toujours vérifier $DN = ND$ avant d'écrire $\exp(D+N) = \exp(D)\exp(N)$ ou d'appliquer la formule du binôme à $(D+N)^k$.
+\end{jury}
+\end{method}
+
+\begin{method}[Exploiter un polynôme annulateur et le polynôme minimal $\mu_u$]
+\meta{id}{m-agreg-polynome-annulateur}
+\meta{chapterid}{agreg-ch-05-reduction}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{whentouse}{Pour prouver la diagonalisabilité sans calculer $\chi_u$, localiser le spectre, calculer $u^n$ par division euclidienne de $X^n$ par $\mu_u$, ou étudier un endomorphisme induit.}
+\meta{exercises}{ex-agreg-red-2}
+\begin{enumerate}
+\item Trouver un polynôme annulateur non nul $P(u) = 0$ (via une relation algébrique donnée, le rang, ou Cayley--Hamilton).
+\item \textbf{Inclusion du spectre} : toute valeur propre de $u$ est racine de $P$. De plus, les racines de $\mu_u$ sont exactement les valeurs propres de $u$.
+\item \textbf{Critère de diagonalisabilité} : $u$ est diagonalisable ssi il admet un polynôme annulateur scindé à racines simples (équivalent à : $\mu_u$ est scindé à racines simples). En particulier, tout endomorphisme induit par un endomorphisme diagonalisable sur un sous-espace stable est diagonalisable.
+\item \textbf{Calcul de $u^k$} : effectuer la division euclidienne $X^k = P(X)Q_k(X) + R_k(X)$ avec $\deg R_k < \deg P$, puis évaluer en $u$ : $u^k = R_k(u)$.
+\end{enumerate}
+\begin{workedexample}
+Soit $A \in \M_n(\C)$ vérifiant $A^3 = A$. Montrer que $A$ est diagonalisable et que $\operatorname{rg}(A) = \operatorname{tr}(A^2)$.
+\begin{solution}
+$P(X) = X^3 - X = X(X-1)(X+1)$ annule $A$ et est scindé à racines simples dans $\C[X]$, donc $A$ est diagonalisable à valeurs propres dans $\{0, 1, -1\}$.
+Soient $r_1$ et $r_{-1}$ les multiplicités de $1$ et $-1$. Alors $\rg(A) = r_1 + r_{-1}$. Les valeurs propres de $A^2$ sont $0$, $1^2 = 1$ (mult. $r_1$) et $(-1)^2 = 1$ (mult. $r_{-1}$), donc $\tr(A^2) = r_1 + r_{-1} = \rg(A)$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Attention : si $P(u) = 0$, les racines de $P$ ne sont pas toutes nécessairement valeurs propres de $u$ ; ce sont seulement des \emph{candidates} valeurs propres.
+\end{jury}
+\end{method}
+
+\begin{method}[Calculer la décomposition polaire $M = OS$ et exploiter le spectre de $M^\top M$]
+\meta{id}{m-agreg-decomp-polaire}
+\meta{chapterid}{agreg-ch-06-euclidien-hermitien}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{whentouse}{Pour factoriser $M \in \GL_n(\R)$ en $M = OS$ ($O \in O_n(\R)$, $S \in S_n^{++}(\R)$), étudier la topologie de $\GL_n(\R)$, ou calculer la norme subordonnée $\|M\|_2$.}
+\meta{exercises}{ex-agreg-eucl-1}
+\begin{enumerate}
+\item Former la matrice symétrique $M^\top M$ : elle est toujours symétrique positive, et définie positive ssi $M \in \GL_n(\R)$.
+\item Diagonaliser $M^\top M = Q \operatorname{diag}(\lambda_1, \dots, \lambda_n) Q^\top$ avec $Q \in O_n(\R)$ et $\lambda_i > 0$.
+\item Définir l'unique racine carrée symétrique définie positive $S = Q \operatorname{diag}(\sqrt{\lambda_1}, \dots, \sqrt{\lambda_n}) Q^\top \in S_n^{++}(\R)$.
+\item Poser $O = M S^{-1}$ et vérifier $O^\top O = S^{-1} M^\top M S^{-1} = S^{-1} S^2 S^{-1} = I_n$, d'où $O \in O_n(\R)$ et $M = OS$.
+\item Pour la norme euclidienne subordonnée : $\|M\|_2 = \sqrt{\rho(M^\top M)} = \max_i \sqrt{\lambda_i}$.
+\end{enumerate}
+\begin{workedexample}
+Montrer que $S_n^{++}(\R)$ est convexe et connexe par arcs, puis en déduire le nombre de composantes connexes de $\GL_n(\R)$.
+\begin{solution}
+Pour $S_1, S_2 \in S_n^{++}(\R)$ et $t \in [0,1]$, $x^\top((1-t)S_1 + tS_2)x = (1-t)x^\top S_1 x + t x^\top S_2 x > 0$ pour $x \neq 0$, donc $S_n^{++}(\R)$ est convexe donc connexe par arcs.
+Par l'homéomorphisme polaire $\GL_n(\R) \simeq O_n(\R) \times S_n^{++}(\R)$ et sachant que $O_n(\R) = SO_n(\R) \sqcup O_n^-(\R)$ a exactement $2$ composantes connexes, $\GL_n(\R)$ possède exactement $2$ composantes connexes : $\GL_n^+(\R)$ et $\GL_n^-(\R)$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item L'unicité de $S \in S_n^{++}(\R)$ telle que $S^2 = A$ repose sur le fait que $S$ laisse stables les espaces propres de $A$ (car $SA = AS$) et que $S$ est elle-même diagonalisable à valeurs propres positives.
+\end{jury}
+\end{method}
+
+\begin{method}[Résoudre un problème de moindres carrés par projection orthogonale et matrice de Gram]
+\meta{id}{m-agreg-projection-moindres-carres}
+\meta{chapterid}{agreg-ch-06-euclidien-hermitien}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{whentouse}{Pour minimiser $\|Ax - b\|_2$ pour un système surdéterminé, ou calculer $\inf_{P \in \R_n[X]} \int_a^b (f(t) - P(t))^2 w(t)\,dt$.}
+\meta{exercises}{ex-agreg-eucl-2}
+\begin{enumerate}
+\item Reformuler la quantité à minimiser comme le carré de la distance $d(b, F)^2 = \inf_{y \in F} \|b - y\|^2$ où $F = \Im(A)$ (ou $F = \R_n[X]$) est un sous-espace de dimension finie.
+\item L'infimum est atteint en l'unique projeté orthogonal $y^* = p_F(b)$, caractérisé par $b - y^* \in F^\perp$.
+\item \textbf{Équations normales} : pour $y = Ax$, la condition $b - Ax \perp \Im(A)$ s'écrit $A^\top(Ax - b) = 0$, soit $A^\top A x = A^\top b$. Si $\rg(A) = p$ (colonnes libres), $A^\top A$ est inversible et $x^* = (A^\top A)^{-1} A^\top b$.
+\item \textbf{Formule de Gram} : si $(v_1, \dots, v_p)$ est une base de $F$, $d(x, F)^2 = \frac{G(x, v_1, \dots, v_p)}{G(v_1, \dots, v_p)}$ où $G(w_1,\dots,w_k) = \det(\langle w_i, w_j \rangle)$.
+\end{enumerate}
+\begin{workedexample}
+Calculer $m = \inf_{(a,b) \in \R^2} \int_0^1 (t^2 - at - b)^2\,dt$.
+\begin{solution}
+$m = d(X^2, \R_1[X])^2$ pour le produit scalaire $\langle P, Q \rangle = \int_0^1 P(t)Q(t)\,dt$.
+La projection orthogonale $aX + b$ de $X^2$ sur $\R_1[X]$ vérifie $\langle X^2 - aX - b, 1 \rangle = 0$ et $\langle X^2 - aX - b, X \rangle = 0$, soit $\frac{1}{3} - \frac{a}{2} - b = 0$ et $\frac{1}{4} - \frac{a}{3} - \frac{b}{2} = 0$.
+On trouve $a = 1$, $b = -\frac{1}{6}$, puis $m = \langle X^2 - X + \frac{1}{6}, X^2 \rangle = \frac{1}{5} - \frac{1}{4} + \frac{1}{18} = \frac{1}{180}$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Penser au raccourci de Pythagore : $\|x - p_F(x)\|^2 = \langle x - p_F(x), x \rangle$ évite de développer un carré complet !
+\end{jury}
+\end{method}
+
+\begin{method}[Réduire une forme quadratique par Gauss et déterminer sa signature]
+\meta{id}{m-agreg-reduction-gauss-signature}
+\meta{chapterid}{agreg-ch-07-quadratiques}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{whentouse}{Pour calculer le rang, le noyau, la signature $(p,q)$ d'une forme quadratique, tester si une matrice symétrique est définie positive ou classifier une conique/quadrique.}
+\meta{exercises}{ex-agreg-quad-1}
+\begin{enumerate}
+\item \textbf{Présence d'un terme carré $a x_1^2$ ($a \neq 0$)} : regrouper tous les termes contenant $x_1$ sous forme $a x_1^2 + 2 x_1 L(x_2,\dots,x_n) = a\left(x_1 + \frac{1}{a}L\right)^2 - \frac{1}{a}L^2$, ce qui élimine $x_1$ du reste.
+\item \textbf{Absence de terme carré (terme rectangle $c x_1 x_2$, $c \neq 0$)} : factoriser $c x_1 x_2 + x_1 L_1 + x_2 L_2 = c\left(x_1 + \frac{L_2}{c}\right)\left(x_2 + \frac{L_1}{c}\right) - \frac{L_1 L_2}{c}$ et utiliser l'identité $uv = \frac{1}{4}(u+v)^2 - \frac{1}{4}(u-v)^2$.
+\item Itérer jusqu'à obtenir $q(x) = \sum_{i=1}^r \alpha_i \ell_i(x)^2$ où les formes linéaires $(\ell_1, \dots, \ell_r)$ sont \textbf{indépendantes}.
+\item Par la loi d'inertie de Sylvester, $p$ est le nombre de $\alpha_i > 0$, $q$ le nombre de $\alpha_i < 0$, $\rg(q) = p+q$, et $\Ker(q) = \bigcap_{i=1}^r \Ker(\ell_i)$.
+\end{enumerate}
+\begin{workedexample}
+Déterminer le rang et la signature de $q(x,y,z) = x^2 + 2xy + 2yz$ sur $\R^3$.
+\begin{solution}
+On regroupe en $x$ : $q(x,y,z) = (x+y)^2 - y^2 + 2yz = (x+y)^2 - (y-z)^2 + z^2$.
+Les formes linéaires $\ell_1 = x+y$, $\ell_2 = y-z$, $\ell_3 = z$ forment clairement une base de $(\R^3)^*$ (système triangulaire). Donc $q$ est non dégénérée de rang $3$ et de signature $(2, 1)$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne jamais oublier de prouver que les formes linéaires $\ell_1, \dots, \ell_r$ sont \textbf{linéairement indépendantes} avant de lire la signature !
+\end{jury}
+\end{method}
+
+\section{Géométrie affine, euclidienne et courbes}
+
+\begin{method}[Démontrer un alignement ou un concours en géométrie affine (barycentres, Ceva, Ménélaüs)]
+\meta{id}{m-agreg-barycentres-affine}
+\meta{chapterid}{agreg-ch-08-geometrie-affine}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{whentouse}{Pour établir un concours de droites, un alignement de points, ou caractériser une enveloppe convexe en géométrie affine.}
+\meta{exercises}{ex-agreg-aff-1}
+\begin{enumerate}
+\item \textbf{Associativité du barycentre} : pour prouver que trois droites $(AA'), (BB'), (CC')$ concourent, chercher des masses $\alpha, \beta, \gamma$ (de somme non nulle) telles que $A' = \operatorname{bar}((B,\beta),(C,\gamma))$, $B' = \operatorname{bar}((C,\gamma),(A,\alpha))$, $C' = \operatorname{bar}((A,\alpha),(B,\beta))$. Alors $G = \operatorname{bar}((A,\alpha),(B,\beta),(C,\gamma))$ appartient aux trois droites.
+\item \textbf{Théorèmes de Ceva et Ménélaüs} : utiliser les rapports de mesures algébriques $\frac{\overline{A'B}}{\overline{A'C}}\cdot\frac{\overline{B'C}}{\overline{B'A}}\cdot\frac{\overline{C'A}}{\overline{C'B}} = -1$ (concours/parallélisme pour Ceva) ou $+1$ (alignement pour Ménélaüs).
+\item \textbf{Invariance affine} : si la propriété est purement affine (alignement, concours, milieux, rapports de longueurs sur droites parallèles), on peut sans perte de généralité envoyer un triangle sur un triangle équilatéral ou rectangle isocèle par une bijection affine.
+\end{enumerate}
+\begin{workedexample}
+Montrer que les trois médianes d'un triangle $ABC$ concourent en son isobarycentre $G$.
+\begin{solution}
+Posons $G = \operatorname{bar}((A,1),(B,1),(C,1))$. Par associativité, $G = \operatorname{bar}((A,1),(A',2))$ où $A'$ est le milieu de $[BC]$, donc $G \in (AA')$ (et $\overrightarrow{AG} = \frac{2}{3}\overrightarrow{AA'}$). Par symétrie, $G \in (BB') \cap (CC')$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne pas oublier de vérifier que la somme des masses est non nulle avant d'écrire le barycentre.
+\end{jury}
+\end{method}
+
+\begin{method}[Classifier une isométrie vectorielle de $\R^3$ (matrice dans $O_3(\R)$)]
+\meta{id}{m-agreg-classifier-isometrie-r3}
+\meta{chapterid}{agreg-ch-09-isometries}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{whentouse}{Pour identifier géométriquement une matrice $A \in O_3(\R)$ (rotation, réflexion, symétrie-rotation) et calculer son axe et son angle orienté.}
+\meta{exercises}{ex-agreg-iso-1}
+\begin{enumerate}
+\item Vérifier $A^\top A = I_3$ et calculer $\det(A) \in \{+1, -1\}$.
+\item \textbf{Cas $\det(A) = +1$ (rotation)} : si $A = I_3$, c'est l'identité. Sinon, l'axe $D = \Ker(A - I_3)$ est une droite ; choisir un vecteur unitaire $\vec{u} \in D$ qui oriente l'axe. L'angle $\theta$ vérifie $\tr(A) = 1 + 2\cos\theta$.
+\item \textbf{Signe de $\sin\theta$} : choisir un vecteur non nul $\vec{v} \perp \vec{u}$ ; le signe de $\sin\theta$ est celui du déterminant $\det(\vec{u}, \vec{v}, A\vec{v})$ (dans la base canonique directe).
+\item \textbf{Cas $\det(A) = -1$ (isométrie indirecte)} : $D = \Ker(A + I_3)$ est de dimension $1$ (réflexion par rapport au plan $D^\perp$ si $\tr(A) = 1$, sinon composée commutative d'une rotation d'axe $D$ et d'angle $\theta$ tel que $\tr(A) = -1 + 2\cos\theta$ avec la réflexion par rapport à $D^\perp$) ou $3$ ($A = -I_3$).
+\end{enumerate}
+\begin{workedexample}
+Classifier $A = \frac{1}{3}\begin{pmatrix} 2 & -1 & 2 \\ 2 & 2 & -1 \\ -1 & 2 & 2 \end{pmatrix}$.
+\begin{solution}
+Les colonnes sont unitaires et deux à deux orthogonales, donc $A \in O_3(\R)$. De plus $\det(A) = +1$ (vérification directe ou produit vectoriel $C_1 \wedge C_2 = C_3$). C'est une rotation.
+$\tr(A) = 2 = 1 + 2\cos\theta \implies \cos\theta = \frac{1}{2}$, donc $\theta = \pm \frac{\pi}{3}$.
+L'axe $\Ker(A - I_3)$ est dirigé par $\vec{u} = \frac{1}{\sqrt{3}}(1, 1, 1)$. Avec $\vec{v} = (1, -1, 0) \perp \vec{u}$, $A\vec{v} = (1, 0, -1)$ et $\det(\vec{u}, \vec{v}, A\vec{v}) = \frac{1}{\sqrt{3}}(1 + 1 + 1) > 0$. Donc $A$ est la rotation d'axe $\R(1,1,1)$ orienté par $\vec{u}$ et d'angle $+\frac{\pi}{3}$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne jamais annoncer « angle $+\pi/3$ » sans avoir précisé le vecteur unitaire $\vec{u}$ orientant l'axe : changer $\vec{u}$ en $-\vec{u}$ change $\theta$ en $-\theta$.
+\end{jury}
+\end{method}
+
+\begin{method}[Étudier un point stationnaire et la courbure d'une courbe paramétrée plane]
+\meta{id}{m-agreg-courbe-stationnaire-courbure}
+\meta{chapterid}{agreg-ch-10-courbes-surfaces}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{whentouse}{Pour déterminer la tangente, l'allure locale (rebroussement de $1^{\text{re}}/2^{\text{e}}$ espèce, inflexion) et le rayon de courbure d'un arc paramétré $t \mapsto M(t)$.}
+\meta{exercises}{ex-agreg-courbe-1}
+\begin{enumerate}
+\item Repérer les points stationnaires ($M'(t_0) = \vec{0}$). Effectuer un développement limité de $M(t_0 + h) - M(t_0)$ pour trouver le premier entier $p \ge 1$ tel que $M^{(p)}(t_0) \neq \vec{0}$, puis le premier entier $q > p$ tel que $(M^{(p)}(t_0), M^{(q)}(t_0))$ soit libre.
+\item La tangente est dirigée par $M^{(p)}(t_0)$. La parité de $(p, q)$ détermine l'allure locale : (impair, pair) = point ordinaire ; (impair, impair) = inflexion ; (pair, impair) = rebroussement de $1^{\text{re}}$ espèce ; (pair, pair) = rebroussement de $2^{\text{e}}$ espèce.
+\item En un point birégulier, calculer la courbure algébrique $\gamma(t) = \frac{\det(M'(t), M''(t))}{\|M'(t)\|^3}$ et le rayon de courbure $R(t) = \frac{1}{|\gamma(t)|}$.
+\end{enumerate}
+\begin{workedexample}
+Étudier le point $t = 0$ de l'astroïde $M(t) = (\cos^3 t, \sin^3 t)$.
+\begin{solution}
+En $t = 0$ : $\cos^3 t = 1 - \frac{3}{2}t^2 + O(t^4)$ et $\sin^3 t = t^3 + O(t^5)$.
+Ainsi $M(t) - M(0) = t^2\left(-\frac{3}{2}, 0\right) + t^3(0, 1) + o(t^3)$.
+On a $p = 2$ (pair) et $q = 3$ (impair) : la tangente est horizontale dirigée par $(-1, 0)$ et l'origine $M(0)=(1,0)$ est un point de rebroussement de première espèce.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Toujours réduire d'abord le domaine d'étude grâce aux symétries et périodicités (et interpréter géométriquement chaque symétrie).
+\end{jury}
+\end{method}
+
+\end{document}

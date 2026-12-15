@@ -1,0 +1,553 @@
+\documentclass[11pt,a4paper]{article}
+\input{../preamble}
+
+\title{Collection de Démonstrations — Courbes, Calcul différentiel $\R^2$ et Analyse numérique}
+\concours{capes}
+\domain{Analyse \& Calcul numérique}
+\sourcelabel{Bibm@th, Exo7 \& Programmes officiels CAPES / Agrégation interne}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=capes/index}
+
+\begin{document}
+\maketitle
+
+\begin{demonstration}[Étude locale d'un point stationnaire d'une courbe paramétrée]
+\meta{id}{demo-courbe-stationnaire}
+\meta{concours}{capes,agreg}
+\meta{domain}{Géométrie \& Analyse}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{5 min}
+\meta{keyidea}{Effectuer un développement de Taylor-Young de $\gamma(t)$ jusqu'aux deux premiers entiers $p < q$ tels que $(\gamma^{(p)}(t_0), \gamma^{(q)}(t_0))$ soit une base du plan.}
+\meta{lessons}{CAPES-L13, AG-214}
+\begin{statement}
+Soit $\gamma : I \to \R^2$ de classe $\mathcal{C}^\infty$ et $t_0 \in I$. S'il existe un plus petit entier $p \ge 1$ tel que $\vec{u} = \gamma^{(p)}(t_0) \neq \vec{0}$, et un plus petit entier $q > p$ tel que $\vec{v} = \gamma^{(q)}(t_0)$ soit non colinéaire à $\vec{u}$, alors la tangente en $t_0$ est dirigée par $\vec{u}$ et l'allure locale dépend de la parité de $(p, q)$ :
+(impair, pair) point ordinaire ; (impair, impair) inflexion ; (pair, impair) rebroussement de première espèce ; (pair, pair) rebroussement de deuxième espèce.
+\end{statement}
+\begin{proof}
+\begin{step}[Formule de Taylor-Young à l'ordre $q$]
+En posant $h = t - t_0$, comme $\gamma^{(k)}(t_0) = \vec{0}$ pour $1 \le k < p$ et $\gamma^{(k)}(t_0) = \lambda_k \vec{u}$ pour $p \le k < q$, la formule de Taylor-Young donne :
+$$\gamma(t_0 + h) - \gamma(t_0) = \left(\frac{h^p}{p!} + o(h^p)\right) \vec{u} + \left(\frac{h^q}{q!} + o(h^q)\right) \vec{v}.$$
+\end{step}
+\begin{step}[Direction de la tangente]
+Pour $h \neq 0$, on divise par $h^p / p!$ :
+$$\frac{p!}{h^p}\bigl(\gamma(t_0+h) - \gamma(t_0)\bigr) = \vec{u} + o(1) \xrightarrow[h \to 0]{} \vec{u} \neq \vec{0}.$$
+La corde tend donc vers la droite passant par $\gamma(t_0)$ et dirigée par $\vec{u}$.
+\end{step}
+\begin{step}[Étude des signes des coordonnées dans le repère $(\gamma(t_0), \vec{u}, \vec{v})$]
+Notons $(X(h), Y(h))$ les coordonnées de $\gamma(t_0+h) - \gamma(t_0)$ dans la base $(\vec{u}, \vec{v})$. Au voisinage de $0$, $X(h) \sim \frac{h^p}{p!}$ et $Y(h) \sim \frac{h^q}{q!}$.
+Si $p$ est impair, $X(h)$ change de signe en $0$ (la courbe traverse la normale) ; si $p$ est pair, $X(h) > 0$ pour $h \neq 0$ (demi-tangente : rebroussement).
+Si $q$ est pair, $Y(h) > 0$ pour $h \neq 0$ (courbe d'un même côté de la tangente) ; si $q$ est impair, $Y(h)$ change de signe (la courbe traverse la tangente). On en déduit immédiatement les quatre configurations.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Toujours illustrer sur un exemple concret au tableau : la cardioïde ou la cycloïde $(t - \sin t, 1 - \cos t)$ en $t_0 = 0$ où $p=2, q=3$ (rebroussement de première espèce).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Longueur d'un arc paramétré $\mathcal{C}^1$ et invariance par reparamétrage]
+\meta{id}{demo-longueur-arc}
+\meta{concours}{capes,agreg}
+\meta{domain}{Géométrie \& Analyse}
+\meta{exigibilite}{classique}
+\meta{boardtime}{6 min}
+\meta{keyidea}{Approcher la courbe par des lignes polygonales et appliquer l'inégalité des accroissements finis et la continuité uniforme de $\gamma'$ sur $[a,b]$.}
+\meta{lessons}{CAPES-L13, AG-214}
+\begin{statement}
+Soit $\gamma : [a, b] \to \R^d$ de classe $\mathcal{C}^1$. La longueur de l'arc, définie comme la borne supérieure des longueurs des lignes polygonales inscrites, est finie et vaut :
+$$\mathcal{L}(\gamma) = \int_a^b \|\gamma'(t)\|\,dt.$$
+Elle est indépendante de tout reparamétrage $\mathcal{C}^1$-difféomorphe.
+\end{statement}
+\begin{proof}
+\begin{step}[Majoration des lignes polygonales]
+Pour toute subdivision $\sigma = (t_0, \dots, t_n)$ de $[a, b]$, par le théorème fondamental et l'inégalité triangulaire pour les intégrales :
+$$L(\sigma) = \sum_{k=0}^{n-1} \|\gamma(t_{k+1}) - \gamma(t_k)\| = \sum_{k=0}^{n-1} \left\|\int_{t_k}^{t_{k+1}} \gamma'(t)\,dt\right\| \le \sum_{k=0}^{n-1} \int_{t_k}^{t_{k+1}} \|\gamma'(t)\|\,dt = \int_a^b \|\gamma'(t)\|\,dt.$$
+Ainsi $\mathcal{L}(\gamma) \le \int_a^b \|\gamma'(t)\|\,dt$.
+\end{step}
+\begin{step}[Approximation par continuité uniforme]
+Soit $\eps > 0$. Comme $\gamma'$ est continue sur le compact $[a,b]$, elle y est uniformément continue : il existe $\delta > 0$ tel que $|u - v| \le \delta \implies \|\gamma'(u) - \gamma'(v)\| \le \eps$.
+Pour une subdivision $\sigma$ de pas $\le \delta$, sur chaque $[t_k, t_{k+1}]$, on a :
+$$\left\|\gamma(t_{k+1}) - \gamma(t_k) - (t_{k+1}-t_k)\gamma'(t_k)\right\| = \left\|\int_{t_k}^{t_{k+1}} (\gamma'(t) - \gamma'(t_k))\,dt\right\| \le \eps(t_{k+1} - t_k).$$
+Par inégalité triangulaire inversée et sommation sur $k$ :
+$$\left| L(\sigma) - \sum_{k=0}^{n-1} (t_{k+1} - t_k)\|\gamma'(t_k)\| \right| \le \eps(b - a).$$
+La somme de Riemann convergeant vers $\int_a^b \|\gamma'(t)\|\,dt$ lorsque le pas tend vers $0$, on obtient $\mathcal{L}(\gamma) \ge \int_a^b \|\gamma'(t)\|\,dt$, d'où l'égalité.
+\end{step}
+\begin{step}[Invariance par changement de paramètre]
+Si $\varphi : [\alpha, \beta] \to [a, b]$ est un $\mathcal{C}^1$-difféomorphisme et $\tilde{\gamma} = \gamma \circ \varphi$, la formule de changement de variable donne :
+$$\int_\alpha^\beta \|(\gamma \circ \varphi)'(u)\|\,du = \int_\alpha^\beta \|\gamma'(\varphi(u))\|\,|\varphi'(u)|\,du = \int_a^b \|\gamma'(t)\|\,dt.$$
+\end{step}
+\end{proof}
+\begin{jury}
+\item Enchaîner directement avec l'abscisse curviligne $s(t) = \int_{t_0}^t \|\gamma'(u)\|\,du$ lorsque $\gamma$ est régulière ($\gamma'(t) \neq \vec{0}$).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème de Schwarz pour une fonction de classe $\mathcal{C}^2$ sur $\R^2$]
+\meta{id}{demo-schwarz-2var}
+\meta{concours}{capes,agreg}
+\meta{domain}{Analyse}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{5 min}
+\meta{keyidea}{Appliquer deux fois le théorème des accroissements finis à l'accroissement croisé $\Delta(h, k) = f(a+h, b+k) - f(a+h, b) - f(a, b+k) + f(a, b)$.}
+\meta{lessons}{CAPES-L13, AG-214}
+\begin{statement}
+Soit $U$ un ouvert de $\R^2$ et $f : U \to \R$ de classe $\mathcal{C}^2$. Alors pour tout $(a, b) \in U$,
+$$\frac{\partial^2 f}{\partial x \partial y}(a, b) = \frac{\partial^2 f}{\partial y \partial x}(a, b).$$
+\end{statement}
+\begin{proof}
+\begin{step}[Expression de l'accroissement croisé]
+Pour $h, k \neq 0$ assez petits pour que le rectangle $[a, a+h]\times[b, b+k]$ soit inclus dans $U$, posons :
+$$\Delta(h, k) = f(a+h, b+k) - f(a+h, b) - f(a, b+k) + f(a, b).$$
+Introduisons $g(x) = f(x, b+k) - f(x, b)$. Alors $\Delta(h, k) = g(a+h) - g(a)$.
+\end{step}
+\begin{step}[Double application du théorème des accroissements finis]
+D'après le TAF appliqué à $g$ sur $[a, a+h]$, il existe $\theta_1 \in ]0, 1[$ tel que :
+$$\Delta(h, k) = h\, g'(a + \theta_1 h) = h\left(\frac{\partial f}{\partial x}(a + \theta_1 h, b+k) - \frac{\partial f}{\partial x}(a + \theta_1 h, b)\right).$$
+En appliquant le TAF à $y \mapsto \frac{\partial f}{\partial x}(a + \theta_1 h, y)$ sur $[b, b+k]$, il existe $\theta_2 \in ]0, 1[$ tel que :
+$$\Delta(h, k) = h k\, \frac{\partial^2 f}{\partial y \partial x}(a + \theta_1 h, b + \theta_2 k).$$
+\end{step}
+\begin{step}[Symétrie et passage à la limite]
+En inversant les rôles de $x$ et $y$ via $\tilde{g}(y) = f(a+h, y) - f(a, y)$, il existe $\eta_1, \eta_2 \in ]0, 1[$ tels que :
+$$\Delta(h, k) = h k\, \frac{\partial^2 f}{\partial x \partial y}(a + \eta_1 h, b + \eta_2 k).$$
+On divise par $hk \neq 0$ et on fait tendre $(h, k) \to (0, 0)$. Par continuité des deux dérivées secondes croisées en $(a, b)$, elles sont égales.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Connaître le contre-exemple classique lorsque les dérivées secondes ne sont pas continues : $f(x, y) = xy \frac{x^2 - y^2}{x^2 + y^2}$ (et $f(0,0)=0$), qui vérifie $\partial_{xy} f(0,0) = -1 \neq 1 = \partial_{yx} f(0,0)$.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Conditions du second ordre (Monge / Hessienne) pour un extremum sur $\R^2$]
+\meta{id}{demo-extrema-hessienne}
+\meta{concours}{capes,agreg}
+\meta{domain}{Analyse}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{6 min}
+\meta{keyidea}{Utiliser la formule de Taylor-Young à l'ordre 2 en un point critique et le signe de la forme quadratique associée à la matrice hessienne $H_f(a)$.}
+\meta{lessons}{CAPES-L13, AG-215}
+\begin{statement}
+Soit $f : U \to \R$ de classe $\mathcal{C}^2$ sur un ouvert $U \subset \R^2$, et $a \in U$ un point critique ($\nabla f(a) = 0$). Notons $r = \partial_{xx}f(a)$, $s = \partial_{xy}f(a)$, $t = \partial_{yy}f(a)$ et $\Delta = rt - s^2 = \det H_f(a)$.
+\begin{enumerate}
+  \item Si $\Delta > 0$ et $r > 0$, $f$ admet un minimum local strict en $a$.
+  \item Si $\Delta > 0$ et $r < 0$, $f$ admet un maximum local strict en $a$.
+  \item Si $\Delta < 0$, $a$ est un point selle (ni minimum ni maximum local).
+\end{enumerate}
+\end{statement}
+\begin{proof}
+\begin{step}[Formule de Taylor-Young à l'ordre 2]
+Comme $a$ est point critique, $df(a) = 0$. Par Taylor-Young à l'ordre 2 (avec Schwarz assurant la symétrie de $H_f(a)$), pour $h = (u, v) \in \R^2$ assez petit :
+$$f(a + h) - f(a) = \frac{1}{2} q(h) + o(\|h\|^2), \quad q(u, v) = r u^2 + 2s uv + t v^2.$$
+\end{step}
+\begin{step}[Cas $\Delta > 0$ et $r > 0$ (minimum strict)]
+La forme quadratique $q$ est définie positive car $q(u, v) = r\left(u + \frac{s}{r}v\right)^2 + \frac{rt - s^2}{r} v^2 > 0$ pour $(u,v) \neq (0,0)$.
+Comme la sphère unité $S = \{w \in \R^2 \mid \|w\| = 1\}$ est compacte et $q$ est continue, $\alpha = \min_{w \in S} q(w) > 0$. Par homogénéité, $q(h) \ge \alpha \|h\|^2$.
+Pour $\|h\|$ assez petit, $|o(\|h\|^2)| \le \frac{\alpha}{4}\|h\|^2$, donc $f(a+h) - f(a) \ge \frac{\alpha}{4}\|h\|^2 > 0$ pour $h \neq 0$. Le cas $r < 0$ s'en déduit en considérant $-f$.
+\end{step}
+\begin{step}[Cas $\Delta < 0$ (point selle)]
+Le produit des deux valeurs propres réelles $\lambda_1, \lambda_2$ de la matrice symétrique $H_f(a)$ vaut $\det H_f(a) = \Delta < 0$, donc $\lambda_1 < 0 < \lambda_2$.
+En choisissant des vecteurs propres unitaires $e_1, e_2$, on a $f(a + \tau e_1) - f(a) = \frac{\lambda_1}{2}\tau^2 + o(\tau^2) < 0$ et $f(a + \tau e_2) - f(a) = \frac{\lambda_2}{2}\tau^2 + o(\tau^2) > 0$ pour $|\tau|$ petit non nul. Donc $a$ n'est pas un extremum local.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Préciser systématiquement que si $\Delta = 0$, la hessienne ne permet pas de conclure : comparer $x^4+y^4$ (minimum) et $x^3+y^3$ (ni min ni max) en $(0,0)$.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Orthogonalité du gradient aux lignes de niveau et plan tangent]
+\meta{id}{demo-plan-tangent-gradient}
+\meta{concours}{capes,agreg}
+\meta{domain}{Géométrie \& Analyse}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Dériver la composée $t \mapsto f(\gamma(t)) = c$ le long d'un arc $\mathcal{C}^1$ tracé sur la ligne de niveau.}
+\meta{lessons}{CAPES-L13, AG-214}
+\begin{statement}
+Soit $f : U \to \R$ de classe $\mathcal{C}^1$ sur un ouvert $U \subset \R^2$ et $\mathcal{C}_c = \{(x, y) \in U \mid f(x, y) = c\}$.
+Si $\gamma : ]-\eps, \eps[ \to \mathcal{C}_c$ est un arc $\mathcal{C}^1$ avec $\gamma(0) = a$, alors $\langle \nabla f(a), \gamma'(0) \rangle = 0$.
+De plus, la surface $z = f(x, y)$ admet en $(a, b, f(a, b))$ le plan tangent d'équation $z = f(a, b) + \partial_x f(a,b)(x-a) + \partial_y f(a,b)(y-b)$.
+\end{statement}
+\begin{proof}
+\begin{step}[Dérivation composée sur la ligne de niveau]
+Par hypothèse, la fonction $g : t \mapsto f(\gamma(t))$ est constante égale à $c$ sur $]-\eps, \eps[$.
+D'après la règle de dérivation des fonctions composées, $g$ est dérivable en $0$ et :
+$$0 = g'(0) = df(\gamma(0))(\gamma'(0)) = \langle \nabla f(a), \gamma'(0) \rangle.$$
+Le vecteur gradient $\nabla f(a)$ est donc orthogonal à tout vecteur tangent à $\mathcal{C}_c$ en $a$.
+\end{step}
+\begin{step}[Direction de plus grande pente et plan tangent]
+Par Cauchy-Schwarz, pour tout vecteur unitaire $v$, la dérivée directionnelle $D_v f(a) = \langle \nabla f(a), v \rangle$ est maximale lorsque $v = \frac{\nabla f(a)}{\|\nabla f(a)\|}$ (si $\nabla f(a) \neq 0$).
+Pour la surface $S = \{(x, y, z) \mid F(x, y, z) = f(x, y) - z = 0\}$, le vecteur normal est $\nabla F(a, b, f(a, b)) = (\partial_x f(a, b), \partial_y f(a, b), -1) \neq \vec{0}$, ce qui donne immédiatement l'équation du plan tangent :
+$$\partial_x f(a,b)(x-a) + \partial_y f(a,b)(y-b) - (z - f(a,b)) = 0.$$
+\end{step}
+\end{proof}
+\begin{jury}
+\item Belle illustration géométrique pour l'oral du CAPES : relier le gradient aux courbes de niveau topographiques (lignes de plus grande pente perpendiculaires aux isohypses).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Théorème d'inversion locale via le théorème du point fixe de Banach]
+\meta{id}{demo-inversion-locale-idea}
+\meta{concours}{agreg}
+\meta{domain}{Analyse}
+\meta{exigibilite}{developpement}
+\meta{boardtime}{10 min}
+\meta{keyidea}{Se ramener à $df(0) = \id$, puis résoudre $f(x) = y$ comme point fixe de $g_y(x) = x + y - f(x)$, qui est $1/2$-contractante sur une petite boule fermée.}
+\meta{lessons}{AG-214, AG-215}
+\begin{statement}
+Soit $E$ un espace de Banach (en particulier $\R^n$), $U$ un ouvert de $E$ et $f : U \to E$ de classe $\mathcal{C}^1$. Si $df(a) \in \GL(E)$, il existe un ouvert $V \subset U$ contenant $a$ et un ouvert $W$ contenant $f(a)$ tels que $f : V \to W$ soit un $\mathcal{C}^1$-difféomorphisme.
+\end{statement}
+\begin{proof}
+\begin{step}[Normalisation]
+Quitte à remplacer $f$ par $x \mapsto df(a)^{-1}(f(a + x) - f(a))$, on peut supposer $a = 0$, $f(0) = 0$ et $df(0) = \id_E$.
+Posons $\phi(x) = x - f(x)$, de classe $\mathcal{C}^1$ avec $d\phi(0) = 0$.
+\end{step}
+\begin{step}[Application contractante sur une boule fermée]
+Par continuité de $x \mapsto d\phi(x)$ et de $x \mapsto df(x)$ (l'ouvert $\GL(E)$ contenant $\id_E$), il existe $r > 0$ tel que sur la boule fermée $B = \overline{B}(0, r) \subset U$, on ait :
+$$\|d\phi(x)\| \le \frac{1}{2} \quad \text{et} \quad df(x) \in \GL(E).$$
+Par l'inégalité des accroissements finis sur le convexe $B$, $\phi$ est $\frac{1}{2}$-lipschitzienne sur $B$.
+Pour tout $y \in B(0, r/2)$, l'application $g_y(x) = y + \phi(x)$ est $\frac{1}{2}$-lipschitzienne et envoie $B$ dans $B$ car $\|g_y(x)\| \le \|y\| + \|\phi(x) - \phi(0)\| \le \frac{r}{2} + \frac{r}{2} = r$.
+\end{step}
+\begin{step}[Bijection locale et continuité de l'inverse]
+Comme $B$ est complet, le théorème du point fixe de Banach garantit l'existence et l'unicité de $x \in B$ tel que $g_y(x) = x$, i.e. $f(x) = y$. On pose $W = B(0, r/2)$ et $V = f^{-1}(W) \cap B(0, r)$ (qui est ouvert car $f(x) = y \in W \implies \|x\| \le \|y\| + \frac{1}{2}\|x\| \implies \|x\| < r$).
+De plus, $\|x_1 - x_2\| - \frac{1}{2}\|x_1 - x_2\| \le \|f(x_1) - f(x_2)\|$, donc $f^{-1} : W \to V$ est $2$-lipschitzienne, donc continue.
+\end{step}
+\begin{step}[Différentiabilité $\mathcal{C}^1$ de $f^{-1}$]
+Soient $y, y+k \in W$, $x = f^{-1}(y)$ et $x+h = f^{-1}(y+k)$. Comme $\|h\| \le 2\|k\|$, on a $o(\|h\|) = o(\|k\|)$.
+Or $k = f(x+h) - f(x) = df(x)(h) + o(\|h\|)$. En composant par $L = df(x)^{-1}$ :
+$$f^{-1}(y+k) - f^{-1}(y) - L(k) = h - L(k) = -L(o(\|h\|)) = o(\|k\|).$$
+Ainsi $f^{-1}$ est différentiable en tout $y \in W$ avec $d(f^{-1})(y) = (df(f^{-1}(y)))^{-1}$, qui est continue comme composée d'applications continues (l'inversion étant continue sur $\GL(E)$).
+\end{step}
+\end{proof}
+\begin{jury}
+\item Développement majeur de l'agrégation interne, réutilisable dans plusieurs leçons (calcul différentiel, points fixes, sous-variétés).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Convergence quadratique de la méthode de Newton]
+\meta{id}{demo-newton-quadratique}
+\meta{concours}{capes,agreg}
+\meta{domain}{Analyse numérique}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{5 min}
+\meta{keyidea}{Appliquer la formule de Taylor avec reste intégral à l'ordre 2 entre $x_n$ et la racine simple $\alpha$ pour exprimer $x_{n+1} - \alpha$ en fonction de $(x_n - \alpha)^2$.}
+\meta{lessons}{CAPES-L14, AG-245}
+\begin{statement}
+Soit $f : [a, b] \to \R$ de classe $\mathcal{C}^2$ admettant une racine simple $\alpha \in ]a, b[$ (i.e. $f(\alpha) = 0$ et $f'(\alpha) \neq 0$).
+Alors il existe $\delta > 0$ et $C > 0$ tels que pour tout $x_0 \in [\alpha - \delta, \alpha + \delta]$, la suite $x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}$ est bien définie, converge vers $\alpha$ et vérifie :
+$$|x_{n+1} - \alpha| \le C |x_n - \alpha|^2.$$
+\end{statement}
+\begin{proof}
+\begin{step}[Choix d'un voisinage sûr]
+Comme $f'$ est continue et $f'(\alpha) \neq 0$, il existe $\eta > 0$ tel que $I_\eta = [\alpha - \eta, \alpha + \eta] \subset [a, b]$ et $m = \inf_{I_\eta} |f'| > 0$. Posons $M = \sup_{I_\eta} |f''|$ et $C = \frac{M}{2m}$.
+\end{step}
+\begin{step}[Expression de l'erreur par Taylor-Lagrange]
+Pour $x \in I_\eta$, la formule de Taylor-Lagrange à l'ordre 2 appliquée à $f$ entre $x$ et $\alpha$ donne l'existence de $c$ entre $x$ et $\alpha$ tel que :
+$$0 = f(\alpha) = f(x) + (\alpha - x)f'(x) + \frac{(\alpha - x)^2}{2} f''(c).$$
+En divisant par $f'(x) \neq 0$ et en réarrangeant :
+$$\left(x - \frac{f(x)}{f'(x)}\right) - \alpha = \frac{f''(c)}{2f'(x)} (x - \alpha)^2.$$
+On en déduit $|\phi(x) - \alpha| \le C |x - \alpha|^2$, où $\phi(x) = x - f(x)/f'(x)$.
+\end{step}
+\begin{step}[Stabilité et convergence quadratique]
+Choisissons $\delta \in ]0, \eta]$ tel que $q = C\delta < 1$. Si $x_n \in I_\delta$, alors $|x_{n+1} - \alpha| \le C|x_n - \alpha|^2 \le q |x_n - \alpha| \le \delta$, donc par récurrence $(x_n)$ reste dans $I_\delta$.
+On obtient en outre $C|x_n - \alpha| \le (C|x_0 - \alpha|)^{2^n} \le q^{2^n} \to 0$, ce qui traduit le doublement du nombre de décimales exactes à chaque itération.
+\end{step}
+\end{proof}
+\begin{jury}
+\item En cas de racine double ($f'(\alpha) = 0, f''(\alpha) \neq 0$), la convergence redevient seulement linéaire de rapport $1/2$ : savoir le démontrer à la demande du jury.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Formule d'erreur de l'interpolation polynomiale de Lagrange]
+\meta{id}{demo-erreur-lagrange}
+\meta{concours}{capes,agreg}
+\meta{domain}{Analyse numérique}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{5 min}
+\meta{keyidea}{Appliquer le théorème de Rolle $n+1$ fois à la fonction auxiliaire $\varphi(t) = f(t) - P(t) - A \prod_{i=0}^n (t - x_i)$ qui s'annule en $n+2$ points.}
+\meta{lessons}{CAPES-L04, AG-245}
+\begin{statement}
+Soient $x_0 < x_1 < \dots < x_n$ dans $[a, b]$, $f \in \mathcal{C}^{n+1}([a, b])$, et $P \in \R_n[X]$ l'unique polynôme interpolateur de Lagrange vérifiant $P(x_i) = f(x_i)$ pour tout $0 \le i \le n$.
+Pour tout $x \in [a, b]$, il existe $\xi_x \in ]a, b[$ tel que :
+$$f(x) - P(x) = \frac{f^{(n+1)}(\xi_x)}{(n+1)!} \prod_{i=0}^n (x - x_i).$$
+\end{statement}
+\begin{proof}
+\begin{step}[Cas trivial et construction de la fonction auxiliaire]
+Si $x \in \{x_0, \dots, x_n\}$, les deux membres sont nuls. Supposons désormais $x \notin \{x_0, \dots, x_n\}$ et posons $\omega(t) = \prod_{i=0}^n (t - x_i)$, de sorte que $\omega(x) \neq 0$.
+Définissons $A = \frac{f(x) - P(x)}{\omega(x)}$ et la fonction de classe $\mathcal{C}^{n+1}$ sur $[a, b]$ :
+$$\varphi(t) = f(t) - P(t) - A\,\omega(t).$$
+\end{step}
+\begin{step}[Applications successives du théorème de Rolle]
+Par construction, $\varphi$ s'annule en les $n+2$ points distincts $x_0, \dots, x_n, x$ de $[a, b]$.
+Par récurrence via le théorème de Rolle : $\varphi'$ s'annule au moins $n+1$ fois dans $]a, b[$, $\varphi''$ au moins $n$ fois, \dots, et finalement $\varphi^{(n+1)}$ s'annule en au moins un point $\xi_x \in ]a, b[$.
+\end{step}
+\begin{step}[Conclusion]
+Comme $\deg(P) \le n$, on a $P^{(n+1)} \equiv 0$. Comme $\omega$ est unitaire de degré $n+1$, on a $\omega^{(n+1)} \equiv (n+1)!$.
+L'égalité $\varphi^{(n+1)}(\xi_x) = 0$ donne donc $f^{(n+1)}(\xi_x) - A(n+1)! = 0$, soit $A = \frac{f^{(n+1)}(\xi_x)}{(n+1)!}$, d'où la formule annoncée.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Enchaîner avec l'optimalité des nœuds de Tchebychev qui minimisent $\|\omega\|_\infty$ sur $[-1, 1]$ à $2^{-n}$, et mentionner le phénomène de Runge sur $1/(1+25x^2)$ pour des nœuds équidistants.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Majoration de l'erreur de la méthode des trapèzes composite]
+\meta{id}{demo-erreur-trapezes}
+\meta{concours}{capes,agreg}
+\meta{domain}{Analyse numérique}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{5 min}
+\meta{keyidea}{Intégrer deux fois par parties l'intégrale de $\frac{1}{2}(t-a)(t-b)f''(t)$ sur $[a, b]$, puis sommer sur $N$ sous-intervalles.}
+\meta{lessons}{CAPES-L14, AG-245}
+\begin{statement}
+Soit $f \in \mathcal{C}^2([a, b])$. Pour la formule des trapèzes composite à $N$ subdivisions égales de pas $h = \frac{b-a}{N}$,
+$$T_N(f) = \frac{b-a}{N}\left(\frac{f(a)+f(b)}{2} + \sum_{k=1}^{N-1} f(a + kh)\right),$$
+on a la majoration d'erreur en $O(1/N^2)$ :
+$$\left|\int_a^b f(t)\,dt - T_N(f)\right| \le \frac{(b-a)^3}{12 N^2} \|f''\|_\infty.$$
+\end{statement}
+\begin{proof}
+\begin{step}[Formule élémentaire par double intégration par parties]
+Sur un intervalle $[\alpha, \beta]$, posons $P(t) = \frac{1}{2}(t - \alpha)(t - \beta)$, qui vérifie $P(\alpha) = P(\beta) = 0$, $P'(t) = t - \frac{\alpha+\beta}{2}$ et $P''(t) = 1$.
+Deux intégrations par parties successives donnent :
+$$\int_\alpha^\beta P(t) f''(t)\,dt = \Big[P(t)f'(t)\Big]_\alpha^\beta - \int_\alpha^\beta P'(t)f'(t)\,dt = -\Big[P'(t)f(t)\Big]_\alpha^\beta + \int_\alpha^\beta f(t)\,dt.$$
+Or $P'(\beta) = \frac{\beta-\alpha}{2}$ et $P'(\alpha) = -\frac{\beta-\alpha}{2}$, d'où :
+$$\int_\alpha^\beta f(t)\,dt - \frac{\beta-\alpha}{2}(f(\alpha)+f(\beta)) = \int_\alpha^\beta \frac{(t-\alpha)(t-\beta)}{2} f''(t)\,dt.$$
+\end{step}
+\begin{step}[Majoration sur un sous-intervalle]
+Sur $[\alpha, \beta]$, $(t-\alpha)(\beta-t) \ge 0$ et son intégrale vaut $\frac{(\beta-\alpha)^3}{6}$ (calcul immédiat en posant $t = \alpha + u(\beta-\alpha)$). Donc :
+$$\left|\int_\alpha^\beta f(t)\,dt - \frac{\beta-\alpha}{2}(f(\alpha)+f(\beta))\right| \le \frac{(\beta-\alpha)^3}{12} \|f''\|_\infty.$$
+\end{step}
+\begin{step}[Sommation sur les $N$ sous-intervalles]
+En appliquant cette inégalité à chaque $[a+kh, a+(k+1)h]$ de longueur $h = (b-a)/N$ et en sommant par inégalité triangulaire :
+$$\left|\int_a^b f(t)\,dt - T_N(f)\right| \le N \cdot \frac{h^3}{12} \|f''\|_\infty = \frac{(b-a)^3}{12 N^2} \|f''\|_\infty.$$
+\end{step}
+\end{proof}
+\begin{jury}
+\item On peut aussi utiliser la formule de l'erreur d'interpolation de Lagrange à 2 points : $f(t) - P_1(t) = \frac{1}{2}f''(\xi_t)(t-\alpha)(t-\beta)$, et appliquer la formule de la moyenne car $(t-\alpha)(t-\beta)$ garde un signe constant !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Erreur de la quadrature de Simpson en $O(h^4)$]
+\meta{id}{demo-erreur-simpson}
+\meta{concours}{agreg}
+\meta{domain}{Analyse numérique}
+\meta{exigibilite}{classique}
+\meta{boardtime}{7 min}
+\meta{keyidea}{Utiliser le noyau de Peano ou la fonction auxiliaire $g(t) = \int_{-t}^t f(u)\,du - \frac{t}{3}(f(-t) + 4f(0) + f(t))$ sur $[-h, h]$ et dériver trois fois.}
+\meta{lessons}{AG-245}
+\begin{statement}
+Soit $f \in \mathcal{C}^4([a, b])$. La formule élémentaire de Simpson $S(f) = \frac{b-a}{6}\left(f(a) + 4f\left(\frac{a+b}{2}\right) + f(b)\right)$ vérifie :
+$$\left|\int_a^b f(t)\,dt - S(f)\right| \le \frac{(b-a)^5}{2880} \|f^{(4)}\|_\infty.$$
+\end{statement}
+\begin{proof}
+\begin{step}[Centrage sur $[-h, h]$]
+Par changement de variable affine, on se ramène à $[a, b] = [-h, h]$ avec $h = (b-a)/2$. Définissons pour $t \in [0, h]$ :
+$$E(t) = \int_{-t}^t f(u)\,du - \frac{t}{3}\bigl(f(-t) + 4f(0) + f(t)\bigr).$$
+\end{step}
+\begin{step}[Calcul des dérivées successives]
+On vérifie immédiatement $E(0) = 0$ et :
+$$E'(t) = \frac{2}{3}\bigl(f(t) + f(-t)\bigr) - \frac{4}{3}f(0) - \frac{t}{3}\bigl(f'(t) - f'(-t)\bigr), \quad E'(0) = 0,$$
+$$E''(t) = \frac{1}{3}\bigl(f'(t) - f'(-t)\bigr) - \frac{t}{3}\bigl(f''(t) + f''(-t)\bigr), \quad E''(0) = 0,$$
+$$E'''(t) = -\frac{t}{3}\bigl(f'''(t) - f'''(-t)\bigr).$$
+\end{step}
+\begin{step}[Majoration via le TAF et intégrations successives]
+Par le théorème des accroissements finis appliqué à $f'''$ sur $[-t, t]$, $|f'''(t) - f'''(-t)| \le 2t \|f^{(4)}\|_\infty$, donc $|E'''(t)| \le \frac{2}{3} t^2 \|f^{(4)}\|_\infty$.
+En intégrant trois fois entre $0$ et $h$ (puisque $E(0)=E'(0)=E''(0)=0$) :
+$$|E(h)| \le \|f^{(4)}\|_\infty \cdot \frac{2}{3} \cdot \frac{h^5}{3 \cdot 4 \cdot 5} = \frac{h^5}{90} \|f^{(4)}\|_\infty = \frac{(b-a)^5}{2880} \|f^{(4)}\|_\infty.$$
+\end{step}
+\end{proof}
+\begin{jury}
+\item Souligner le « miracle » du degré d'exactitude : bien que Simpson interpole $f$ par un polynôme de degré 2 (3 points), la symétrie fait gagner un degré et rend la formule exacte sur $\R_3[X]$ !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Existence et unicité de la factorisation de Cholesky]
+\meta{id}{demo-cholesky-existence}
+\meta{concours}{agreg}
+\meta{domain}{Algèbre linéaire \& Calcul numérique}
+\meta{exigibilite}{developpement}
+\meta{boardtime}{7 min}
+\meta{keyidea}{Procéder par récurrence sur la taille $n$ de la matrice symétrique définie positive $A$ en utilisant le complément de Schur (ou appliquer Gram-Schmidt au produit scalaire défini par $A$).}
+\meta{lessons}{AG-157, AG-245}
+\begin{statement}
+Pour toute matrice symétrique définie positive $A \in \mathcal{S}_n^{++}(\R)$, il existe une unique matrice triangulaire inférieure $L \in \M_n(\R)$ à coefficients diagonaux strictement positifs telle que $A = L L^\top$.
+\end{statement}
+\begin{proof}
+\begin{step}[Initialisation et écriture par blocs]
+Pour $n = 1$, $A = (a)$ avec $a > 0$, et $L = (\sqrt{a})$ convient et est unique.
+Supposons le résultat acquis au rang $n-1$ et écrivons $A \in \mathcal{S}_n^{++}(\R)$ par blocs :
+$$A = \begin{pmatrix} \alpha & v^\top \\ v & B \end{pmatrix}, \quad \alpha \in \R, \; v \in \R^{n-1}, \; B \in \mathcal{S}_{n-1}(\R).$$
+Comme $A$ est définie positive, $\alpha = e_1^\top A e_1 > 0$.
+\end{step}
+\begin{step}[Identification par blocs et complément de Schur]
+Cherchons $L = \begin{pmatrix} \ell & 0 \\ u & L_1 \end{pmatrix}$ avec $\ell > 0$ et $L_1$ triangulaire inférieure à diagonale strictement positive. L'équation $L L^\top = A$ équivaut au système :
+$$\ell^2 = \alpha, \qquad \ell u = v, \qquad u u^\top + L_1 L_1^\top = B.$$
+Les deux premières équations déterminent de manière unique $\ell = \sqrt{\alpha} > 0$ et $u = \frac{1}{\sqrt{\alpha}} v$. Il reste à montrer que le complément de Schur $S = B - \frac{1}{\alpha} v v^\top$ appartient à $\mathcal{S}_{n-1}^{++}(\R)$.
+\end{step}
+\begin{step}[Positivité du complément de Schur et conclusion]
+Pour tout $y \in \R^{n-1} \setminus \{0\}$, posons $x = \begin{pmatrix} -\frac{1}{\alpha} v^\top y \\ y \end{pmatrix} \neq 0$. Un calcul direct donne :
+$$0 < x^\top A x = \alpha \left(\frac{v^\top y}{\alpha}\right)^2 - 2 \frac{(v^\top y)^2}{\alpha} + y^\top B y = y^\top \left(B - \frac{1}{\alpha} v v^\top\right) y = y^\top S y.$$
+Ainsi $S \in \mathcal{S}_{n-1}^{++}(\R)$. L'hypothèse de récurrence fournit l'existence et l'unicité de $L_1$ telle que $S = L_1 L_1^\top$, ce qui conclut.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Variante géométrique ultra-élégante : $A$ est la matrice de Gram de la base canonique pour le produit scalaire $\langle x, y \rangle_A = x^\top A y$ ; l'orthonormalisation de Gram-Schmidt donne directement $A = R^\top R$ avec $R$ triangulaire supérieure à diagonale positive.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Convergence de la méthode de la puissance itérée]
+\meta{id}{demo-puissance-iteree}
+\meta{concours}{agreg}
+\meta{domain}{Algèbre linéaire \& Calcul numérique}
+\meta{exigibilite}{classique}
+\meta{boardtime}{5 min}
+\meta{keyidea}{Décomposer le vecteur initial $x_0$ dans une base de vecteurs propres et factoriser par la valeur propre dominante $\lambda_1^k$.}
+\meta{lessons}{AG-154, AG-245}
+\begin{statement}
+Soit $A \in \M_n(\C)$ diagonalisable de valeurs propres vérifiant $|\lambda_1| > |\lambda_2| \ge \dots \ge |\lambda_n|$.
+Soit $x_0 \in \C^n$ dont la composante $c_1$ selon un vecteur propre unitaire $v_1$ associé à $\lambda_1$ est non nulle. Alors la suite normalisée $u_k = \frac{A^k x_0}{\|A^k x_0\|}$ vérifie :
+$$\mathrm{dist}\bigl(u_k, \mathrm{Vect}(v_1)\bigr) = O\left(\left|\frac{\lambda_2}{\lambda_1}\right|^k\right) \xrightarrow[k\to\infty]{} 0, \quad \text{et} \quad \frac{\langle A u_k, u_k \rangle}{\|u_k\|^2} \xrightarrow[k\to\infty]{} \lambda_1.$$
+\end{statement}
+\begin{proof}
+\begin{step}[Décomposition spectrale de $A^k x_0$]
+Dans une base de vecteurs propres $(v_1, \dots, v_n)$ associés à $(\lambda_1, \dots, \lambda_n)$ avec $\|v_1\| = 1$, écrivons $x_0 = \sum_{j=1}^n c_j v_j$ avec $c_1 \neq 0$. Alors :
+$$A^k x_0 = \lambda_1^k c_1 \left(v_1 + \sum_{j=2}^n \frac{c_j}{c_1} \left(\frac{\lambda_j}{\lambda_1}\right)^k v_j\right) = \lambda_1^k c_1 (v_1 + w_k).$$
+\end{step}
+\begin{step}[Vitesse de convergence géométrique]
+Comme $|\lambda_j / \lambda_1| \le |\lambda_2 / \lambda_1| < 1$ pour tout $j \ge 2$, on a $\|w_k\| = O(|\lambda_2 / \lambda_1|^k) \to 0$.
+En particulier $A^k x_0 \neq 0$ pour $k$ assez grand, et en notant $\alpha_k = \frac{\lambda_1^k c_1}{|\lambda_1^k c_1|} \in \mathbb{U}$ :
+$$u_k = \alpha_k \frac{v_1 + w_k}{\|v_1 + w_k\|} = \alpha_k v_1 + O\left(\left|\frac{\lambda_2}{\lambda_1}\right|^k\right).$$
+\end{step}
+\begin{step}[Convergence du quotient de Rayleigh]
+Le quotient de Rayleigh satisfait $\langle A u_k, u_k \rangle = |\alpha_k|^2 \langle A v_1, v_1 \rangle + o(1) = \lambda_1 \|v_1\|^2 + o(1) = \lambda_1 + o(1)$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Faire le lien avec l'algorithme PageRank (matrice stochastique primitive dont la valeur propre dominante est $1$) et mentionner la puissance inverse avec décalage pour trouver les autres valeurs propres.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Convergence de la méthode d'Euler explicite (lemme de Gronwall discret)]
+\meta{id}{demo-euler-convergence}
+\meta{concours}{capes,agreg}
+\meta{domain}{Analyse numérique}
+\meta{exigibilite}{developpement}
+\meta{boardtime}{7 min}
+\meta{keyidea}{Majorer l'erreur de consistance locale par Taylor-Lagrange, puis propager la récurrence $e_{k+1} \le (1 + hL)e_k + \frac{M}{2}h^2$ via $1 + x \le e^x$.}
+\meta{lessons}{CAPES-L14, AG-220, AG-245}
+\begin{statement}
+Soit $y : [t_0, T] \to \R^d$ la solution de classe $\mathcal{C}^2$ du problème de Cauchy $y' = f(t, y)$, $y(t_0) = y_0$, où $f$ est $L$-lipschitzienne par rapport à $y$.
+Pour le schéma d'Euler explicite $y_{k+1} = y_k + h f(t_k, y_k)$ de pas $h = (T - t_0)/N$, l'erreur globale $e_k = \|y(t_k) - y_k\|$ vérifie :
+$$\max_{0 \le k \le N} e_k \le \frac{M}{2L}\bigl(e^{L(T-t_0)} - 1\bigr)\, h = O(h), \quad \text{où } M = \sup_{[t_0, T]} \|y''\|.$$
+\end{statement}
+\begin{proof}
+\begin{step}[Erreur de consistance locale]
+Par la formule de Taylor avec reste intégral à l'ordre 2 sur $[t_k, t_{k+1}]$ :
+$$y(t_{k+1}) = y(t_k) + h y'(t_k) + \int_{t_k}^{t_{k+1}} (t_{k+1} - s) y''(s)\,ds = y(t_k) + h f(t_k, y(t_k)) + r_k,$$
+avec $\|r_k\| \le \frac{M}{2} h^2$.
+\end{step}
+\begin{step}[Inégalité de récurrence sur l'erreur globale]
+En soustrayant $y_{k+1} = y_k + h f(t_k, y_k)$ et en utilisant l'inégalité triangulaire puis le caractère $L$-lipschitzien de $f$ :
+$$e_{k+1} \le e_k + h \|f(t_k, y(t_k)) - f(t_k, y_k)\| + \|r_k\| \le (1 + hL) e_k + \frac{M}{2} h^2.$$
+\end{step}
+\begin{step}[Lemme de Gronwall discret]
+Par récurrence immédiate à partir de $e_0 = 0$ :
+$$e_k \le \frac{M}{2} h^2 \sum_{j=0}^{k-1} (1 + hL)^j = \frac{M}{2} h^2 \frac{(1 + hL)^k - 1}{hL} = \frac{Mh}{2L}\bigl((1 + hL)^k - 1\bigr).$$
+Comme $1 + x \le e^x$ pour tout $x \ge 0$ et $kh \le T - t_0$, on conclut $(1 + hL)^k \le e^{khL} \le e^{L(T-t_0)}$, d'où la majoration globale en $O(h)$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Souligner la philosophie fondamentale de l'analyse numérique : « consistance + stabilité $\implies$ convergence » (théorème de Lax-Richtmyer / Dahlquist).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Convergence et nombre d'itérations de l'algorithme de dichotomie]
+\meta{id}{demo-dichotomie-vitesse}
+\meta{concours}{capes}
+\meta{domain}{Analyse numérique}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Construire deux suites adjacentes $(a_n)$ et $(b_n)$ telles que $f(a_n)f(b_n) \le 0$ et $b_n - a_n = (b - a)/2^n$.}
+\meta{lessons}{CAPES-L14, CAPES-L06}
+\meta{secondary}{Algorithme explicitement au programme de Terminale Spécialité Mathématiques (en lien avec le TVI et Python).}
+\begin{statement}
+Soit $f : [a, b] \to \R$ continue telle que $f(a)f(b) \le 0$. Les suites $(a_n)$ et $(b_n)$ produites par dichotomie sont adjacentes, convergent vers un zéro $\alpha \in [a, b]$ de $f$, et garantissent une précision $\eps > 0$ dès que $n \ge \left\lceil \log_2\left(\frac{b-a}{\eps}\right) \right\rceil$.
+\end{statement}
+\begin{proof}
+\begin{step}[Construction par récurrence]
+On pose $a_0 = a$, $b_0 = b$. À l'étape $n$, soit $m_n = \frac{a_n + b_n}{2}$ : si $f(a_n)f(m_n) \le 0$, on pose $(a_{n+1}, b_{n+1}) = (a_n, m_n)$, sinon $(m_n, b_n)$.
+Par récurrence immédiate : $a_n \le a_{n+1} \le b_{n+1} \le b_n$, $f(a_n)f(b_n) \le 0$ et $b_n - a_n = \frac{b-a}{2^n}$.
+\end{step}
+\begin{step}[Suites adjacentes et passage à la limite]
+$(a_n)$ est croissante, $(b_n)$ est décroissante et $b_n - a_n \to 0$. Elles convergent donc vers une même limite $\alpha \in [a, b]$.
+Par continuité de $f$, $f(a_n)f(b_n) \to f(\alpha)^2$. L'inégalité $f(a_n)f(b_n) \le 0$ passe à la limite en $f(\alpha)^2 \le 0$, d'où $f(\alpha) = 0$.
+\end{step}
+\begin{step}[Complexité logarithmique]
+Comme $\alpha \in [a_n, b_n]$, l'erreur d'encadrement est $\le b_n - a_n = \frac{b-a}{2^n}$. Elle est $\le \eps$ dès que $2^n \ge \frac{b-a}{\eps}$, soit $n \ge \log_2\left(\frac{b-a}{\eps}\right)$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item En Python, insister sur la condition d'arrêt \texttt{while b - a > eps:} (qui termine en un nombre fini et connu d'itérations) plutôt que \texttt{f(m) != 0} (risque de boucle infinie en virgule flottante).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Intégrales de Bertrand en $+\infty$]
+\meta{id}{demo-bertrand-integrales}
+\meta{concours}{capes,agreg}
+\meta{domain}{Analyse}
+\meta{exigibilite}{classique}
+\meta{boardtime}{5 min}
+\meta{keyidea}{Distinguer $\alpha > 1$ et $\alpha < 1$ par croissances comparées vis-à-vis d'une intégrale de Riemann, et calculer explicitement une primitive pour $\alpha = 1$.}
+\meta{lessons}{CAPES-L08, AG-236}
+\begin{statement}
+Pour $(\alpha, \beta) \in \R^2$, l'intégrale impropre $\int_e^{+\infty} \frac{dt}{t^\alpha (\ln t)^\beta}$ converge si et seulement si $(\alpha > 1)$ ou $(\alpha = 1 \text{ et } \beta > 1)$.
+\end{statement}
+\begin{proof}
+\begin{step}[Cas critique $\alpha = 1$]
+La fonction $t \mapsto \frac{1}{t(\ln t)^\beta}$ est continue positive sur $[e, +\infty[$. Par changement de variable $u = \ln t$ ($du = dt/t$) :
+$$\int_e^X \frac{dt}{t (\ln t)^\beta} = \int_1^{\ln X} \frac{du}{u^\beta}.$$
+Lorsque $X \to +\infty$, $\ln X \to +\infty$, donc cette intégrale a une limite finie si et seulement si $\beta > 1$ (critère de Riemann).
+\end{step}
+\begin{step}[Cas $\alpha > 1$]
+Choisissons $\gamma \in ]1, \alpha[$. Par croissances comparées, $t^\gamma \cdot \frac{1}{t^\alpha (\ln t)^\beta} = \frac{1}{t^{\alpha - \gamma} (\ln t)^\beta} \xrightarrow[t\to+\infty]{} 0$.
+Ainsi $\frac{1}{t^\alpha (\ln t)^\beta} = o\left(\frac{1}{t^\gamma}\right)$ en $+\infty$. Comme $\int_e^{+\infty} \frac{dt}{t^\gamma}$ converge ($\gamma > 1$), l'intégrale converge par comparaison de fonctions positives.
+\end{step}
+\begin{step}[Cas $\alpha < 1$]
+Par croissances comparées, $t \cdot \frac{1}{t^\alpha (\ln t)^\beta} = \frac{t^{1-\alpha}}{(\ln t)^\beta} \xrightarrow[t\to+\infty]{} +\infty$, donc pour $t$ assez grand, $\frac{1}{t^\alpha (\ln t)^\beta} \ge \frac{1}{t}$.
+Comme $\int_e^{+\infty} \frac{dt}{t}$ diverge, l'intégrale diverge.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Enchaîner si besoin avec la convergence des séries de Bertrand $\sum \frac{1}{n^\alpha (\ln n)^\beta}$ par comparaison série-intégrale.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Régularité $\mathcal{C}^\infty$ et relation fonctionnelle de la fonction Gamma d'Euler]
+\meta{id}{demo-gamma-prolongement}
+\meta{concours}{agreg}
+\meta{domain}{Analyse}
+\meta{exigibilite}{classique}
+\meta{boardtime}{6 min}
+\meta{keyidea}{Appliquer le théorème de dérivation sous le signe intégral sur tout segment $[a, b] \subset ]0, +\infty[$ et une intégration par parties pour $\Gamma(x+1) = x\Gamma(x)$.}
+\meta{lessons}{AG-239}
+\begin{statement}
+La fonction $\Gamma(x) = \int_0^{+\infty} t^{x-1} e^{-t}\,dt$ est définie et de classe $\mathcal{C}^\infty$ sur $]0, +\infty[$, vérifie $\Gamma^{(k)}(x) = \int_0^{+\infty} (\ln t)^k t^{x-1} e^{-t}\,dt$, $\Gamma(x+1) = x\Gamma(x)$, et $\Gamma(n+1) = n!$ pour tout $n \in \N$.
+\end{statement}
+\begin{proof}
+\begin{step}[Domaine de définition]
+Pour $x \in \R$, $t \mapsto t^{x-1} e^{-t}$ est continue positive sur $]0, +\infty[$. En $0^+$, elle est équivalente à $t^{x-1}$, intégrable ssi $1 - x < 1$, i.e. $x > 0$. En $+\infty$, $t^{x-1} e^{-t} = o(t^{-2})$ pour tout $x \in \R$, donc toujours intégrable. Ainsi $\Gamma$ est définie exactement sur $]0, +\infty[$.
+\end{step}
+\begin{step}[Classe $\mathcal{C}^\infty$ par domination sur tout segment]
+Soit $[a, b] \subset ]0, +\infty[$ et $k \in \N$. Pour tout $x \in [a, b]$ et $t > 0$, la dérivée $k$-ième par rapport à $x$ de $f(x, t) = t^{x-1}e^{-t}$ est $\partial_x^k f(x, t) = (\ln t)^k t^{x-1} e^{-t}$.
+On la domine indépendamment de $x \in [a, b]$ par :
+$$\left|\partial_x^k f(x, t)\right| \le \varphi_k(t) := \begin{cases} |\ln t|^k t^{a-1} & \text{si } t \in ]0, 1], \\ (\ln t)^k t^{b-1} e^{-t} & \text{si } t > 1. \end{cases}$$
+Comme $a > 0$, $|\ln t|^k t^{a-1} = o(t^{a/2 - 1})$ en $0^+$ (intégrable), et en $+\infty$ la décroissance exponentielle l'emporte. Par le théorème de dérivation sous l'intégrale, $\Gamma$ est $\mathcal{C}^\infty$ sur tout $[a, b]$, donc sur $]0, +\infty[$.
+\end{step}
+\begin{step}[Relation fonctionnelle et lien avec la factorielle]
+Soit $x > 0$. Pour $0 < \eps < A$, une intégration par parties donne :
+$$\int_\eps^A t^x e^{-t}\,dt = \Big[-t^x e^{-t}\Big]_\eps^A + x \int_\eps^A t^{x-1} e^{-t}\,dt.$$
+Lorsque $\eps \to 0^+$ et $A \to +\infty$, le terme tout intégré tend vers $0$ (car $x > 0$), d'où $\Gamma(x+1) = x\Gamma(x)$. Comme $\Gamma(1) = \int_0^{+\infty} e^{-t}\,dt = 1$, une récurrence immédiate donne $\Gamma(n+1) = n!$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item On déduit immédiatement que $\Gamma''(x) = \int_0^{+\infty} (\ln t)^2 t^{x-1} e^{-t}\,dt > 0$, donc $\Gamma$ est strictement convexe (et même log-convexe par Cauchy-Schwarz : caractérisation de Bohr-Mollerup !).
+\end{jury}
+\end{demonstration}
+
+\end{document}

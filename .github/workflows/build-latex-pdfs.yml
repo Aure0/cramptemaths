@@ -1,0 +1,31 @@
+name: Compile LaTeX Sources to PDF (Optional)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'latex/**/*.tex'
+
+jobs:
+  build-pdfs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile LaTeX documents
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: latex
+          root_file: |
+            capes/cours/01-logique-ensembles-applications.tex
+            capes/cours/02-arithmetique-entiers.tex
+            agreg/cours/01-groupes-actions-quotients.tex
+            agreg/cours/05-reduction-endomorphismes.tex
+          latexmk_use_lualatex: false
+
+      - name: Upload compiled PDFs
+        uses: actions/upload-artifact@v4
+        with:
+          name: mathconcours-latex-pdfs
+          path: latex/**/*.pdf

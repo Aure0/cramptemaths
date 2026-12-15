@@ -1,0 +1,172 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Exercices CAPES Externe (Tome 4) — Calcul algébrique, Systèmes linéaires \& Fonctions usuelles (MPSI / L1)}
+\concours{capes}
+\domain{Exercices CAPES}
+\sourcelabel{Bibm@th Math Sup, Christophe Bertault (MPSI) \& Exo7}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=mathssup/index}
+
+\begin{document}
+\maketitle
+
+\begin{exercise}[Sommes binomiales et identité de Pascal]
+\meta{id}{ex-capes-calc-1}
+\meta{concours}{capes}
+\meta{chapterid}{capes-ch-23-calcul-systemes}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit}
+\meta{methods}{m-capes-sommes-fubini}
+Soit $n \in \N^*$. Calculer les sommes suivantes :
+\begin{enumerate}
+\item $A_n = \sum_{k=0}^n k \binom{n}{k}$ et $B_n = \sum_{k=0}^n k^2 \binom{n}{k}$.
+\item $C_n = \sum_{k=0}^n \frac{1}{k+1}\binom{n}{k}$.
+\item $D_n = \sum_{k=p}^n \binom{k}{p}$ pour $0 \le p \le n$ (formule de la crosse de hockey).
+\end{enumerate}
+\begin{hint}
+Utiliser la formule d'absorption $k\binom{n}{k} = n\binom{n-1}{k-1}$ (ou dériver/intégrer $(1+x)^n$) pour les questions 1 et 2, et le télescopage via la relation de Pascal pour la question 3.
+\end{hint}
+\begin{solution}
+1. Pour $k \ge 1$, $k\binom{n}{k} = n\binom{n-1}{k-1}$, donc :
+$$A_n = n \sum_{k=1}^n \binom{n-1}{k-1} = n \sum_{j=0}^{n-1} \binom{n-1}{j} = n 2^{n-1}.$$
+En écrivant $k^2 = k(k-1) + k$ et $k(k-1)\binom{n}{k} = n(n-1)\binom{n-2}{k-2}$ (pour $n \ge 2$), on obtient :
+$$B_n = n(n-1)2^{n-2} + n 2^{n-1} = n(n+1)2^{n-2},$$
+formule encore valable pour $n = 1$ ($B_1 = 1 = 1 \cdot 2 \cdot 2^{-1}$).
+2. En intégrant $(1+x)^n = \sum_{k=0}^n \binom{n}{k} x^k$ entre $0$ et $1$, on trouve directement :
+$$C_n = \int_0^1 (1+x)^n\,\mathrm{d}x = \frac{2^{n+1} - 1}{n+1}.$$
+3. Pour tout $k \ge p$, $\binom{k}{p} = \binom{k+1}{p+1} - \binom{k}{p+1}$ (en convenant $\binom{p}{p+1} = 0$). Par télescopage :
+$$D_n = \sum_{k=p}^n \left(\binom{k+1}{p+1} - \binom{k}{p+1}\right) = \binom{n+1}{p+1}.$$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[Somme double et résolution d'un système triangulaire à paramètre]
+\meta{id}{ex-capes-calc-2}
+\meta{concours}{capes}
+\meta{chapterid}{capes-ch-23-calcul-systemes}
+\meta{domain}{Algèbre linéaire}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-sommes-fubini,m-capes-pivot-gauss}
+\begin{enumerate}
+\item Calculer $S_n = \sum_{1 \le i < j \le n} (i + j)$ pour $n \ge 2$.
+\item Résoudre et discuter selon le paramètre réel $a \in \R$ le système :
+$$\begin{cases} ax + y + z = 1 \\ x + ay + z = a \\ x + y + az = a^2 \end{cases}$$
+\end{enumerate}
+\begin{hint}
+Pour 1, utiliser la symétrie du couple $(i, j)$ en remarquant que $2 S_n + \sum_{i=1}^n 2i = \sum_{i=1}^n \sum_{j=1}^n (i+j)$. Pour 2, échanger $L_1$ et $L_2$ pour obtenir un pivot égal à $1$ indépendant de $a$.
+\end{hint}
+\begin{solution}
+1. La somme complète vaut $\sum_{i=1}^n \sum_{j=1}^n (i+j) = n \frac{n(n+1)}{2} + n \frac{n(n+1)}{2} = n^2(n+1)$. La diagonale vaut $\sum_{i=1}^n 2i = n(n+1)$. Par symétrie,
+$$S_n = \frac{n^2(n+1) - n(n+1)}{2} = \frac{n(n-1)(n+1)}{2}.$$
+2. Échangeons $L_1 \leftrightarrow L_2$ pour disposer du pivot $1$ :
+$$\begin{cases} x + ay + z = a \\ ax + y + z = 1 \\ x + y + az = a^2 \end{cases} \iff \begin{cases} x + ay + z = a \\ (1-a^2)y + (1-a)z = 1-a^2 \\ (1-a)y + (a-1)z = a^2 - a \end{cases}$$
+Si $a = 1$, les deux dernières lignes deviennent $0 = 0$ et l'ensemble des solutions est le plan $\{(1 - y - z, y, z) \mid (y, z) \in \R^2\}$.
+Si $a \ne 1$, on divise $L_2$ et $L_3$ par $1 - a \ne 0$ :
+$$\begin{cases} (1+a)y + z = 1+a \\ y - z = -a \end{cases} \implies (a+2)y = 1.$$
+\begin{itemize}
+\item Si $a = -2$, l'équation $0 \cdot y = 1$ est impossible : $\mathcal{S} = \emptyset$.
+\item Si $a \notin \{1, -2\}$, on obtient l'unique solution $y = \frac{1}{a+2}$, $z = y + a = \frac{a^2+2a+1}{a+2} = \frac{(a+1)^2}{a+2}$, et $x = a - ay - z = -\frac{a+1}{a+2}$.
+\end{itemize}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[Inversion d'une matrice par pivot de Gauss]
+\meta{id}{ex-capes-calc-3}
+\meta{concours}{capes}
+\meta{chapterid}{capes-ch-23-calcul-systemes}
+\meta{domain}{Algèbre linéaire}
+\meta{difficulty}{1}
+\meta{examtype}{Écrit}
+\meta{methods}{m-capes-pivot-gauss}
+À l'aide de l'algorithme du pivot de Gauss-Jordan, déterminer si la matrice $A = \begin{pmatrix} 1 & 1 & 2 \\ 1 & 2 & 1 \\ 2 & 1 & 1 \end{pmatrix}$ est inversible et calculer son inverse $A^{-1}$.
+\begin{hint}
+Former le tableau augmenté $(A \mid I_3)$ et réduire $A$ à $I_3$ par opérations élémentaires sur les lignes.
+\end{hint}
+\begin{solution}
+Partons de $\left(\begin{array}{ccc|ccc} 1 & 1 & 2 & 1 & 0 & 0 \\ 1 & 2 & 1 & 0 & 1 & 0 \\ 2 & 1 & 1 & 0 & 0 & 1 \end{array}\right)$.
+Les opérations $L_2 \leftarrow L_2 - L_1$ et $L_3 \leftarrow L_3 - 2L_1$ donnent :
+$$\left(\begin{array}{ccc|ccc} 1 & 1 & 2 & 1 & 0 & 0 \\ 0 & 1 & -1 & -1 & 1 & 0 \\ 0 & -1 & -3 & -2 & 0 & 1 \end{array}\right).$$
+Puis $L_3 \leftarrow L_3 + L_2$ donne la troisième ligne $(0, 0, -4 \mid -3, 1, 1)$, donc $A$ est inversible. En divisant $L_3$ par $-4$ puis en remontant ($L_2 \leftarrow L_2 + L_3$, $L_1 \leftarrow L_1 - 2L_3 - L_2$), on obtient :
+$$A^{-1} = \frac{1}{4}\begin{pmatrix} -1 & -1 & 3 \\ -1 & 3 & -1 \\ 3 & -1 & -1 \end{pmatrix}.$$
+Vérification : $A A^{-1} = \frac{1}{4}\begin{pmatrix} 4 & 0 & 0 \\ 0 & 4 & 0 \\ 0 & 0 & 4 \end{pmatrix} = I_3$.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[Formule de Machin et simplification de $\arctan$]
+\meta{id}{ex-capes-usuel-1}
+\meta{concours}{capes}
+\meta{chapterid}{capes-ch-24-fonctions-usuelles}
+\meta{domain}{Analyse}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-reciproques-trigo}
+Démontrer la formule de Machin (utilisée pour le calcul historique des décimales de $\pi$) :
+$$4\arctan\left(\frac{1}{5}\right) - \arctan\left(\frac{1}{239}\right) = \frac{\pi}{4}.$$
+\begin{hint}
+Poser $\alpha = \arctan\frac{1}{5}$, calculer successivement $\tan(2\alpha)$, $\tan(4\alpha)$, puis $\tan\left(4\alpha - \frac{\pi}{4}\right)$ en contrôlant l'encadrement des angles !
+\end{hint}
+\begin{solution}
+Posons $\alpha = \arctan\frac{1}{5}$. Comme $0 < \frac{1}{5} < 1$, on a $0 < \alpha < \frac{\pi}{4}$. Mieux, $\tan\frac{\pi}{8} = \sqrt{2} - 1 \approx 0{,}414 > \frac{1}{5}$, donc $0 < \alpha < \frac{\pi}{8}$, d'où $0 < 4\alpha < \frac{\pi}{2}$ et $-\frac{\pi}{4} < 4\alpha - \frac{\pi}{4} < \frac{\pi}{4}$.
+Calculons les tangentes successives :
+$$\tan(2\alpha) = \frac{2 \cdot \frac{1}{5}}{1 - \frac{1}{25}} = \frac{10}{24} = \frac{5}{12}, \qquad \tan(4\alpha) = \frac{2 \cdot \frac{5}{12}}{1 - \frac{25}{144}} = \frac{120}{119}.$$
+Par conséquent :
+$$\tan\left(4\alpha - \frac{\pi}{4}\right) = \frac{\tan(4\alpha) - 1}{1 + \tan(4\alpha)} = \frac{\frac{120}{119} - 1}{1 + \frac{120}{119}} = \frac{1}{239}.$$
+Puisque $4\alpha - \frac{\pi}{4} \in ]-\frac{\pi}{2}, \frac{\pi}{2}[$, on conclut par bijectivité de $\tan$ sur $]-\frac{\pi}{2}, \frac{\pi}{2}[$ que $4\alpha - \frac{\pi}{4} = \arctan\left(\frac{1}{239}\right)$, soit la formule voulue.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[Équations avec fonctions circulaires et hyperboliques]
+\meta{id}{ex-capes-usuel-2}
+\meta{concours}{capes}
+\meta{chapterid}{capes-ch-24-fonctions-usuelles}
+\meta{domain}{Analyse}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit}
+\meta{methods}{m-capes-reciproques-trigo,m-capes-fonctions-hyperboliques}
+\begin{enumerate}
+\item Résoudre dans $\R$ l'équation $\arccos(x) = \arcsin(2x)$.
+\item Résoudre dans $\R$ l'équation $5\ch(x) - 4\sh(x) = 3$.
+\end{enumerate}
+\begin{hint}
+Pour 1, imposer d'abord le domaine de définition puis le signe de $x$ (puisque $\arccos x \ge 0$). Pour 2, passer à l'exponentielle $u = e^x > 0$.
+\end{hint}
+\begin{solution}
+1. Le domaine d'existence est $x \in [-1/2, 1/2]$. Comme $\arccos(x) \in [0, \pi]$, une solution vérifie nécessairement $\arcsin(2x) \ge 0$, donc $x \in [0, 1/2]$ et $\arccos(x) \in [0, \pi/2]$. En prenant le sinus (injectif sur $[0, \pi/2]$) :
+$$\arccos(x) = \arcsin(2x) \iff \begin{cases} x \in [0, 1/2] \\ \sqrt{1 - x^2} = 2x \end{cases} \iff \begin{cases} x \in [0, 1/2] \\ 1 - x^2 = 4x^2 \end{cases} \iff x = \frac{1}{\sqrt{5}}.$$
+On vérifie bien $0 \le \frac{1}{\sqrt{5}} \le \frac{1}{2}$ car $5 \ge 4$. Unique solution : $x = \frac{1}{\sqrt{5}}$.
+2. En posant $u = e^x > 0$, l'équation devient :
+$$5\frac{u + u^{-1}}{2} - 4\frac{u - u^{-1}}{2} = 3 \iff u + 9 u^{-1} = 6 \iff u^2 - 6u + 9 = 0 \iff (u - 3)^2 = 0.$$
+D'où $u = 3 > 0$, et l'unique solution réelle est $x = \ln 3$.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[Fonction de Gudermann : lien entre trigonométrie circulaire et hyperbolique]
+\meta{id}{ex-capes-usuel-3}
+\meta{concours}{capes}
+\meta{chapterid}{capes-ch-24-fonctions-usuelles}
+\meta{domain}{Analyse}
+\meta{difficulty}{3}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-fonctions-hyperboliques}
+On définit la fonction de Gudermann sur $\R$ par $g(x) = 2\arctan(e^x) - \frac{\pi}{2}$.
+\begin{enumerate}
+\item Montrer que $g$ est impaire, strictement croissante et réalise une bijection de $\R$ sur $]-\frac{\pi}{2}, \frac{\pi}{2}[$.
+\item Montrer que pour tout $x \in \R$, $g'(x) = \frac{1}{\ch x}$, $\sin(g(x)) = \th x$ et $\cos(g(x)) = \frac{1}{\ch x}$.
+\item En déduire une primitive de $\frac{1}{\ch x}$ sur $\R$ et de $\frac{1}{\cos t}$ sur $]-\frac{\pi}{2}, \frac{\pi}{2}[$.
+\end{enumerate}
+\begin{hint}
+Pour la parité, utiliser $\arctan(e^{-x}) + \arctan(e^x) = \frac{\pi}{2}$. Pour la question 3, calculer la réciproque $g^{-1}(t)$.
+\end{hint}
+\begin{solution}
+1. Pour tout $x \in \R$, $e^x > 0$ donc $\arctan(e^{-x}) = \frac{\pi}{2} - \arctan(e^x)$, ce qui donne $g(-x) = 2\left(\frac{\pi}{2} - \arctan(e^x)\right) - \frac{\pi}{2} = -g(x)$ : $g$ est impaire. Elle est de classe $\mathcal{C}^\infty$ sur $\R$ et :
+$$g'(x) = \frac{2 e^x}{1 + e^{2x}} = \frac{2}{e^{-x} + e^x} = \frac{1}{\ch x} > 0.$$
+Comme $\lim_{-\infty} g = -\frac{\pi}{2}$ et $\lim_{+\infty} g = \frac{\pi}{2}$, $g$ est une bijection $\mathcal{C}^\infty$ de $\R$ sur $]-\frac{\pi}{2}, \frac{\pi}{2}[$.
+2. Posons $\theta = \arctan(e^x) \in ]0, \pi/2[$. On a $g(x) = 2\theta - \frac{\pi}{2}$, donc :
+$$\sin(g(x)) = -\cos(2\theta) = -\frac{1 - \tan^2\theta}{1 + \tan^2\theta} = \frac{e^{2x} - 1}{e^{2x} + 1} = \th x,$$
+$$\cos(g(x)) = \sin(2\theta) = \frac{2\tan\theta}{1 + \tan^2\theta} = \frac{2 e^x}{1 + e^{2x}} = \frac{1}{\ch x}.$$
+3. Directement, $\int \frac{\mathrm{d}x}{\ch x} = 2\arctan(e^x) + C$. Par ailleurs, pour $t = g(x) \in ]-\frac{\pi}{2}, \frac{\pi}{2}[$, on a $e^x = \tan\left(\frac{t}{2} + \frac{\pi}{4}\right)$, donc $g^{-1}(t) = \ln\tan\left(\frac{t}{2} + \frac{\pi}{4}\right)$ et $(g^{-1})'(t) = \frac{1}{g'(g^{-1}(t))} = \ch(g^{-1}(t)) = \frac{1}{\cos t}$, d'où une primitive de $\frac{1}{\cos t}$ sur $]-\frac{\pi}{2}, \frac{\pi}{2}[$.
+\end{solution}
+\end{exercise}
+
+\end{document}

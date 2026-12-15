@@ -1,0 +1,375 @@
+\documentclass[11pt,a4paper]{article}
+\input{../preamble}
+
+\title{Collection de Démonstrations — Grands classiques du supérieur (Bibm@th)}
+\concours{agreg}
+\domain{Algèbre, Analyse \& Probabilités (Supérieur)}
+\sourcelabel{Bibm@th — Répertoire des démonstrations du supérieur}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+
+\begin{document}
+\maketitle
+
+\begin{demonstration}[Calcul du déterminant de Vandermonde]
+\meta{id}{demo-bib-vandermonde}
+\meta{concours}{capes,agreg}
+\meta{chapterid}{agreg-ch-determinants-classiques,capes-ch-06-algebre-lineaire-matrices}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{6 min}
+\meta{keyidea}{Considérer la dernière ligne comme une variable $x$ pour obtenir un polynôme $P(x)$ de degré $n-1$ dont les racines sont $a_1, \dots, a_{n-1}$, puis conclure par récurrence.}
+\meta{lessons}{AG-107, AG-150}
+\begin{statement}
+Pour tous scalaires $a_1, \dots, a_n \in \K$ ($n \ge 2$) :
+$$V(a_1, \dots, a_n) = \det\bigl(a_i^{j-1}\bigr)_{1 \le i,j \le n} = \prod_{1 \le i < j \le n} (a_j - a_i).$$
+\end{statement}
+\begin{proof}
+\begin{step}[Initialisation]
+Pour $n = 2$, $V(a_1, a_2) = \det\begin{pmatrix} 1 & a_1 \\ 1 & a_2 \end{pmatrix} = a_2 - a_1$, ce qui vérifie la formule.
+\end{step}
+\begin{step}[Polynôme auxiliaire]
+Supposons la formule vraie au rang $n - 1$. Si $a_1, \dots, a_{n-1}$ ne sont pas deux à deux distincts, deux lignes de $V(a_1,\dots,a_n)$ sont égales et les deux membres valent $0$. Sinon, considérons le polynôme :
+$$P(X) = V(a_1, \dots, a_{n-1}, X).$$
+En développant par rapport à la dernière ligne, $P$ est un polynôme de degré au plus $n - 1$ dont le coefficient devant $X^{n-1}$ est exactement $V(a_1, \dots, a_{n-1})$.
+\end{step}
+\begin{step}[Factorisation et conclusion]
+Pour chaque $i \in \{1, \dots, n-1\}$, $P(a_i) = 0$ car deux lignes deviennent identiques. Les $a_1, \dots, a_{n-1}$ étant distincts, $P$ se factorise en :
+$$P(X) = V(a_1, \dots, a_{n-1}) \prod_{i=1}^{n-1} (X - a_i).$$
+En évaluant en $X = a_n$ et en appliquant l'hypothèse de récurrence, on obtient $V(a_1, \dots, a_n) = \prod_{1 \le i < j \le n} (a_j - a_i)$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Penser à relier immédiatement ce résultat à l'unicité du polynôme d'interpolation de Lagrange et à l'indépendance des fonctions $x \mapsto e^{a_k x}$.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Caractérisation des hyperplans par les formes linéaires]
+\meta{id}{demo-bib-hyperplan-formes-lineaires}
+\meta{concours}{capes,agreg}
+\meta{chapterid}{agreg-ch-determinants-classiques,capes-ch-06-algebre-lineaire-matrices}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{5 min}
+\meta{keyidea}{Utiliser le théorème du rang sur une forme linéaire non nulle, puis montrer que deux formes linéaires de même noyau sont proportionnelles en évaluant sur un vecteur hors du noyau.}
+\meta{lessons}{AG-150}
+\begin{statement}
+Soit $E$ un $\K$-espace vectoriel de dimension finie $n \ge 1$. Les hyperplans de $E$ sont exactement les noyaux des formes linéaires non nulles $\varphi \in E^* \setminus \{0\}$. De plus, pour $\varphi, \psi \in E^* \setminus \{0\}$, on a $\Ker\varphi = \Ker\psi$ si et seulement s'il existe $\lambda \in \K^*$ tel que $\psi = \lambda\varphi$.
+\end{statement}
+\begin{proof}
+\begin{step}[Noyau d'une forme linéaire non nulle]
+Si $\varphi \in E^* \setminus \{0\}$, alors $\Im(\varphi)$ est un sous-espace non nul de $\K$, donc $\Im(\varphi) = \K$ et $\dim\Im(\varphi) = 1$. Par le théorème du rang, $\dim\Ker(\varphi) = n - 1$, donc $\Ker(\varphi)$ est un hyperplan.
+\end{step}
+\begin{step}[Réciproque]
+Soit $H$ un hyperplan de $E$, muni d'une base $(e_1, \dots, e_{n-1})$, complétée en une base $(e_1, \dots, e_{n-1}, e_n)$ de $E$. La forme linéaire $\varphi$ définie par $\varphi(\sum_{i=1}^n x_i e_i) = x_n$ est non nulle et vérifie $\Ker(\varphi) = H$.
+\end{step}
+\begin{step}[Unicité à un scalaire près]
+Si $\Ker\varphi = \Ker\psi = H$, choisissons $e_0 \in E \setminus H$. Alors $\varphi(e_0) \ne 0$ et $E = H \oplus \K e_0$. Pour tout $x \in E$, $x - \frac{\varphi(x)}{\varphi(e_0)} e_0 \in \Ker\varphi = \Ker\psi$, d'où $\psi(x) = \frac{\psi(e_0)}{\varphi(e_0)}\varphi(x)$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item La même preuve fonctionne en dimension infinie si l'on définit un hyperplan comme un supplémentaire d'une droite vectorielle !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Inégalité de Jensen (discrète et intégrale)]
+\meta{id}{demo-bib-jensen-inegalite}
+\meta{concours}{capes,agreg}
+\meta{chapterid}{agreg-ch-convexite-fonctions-speciales,capes-ch-12-derivabilite-convexite}
+\meta{domain}{Analyse}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{6 min}
+\meta{keyidea}{Dans le cas discret, récurrence sur $n$ en regroupant les $n-1$ premiers poids ; dans le cas probabiliste, minorer $f$ par une droite d'appui au point $m = \E(X)$.}
+\meta{lessons}{AG-229, AG-260}
+\begin{statement}
+Soit $f : I \to \R$ une fonction convexe sur un intervalle $I$. Pour tous $x_1, \dots, x_n \in I$ et tous $\lambda_1, \dots, \lambda_n \ge 0$ tels que $\sum_{k=1}^n \lambda_k = 1$, on a $f\bigl(\sum_{k=1}^n \lambda_k x_k\bigr) \le \sum_{k=1}^n \lambda_k f(x_k)$. De même, si $X$ est une v.a. intégrable à valeurs dans $I$ telle que $f(X) \in L^1$, alors $f(\E(X)) \le \E(f(X))$.
+\end{statement}
+\begin{proof}
+\begin{step}[Version discrète par récurrence]
+Vrai pour $n = 1$ et $n = 2$ (définition). Au rang $n + 1$, si $\lambda_{n+1} = 1$ le résultat est trivial. Sinon $S = 1 - \lambda_{n+1} > 0$, et l'on pose $y = \sum_{k=1}^n \frac{\lambda_k}{S} x_k \in I$. Par convexité puis hypothèse de récurrence :
+$$f\left(Sy + \lambda_{n+1}x_{n+1}\right) \le S f(y) + \lambda_{n+1} f(x_{n+1}) \le \sum_{k=1}^n \lambda_k f(x_k) + \lambda_{n+1} f(x_{n+1}).$$
+\end{step}
+\begin{step}[Version probabiliste par droite d'appui]
+Notons $m = \E(X)$. Si $m$ est une borne de $I$, alors $X = m$ presque sûrement et l'inégalité est une égalité. Sinon $m$ est intérieur à $I$ et, par croissance des pentes, il existe $c \in [f'_g(m), f'_d(m)]$ tel que :
+$$\forall x \in I, \qquad f(x) \ge f(m) + c(x - m).$$
+En substituant $x = X$ et en prenant l'espérance (par croissance et linéarité), il vient $\E(f(X)) \ge f(m) + c\bigl(\E(X) - m\bigr) = f(\E(X))$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item La preuve par droite d'appui ne suppose PAS $f$ dérivable : l'existence de $f'_d(m)$ suffit !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Inégalités de Young, Hölder et Minkowski]
+\meta{id}{demo-bib-holder-minkowski}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-convexite-fonctions-speciales,agreg-ch-24-lebesgue}
+\meta{domain}{Analyse}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{8 min}
+\meta{keyidea}{Déduire Young de la concavité de $\ln$, normaliser $f$ et $g$ pour obtenir Hölder, puis écrire $|f+g|^p \le |f|\,|f+g|^{p-1} + |g|\,|f+g|^{p-1}$ pour en déduire Minkowski.}
+\meta{lessons}{AG-229, AG-234}
+\begin{statement}
+Soient $p, q \in ]1, +\infty[$ vérifiant $\frac{1}{p} + \frac{1}{q} = 1$. Pour tous $a, b \ge 0$, $ab \le \frac{a^p}{p} + \frac{b^q}{q}$. Pour toutes $f \in L^p$ et $g \in L^q$, $\|fg\|_1 \le \|f\|_p \|g\|_q$. Enfin, pour $f, g \in L^p$, $\|f + g\|_p \le \|f\|_p + \|g\|_p$.
+\end{statement}
+\begin{proof}
+\begin{step}[Inégalité de Young]
+Si $a = 0$ ou $b = 0$, l'inégalité est immédiate. Pour $a, b > 0$, la concavité de $\ln$ donne :
+$$\ln(ab) = \frac{1}{p}\ln(a^p) + \frac{1}{q}\ln(b^q) \le \ln\left(\frac{a^p}{p} + \frac{b^q}{q}\right),$$
+d'où $ab \le \frac{a^p}{p} + \frac{b^q}{q}$ par croissance de l'exponentielle.
+\end{step}
+\begin{step}[Inégalité de Hölder]
+Si $\|f\|_p = 0$ ou $\|g\|_q = 0$, alors $fg = 0$ p.p. et l'inégalité est triviale. Sinon, appliquons Young en chaque point à $a = \frac{|f|}{\|f\|_p}$ et $b = \frac{|g|}{\|g\|_q}$, puis intégrons :
+$$\frac{\|fg\|_1}{\|f\|_p\|g\|_q} \le \frac{1}{p}\int \frac{|f|^p}{\|f\|_p^p} + \frac{1}{q}\int \frac{|g|^q}{\|g\|_q^q} = \frac{1}{p} + \frac{1}{q} = 1.$$
+\end{step}
+\begin{step}[Inégalité de Minkowski]
+Si $\|f+g\|_p = 0$, c'est immédiat. Sinon, on écrit $|f+g|^p \le |f|\,|f+g|^{p-1} + |g|\,|f+g|^{p-1}$. Comme $(p-1)q = p$, la fonction $|f+g|^{p-1}$ appartient à $L^q$ de norme $\|f+g\|_p^{p/q}$. En appliquant Hölder à chacun des deux termes :
+$$\|f+g\|_p^p \le \bigl(\|f\|_p + \|g\|_p\bigr)\|f+g\|_p^{p/q}.$$
+En divisant par $\|f+g\|_p^{p/q}$ (sachant $p - p/q = 1$), on conclut $\|f+g\|_p \le \|f\|_p + \|g\|_p$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item C'est un développement classique et autonome qui montre que $\|\cdot\|_p$ est bien une norme sur $L^p$ (et $\ell^p$).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Régularité $\mathcal{C}^\infty$, relation fonctionnelle et log-convexité de $\Gamma$]
+\meta{id}{demo-bib-gamma-euler}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-convexite-fonctions-speciales,agreg-ch-17-integrales-parametres}
+\meta{domain}{Analyse}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{7 min}
+\meta{keyidea}{Dominer localement sur tout segment $[a,b] \subset ]0,+\infty[$ pour la régularité $\mathcal{C}^\infty$, intégrer par parties pour $\Gamma(x+1) = x\Gamma(x)$, et appliquer Cauchy-Schwarz pour la convexité de $\ln\Gamma$.}
+\meta{lessons}{AG-239}
+\begin{statement}
+La fonction $\Gamma(x) = \int_0^{+\infty} t^{x-1} e^{-t}\,\mathrm{d}t$ est définie et de classe $\mathcal{C}^\infty$ sur $]0, +\infty[$, vérifie $\Gamma(x+1) = x\Gamma(x)$, et $\ln\Gamma$ est convexe sur $]0, +\infty[$.
+\end{statement}
+\begin{proof}
+\begin{step}[Régularité $\mathcal{C}^\infty$ par domination locale]
+Soit $[a, b] \subset ]0, +\infty[$ et $k \in \N$. Pour tout $x \in [a, b]$ et $t > 0$, la dérivée partielle $\frac{\partial^k}{\partial x^k}(t^{x-1} e^{-t}) = (\ln t)^k t^{x-1} e^{-t}$ est dominée par :
+$$\varphi_k(t) = |\ln t|^k t^{a-1} e^{-t}\mathbf{1}_{]0,1]}(t) + (\ln t)^k t^{b-1} e^{-t}\mathbf{1}_{]1,+\infty[}(t).$$
+En $0^+$, $|\ln t|^k t^{a-1} = o(t^{a/2 - 1})$ (intégrable car $a/2 > 0$) ; en $+\infty$, $(\ln t)^k t^{b-1} e^{-t} = o(t^{-2})$. Donc $\varphi_k$ est intégrable sur $]0,+\infty[$, ce qui prouve que $\Gamma \in \mathcal{C}^\infty(]0,+\infty[)$ et donne la formule de $\Gamma^{(k)}$.
+\end{step}
+\begin{step}[Relation fonctionnelle par IPP]
+Sur $[\varepsilon, A] \subset ]0, +\infty[$, une intégration par parties donne :
+$$\int_\varepsilon^A t^x e^{-t}\,\mathrm{d}t = \bigl[-t^x e^{-t}\bigr]_\varepsilon^A + x\int_\varepsilon^A t^{x-1} e^{-t}\,\mathrm{d}t.$$
+Comme $x > 0$, $t^x e^{-t} \to 0$ quand $t \to 0^+$ et quand $t \to +\infty$, d'où $\Gamma(x+1) = x\Gamma(x)$.
+\end{step}
+\begin{step}[Log-convexité par Cauchy-Schwarz]
+On a $(\ln\Gamma)''(x) = \frac{\Gamma''(x)\Gamma(x) - (\Gamma'(x))^2}{\Gamma(x)^2}$. Or, par Cauchy-Schwarz appliqué à $u(t) = t^{(x-1)/2} e^{-t/2}$ et $v(t) = (\ln t)\,t^{(x-1)/2} e^{-t/2}$ :
+$$(\Gamma'(x))^2 = \left(\int_0^{+\infty} u(t)v(t)\,\mathrm{d}t\right)^2 \le \left(\int_0^{+\infty} u^2\right)\left(\int_0^{+\infty} v^2\right) = \Gamma(x)\Gamma''(x).$$
+Ainsi $(\ln\Gamma)'' \ge 0$, donc $\ln\Gamma$ est convexe sur $]0, +\infty[$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item En ajoutant l'unicité par le théorème de Bohr-Mollerup, on obtient un développement complet très apprécié à l'Agrégation interne.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Intégrales de Wallis et calcul de l'intégrale de Gauss]
+\meta{id}{demo-bib-wallis-gauss}
+\meta{concours}{capes,agreg}
+\meta{chapterid}{agreg-ch-convexite-fonctions-speciales,capes-ch-13-integration-primitives}
+\meta{domain}{Analyse}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{7 min}
+\meta{keyidea}{Établir $(n+1)W_n W_{n+1} = \frac{\pi}{2}$ par IPP pour obtenir $W_n \sim \sqrt{\frac{\pi}{2n}}$, puis encadrer $e^{-t^2}$ par $(1 - t^2/n)^n$ et $(1 + t^2/n)^{-n}$ et utiliser Wallis.}
+\meta{lessons}{AG-236, CAP-22}
+\begin{statement}
+La suite $W_n = \int_0^{\pi/2} \sin^n t\,\mathrm{d}t$ vérifie $W_n \sim \sqrt{\frac{\pi}{2n}}$, et l'intégrale de Gauss vaut $\int_0^{+\infty} e^{-t^2}\,\mathrm{d}t = \frac{\sqrt{\pi}}{2}$.
+\end{statement}
+\begin{proof}
+\begin{step}[Équivalent des intégrales de Wallis]
+Une IPP sur $W_{n+2} = \int_0^{\pi/2} \sin^{n+1} t \cdot \sin t\,\mathrm{d}t$ donne $W_{n+2} = \frac{n+1}{n+2} W_n$. La suite $u_n = (n+1)W_n W_{n+1}$ est donc constante, égale à $u_0 = W_0 W_1 = \frac{\pi}{2}$. Par décroissance de $(W_n)$, $W_{n+2} \le W_{n+1} \le W_n$, donc $\frac{n+1}{n+2} \le \frac{W_{n+1}}{W_n} \le 1$, d'où $W_{n+1} \sim W_n$ et $W_n \sim \sqrt{\frac{\pi}{2n}}$.
+\end{step}
+\begin{step}[Encadrement élémentaire de $e^{-t^2}$]
+Par convexité de $\exp$, pour tout $u \in \R$, $1 + u \le e^u$. Ainsi pour $t \in [0, \sqrt{n}]$ :
+$$\left(1 - \frac{t^2}{n}\right)^n \le e^{-t^2} \le \frac{1}{\left(1 + \frac{t^2}{n}\right)^n}.$$
+\end{step}
+\begin{step}[Changements de variable trigonométriques et passage à la limite]
+En posant $t = \sqrt{n}\cos\theta$ à gauche et $t = \sqrt{n}\tan\theta$ à droite :
+$$\sqrt{n}\,W_{2n+1} = \int_0^{\sqrt{n}} \left(1 - \frac{t^2}{n}\right)^n \mathrm{d}t \le \int_0^{+\infty} e^{-t^2}\,\mathrm{d}t \le \int_0^{+\infty} \frac{\mathrm{d}t}{\left(1 + \frac{t^2}{n}\right)^n} = \sqrt{n}\,W_{2n-2}.$$
+Comme $\sqrt{n}\,W_{2n+1} \sim \sqrt{n}\sqrt{\frac{\pi}{4n}} = \frac{\sqrt{\pi}}{2}$ et $\sqrt{n}\,W_{2n-2} \to \frac{\sqrt{\pi}}{2}$, le théorème des gendarmes donne $\int_0^{+\infty} e^{-t^2}\,\mathrm{d}t = \frac{\sqrt{\pi}}{2}$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Cette preuve de l'intégrale de Gauss est 100 \% élémentaire (aucune intégrale double requise) et fonctionne aussi bien au CAPES qu'à l'Agrégation interne !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Densité de $\GL_n(\K)$ dans $\M_n(\K)$ et de $\mathcal{D}_n(\C)$ dans $\M_n(\C)$]
+\meta{id}{demo-bib-densite-gln-diag}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-exponentielle-matrices,agreg-ch-06-reduction}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{5 min}
+\meta{keyidea}{Perturber $A$ en $A - \frac{1}{k} I_n$ pour $\GL_n(\K)$, et trigonaliser $A$ sur $\C$ puis perturber les coefficients diagonaux pour les rendre deux à deux distincts.}
+\meta{lessons}{AG-153, AG-157}
+\begin{statement}
+Dans $\M_n(\K)$ ($\K = \R$ ou $\C$), $\GL_n(\K)$ est un ouvert dense. Dans $\M_n(\C)$, l'ensemble $\mathcal{D}_n(\C)$ des matrices diagonalisables est dense.
+\end{statement}
+\begin{proof}
+\begin{step}[$\GL_n(\K)$ est ouvert et dense]
+$\GL_n(\K) = \det^{-1}(\K^*)$ est ouvert par continuité du déterminant. Soit $A \in \M_n(\K)$. Le polynôme $P(\lambda) = \det(A - \lambda I_n)$ n'est pas nul (de degré $n$), donc n'admet qu'un nombre fini de racines. Pour $k$ assez grand, $\det\bigl(A - \frac{1}{k} I_n\bigr) \ne 0$, donc $A_k = A - \frac{1}{k} I_n \in \GL_n(\K)$ et $A_k \to A$.
+\end{step}
+\begin{step}[$\mathcal{D}_n(\C)$ est dense dans $\M_n(\C)$]
+Soit $A \in \M_n(\C)$. Comme $\C$ est algébriquement clos, $A$ est trigonalisable : $A = P T P^{-1}$ où $T = (t_{i,j})$ est triangulaire supérieure. Posons $T_k = T + \frac{1}{k}\diag(\alpha_1, \dots, \alpha_n)$ où $\alpha_1, \dots, \alpha_n$ sont choisis de sorte que les coefficients diagonaux $t_{i,i} + \frac{\alpha_i}{k}$ soient deux à deux distincts pour tout $k$ assez grand (il suffit par exemple de prendre $\alpha_i = i$ et $k > \max_{i \ne j, t_{i,i} \ne t_{j,j}} \frac{|i-j|}{|t_{i,i}-t_{j,j}|}$).
+\end{step}
+\begin{step}[Conclusion]
+Chaque $T_k$ possède $n$ valeurs propres distinctes, donc est diagonalisable. Ainsi $A_k = P T_k P^{-1} \in \mathcal{D}_n(\C)$ et $A_k \to P T P^{-1} = A$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Toujours rappeler le contre-exemple $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ qui montre que $\mathcal{D}_2(\R)$ n'est PAS dense dans $\M_2(\R)$ (le discriminant $b^2 - 4ac$ reste strictement négatif sur un voisinage ouvert).
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Identité $\det(\exp A) = e^{\tr A}$]
+\meta{id}{demo-bib-det-exp-trace}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-exponentielle-matrices}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{exigibilite}{exigible}
+\meta{boardtime}{4 min}
+\meta{keyidea}{Trigonaliser $A$ dans $\M_n(\C)$ (ou utiliser la densité de $\mathcal{D}_n(\C)$) pour lire les valeurs propres de $\exp(A)$ directement sur la diagonale.}
+\meta{lessons}{AG-153, AG-155}
+\begin{statement}
+Pour toute matrice $A \in \M_n(\C)$, on a $\det(\exp A) = e^{\tr A}$.
+\end{statement}
+\begin{proof}
+\begin{step}[Trigonalisation dans $\M_n(\C)$]
+Il existe $P \in \GL_n(\C)$ telle que $A = P T P^{-1}$ avec $T$ triangulaire supérieure de coefficients diagonaux $\lambda_1, \dots, \lambda_n$ (les valeurs propres de $A$ comptées avec multiplicité).
+\end{step}
+\begin{step}[Calcul de $\exp(T)$]
+Pour tout $k \in \N$, $T^k$ est triangulaire supérieure de diagonale $(\lambda_1^k, \dots, \lambda_n^k)$. Par passage à la limite dans les sommes partielles $\sum_{k=0}^N \frac{T^k}{k!}$, $\exp(T)$ est triangulaire supérieure de diagonale $(e^{\lambda_1}, \dots, e^{\lambda_n})$.
+\end{step}
+\begin{step}[Invariance par similitude]
+Comme $\exp(A) = P \exp(T) P^{-1}$, on obtient :
+$$\det(\exp A) = \det(\exp T) = \prod_{i=1}^{n} e^{\lambda_i} = \exp\left(\sum_{i=1}^{n} \lambda_i\right) = e^{\tr A}.$$
+\end{step}
+\end{proof}
+\begin{jury}
+\item On peut aussi démontrer cette identité en dérivant $\varphi(t) = \det(\exp(tA))$ : $\varphi'(t) = \tr(A)\varphi(t)$ et $\varphi(0) = 1$, méthode élégante via la différentielle du déterminant.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Surjectivité de $\exp : \M_n(\C) \to \GL_n(\C)$]
+\meta{id}{demo-bib-exp-surjective-glnc}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-exponentielle-matrices}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{exigibilite}{classique}
+\meta{boardtime}{8 min}
+\meta{keyidea}{Réduire $M \in \GL_n(\C)$ en somme directe de blocs $\lambda_i (I + N_i)$ (décomposition de Dunford multiplicative), puis définir le logarithme de $I + N_i$ par la série finie $\sum_{k=1}^{n-1} \frac{(-1)^{k-1}}{k} N_i^k$.}
+\meta{lessons}{AG-155, AG-157}
+\begin{statement}
+L'application exponentielle $\exp : \M_n(\C) \to \GL_n(\C)$ est surjective : toute matrice inversible complexe admet un logarithme matriciel.
+\end{statement}
+\begin{proof}
+\begin{step}[Réduction par sous-espaces caractéristiques]
+Soit $M \in \GL_n(\C)$. Par le lemme des noyaux appliqué au polynôme caractéristique scindé de $M$, on se ramène par blocs au cas où $M$ n'a qu'une seule valeur propre $\lambda \in \C^*$. On écrit alors $M = \lambda(I + N)$ où $N$ est nilpotente (d'indice $p \le n$).
+\end{step}
+\begin{step}[Logarithme d'une matrice unipotente $I + N$]
+Comme $\lambda \in \C^*$, il existe $\mu \in \C$ tel que $e^\mu = \lambda$. On pose alors :
+$$B = \sum_{k=1}^{p-1} \frac{(-1)^{k-1}}{k} N^k.$$
+La matrice $B$ est nilpotente et commute avec $\mu I$.
+\end{step}
+\begin{step}[Identité formelle $\exp(\ln(1+X)) = 1+X$]
+Dans l'anneau des séries formelles $\C[[X]]$, la composition de $\exp(Y) = \sum_{m \ge 0} \frac{Y^m}{m!}$ avec $L(X) = \sum_{k \ge 1} \frac{(-1)^{k-1}}{k} X^k$ vaut $1 + X$. Comme $N^p = 0$, on peut tronquer à l'ordre $p - 1$ et substituer $X = N$, ce qui donne $\exp(B) = I + N$. Enfin, $\exp(\mu I + B) = e^\mu \exp(B) = \lambda(I + N) = M$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Penser à expliquer pourquoi l'identité en séries formelles s'applique sans problème : parce que $N$ est nilpotente, toutes les sommes sont finies !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Décomposition polaire de $\GL_n(\R)$]
+\meta{id}{demo-bib-decomposition-polaire}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-exponentielle-matrices,agreg-ch-07-euclidien-spectral}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{exigibilite}{classique}
+\meta{boardtime}{7 min}
+\meta{keyidea}{Pour $M \in \GL_n(\R)$, prendre l'unique racine carrée symétrique définie positive $S$ de ${}^t M M$, poser $O = MS^{-1}$, puis prouver la continuité de $\Phi^{-1}$ par compacité de $\Orth_n(\R)$.}
+\meta{lessons}{AG-151, AG-158}
+\begin{statement}
+L'application $\Phi : \Orth_n(\R) \times \mathcal{S}_n^{++}(\R) \to \GL_n(\R)$ définie par $\Phi(O, S) = OS$ est un homéomorphisme.
+\end{statement}
+\begin{proof}
+\begin{step}[Existence et unicité (bijectivité)]
+Soit $M \in \GL_n(\R)$. La matrice $A = {}^t M M$ est symétrique définie positive (car ${}^t x A x = \|Mx\|_2^2 > 0$ pour $x \ne 0$). Par le théorème spectral, $A$ admet une unique racine carrée $S \in \mathcal{S}_n^{++}(\R)$ ($S^2 = A$). Si $M = OS$, alors ${}^t M M = S {}^t O O S = S^2$, ce qui impose $S = \sqrt{{}^t M M}$ et $O = M S^{-1}$ (unicité). Réciproquement, pour ces choix, ${}^t O O = S^{-1} ({}^t M M) S^{-1} = S^{-1} S^2 S^{-1} = I_n$, donc $O \in \Orth_n(\R)$ et $OS = M$ (existence).
+\end{step}
+\begin{step}[Continuité de $\Phi$ et de $\Phi^{-1}$]
+$\Phi$ est clairement continue (bilinéaire). Pour la continuité de $\Phi^{-1}$, soit $(M_k)$ une suite de $\GL_n(\R)$ convergeant vers $M \in \GL_n(\R)$, avec $M_k = O_k S_k$ et $M = OS$. Comme $\Orth_n(\R)$ est compact, la suite $(O_k)$ est bornée ; si $O'$ est une valeur d'adhérence de $(O_k)$ (soit $O_{\varphi(k)} \to O' \in \Orth_n(\R)$), alors $S_{\varphi(k)} = {}^t O_{\varphi(k)} M_{\varphi(k)} \to {}^t O' M = S'$. Or $S'$ est limite de matrices de $\mathcal{S}_n^{++}(\R)$, donc symétrique positive, et inversible car $M \in \GL_n(\R)$, donc $S' \in \mathcal{S}_n^{++}(\R)$. Comme $M = O' S'$, l'unicité impose $O' = O$ et $S' = S$. Dans un compact, toute suite n'ayant qu'une seule valeur d'adhérence converge vers elle, d'où $O_k \to O$ et $S_k \to S$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item L'argument de compacité de $\Orth_n(\R)$ pour la continuité de $\Phi^{-1}$ évite d'avoir à justifier à part la continuité de la racine carrée matricielle $A \mapsto \sqrt{A}$ !
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Formule de Stirling (esquisse rigoureuse via Wallis)]
+\meta{id}{demo-bib-stirling-asymptotique}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-chaines-markov,agreg-ch-12-series-numeriques}
+\meta{domain}{Analyse}
+\meta{exigibilite}{classique}
+\meta{boardtime}{7 min}
+\meta{keyidea}{Étudier la série télescopique $\sum \ln(u_{n+1}/u_n)$ pour $u_n = \frac{n!}{n^n e^{-n}\sqrt{n}}$ via un DL à l'ordre 3, puis identifier la constante $C = \sqrt{2\pi}$ à l'aide des intégrales de Wallis.}
+\meta{lessons}{AG-223, AG-230}
+\begin{statement}
+On a l'équivalent asymptotique de Stirling :
+$$n! \underset{n \to +\infty}{\sim} \sqrt{2\pi n}\left(\frac{n}{e}\right)^n.$$
+\end{statement}
+\begin{proof}
+\begin{step}[Existence de la constante $C > 0$]
+Pour $n \ge 1$, posons $u_n = \frac{n!}{n^n e^{-n}\sqrt{n}} > 0$ et $v_n = \ln\left(\frac{u_{n+1}}{u_n}\right)$. Un calcul direct donne :
+$$v_n = 1 - \left(n + \frac{1}{2}\right)\ln\left(1 + \frac{1}{n}\right).$$
+Le développement limité $\ln(1 + h) = h - \frac{h^2}{2} + \frac{h^3}{3} + o(h^3)$ fournit $v_n = -\frac{1}{12 n^2} + o\left(\frac{1}{n^2}\right)$. La série $\sum v_n$ converge, donc $(\ln u_n)$ converge vers un réel $\ell$, et $u_n \to C = e^\ell > 0$.
+\end{step}
+\begin{step}[Détermination de $C = \sqrt{2\pi}$ par Wallis]
+Par récurrence sur $W_{2n} = \frac{2n-1}{2n} W_{2n-2}$, on a l'expression explicite :
+$$W_{2n} = \frac{(2n)!}{2^{2n}(n!)^2}\,\frac{\pi}{2}.$$
+En remplaçant $n!$ par $C n^n e^{-n}\sqrt{n}$ et $(2n)!$ par $C (2n)^{2n} e^{-2n}\sqrt{2n}$, on obtient :
+$$W_{2n} \sim \frac{\sqrt{2}}{C\sqrt{n}}\,\frac{\pi}{2}.$$
+Or on sait que $W_{2n} \sim \sqrt{\frac{\pi}{4n}} = \frac{\sqrt{\pi}}{2\sqrt{n}}$. Par unicité de l'équivalent, $\frac{\pi\sqrt{2}}{2C} = \frac{\sqrt{\pi}}{2}$, d'où $C = \sqrt{2\pi}$.
+\end{step}
+\end{proof}
+\begin{jury}
+\item C'est l'un des plus beaux ponts entre séries numériques, développements limités et intégrales de Wallis ; mentionner l'application immédiate au théorème de Moivre-Laplace en probabilités.
+\end{jury}
+\end{demonstration}
+
+\begin{demonstration}[Convergence d'une chaîne de Markov à matrice strictement positive]
+\meta{id}{demo-bib-markov-convergence-strict-pos}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-chaines-markov}
+\meta{domain}{Probabilités \& Statistiques}
+\meta{exigibilite}{classique}
+\meta{boardtime}{8 min}
+\meta{keyidea}{Montrer que l'oscillation $\omega(x) = \max_i x_i - \min_i x_i$ est contractée par $P$ d'un facteur $(1 - 2\varepsilon)$ où $\varepsilon = \min_{i,j} p_{i,j} > 0$.}
+\meta{lessons}{AG-264}
+\begin{statement}
+Soit $P = (p_{i,j}) \in \M_d(\R)$ une matrice stochastique à coefficients tous strictement positifs. Alors il existe une unique probabilité invariante $\pi$, et $P^n$ converge géométriquement vers la matrice dont toutes les lignes valent $\pi$.
+\end{statement}
+\begin{proof}
+\begin{step}[Contraction de l'oscillation]
+Notons $\varepsilon = \min_{1 \le i,j \le d} p_{i,j} > 0$. Pour tout vecteur $x \in \R^d$, posons $M(x) = \max_i x_i$, $m(x) = \min_i x_i$ et $\omega(x) = M(x) - m(x)$. Si $y = Px$, alors pour tout $i$, $y_i = \sum_{j=1}^d p_{i,j} x_j$ est un barycentre des $x_j$ de poids tous $\ge \varepsilon$. En isolant un indice $j_0$ tel que $x_{j_0} = m(x)$ :
+$$y_i \le \varepsilon m(x) + (1 - \varepsilon) M(x), \quad \text{donc } M(Px) \le (1-\varepsilon)M(x) + \varepsilon m(x).$$
+De même, en isolant un indice où $x_{j_1} = M(x)$, on a $m(Px) \ge \varepsilon M(x) + (1-\varepsilon)m(x)$. Par soustraction :
+$$\omega(Px) \le (1 - 2\varepsilon)\,\omega(x), \qquad \text{et } m(x) \le m(Px) \le M(Px) \le M(x).$$
+\end{step}
+\begin{step}[Convergence de chaque colonne de $P^n$]
+Fixons $j \in \{1,\dots,d\}$ et appliquons ceci aux colonnes $c^{(n)} = P^n e_j$ : la suite des intervalles emboîtés $[m(c^{(n)}), M(c^{(n)})]$ a un diamètre $\omega(c^{(n)}) \le (1-2\varepsilon)^n \to 0$. Elle converge donc vers un unique scalaire $\pi_j \in [\varepsilon, 1]$. Ainsi toutes les lignes de $P^n$ convergent géométriquement vers $\pi = (\pi_1, \dots, \pi_d)$.
+\end{step}
+\begin{step}[Unicité de la probabilité invariante]
+En passant à la limite dans $\sum_{j=1}^d (P^n)_{i,j} = 1$ et dans $P^{n+1} = P^n P$, on obtient $\sum_{j=1}^d \pi_j = 1$ et $\pi P = \pi$. Si $\nu$ est une autre probabilité invariante, alors $\nu = \nu P^n \to \nu \mathbf{1} \pi = \pi$, d'où l'unicité.
+\end{step}
+\end{proof}
+\begin{jury}
+\item Cette preuve élémentaire par contraction de l'oscillation évite tout recours au théorème général de Perron-Frobenius et se présente intégralement au tableau en 7 minutes !
+\end{jury}
+\end{demonstration}
+
+\end{document}

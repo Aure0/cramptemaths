@@ -1,0 +1,62 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Intégration, convergence dominée, intégrales à paramètres et Fubini}
+\concours{agreg}
+\chapterid{agreg-ch-17-integration-parametres}
+\domain{Analyse \& Topologie}
+\order{17}
+\readingtime{40}
+\programref{Bibm@th Agrég. interne · Intégration et intégrales à paramètres · Leçons 214, 215, 216}
+\sourcelabel{Bibm@th — Intégration et intégrales à paramètres (Agrég. interne)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+\linkedmethods{m-agreg-tcd-parametre}
+\linkedexercises{ex-agreg-int-1,ex-agreg-int-2}
+\linkeddemos{demo-gamma-euler,demo-gauss-integrale,demo-transformee-fourier-gaussienne}
+
+\begin{document}
+\maketitle
+
+Les théorèmes de convergence (convergence monotone de Beppo Levi, convergence dominée de Lebesgue, intégration terme à terme) et les théorèmes de continuité et de dérivation sous le signe intégral (Leibniz) sont omniprésents aux écrits et oraux de l'Agrégation interne.
+
+\begin{objectives}
+\item Vérifier rigoureusement les trois hypothèses du théorème de convergence dominée (TCD) et de l'intégration terme à terme.
+\item Appliquer les théorèmes de continuité et de dérivation sous le signe $\int$ (avec domination locale sur tout compact de l'intervalle des paramètres).
+\item Maîtriser les théorèmes de Fubini-Tonelli et Fubini-Lebesgue et les propriétés de la fonction $\Gamma$ d'Euler.
+\end{objectives}
+
+\section{Convergence dominée et intégration terme à terme}
+
+\begin{theorem}[Théorème de convergence dominée (TCD)]
+Soit $(f_n)$ une suite de fonctions continues par morceaux sur un intervalle $I$ vérifiant :
+\begin{enumerate}
+\item $(f_n)$ converge simplement sur $I$ vers une fonction $f$ continue par morceaux ;
+\item \textbf{Hypothèse de domination :} il existe une fonction $\varphi : I \to \R_+$ continue par morceaux et \textbf{intégrable sur $I$} telle que $\forall n \in \N,\; \forall t \in I,\; |f_n(t)| \le \varphi(t)$.
+\end{enumerate}
+Alors $f$ et les $f_n$ sont intégrables sur $I$ et $\lim_{n \to +\infty} \int_I f_n(t)\,dt = \int_I f(t)\,dt$.
+\end{theorem}
+
+\begin{theorem}[Intégration terme à terme d'une série de fonctions]
+Soit $\sum u_n$ une série de fonctions continues par morceaux intégrables sur $I$ qui converge simplement sur $I$ vers $S$ continue par morceaux. Si $\sum_{n=0}^{+\infty} \int_I |u_n(t)|\,dt < +\infty$, alors $S$ est intégrable sur $I$ et :
+$$\int_I \left(\sum_{n=0}^{+\infty} u_n(t)\right) dt = \sum_{n=0}^{+\infty} \int_I u_n(t)\,dt.$$
+\end{theorem}
+
+\section{Intégrales à paramètres et Fubini}
+
+\begin{theorem}[Continuité et dérivation sous le signe intégral (Leibniz)]
+Soit $f : A \times I \to \C$ ($A$ intervalle de $\R$).
+\begin{enumerate}
+\item \textbf{Continuité :} si $x \mapsto f(x, t)$ est continue pour tout $t$, $t \mapsto f(x, t)$ continue par morceaux pour tout $x$, et si pour tout compact $K \subset A$ il existe $\varphi_K \in L^1(I)$ telle que $|f(x, t)| \le \varphi_K(t)$ sur $K \times I$, alors $F(x) = \int_I f(x, t)\,dt$ est continue sur $A$.
+\item \textbf{Classe $\mathcal{C}^1$ :} si de plus $\frac{\partial f}{\partial x}$ existe, est continue en $x$, continue par morceaux en $t$, et vérifie une domination locale $\left|\frac{\partial f}{\partial x}(x, t)\right| \le \psi_K(t) \in L^1(I)$ sur tout compact $K \subset A$, alors $F \in \mathcal{C}^1(A)$ et $F'(x) = \int_I \frac{\partial f}{\partial x}(x, t)\,dt$.
+\end{enumerate}
+\end{theorem}
+
+\begin{example}[Fonction Gamma d'Euler]
+$\Gamma(x) = \int_0^{+\infty} t^{x-1} e^{-t}\,dt$ est définie et $\mathcal{C}^\infty$ sur $]0, +\infty[$ (domination sur tout segment $[a, b] \subset ]0, +\infty[$ par $\varphi(t) = t^{a-1}e^{-t}$ sur $]0, 1]$ et $t^{b-1}e^{-t}$ sur $[1, +\infty[$). Par IPP, $\Gamma(x+1) = x\Gamma(x)$, d'où $\Gamma(n+1) = n!$ et $\Gamma(1/2) = \sqrt{\pi}$.
+\end{example}
+
+\begin{jury}[Point de vigilance du jury]
+Toujours penser à la \textbf{domination locale sur tout segment $[a, b]$} : pour $\Gamma(x) = \int_0^{+\infty} t^{x-1}e^{-t}\,dt$, il n'existe \textbf{aucune} fonction dominante globale sur $]0, +\infty[$, il faut impérativement se placer sur $[a, b] \subset ]0, +\infty[$ !
+\end{jury}
+
+\end{document}

@@ -1,0 +1,64 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Intégration sur un segment, primitives et sommes de Riemann}
+\concours{capes}
+\chapterid{capes-ch-11-integration}
+\domain{Analyse}
+\order{11}
+\readingtime{30}
+\programref{Bibm@th CAPES · Terminale Spécialité \& L1--L2 Intégration de Riemann}
+\sourcelabel{Bibm@th — Intégration sur un segment (CAPES)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=capes/index}
+\linkedmethods{m-capes-calcul-integrale,m-capes-sommes-riemann}
+\linkedexercises{ex-capes-int-1,ex-capes-int-2}
+\linkeddemos{demo-capes-th-fond-calcul,demo-sommes-riemann,demo-cauchy-schwarz-int}
+
+\begin{document}
+\maketitle
+
+L'intégration sur un segment $[a, b]$ relie le calcul d'aires et les sommes de Riemann à la dérivation par le théorème fondamental de l'analyse, tout en offrant deux techniques de calcul majeures : intégration par parties et changement de variable.
+
+\begin{objectives}
+\item Démontrer le théorème fondamental de l'analyse et maîtriser les propriétés de l'intégrale (linéarité, positivité, Chasles, Cauchy-Schwarz).
+\item Calculer des primitives et intégrales par IPP, changement de variable et décomposition en éléments simples.
+\item Reconnaître et calculer la limite d'une somme de Riemann, et justifier l'approximation numérique (rectangles, trapèzes).
+\end{objectives}
+
+\section{Théorème fondamental et propriétés de l'intégrale}
+
+\begin{theorem}[Théorème fondamental de l'analyse]
+Soit $f : I \to \R$ continue et $a \in I$. La fonction $F(x) = \int_a^x f(t)\,dt$ est l'unique primitive de $f$ sur $I$ qui s'annule en $a$ ($F$ est de classe $\mathcal{C}^1$ et $F' = f$). Pour toute primitive $G$ de $f$ sur $I$,
+$$\int_a^b f(t)\,dt = G(b) - G(a).$$
+\end{theorem}
+
+\begin{proposition}[Inégalité triangulaire, stricte positivité et Cauchy-Schwarz]
+Pour $f, g : [a, b] \to \R$ continues ($a < b$) :
+\begin{enumerate}
+\item $\left|\int_a^b f(t)\,dt\right| \le \int_a^b |f(t)|\,dt$.
+\item Si $f \ge 0$ et $\int_a^b f(t)\,dt = 0$, alors $f$ est identiquement nulle sur $[a, b]$ (\textbf{hypothèse de continuité cruciale !}).
+\item \textbf{Cauchy-Schwarz :} $\left(\int_a^b f(t)g(t)\,dt\right)^2 \le \left(\int_a^b f(t)^2\,dt\right)\left(\int_a^b g(t)^2\,dt\right)$.
+\end{enumerate}
+\end{proposition}
+
+\section{Techniques de calcul et sommes de Riemann}
+
+\begin{theorem}[Intégration par parties et changement de variable]
+\begin{enumerate}
+\item Si $u, v \in \mathcal{C}^1([a, b], \K)$, alors $\int_a^b u'(t)v(t)\,dt = \big[u(t)v(t)\big]_a^b - \int_a^b u(t)v'(t)\,dt$.
+\item Si $\varphi \in \mathcal{C}^1([\alpha, \beta], I)$ et $f \in \mathcal{C}^0(I, \K)$, alors
+$$\int_{\varphi(\alpha)}^{\varphi(\beta)} f(x)\,dx = \int_\alpha^\beta f(\varphi(t))\,\varphi'(t)\,dt.$$
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Convergence des sommes de Riemann]
+Pour toute fonction continue (ou continue par morceaux) $f : [a, b] \to \C$ :
+$$\lim_{n \to +\infty} \frac{b-a}{n} \sum_{k=0}^{n-1} f\!\left(a + k\frac{b-a}{n}\right) = \lim_{n \to +\infty} \frac{b-a}{n} \sum_{k=1}^{n} f\!\left(a + k\frac{b-a}{n}\right) = \int_a^b f(t)\,dt.$$
+Si $f$ est $K$-lipschitzienne sur $[a, b]$, l'erreur est majorée par $\frac{K(b-a)^2}{2n}$.
+\end{theorem}
+
+\begin{jury}[Point de vigilance du jury]
+Dans le théorème de changement de variable sur un segment, $\varphi$ n'a \textbf{pas besoin d'être bijective} (seulement de classe $\mathcal{C}^1$ à valeurs dans le domaine de continuité de $f$). En revanche, pour une intégrale \textbf{impropre}, $\varphi$ doit être un $\mathcal{C}^1$-difféomorphisme strictement monotone !
+\end{jury}
+
+\end{document}

@@ -1,0 +1,69 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Espaces vectoriels, applications linéaires, matrices et déterminants}
+\concours{capes}
+\chapterid{capes-ch-05-algebre-lin}
+\domain{Algèbre linéaire}
+\order{5}
+\readingtime{35}
+\programref{Bibm@th CAPES · Algèbre linéaire L1--L2 (Dimension finie, Matrices, Déterminants)}
+\sourcelabel{Bibm@th — Algèbre linéaire et matrices (CAPES)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=capes/index}
+\linkedmethods{m-capes-rang-base,m-capes-pivot-det}
+\linkedexercises{ex-capes-alg-1,ex-capes-alg-2}
+\linkeddemos{demo-capes-rang,demo-grassmann,demo-det-inversible}
+
+\begin{document}
+\maketitle
+
+L'algèbre linéaire en dimension finie irrigue la quasi-totalité des épreuves écrites du CAPES externe : familles libres et génératrices, théorème du rang, représentations matricielles, changements de base et déterminants.
+
+\begin{objectives}
+\item Déterminer une base et la dimension d'un sous-espace vectoriel, d'une somme et d'une intersection (formule de Grassmann).
+\item Appliquer le théorème du rang et la caractérisation des isomorphismes en dimension finie.
+\item Maîtriser les matrices de passage, la formule $A' = P^{-1}AP$ et le calcul des déterminants par opérations élémentaires.
+\end{objectives}
+
+\section{Dimension finie et théorème du rang}
+
+\begin{theorem}[Théorème de la base incomplète et formule de Grassmann]
+Dans un $\K$-espace vectoriel $E$ de dimension finie $n$ :
+\begin{enumerate}
+\item Toute famille libre a au plus $n$ vecteurs et peut être complétée en une base de $E$ ; toute famille génératrice a au moins $n$ vecteurs et on peut en extraire une base.
+\item Pour tous sous-espaces vectoriels $F, G$ de $E$, $\dim(F + G) = \dim F + \dim G - \dim(F \cap G)$. En particulier, $E = F \oplus G \iff (F \cap G = \{0\} \text{ et } \dim F + \dim G = \dim E)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Théorème du rang]
+Soit $u \in \mathcal{L}(E, F)$ où $E$ est de dimension finie. Alors $\Im(u)$ est de dimension finie et :
+$$\dim E = \dim \Ker(u) + \rg(u), \qquad \text{où } \rg(u) = \dim \Im(u).$$
+En particulier, si $\dim E = \dim F < +\infty$, les propriétés suivantes sont équivalentes : $u$ est bijective $\iff$ $u$ est injective $\iff$ $u$ est surjective.
+\end{theorem}
+
+\begin{proof}
+Soit $H$ un supplémentaire de $\Ker(u)$ dans $E$ ($E = \Ker(u) \oplus H$). La restriction $u|_H : H \to \Im(u)$ est linéaire, injective (car $\Ker(u|_H) = H \cap \Ker(u) = \{0\}$) et surjective (car pour $x = x_1 + x_2 \in \Ker(u) \oplus H$, $u(x) = u(x_2)$). C'est donc un isomorphisme, d'où $\dim H = \dim \Im(u) = \rg(u)$ et $\dim E = \dim \Ker(u) + \dim H = \dim \Ker(u) + \rg(u)$.
+\end{proof}
+
+\section{Matrices, changements de base et déterminants}
+
+\begin{proposition}[Formules de changement de base]
+Soit $u \in \mathcal{L}(E, F)$, $\mathcal{B}, \mathcal{B}'$ deux bases de $E$ avec $P = P_{\mathcal{B}}^{\mathcal{B}'}$ et $\mathcal{C}, \mathcal{C}'$ deux bases de $F$ avec $Q = P_{\mathcal{C}}^{\mathcal{C}'}$. Alors :
+$$\mathrm{Mat}_{\mathcal{B}',\mathcal{C}'}(u) = Q^{-1} \mathrm{Mat}_{\mathcal{B},\mathcal{C}}(u) P.$$
+Pour un endomorphisme $u \in \mathcal{L}(E)$, $A' = P^{-1}AP$ : deux matrices semblables ont même rang, même trace, même déterminant et même polynôme caractéristique.
+\end{proposition}
+
+\begin{theorem}[Propriétés fondamentales du déterminant]
+L'application $\det : \M_n(\K) \to \K$ est l'unique forme $n$-linéaire alternée des colonnes telle que $\det(I_n) = 1$. Elle vérifie :
+\begin{enumerate}
+\item $\det(AB) = \det(A)\det(B)$ et $\det(A^T) = \det(A)$.
+\item $A \in \GL_n(\K) \iff \det(A) \neq 0$, et dans ce cas $\det(A^{-1}) = (\det A)^{-1}$.
+\item Ajouter à une ligne (ou colonne) une combinaison linéaire des autres ne change pas le déterminant ; échanger deux lignes change son signe.
+\end{enumerate}
+\end{theorem}
+
+\begin{jury}[Point de vigilance du jury]
+Vérifier l'hypothèse $\dim E < +\infty$ avant d'affirmer qu'un endomorphisme injectif est bijectif ! Sur $\R[X]$, la dérivation $P \mapsto P'$ est surjective mais non injective, tandis que $P \mapsto XP$ est injective mais non surjective.
+\end{jury}
+
+\end{document}

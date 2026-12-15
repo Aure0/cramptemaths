@@ -1,0 +1,71 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Anneaux, idéaux, $\Z/n\Z$, théorème chinois et corps finis}
+\concours{agreg}
+\chapterid{agreg-ch-02-anneaux-corps}
+\domain{Algèbre \& Géométrie}
+\order{2}
+\readingtime{35}
+\programref{Bibm@th Agrég. interne · Leçons 103, 105, 106, 109}
+\sourcelabel{Bibm@th — Anneaux, arithmétique et corps finis (Agrég. interne)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+\linkedmethods{m-agreg-chinois,m-agreg-corps-finis}
+\linkedexercises{ex-agreg-ann-1,ex-agreg-ann-2}
+\linkeddemos{demo-chinois,demo-wilson,demo-anneau-principal-euclidien,demo-deux-carres}
+
+\begin{document}
+\maketitle
+
+L'arithmétique des anneaux commutatifs (anneaux euclidiens, principaux, factoriels, idéaux premiers et maximaux), l'anneau $\Z/n\Z$, le théorème chinois et la structure des corps finis $\F_q$ constituent un pilier central des écrits et des leçons 103--109.
+
+\begin{objectives}
+\item Relier anneaux euclidiens ($\Z$, $\K[X]$, $\Z[i]$), anneaux principaux et anneaux factoriels, et caractériser idéaux premiers et maximaux.
+\item Exploiter le théorème des restes chinois et déterminer le groupe des inversibles $(\Z/n\Z)^\times$ (indicatrice d'Euler, théorème d'Euler).
+\item Maîtriser la structure des corps finis (cardinal $p^n$, cyclicité de $\F_q^\times$, unicité à isomorphisme près, polynôme $X^q - X$).
+\end{objectives}
+
+\section{Idéaux, quotients et anneaux principaux}
+
+\begin{theorem}[Idéaux premiers, maximaux et anneaux euclidiens]
+Soit $A$ un anneau commutatif unitaire et $I$ un idéal propre de $A$.
+\begin{enumerate}
+\item $I$ est \textbf{premier} $\iff$ $A/I$ est intègre.
+\item $I$ est \textbf{maximal} $\iff$ $A/I$ est un corps. Tout idéal maximal est premier.
+\item Tout anneau euclidien (ex. $\Z$, $\K[X]$, l'anneau des entiers de Gauss $\Z[i]$) est principal (tout idéal est engendré par un élément), et tout anneau principal est factoriel.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Théorème des restes chinois]
+Soient $n_1, \dots, n_r \in \N^*$ deux à deux premiers entre eux et $n = n_1 \cdots n_r$. Le morphisme canonique
+$$\Z/n\Z \longrightarrow \Z/n_1\Z \times \dots \times \Z/n_r\Z, \qquad \bar{x} \longmapsto (\bar{x}, \dots, \bar{x})$$
+est un isomorphisme d'anneaux. En passant aux groupes des inversibles, $(\Z/n\Z)^\times \simeq \prod_{i=1}^r (\Z/n_i\Z)^\times$, d'où la multiplicativité de l'indicatrice d'Euler : $\varphi(n_1 \cdots n_r) = \varphi(n_1)\cdots\varphi(n_r)$.
+\end{theorem}
+
+\begin{proposition}[Théorème d'Euler et théorème de Wilson]
+\begin{enumerate}
+\item Pour tout $a \in \Z$ premier avec $n \ge 1$, $a^{\varphi(n)} \equiv 1 \pmod n$.
+\item Un entier $p \ge 2$ est premier si et seulement si $(p-1)! \equiv -1 \pmod p$.
+\end{enumerate}
+\end{proposition}
+
+\section{Structure des corps finis et entiers de Gauss}
+
+\begin{theorem}[Structure des corps finis $\F_q$]
+Soit $K$ un corps fini de caractéristique $p$ (premier).
+\begin{enumerate}
+\item $K$ est un $\F_p$-espace vectoriel de dimension finie $n$, donc $|K| = q = p^n$.
+\item Le groupe multiplicatif $(K^\times, \times)$ est \textbf{cyclique} d'ordre $q - 1$.
+\item $K$ est le corps de décomposition de $X^q - X$ sur $\F_p$ ; deux corps finis de même cardinal sont isomorphes.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Sommes de deux carrés (Fermat)]
+Un nombre premier impair $p$ est somme de deux carrés d'entiers ($p = a^2 + b^2$) si et seulement si $p \equiv 1 \pmod 4$. Plus généralement, $n \in \N^*$ est somme de deux carrés si et seulement si tout facteur premier $p \equiv 3 \pmod 4$ apparaît avec un exposant pair dans $n$.
+\end{theorem}
+
+\begin{jury}[Point de vigilance du jury]
+Ne pas confondre élément \textbf{irréductible} et élément \textbf{premier} dans un anneau commutatif quelconque (ils coïncident dans les anneaux factoriels, mais pas dans $\Z[i\sqrt{5}]$ où $2 \times 3 = (1+i\sqrt{5})(1-i\sqrt{5})$).
+\end{jury}
+
+\end{document}

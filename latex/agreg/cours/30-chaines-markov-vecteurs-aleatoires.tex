@@ -1,0 +1,83 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\concours{agreg}
+\chapterid{agreg-ch-chaines-markov}
+\domain{Probabilités \& Statistiques}
+\level{L3}
+\order{30}
+\title{Chaînes de Markov finies, matrices stochastiques et vecteurs aléatoires}
+\programref{Agrégation interne — Probabilités, algèbre matricielle appliquée & modélisation (Bibm@th)}
+\readingtime{35}
+\summary{Matrices stochastiques, chaînes de Markov homogènes sur espace fini, probabilités invariantes, convergence vers l'état stationnaire, et vecteurs aléatoires (matrice de covariance, loi gaussienne).}
+\linkedmethods{agreg-m-markov-invariante, agreg-m-vecteurs-aleatoires-covariance}
+\linkedexercises{agreg-ex-30-1, agreg-ex-30-2}
+\linkeddemos{demo-bib-markov-convergence-strict-pos, demo-bib-stirling-asymptotique}
+\sourcelabel{Bibm@th — Chaînes de Markov finies & Vecteurs aléatoires}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+
+\begin{document}
+\maketitle
+
+\begin{objectives}
+  \item Modéliser un processus aléatoire discret par un graphe probabiliste et sa matrice de transition stochastique.
+  \item Calculer la loi de $X_n$ via les puissances $P^n$ et déterminer les probabilités invariantes ($\pi P = \pi$).
+  \item Démontrer la convergence de $P^n$ lorsque la matrice stochastique $P$ est à coefficients strictement positifs (ou primitive).
+  \item Exploiter la matrice de covariance d'un vecteur aléatoire (symétrie, positivité, transformation affine).
+\end{objectives}
+
+\section{Matrices stochastiques et chaînes de Markov finies}
+
+\begin{definition}[Chaîne de Markov homogène sur espace fini]
+Soit $E = \{1, \dots, d\}$ un ensemble fini d'états. Une suite $(X_n)_{n \in \N}$ de variables aléatoires à valeurs dans $E$ est une chaîne de Markov homogène de matrice de transition $P = (p_{i,j})_{1 \le i,j \le d} \in \M_d(\R)$ si pour tout $n \in \N$ et tous $i_0, \dots, i_{n+1} \in E$ (tels que $\P(X_0=i_0, \dots, X_n=i_n) > 0$) :
+$$\P(X_{n+1} = i_{n+1} \mid X_0 = i_0, \dots, X_n = i_n) = \P(X_{n+1} = i_{n+1} \mid X_n = i_n) = p_{i_n, i_{n+1}}.$$
+La matrice $P$ est stochastique : $\forall i, j,\; p_{i,j} \ge 0$ et $\forall i,\; \sum_{j=1}^d p_{i,j} = 1$ (ce qui équivaut à $P \mathbf{1} = \mathbf{1}$).
+\end{definition}
+
+\begin{proposition}[Évolution de la loi et spectre d'une matrice stochastique]
+Si $\mu_n = \bigl(\P(X_n = 1), \dots, \P(X_n = d)\bigr)$ désigne le vecteur-ligne donnant la loi de $X_n$, alors :
+$$\forall n \in \N, \qquad \mu_{n+1} = \mu_n P, \qquad \mu_n = \mu_0 P^n.$$
+De plus, toute valeur propre complexe $\lambda$ d'une matrice stochastique $P$ vérifie $|\lambda| \le 1$, et $1 \in \Sp(P)$ (vecteur propre à droite $\mathbf{1} = {}^t(1,\dots,1)$).
+\end{proposition}
+
+\begin{definition}[Probabilité invariante (stationnaire)]
+Une loi de probabilité $\pi = (\pi_1, \dots, \pi_d)$ sur $E$ ($\pi_j \ge 0$, $\sum_{j=1}^d \pi_j = 1$) est dite invariante pour $P$ si $\pi P = \pi$. Si $X_0 \sim \pi$, alors $X_n \sim \pi$ pour tout $n \in \N$.
+\end{definition}
+
+\begin{theorem}[Convergence pour une matrice stochastique strictement positive]
+Soit $P \in \M_d(\R)$ une matrice stochastique dont tous les coefficients sont strictement positifs ($p_{i,j} > 0$, ou plus généralement telle qu'il existe $k \ge 1$ avec $P^k > 0$). Alors :
+\begin{enumerate}
+  \item $1$ est valeur propre simple de $P$, et toute autre valeur propre $\lambda \in \Sp(P) \setminus \{1\}$ vérifie $|\lambda| < 1$.
+  \item Il existe une unique probabilité invariante $\pi = (\pi_1, \dots, \pi_d)$, à composantes toutes strictement positives.
+  \item Pour toute loi initiale $\mu_0$, $\mu_0 P^n \xrightarrow[n \to +\infty]{} \pi$, et la suite de matrices $(P^n)_{n \ge 1}$ converge géométriquement vers la matrice de rang $1$ dont toutes les lignes sont égales à $\pi$.
+\end{enumerate}
+\end{theorem}
+
+\begin{example}[Chaîne à deux états et convergence explicite]
+Pour $P = \begin{pmatrix} 1-a & a \\ b & 1-b \end{pmatrix}$ avec $a, b \in ]0, 1[$ (donc $a + b \in ]0, 2[$), les valeurs propres sont $1$ et $1 - a - b \in ]-1, 1[$. L'unique loi invariante est $\pi = \left(\frac{b}{a+b}, \frac{a}{a+b}\right)$, et :
+$$P^n = \frac{1}{a+b}\begin{pmatrix} b & a \\ b & a \end{pmatrix} + \frac{(1-a-b)^n}{a+b}\begin{pmatrix} a & -a \\ -b & b \end{pmatrix} \xrightarrow[n \to +\infty]{} \begin{pmatrix} \pi \\ \pi \end{pmatrix}.$$
+\end{example}
+
+\section{Vecteurs aléatoires et matrice de covariance}
+
+\begin{definition}[Espérance et matrice de covariance]
+Soit $X = {}^t(X_1, \dots, X_d)$ un vecteur aléatoire réel dont toutes les composantes appartiennent à $L^2$. Son espérance est $m = \E(X) = {}^t(\E(X_1), \dots, \E(X_d))$ et sa matrice de covariance est :
+$$\Sigma_X = \bigl(\Cov(X_i, X_j)\bigr)_{1 \le i,j \le d} = \E\bigl((X - m)\,{}^t(X - m)\bigr) \in \M_d(\R).$$
+\end{definition}
+
+\begin{theorem}[Propriétés de $\Sigma_X$ et transformation affine]
+La matrice de covariance $\Sigma_X$ est symétrique positive ($\Sigma_X \in \mathcal{S}_d^+(\R)$). En effet, pour tout $u \in \R^d$ :
+$${}^t u \Sigma_X u = \Var({}^t u X) \ge 0.$$
+De plus, $\Sigma_X$ est définie positive si et seulement s'il n'existe aucune relation affine presque sûrement non triviale entre $X_1, \dots, X_d$. Pour toute matrice $A \in \M_{p,d}(\R)$ et tout $b \in \R^p$ :
+$$\E(AX + b) = A\E(X) + b, \qquad \Sigma_{AX + b} = A \Sigma_X {}^t A.$$
+\end{theorem}
+
+\begin{proposition}[Vecteur gaussien et critère d'indépendance]
+Un vecteur aléatoire $X = {}^t(X_1, \dots, X_d)$ est dit gaussien si toute combinaison linéaire $\sum_{i=1}^d a_i X_i$ suit une loi normale (éventuellement dégénérée). Sa loi est entièrement déterminée par $(m, \Sigma_X)$, de fonction caractéristique $\varphi_X(u) = \exp\bigl(i\,{}^t u m - \frac{1}{2}\,{}^t u \Sigma_X u\bigr)$. Dans un vecteur gaussien, les composantes $X_1, \dots, X_d$ sont indépendantes si et seulement si $\Sigma_X$ est diagonale.
+\end{proposition}
+
+\begin{jury}[Passerelle Lycée / Supérieur très appréciée à l'oral]
+Les chaînes de Markov à 2 ou 3 états figurent explicitement en Terminale Maths Expertes ! À l'oral de l'Agrégation interne, coupler un exemple accessible de graphe probabiliste (météo, marche aléatoire d'Ehrenfest) avec l'étude spectrale (norme $\|\cdot\|_\infty$, rayon spectral, réduction de $P$) est une valeur sûre.
+\end{jury}
+
+\end{document}

@@ -1,0 +1,78 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Calcul différentiel avancé, extrema liés et équations aux dérivées partielles}
+\concours{agreg}
+\chapterid{agreg-ch-34-calcul-diff-edp}
+\domain{Analyse}
+\level{L3}
+\order{34}
+\readingtime{45}
+\programref{MP* · L3 · Bibm@th Spé · Agrég. interne (Inversion locale, extrema liés, EDP)}
+\sourcelabel{Bibm@th Spé, Maths-France \& Rouvière — Calcul différentiel avancé (MP*/L3)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+\linkedmethods{m-agreg-lagrange-contraintes,m-agreg-edp-changement-variables}
+\linkedexercises{ex-agreg-edp-1,ex-agreg-edp-2}
+\linkeddemos{demo-multiplicateurs-lagrange,demo-edp-chaleur-fourier}
+
+\begin{document}
+\maketitle
+
+Ce chapitre prolonge le calcul différentiel de base vers les grands théorèmes géométriques et d'optimisation (inversion locale, fonctions implicites, sous-variétés, multiplicateurs de Lagrange) ainsi que la résolution des équations aux dérivées partielles linéaires classiques du programme de MP* et de l'Agrégation interne (transport, ondes, chaleur, Laplace).
+
+\begin{objectives}
+\item Énoncer et appliquer les théorèmes d'inversion locale, d'inversion globale et des fonctions implicites.
+\item Déterminer les extrema d'une fonction sous contraintes d'égalité à l'aide du théorème des multiplicateurs de Lagrange.
+\item Résoudre des EDP linéaires d'ordre 1 ou 2 par changement de variables adapté (méthode des caractéristiques, coordonnées de d'Alembert) ou par séparation des variables / séries de Fourier.
+\end{objectives}
+
+\section{Inversion locale, fonctions implicites et extrema liés}
+
+\begin{theorem}[Théorème d'inversion locale et inversion globale]
+Soient $U$ un ouvert de $\R^n$ et $f : U \to \R^n$ de classe $\mathcal{C}^k$ ($k \ge 1$). Si en un point $a \in U$, la différentielle $df(a) \in \GL(\R^n)$ est inversible (i.e. $\det J_f(a) \neq 0$), alors il existe un voisinage ouvert $V \subset U$ de $a$ et un voisinage ouvert $W$ de $f(a)$ tels que $f|_V : V \to W$ soit un $\mathcal{C}^k$-difféomorphisme, avec :
+$$\forall y \in W, \qquad d(f^{-1})(y) = \bigl(df(f^{-1}(y))\bigr)^{-1}.$$
+\textbf{Inversion globale :} $f$ est un $\mathcal{C}^k$-difféomorphisme de $U$ sur $f(U)$ si et seulement si $f$ est injective sur $U$ et $df(x) \in \GL(\R^n)$ pour tout $x \in U$.
+\end{theorem}
+
+\begin{theorem}[Théorème des fonctions implicites]
+Soient $U \subset \R^p \times \R^q$ ouvert, $f : U \to \R^q$ de classe $\mathcal{C}^k$ ($k \ge 1$) et $(a, b) \in U$ tel que $f(a, b) = 0$. Si la différentielle partielle $D_2 f(a, b) \in \GL(\R^q)$ est inversible, alors il existe un ouvert $V$ de $\R^p$ contenant $a$, un ouvert $W$ de $\R^q$ contenant $b$, et une unique fonction $\varphi : V \to W$ de classe $\mathcal{C}^k$ telle que :
+$$\forall (x, y) \in V \times W, \qquad f(x, y) = 0 \iff y = \varphi(x).$$
+De plus, $d\varphi(x) = -\bigl(D_2 f(x, \varphi(x))\bigr)^{-1} \circ D_1 f(x, \varphi(x))$.
+\end{theorem}
+
+\begin{theorem}[Théorème des extrema liés (multiplicateurs de Lagrange)]
+Soient $U$ un ouvert de $\R^n$, $f : U \to \R$ et $g_1, \dots, g_r : U \to \R$ de classe $\mathcal{C}^1$ ($r < n$). On pose $\Gamma = \{x \in U \mid g_1(x) = \dots = g_r(x) = 0\}$.
+Si $f|_\Gamma$ admet un extremum local en $a \in \Gamma$ et si les formes linéaires $dg_1(a), \dots, dg_r(a)$ sont \textbf{linéairement indépendantes} (condition de qualification des contraintes), alors il existe des réels $\lambda_1, \dots, \lambda_r$ tels que :
+$$df(a) = \sum_{j=1}^{r} \lambda_j \, dg_j(a), \qquad \text{soit} \quad \nabla f(a) = \sum_{j=1}^{r} \lambda_j \, \nabla g_j(a).$$
+\end{theorem}
+
+\begin{example}[Application classique : inégalité arithmético-géométrique et théorème spectral]
+Pour maximiser $f(x) = \langle Ax, x \rangle$ ($A \in \mathcal{S}_n(\R)$) sur la sphère unité compacte $g(x) = \|x\|^2 - 1 = 0$, on a $\nabla g(x) = 2x \neq 0$ sur la sphère. En un point de maximum $a$, Lagrange donne $\nabla f(a) = 2Aa = \lambda (2a)$, donc $Aa = \lambda a$ : le maximum est atteint en un vecteur propre unitaire de $A$ !
+\end{example}
+
+\section{Opérateurs différentiels et EDP linéaires classiques}
+
+\begin{definition}[Gradient, divergence, rotationnel et laplacien dans $\R^3$]
+Pour $f : U \to \R$ de classe $\mathcal{C}^2$ et $F = (P, Q, R) : U \to \R^3$ de classe $\mathcal{C}^2$ :
+$$\operatorname{grad} f = \nabla f = \left(\frac{\partial f}{\partial x}, \frac{\partial f}{\partial y}, \frac{\partial f}{\partial z}\right), \qquad \operatorname{div} F = \frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} + \frac{\partial R}{\partial z}, \qquad \Delta f = \operatorname{div}(\nabla f) = \frac{\partial^2 f}{\partial x^2} + \frac{\partial^2 f}{\partial y^2} + \frac{\partial^2 f}{\partial z^2}.$$
+On dispose des identités fondamentales $\operatorname{rot}(\operatorname{grad} f) = 0$ et $\operatorname{div}(\operatorname{rot} F) = 0$. Une fonction $f$ est dite \textbf{harmonique} si $\Delta f = 0$.
+\end{definition}
+
+\begin{proposition}[EDP linéaires classiques de MP* / Agrégation]
+\begin{enumerate}
+  \item \textbf{Équation de transport} ($a \frac{\partial u}{\partial x} + b \frac{\partial u}{\partial y} = 0$, $(a, b) \neq (0,0)$) : le changement de variables linéaire adapté montre que $u(x, y) = \varphi(bx - ay)$ avec $\varphi \in \mathcal{C}^1(\R)$.
+  \item \textbf{Équation des cordes vibrantes / d'Alembert} ($\frac{\partial^2 u}{\partial t^2} - c^2 \frac{\partial^2 u}{\partial x^2} = 0$, $c > 0$) : le changement de variables $r = x - ct$, $s = x + ct$ transforme l'équation en $\frac{\partial^2 v}{\partial r \partial s} = 0$, d'où la solution générale de classe $\mathcal{C}^2$ :
+  $$u(x, t) = F(x - ct) + G(x + ct), \qquad F, G \in \mathcal{C}^2(\R).$$
+  \item \textbf{Équation de la chaleur} ($\frac{\partial u}{\partial t} = \alpha \frac{\partial^2 u}{\partial x^2}$, $\alpha > 0$) sur $[0, \pi]$ avec $u(0, t) = u(\pi, t) = 0$ : la séparation des variables $u_n(x, t) = e^{-\alpha n^2 t}\sin(nx)$ fournit par superposition de Fourier la solution régularisante $u(x, t) = \sum_{n=1}^{+\infty} b_n e^{-\alpha n^2 t} \sin(nx)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{counterexample}[Qualification indispensable dans Lagrange]
+Minimiser $f(x, y) = x$ sous la contrainte $g(x, y) = y^2 - x^3 = 0$ (courbe cuspidale). Le minimum global est atteint en $(0, 0)$, mais $\nabla f(0, 0) = (1, 0)$ n'est pas colinéaire à $\nabla g(0, 0) = (0, 0)$ : la famille $(\nabla g(0,0))$ n'était pas libre !
+\end{counterexample}
+
+\begin{jury}[Point de vigilance du jury]
+Dans la résolution d'une EDP par changement de variables $(u, v) = \Phi(x, y)$, toujours vérifier que $\Phi$ est un \textbf{$\mathcal{C}^k$-difféomorphisme} (bijectif + jacobien partout non nul) entre les ouverts considérés, et ne pas oublier de revenir aux variables initiales $(x, y)$ à la fin !
+\end{jury}
+
+\end{document}

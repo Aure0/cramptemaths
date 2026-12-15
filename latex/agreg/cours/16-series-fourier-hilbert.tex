@@ -1,0 +1,70 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Séries de Fourier et analyse hilbertienne}
+\concours{agreg}
+\chapterid{agreg-ch-16-fourier-hilbert}
+\domain{Analyse \& Topologie}
+\order{16}
+\readingtime{35}
+\programref{Bibm@th Agrég. interne · Séries de Fourier · Leçon 213}
+\sourcelabel{Bibm@th — Séries de Fourier (Agrég. interne)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+\linkedmethods{m-agreg-fourier-parseval}
+\linkedexercises{ex-agreg-four-1}
+\linkeddemos{demo-parseval-fourier,demo-riemann-lebesgue,demo-fejer}
+
+\begin{document}
+\maketitle
+
+Les séries de Fourier allient géométrie préhilbertienne (projection orthogonale, inégalité de Bessel, égalité de Parseval) et analyse fine (noyau de Dirichlet, noyau de Fejér, lemme de Riemann-Lebesgue, calcul de $\zeta(2)$ et $\zeta(4)$, inégalité isopérimétrique).
+
+\begin{objectives}
+\item Calculer les coefficients de Fourier (exponentiels $c_n(f)$ et trigonométriques $a_n(f), b_n(f)$) en exploitant la parité et l'intégration par parties.
+\item Appliquer les théorèmes de Dirichlet (convergence ponctuelle), de convergence normale ($f$ continue et $\mathcal{C}^1$ par morceaux), de Fejér et de Parseval.
+\item Utiliser Dirichlet et Parseval pour calculer des sommes de séries numériques et prouver des inégalités (Wirtinger, isopérimétrie).
+\end{objectives}
+
+\section{Coefficients de Fourier, Riemann-Lebesgue et Dirichlet}
+
+\begin{definition}[Coefficients de Fourier d'une fonction $2\pi$-périodique]
+Pour $f : \R \to \C$ $2\pi$-périodique et continue par morceaux, on pose pour tout $n \in \Z$ :
+$$c_n(f) = \frac{1}{2\pi} \int_0^{2\pi} f(t) e^{-int}\,dt, \qquad S_N(f)(x) = \sum_{n=-N}^N c_n(f) e^{inx}.$$
+\end{definition}
+
+\begin{proposition}[Régularité et décroissance des coefficients de Fourier]
+Si $f$ est $2\pi$-périodique de classe $\mathcal{C}^k$ sur $\R$ ($k \ge 1$), alors par $k$ intégrations par parties successives, $c_n(f^{(k)}) = (in)^k c_n(f)$ pour tout $n \in \Z$, et par Riemann-Lebesgue $c_n(f) = o(n^{-k})$ quand $|n| \to +\infty$. En particulier, si $f \in \mathcal{C}^2(\R)$, alors $c_n(f) = o(n^{-2})$ et la série de Fourier converge normalement.
+\end{proposition}
+
+\begin{theorem}[Lemme de Riemann-Lebesgue et théorème de Dirichlet]
+\begin{enumerate}
+\item \textbf{Riemann-Lebesgue :} pour toute $f$ continue par morceaux sur $[a, b]$, $\lim_{|\lambda| \to +\infty} \int_a^b f(t)e^{i\lambda t}\,dt = 0$ ; en particulier $c_n(f) \to 0$ quand $|n| \to +\infty$.
+\item \textbf{Théorème de Dirichlet :} si $f$ est $2\pi$-périodique et $\mathcal{C}^1$ par morceaux sur $\R$, alors pour tout $x \in \R$ :
+$$\lim_{N \to +\infty} S_N(f)(x) = \frac{f(x^+) + f(x^-)}{2}.$$
+\item \textbf{Convergence normale :} si $f$ est $2\pi$-périodique, \textbf{continue} sur $\R$ et $\mathcal{C}^1$ par morceaux, alors $\sum |c_n(f)| < +\infty$ et $S_N(f)$ converge normalement (donc uniformément) vers $f$ sur $\R$.
+\end{enumerate}
+\end{theorem}
+
+\section{Théorèmes de Fejér et de Parseval}
+
+\begin{theorem}[Théorème de Fejér et formule de Parseval]
+\begin{enumerate}
+\item \textbf{Théorème de Fejér :} pour toute fonction $f$ $2\pi$-périodique continue sur $\R$, les moyennes de Cesàro $\sigma_N(f) = \frac{1}{N+1}\sum_{k=0}^N S_k(f)$ convergent uniformément vers $f$ sur $\R$ (densité des polynômes trigonométriques).
+\item \textbf{Formule de Parseval :} pour toute $f$ $2\pi$-périodique continue par morceaux :
+$$\sum_{n=-\infty}^{+\infty} |c_n(f)|^2 = \frac{a_0(f)^2}{4} + \frac{1}{2}\sum_{n=1}^{+\infty} \big(|a_n(f)|^2 + |b_n(f)|^2\big) = \frac{1}{2\pi}\int_0^{2\pi} |f(t)|^2\,dt.$$
+\end{enumerate}
+\end{theorem}
+
+\begin{example}[Calcul de $\zeta(2)$ et $\zeta(4)$ via $f(t) = t^2$ sur $[-\pi, \pi]$]
+Soit $f$ la fonction $2\pi$-périodique paire valant $t^2$ sur $[-\pi, \pi]$. Elle est continue sur $\R$ et $\mathcal{C}^1$ par morceaux, avec $a_0(f) = \frac{2\pi^2}{3}$ et $a_n(f) = \frac{4(-1)^n}{n^2}$ ($n \ge 1$).
+\begin{itemize}
+\item En $x = \pi$, la convergence uniforme donne $\pi^2 = \frac{\pi^2}{3} + 4\sum_{n=1}^{+\infty} \frac{1}{n^2}$, d'où $\zeta(2) = \frac{\pi^2}{6}$.
+\item La formule de Parseval donne $\frac{\pi^4}{9} + \frac{1}{2}\sum_{n=1}^{+\infty} \frac{16}{n^4} = \frac{1}{2\pi}\int_{-\pi}^\pi t^4\,\mathrm{d}t = \frac{\pi^4}{5}$, d'où $\zeta(4) = \frac{\pi^4}{90}$.
+\end{itemize}
+\end{example}
+
+\begin{jury}[Point de vigilance du jury]
+Vérifier la \textbf{continuité aux bornes de la période} ($f(-\pi) = f(\pi)$) avant d'invoquer la convergence normale ! La fonction $2\pi$-périodique coïncidant avec $x \mapsto x$ sur $]-\pi, \pi[$ est $\mathcal{C}^\infty$ sur $]-\pi, \pi[$, mais discontinue en $\pi + 2\pi\Z$ : sa série de Fourier ne converge pas uniformément (phénomène de Gibbs).
+\end{jury}
+
+\end{document}

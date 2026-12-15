@@ -1,0 +1,69 @@
+\documentclass[11pt,a4paper]{article}
+\input{../preamble}
+
+\title{Révisions L3 (S5--S6) — Structures algébriques, topologie métrique, Banach/Hilbert et Lebesgue}
+\concours{agreg}
+\chapterid{licence-l3-structures-topo-mesure}
+\domain{Parcours Licence L3}
+\level{L3}
+\order{105}
+\readingtime{45}
+\programref{Exo7 L3 · Tronc commun L3 Mathématiques · Passerelle CAPES L3 \& Agrégation Interne}
+\sourcelabel{Exo7 L3, Bibm@th \& Perrin / Brezis — Synthèse L3 Algèbre & Topologie}
+\sourceurl{https://exo7.emath.fr/}
+\linkedmethods{m-agreg-lebesgue-cvd,m-agreg-corps-degre-wantzel}
+\linkedexercises{ex-l3-topo-1,ex-l3-red-1,ex-l3-fourier-1}
+\linkeddemos{demo-burnside,demo-banach-point-fixe,demo-projection-hilbert,demo-beppo-levi,demo-weierstrass-bernstein}
+
+\begin{document}
+\maketitle
+
+Ce cours de révision de troisième année de licence (L3) consolide les outils majeurs qui font la différence aux écrits et aux oraux de l'Agrégation interne et du CAPES externe : actions de groupes, anneaux principaux et factoriels, topologie des espaces métriques et normés (compacité, complétude, point fixe de Banach, espaces de Hilbert) et intégration de Lebesgue.
+
+\begin{objectives}
+\item Unifier les théorèmes d'algèbre de L3 : actions de groupes, premier théorème d'isomorphisme, anneaux principaux/euclidiens, irréductibilité dans $\Z[X]$ et extensions de corps.
+\item Exploiter les théorèmes structurants de topologie L3 : compacité séquentielle, Heine, Riesz, Banach-Picard, Stone-Weierstrass et projection sur un convexe fermé d'un Hilbert.
+\item Articuler l'intégrale de Lebesgue, la complétude de $L^2$ et la théorie des séries de Fourier (Parseval, Riesz-Fischer).
+\end{objectives}
+
+\section{Algèbre générale L3 : groupes, anneaux et corps}
+
+\begin{theorem}[Théorèmes structurants d'algèbre L3]
+\begin{enumerate}
+\item \textbf{Premier théorème d'isomorphisme :} pour tout morphisme de groupes $\varphi : G \to G'$, $\Ker \varphi \triangleleft G$ et $G / \Ker \varphi \simeq \Im \varphi$. Pour un morphisme d'anneaux $f : A \to B$, $A / \Ker f \simeq \Im f$.
+\item \textbf{Formule orbite-stabilisateur et Burnside :} pour une action d'un groupe fini $G$ sur $X$, $|G \cdot x| = |G| / |\operatorname{Stab}(x)|$, et le nombre d'orbites vaut $\frac{1}{|G|} \sum_{g \in G} |\operatorname{Fix}(g)|$.
+\item \textbf{Hiérarchie des anneaux intègres :} $\text{Corps} \implies \text{Euclidien} \implies \text{Principal} \implies \text{Factoriel} \implies \text{Intègre}$. Contre-exemples à connaître : $\Z[X]$ est factoriel mais non principal (l'idéal $(2, X)$ n'est pas principal) ; $\Z[i\sqrt{5}]$ n'est pas factoriel ($6 = 2 \cdot 3 = (1 + i\sqrt{5})(1 - i\sqrt{5})$).
+\end{enumerate}
+\end{theorem}
+
+\section{Topologie métrique, Banach, Hilbert et approximation (L3)}
+
+\begin{theorem}[Triptyque topologique L3 : Riesz, Banach-Picard et Weierstrass]
+\begin{enumerate}
+\item \textbf{Théorème de Riesz :} dans un espace vectoriel normé $E$, la boule unité fermée $\overline{B}(0, 1)$ est compacte si et seulement si $\dim E < +\infty$. En dimension finie, toutes les normes sont équivalentes et toute application linéaire est continue.
+\item \textbf{Point fixe de Banach-Picard :} toute application $k$-contractante ($k \in [0, 1[$) sur un espace métrique complet non vide $(X, d)$ possède un unique point fixe $x^*$, limite géométrique de $x_{n+1} = f(x_n)$ avec $d(x_n, x^*) \le \frac{k^n}{1 - k} d(x_1, x_0)$.
+\item \textbf{Théorème de Weierstrass (polynômes de Bernstein) :} toute fonction continue $f : [0, 1] \to \R$ est limite uniforme de la suite de polynômes de Bernstein $B_n(f)(x) = \sum_{k=0}^n f(k/n) \binom{n}{k} x^k (1 - x)^{n-k}$.
+\item \textbf{Projection hilbertienne :} dans un espace de Hilbert $H$, tout convexe fermé non vide $C$ admet pour chaque $x \in H$ un unique point le plus proche $p_C(x)$, caractérisé par $\forall y \in C,\; \operatorname{Re}\langle x - p_C(x), y - p_C(x) \rangle \le 0$.
+\end{enumerate}
+\end{theorem}
+
+\section{Intégration de Lebesgue et espaces $L^p$ (L3)}
+
+\begin{theorem}[Théorèmes limites de Lebesgue et espaces $L^p$]
+Soit $(X, \mathcal{A}, \mu)$ un espace mesuré.
+\begin{enumerate}
+\item \textbf{Convergence monotone (Beppo Levi) :} si $0 \le f_n \uparrow f$ mesurables, alors $\int_X f_n\,\mathrm{d}\mu \to \int_X f\,\mathrm{d}\mu \in [0, +\infty]$.
+\item \textbf{Convergence dominée (TCD) :} si $f_n \to f$ p.p. et $|f_n| \le g$ p.p. avec $g \in L^1(\mu)$, alors $f \in L^1(\mu)$ et $\int_X |f_n - f|\,\mathrm{d}\mu \to 0$.
+\item \textbf{Riesz--Fischer :} pour tout $p \in [1, +\infty]$, l'espace $L^p(X, \mu)$ est un espace de Banach (et $L^2(X, \mu)$ est un espace de Hilbert).
+\end{enumerate}
+\end{theorem}
+
+\begin{example}[Application de Weierstrass au problème des moments]
+Si $f \in \mathcal{C}^0([0, 1], \R)$ vérifie $\int_0^1 t^n f(t)\,dt = 0$ pour tout $n \in \N$, alors par linéarité $\int_0^1 P(t) f(t)\,dt = 0$ pour tout polynôme $P$. Par Weierstrass, il existe $(P_k)$ convergeant uniformément vers $f$ sur $[0, 1]$, donc $\int_0^1 f(t)^2\,dt = \lim_{k \to \infty} \int_0^1 P_k(t)f(t)\,dt = 0$, d'où $f \equiv 0$ par continuité.
+\end{example}
+
+\begin{jury}[Vigilance du jury L3 / Agrégation]
+En dimension infinie, une partie fermée et bornée n'est \textbf{pas} nécessairement compacte (ex. la suite $(e_n)$ dans la sphère unité de $\ell^2(\N)$ vérifie $\|e_n - e_m\|_2 = \sqrt{2}$ pour $n \neq m$, donc aucune sous-suite n'est de Cauchy). Ne jamais appliquer l'équivalence des normes en dimension infinie !
+\end{jury}
+
+\end{document}
