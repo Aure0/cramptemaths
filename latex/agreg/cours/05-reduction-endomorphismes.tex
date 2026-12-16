@@ -55,6 +55,18 @@ Une famille d'endomorphismes diagonalisables qui commutent deux à deux est simu
 Pour $A = D + N$ (Dunford), $DN = ND$ entraîne $\exp(A) = \exp(D)\exp(N) = \exp(D)\sum_{k=0}^{n-1} \frac{N^k}{k!}$ et $A^m = \sum_{k=0}^{n-1} \binom{m}{k} D^{m-k} N^k$.
 \end{proposition}
 
+\begin{example}[Décomposition de Dunford explicite en dimension $3$]
+Soit $A = \begin{pmatrix} 2 & 1 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 3 \end{pmatrix}$. On a $\chi_A(X) = (X-2)^2(X-3)$ ; sur $\Ker(A-2I)^2$ et $\Ker(A-3I)$, la partie diagonalisable est $D = \operatorname{diag}(2, 2, 3)$ et la partie nilpotente est $N = A - D = E_{12}$, vérifiant $DN = ND$ et $N^2 = 0$, d’où $A^k = D^k + k D^{k-1} N$ pour tout $k \ge 1$.
+\end{example}
+
+\begin{counterexample}[Polynômes minimal/caractéristique, codiagonalisation et nilpotence]
+\begin{itemize}
+\item \textbf{Même $\chi$ et même $\mu$ sans similitude en dimension $4$ :} $\operatorname{diag}(J_2(0), J_2(0))$ et $\operatorname{diag}(J_2(0), 0, 0)$ dans $\M_4(\C)$ ont $\chi = X^4$ et $\mu = X^2$, mais des rangs distincts ($2 \neq 1$).
+\item \textbf{Deux matrices diagonalisables non codiagonalisables :} $A = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$ et $B = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ sont diagonalisables mais $AB = -BA \neq BA$, donc n’ont aucun vecteur propre commun.
+\item \textbf{Polynôme annulateur non minimal :} pour $A = I_n$, $X^2 - X$ annule $A$ et est scindé à racines simples, mais $0$ n’est pas valeur propre de $A$ !
+\end{itemize}
+\end{counterexample}
+
 \begin{jury}[Point de vigilance du jury]
 Pour prouver qu'un endomorphisme $u$ induit sur un sous-espace stable $F$ est diagonalisable si $u$ l'est, utiliser immédiatement le critère du polynôme annulateur scindé à racines simples : c'est une preuve en deux lignes très appréciée à l'oral !
 \end{jury}

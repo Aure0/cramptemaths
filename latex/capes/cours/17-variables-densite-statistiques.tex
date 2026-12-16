@@ -54,6 +54,18 @@ $$\lim_{n \to +\infty} \P\!\left(a \le \frac{\overline{X}_n - \mu}{\sigma/\sqrt{
 Pour un nuage de $n$ points $(x_i, y_i)$ avec $\V(x) > 0$, l'unique droite $y = ax + b$ minimisant $\sum_{i=1}^n (y_i - (ax_i + b))^2$ passe par le point moyen $(\bar{x}, \bar{y})$ et a pour pente $a = \frac{\operatorname{Cov}(x, y)}{\V(x)}$.
 \end{proposition}
 
+\begin{example}[Loi du carré d’une gaussienne standard]
+Si $X \sim \mathcal{N}(0, 1)$ et $Y = X^2$, alors pour tout $y > 0$, $F_Y(y) = \mathbb{P}(-\sqrt{y} \le X \le \sqrt{y}) = 2\Phi(\sqrt{y}) - 1$. En dérivant, on obtient la densité de $\chi^2(1)$ :
+$$f_Y(y) = \frac{1}{\sqrt{2\pi y}} e^{-y/2} \mathbf{1}_{]0,+\infty[}(y).$$
+\end{example}
+
+\begin{counterexample}[Loi de Cauchy et somme de gaussiennes non gaussienne]
+\begin{itemize}
+\item \textbf{Loi de Cauchy (sans espérance ni LGN) :} $f(x) = \frac{1}{\pi(1+x^2)}$ est symétrique autour de $0$ mais $\int |x|f(x)\,dx = +\infty$ ; pour $(X_k)$ i.i.d. de Cauchy, $\overline{X}_n$ suit encore la même loi de Cauchy et ne converge pas vers $0$ !
+\item \textbf{Somme de deux gaussiennes non gaussienne :} soient $X \sim \mathcal{N}(0,1)$ et $\varepsilon$ de Rademacher ($\pm 1$ équiprobables) indépendante de $X$. Alors $Y = \varepsilon X \sim \mathcal{N}(0,1)$, mais $\mathbb{P}(X+Y = 0) = 1/2$, donc $X+Y$ n’a même pas de densité (le couple $(X,Y)$ n’est pas un vecteur gaussien).
+\end{itemize}
+\end{counterexample}
+
 \begin{jury}[Point de vigilance du jury]
 Pour une variable aléatoire à densité $X$, $\P(X = a) = 0$ pour tout réel $a$ (mais l'événement $\{X = a\}$ n'est pas l'événement impossible $\emptyset$ !). Toujours passer par la \textbf{fonction de répartition} $F_Y(y) = \P(\varphi(X) \le y)$ puis dériver pour déterminer la densité d'une transformée $Y = \varphi(X)$.
 \end{jury}

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Menu, Search, X } from 'lucide-react';
 import type { AppRoute, TopPage } from '../types/content';
 import { serializeHashRoute } from '../utils/hashRouter';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface TopBarProps {
   route: AppRoute;
@@ -63,8 +64,9 @@ export const TopBar: React.FC<TopBarProps> = ({ route, onNavigate, onOpenSearch 
           })}
         </nav>
 
-        {/* Zone 3: 1 primary action + mobile menu trigger */}
+        {/* Zone 3: Search + conditional PWA install + mobile menu trigger */}
         <div className="flex items-center gap-2 shrink-0">
+          <PWAInstallButton />
           <button
             type="button"
             onClick={onOpenSearch}

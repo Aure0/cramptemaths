@@ -59,6 +59,14 @@ Un espace métrique $(E, d)$ est \textbf{complet} si toute suite de Cauchy conve
 Soit $A$ une partie dense d'un espace métrique $E$, $F$ un espace métrique \textbf{complet}, et $f : A \to F$ une application \textbf{uniformément continue}. Alors $f$ se prolonge de façon unique en une application $\tilde{f} : E \to F$ uniformément continue (en particulier, toute application linéaire continue sur un sous-espace dense d'un EVN à valeurs dans un Banach se prolonge de manière unique en conservant sa norme d'opérateur).
 \end{proposition}
 
+\begin{counterexample}[Compacité, complétude et point fixe : les contre-exemples rois]
+\begin{itemize}
+\item \textbf{Échec du point fixe de Banach pour $d(f(x), f(y)) < d(x, y)$ (sans $k < 1$ ni compacité) :} sur $\R$ complet, $f(x) = x + \frac{1}{1 + e^x}$ vérifie $0 < f'(x) < 1$ donc $|f(x)-f(y)| < |x-y|$ pour $x \neq y$, pourtant $f$ n’a aucun point fixe !
+\item \textbf{Fermé borné non compact en dimension infinie (Riesz) :} la sphère unité de $\ell^2(\N)$ contient la base canonique $(e_n)$ avec $\|e_n - e_m\|_2 = \sqrt{2}$, sans valeur d’adhérence.
+\item \textbf{Espace normé non complet :} $(\mathcal{C}([0,1]), \|\cdot\|_1)$ n’est pas complet (suite de fonctions affines par morceaux convergeant dans $L^1$ vers $\mathbf{1}_{[1/2, 1]}$ discontinue).
+\end{itemize}
+\end{counterexample}
+
 \begin{jury}[Point de vigilance du jury]
 Une application vérifiant seulement $d(f(x), f(y)) < d(x, y)$ pour $x \neq y$ n'a pas forcément de point fixe sur un espace complet non compact (ex. $f(x) = \sqrt{x^2 + 1}$ sur $\R$). En revanche, si $E$ est \textbf{compact}, une telle fonction admet bien un unique point fixe (en minimisant $x \mapsto d(x, f(x))$).
 \end{jury}

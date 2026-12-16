@@ -65,6 +65,14 @@ $$\det(I_p)\det(I_q + BA) = \det(M) = \det(I_q)\det(I_p + AB),$$
 ce qui établit immédiatement $\det(I_p + AB) = \det(I_q + BA)$, et par suite $\chi_{AB}(X) = X^{p-q}\chi_{BA}(X)$ pour $p \ge q$.
 \end{example}
 
+\begin{counterexample}[Dualité en dimension infinie, trace et déterminant]
+\begin{itemize}
+\item \textbf{Dimension infinie ($E \not\simeq E^*$) :} pour $E = \K[X]$ de base dénombrable $(X^n)_{n \ge 0}$, le dual algébrique $E^* \simeq \K^\N$ a une dimension strictement plus grande (non dénombrable), donc l’injection canonique $E \hookrightarrow E^{**}$ n’est pas surjective.
+\item \textbf{Non-invariance de la trace par permutation non cyclique :} $\tr(AB) = \tr(BA)$, mais en général $\tr(ABC) \neq \tr(ACB)$ (prendre $A = E_{12}$, $B = E_{23}$, $C = E_{31}$ dans $\M_3(\R)$ : $\tr(ABC) = 1$ et $\tr(ACB) = 0$).
+\item \textbf{Caractéristique $2$ :} sur $\F_2$, une forme bilinéaire antisymétrique ($\varphi(x,y) = -\varphi(y,x)$) n’est pas nécessairement alternée ($\varphi(x,x) = 0$) : la forme $(x,y) \mapsto x_1 y_1$ vérifie $\varphi(x,y) = -\varphi(y,x)$ mais $\varphi(e_1,e_1) = 1 \neq 0$.
+\end{itemize}
+\end{counterexample}
+
 \begin{jury}[Point de vigilance du jury]
 Attention : pour une matrice par blocs $M = \begin{pmatrix} A & B \\ C & D \end{pmatrix}$ où $A, B, C, D \in \M_n(\K)$, on n'a $\det(M) = \det(AD - BC)$ \textbf{que si deux blocs convenables commutent} (par exemple $CD = DC$ avec $D$ inversible, via le complément de Schur) !
 \end{jury}

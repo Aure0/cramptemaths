@@ -53,6 +53,10 @@ $$\varphi_X(t) = \E\big(e^{i\langle t, X\rangle}\big) = \exp\!\left(i\langle t, 
 Soit $X \sim \mathcal{N}(0, 1)$ et $\eps$ indépendante de $X$ avec $\P(\eps = 1) = \P(\eps = -1) = \frac{1}{2}$. Alors $Y = \eps X$ suit aussi $\mathcal{N}(0, 1)$, $\operatorname{Cov}(X, Y) = 0$, mais $(X, Y)$ n'est pas gaussien car $\P(X + Y = 0) = \frac{1}{2}$ (donc $X+Y$ n'est pas gaussienne) et $X, Y$ ne sont pas indépendantes ($|X| = |Y|$).
 \end{counterexample}
 
+\begin{example}[Indépendance de la moyenne et de la variance empiriques (théorème de Cochran)]
+Si $X_1, \dots, X_n$ sont i.i.d. $\mathcal{N}(\mu, \sigma^2)$, le vecteur $X = (X_1, \dots, X_n)^\top$ est gaussien de covariance $\sigma^2 I_n$. Comme les projections orthogonales sur $\Vect(\mathbf{1})$ et $\Vect(\mathbf{1})^\perp$ sont orthogonales, $\overline{X}_n$ et $(X_1 - \overline{X}_n, \dots, X_n - \overline{X}_n)$ sont indépendants, et $\frac{1}{\sigma^2}\sum_{i=1}^n (X_i - \overline{X}_n)^2 \sim \chi^2(n-1)$.
+\end{example}
+
 \begin{jury}[Point de vigilance du jury]
 Toujours justifier que $(X, Y)$ est un \textbf{vecteur gaussien} avant de déduire l'indépendance de $\operatorname{Cov}(X, Y) = 0$ !
 \end{jury}

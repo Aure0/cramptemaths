@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   Check,
@@ -14,6 +14,7 @@ import { compileLatexDocument } from '../utils/latexCompiler';
 import { downloadStandaloneTex } from '../utils/latexCorpusBuilder';
 import { LatexDocumentRenderer } from './LatexDocumentRenderer';
 import { MathText } from './MathText';
+import { useFocusTrap } from '../hooks/useFocusTrap';
 
 export interface LatexStudioDoc {
   title: string;
@@ -35,6 +36,8 @@ export const LatexStudioModal: React.FC<LatexStudioModalProps> = ({
   const [editedSource, setEditedSource] = useState(doc?.source ?? '');
   const [copied, setCopied] = useState(false);
   const [mobilePane, setMobilePane] = useState<'preview' | 'code'>('preview');
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(dialogRef, Boolean(doc));
 
   useEffect(() => {
     if (doc) {
@@ -85,7 +88,11 @@ export const LatexStudioModal: React.FC<LatexStudioModalProps> = ({
       data-testid="latex-studio-modal"
       className="no-print fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/60 backdrop-blur-[2px] p-0 sm:p-5"
     >
-      <div className="w-full max-w-[1360px] h-[100dvh] sm:h-[90vh] flex flex-col rounded-none sm:rounded-xl border-0 sm:border border-stone-300 dark:border-slate-700 bg-white dark:bg-[#0F141E] shadow-2xl overflow-hidden">
+      <div
+        ref={dialogRef}
+        tabIndex={-1}
+        className="w-full max-w-[1360px] h-[100dvh] sm:h-[90vh] flex flex-col rounded-none sm:rounded-xl border-0 sm:border border-stone-300 dark:border-slate-700 bg-white dark:bg-[#0F141E] shadow-2xl overflow-hidden focus:outline-none"
+      >
         {/* Top Studio Toolbar */}
         <header className="px-3.5 sm:px-5 py-3 border-b border-stone-200 dark:border-slate-800 bg-[#FAFAF8] dark:bg-[#161D2B] flex flex-wrap items-center justify-between gap-2.5">
           <div className="min-w-0 flex-1 space-y-0.5">

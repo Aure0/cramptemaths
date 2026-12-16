@@ -60,6 +60,14 @@ $$\frac{\partial F}{\partial x}(M_0)(x - x_0) + \frac{\partial F}{\partial y}(M_
 \end{enumerate}
 \end{proposition}
 
+\begin{counterexample}[Rebroussement, point-selle et courbure de Gauss]
+\begin{itemize}
+\item \textbf{Courbe $\mathcal{C}^\infty$ non régulière :} $\gamma(t) = (t^2, t^3)$ a $\gamma'(0) = (0,0)$ et présente un point de rebroussement en $0$ (le repère de Frenet n’y est pas défini).
+\item \textbf{Point critique non extremum d’une surface :} le paraboloïde hyperbolique $z = x^2 - y^2$ a un plan tangent horizontal en $(0,0,0)$ mais une courbure de Gauss $K < 0$ (point-selle).
+\item \textbf{Courbure de Gauss nulle $\not\Rightarrow$ surface plane :} un cylindre circulaire droit a une courbure moyenne $H \neq 0$ mais une courbure de Gauss $K = 0$ (il est localement isométrique au plan euclidien, contrairement à la sphère $K > 0$).
+\end{itemize}
+\end{counterexample}
+
 \begin{jury}[Point de vigilance du jury]
 Vérifier que la courbe est bien \textbf{régulière} ($\|\gamma'(t)\| \neq 0$) avant d'utiliser la formule de la courbure ou le paramétrage par abscisse curviligne ! De même, pour une surface implicite $F(x, y, z) = 0$, la condition $\nabla F(M_0) \neq \vec{0}$ est indispensable (penser au cône $x^2 + y^2 - z^2 = 0$ en l'origine).
 \end{jury}

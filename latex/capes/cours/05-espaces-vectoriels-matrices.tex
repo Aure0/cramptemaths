@@ -62,6 +62,18 @@ L'application $\det : \M_n(\K) \to \K$ est l'unique forme $n$-linéaire alterné
 \end{enumerate}
 \end{theorem}
 
+\begin{example}[Théorème du rang sur une matrice $3 \times 3$]
+Soit $A = \begin{pmatrix} 1 & 2 & 1 \\ 2 & 4 & 2 \\ 1 & 0 & -1 \end{pmatrix}$. Les opérations $L_2 \leftarrow L_2 - 2L_1$ et $L_3 \leftarrow L_3 - L_1$ donnent $\begin{pmatrix} 1 & 2 & 1 \\ 0 & 0 & 0 \\ 0 & -2 & -2 \end{pmatrix}$, donc $\rg(A) = 2$ et $\dim \Ker(A) = 3 - 2 = 1$. Une base de $\Ker(A)$ est $(1, -1, 1)^\top$ et les deux premières colonnes forment une base de $\Im(A)$.
+\end{example}
+
+\begin{counterexample}[Réunion de sev, dimension infinie et matrices nilpotentes]
+\begin{itemize}
+\item \textbf{Réunion de deux sous-espaces vectoriels :} dans $\R^2$, $F = \R(1,0) \cup \R(0,1)$ n’est pas un sev car $(1,0) + (0,1) = (1,1) \notin F$.
+\item \textbf{Dimension infinie (injectif $\not\Leftrightarrow$ surjectif) :} sur $\R^\N$, le décalage à droite $S(u_0, u_1, \dots) = (0, u_0, u_1, \dots)$ est injectif non surjectif, et le décalage à gauche est surjectif non injectif.
+\item \textbf{Diviseurs de zéro et non-commutativité :} $A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \neq 0$ vérifie $A^2 = 0$, et avec $B = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}$, $AB \neq BA$ donc $(A+B)^2 \neq A^2 + 2AB + B^2$.
+\end{itemize}
+\end{counterexample}
+
 \begin{jury}[Point de vigilance du jury]
 Vérifier l'hypothèse $\dim E < +\infty$ avant d'affirmer qu'un endomorphisme injectif est bijectif ! Sur $\R[X]$, la dérivation $P \mapsto P'$ est surjective mais non injective, tandis que $P \mapsto XP$ est injective mais non surjective.
 \end{jury}

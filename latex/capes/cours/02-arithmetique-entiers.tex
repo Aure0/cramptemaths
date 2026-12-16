@@ -78,6 +78,10 @@ Pour $a \in \N$, récurrence sur $a$ grâce à la formule du binôme : $(a+1)^p 
 $561 = 3 \times 11 \times 17$ n'est pas premier, mais vérifie $a^{561} \equiv a \pmod{561}$ pour tout $a \in \Z$.
 \end{counterexample}
 
+\begin{example}[Algorithme d’Euclide étendu et système de congruences]
+Pour résoudre $17x + 11y = 1$ dans $\Z^2$, l’algorithme d’Euclide donne $17 = 1 \times 11 + 6$, $11 = 1 \times 6 + 5$, $6 = 1 \times 5 + 1$, puis en remontant $1 = 2 \times 17 - 3 \times 11$. Par le lemme de Gauss, l’ensemble des solutions est $\{(2 + 11k,\, -3 - 17k) \mid k \in \Z\}$. Pour le système $x \equiv 2 \pmod 3$ et $x \equiv 3 \pmod 5$, comme $\pgcd(3,5)=1$ et $2 \times 3 - 1 \times 5 = 1$, le théorème chinois donne $x \equiv 2 \times (-5) + 3 \times 6 = 8 \pmod{15}$.
+\end{example}
+
 \begin{jury}[Point de vigilance du jury du CAPES]
 Une équation de congruence $ax \equiv b \pmod n$ ne se simplifie par $a$ que si $\gcd(a, n) = 1$ ! Par exemple $2x \equiv 2 \pmod 6$ admet les solutions $x \equiv 1 \pmod 3$, c'est-à-dire $x \equiv 1$ ou $4 \pmod 6$.
 \end{jury}

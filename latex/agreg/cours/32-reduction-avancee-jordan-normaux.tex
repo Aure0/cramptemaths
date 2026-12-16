@@ -83,6 +83,14 @@ En particulier, $\|u\|_{\mathrm{op}} = \max_{\lambda \in \Sp(u)} |\lambda| = \rh
 Une matrice nilpotente $N \in \M_4(\K)$ est déterminée à similitude près par la partition de $4$ formée par les tailles de ses blocs de Jordan : $(4)$, $(3,1)$, $(2,2)$, $(2,1,1)$ ou $(1,1,1,1)$. Noter que $(3,1)$ et $(2,2)$ ont le même rang $2$, mais se distinguent par $\rg(N^2)$ qui vaut $1$ pour $(3,1)$ et $0$ pour $(2,2)$.
 \end{example}
 
+\begin{counterexample}[Réduction avancée : Jordan, matrices normales et produits]
+\begin{itemize}
+\item \textbf{Matrice symétrique complexe non diagonalisable :} $A = \begin{pmatrix} 1 & i \\ i & -1 \end{pmatrix}$ est symétrique ($A^\top = A$), nilpotente d’indice $2$ ($A^2 = 0$), donc semblable au bloc de Jordan $J_2(0)$ et non diagonalisable.
+\item \textbf{Produit de deux matrices diagonalisables non diagonalisable :} $A = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$ et $B = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ sont symétriques réelles donc diagonalisables, mais $AB = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$ est nilpotente non nulle !
+\item \textbf{Même $\chi$ et même $\mu$ avec réduites de Jordan distinctes :} en dimension $4$, $\operatorname{diag}(J_2(0), J_2(0))$ et $\operatorname{diag}(J_2(0), 0, 0)$ ont même $\chi = X^4$ et même $\mu = X^2$ mais des suites de rangs $\rg(A^k)$ distinctes.
+\end{itemize}
+\end{counterexample}
+
 \begin{jury}[Point de vigilance du jury]
 Deux matrices ayant même polynôme caractéristique et même polynôme minimal ne sont pas nécessairement semblables dès la dimension $n = 4$ : comparer $J_2(0) \oplus J_2(0)$ et $J_2(0) \oplus 0 \oplus 0$, qui ont toutes deux $\chi = X^4$ et $\mu = X^2$, mais des rangs différents ($2$ contre $1$).
 \end{jury}

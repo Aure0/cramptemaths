@@ -183,8 +183,10 @@ Enfin, pour $y \in \R$ fixé, la fonction $u(x) = f(x + y)f(-x)$ a une dérivée
 Soit $f : I \to \R$ une fonction convexe sur un intervalle $I$. Pour tous $x_1, \dots, x_n \in I$ et $\lambda_1, \dots, \lambda_n \ge 0$ tels que $\sum_{k=1}^{n} \lambda_k = 1$, on a $f\!\left(\sum_{k=1}^{n} \lambda_k x_k\right) \le \sum_{k=1}^{n} \lambda_k f(x_k)$.
 \end{statement}
 \begin{proof}
-\begin{step}[Initialisation et hérédité]
-Pour $n = 1$ c'est trivial, et pour $n = 2$ c'est la définition même de la convexité.
+\begin{step}[Initialisation ($n = 1$ et $n = 2$)]
+Pour $n = 1$, $\lambda_1 = 1$ et l'inégalité est une égalité triviale. Pour $n = 2$, $\lambda_1 + \lambda_2 = 1$ avec $\lambda_1, \lambda_2 \ge 0$, donc $f(\lambda_1 x_1 + \lambda_2 x_2) \le \lambda_1 f(x_1) + \lambda_2 f(x_2)$ est exactement la définition de la convexité de $f$ sur $I$.
+\end{step}
+\begin{step}[Hérédité par associativité barycentrique]
 Supposons la propriété vraie au rang $n$ et considérons $n + 1$ points avec $\sum_{k=1}^{n+1} \lambda_k = 1$. Si $\lambda_{n+1} = 1$, les autres poids sont nuls et il y a égalité.
 Sinon, $s = 1 - \lambda_{n+1} = \sum_{k=1}^{n} \lambda_k > 0$. Posons $y = \sum_{k=1}^{n} \frac{\lambda_k}{s} x_k \in I$ (par convexité de l'intervalle $I$). Alors :
 $$f\!\left(\sum_{k=1}^{n+1} \lambda_k x_k\right) = f(s y + \lambda_{n+1} x_{n+1}) \le s f(y) + \lambda_{n+1} f(x_{n+1}) \le s \sum_{k=1}^{n} \frac{\lambda_k}{s} f(x_k) + \lambda_{n+1} f(x_{n+1}) = \sum_{k=1}^{n+1} \lambda_k f(x_k).$$
@@ -238,9 +240,12 @@ Si $f : I \to \C$ est de classe $\mathcal{C}^{n+1}$ sur un intervalle $I$ et $a,
 $$f(b) = \sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!}(b - a)^k + \int_a^b \frac{(b - t)^n}{n!} f^{(n+1)}(t)\,dt.$$
 \end{statement}
 \begin{proof}
-\begin{step}[Initialisation et hérédité par IPP]
-Pour $n = 0$, $f(b) = f(a) + \int_a^b f'(t)\,dt$ par le théorème fondamental de l'analyse.
-Si la formule vaut au rang $n$ et $f \in \mathcal{C}^{n+2}(I)$, intégrons par parties le reste avec $u(t) = f^{(n+1)}(t)$ et $v'(t) = \frac{(b-t)^n}{n!}$ (donc $v(t) = -\frac{(b-t)^{n+1}}{(n+1)!}$) :
+\begin{step}[Initialisation ($n = 0$)]
+Pour $n = 0$, $f$ est de classe $\mathcal{C}^1$ sur $I$, et le théorème fondamental de l'analyse donne directement :
+$$f(b) = f(a) + \int_a^b f'(t)\,dt.$$
+\end{step}
+\begin{step}[Hérédité par intégration par parties]
+Supposons la formule vraie au rang $n$ et soit $f \in \mathcal{C}^{n+2}(I)$. Intégrons par parties le reste intégral avec $u(t) = f^{(n+1)}(t)$ ($\mathcal{C}^1$) et $v'(t) = \frac{(b-t)^n}{n!}$, en choisissant la primitive $v(t) = -\frac{(b-t)^{n+1}}{(n+1)!}$ (qui s'annule en $t = b$) :
 $$\int_a^b \frac{(b-t)^n}{n!} f^{(n+1)}(t)\,dt = \left[-\frac{(b-t)^{n+1}}{(n+1)!} f^{(n+1)}(t)\right]_a^b + \int_a^b \frac{(b-t)^{n+1}}{(n+1)!} f^{(n+2)}(t)\,dt = \frac{(b-a)^{n+1}}{(n+1)!} f^{(n+1)}(a) + \int_a^b \frac{(b-t)^{n+1}}{(n+1)!} f^{(n+2)}(t)\,dt,$$
 ce qui établit la formule au rang $n + 1$.
 \end{step}

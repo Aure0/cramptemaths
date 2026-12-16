@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChevronDown, ChevronUp } from 'lucide-react';
+import { ChevronDown, ChevronUp, Eye } from 'lucide-react';
 import type { CourseBlock, CourseBlockKind } from '../types/content';
 import { MathText } from './MathText';
 
@@ -84,6 +84,8 @@ interface MathBlockCardProps {
   proofOpen?: boolean;
   onToggleProof?: () => void;
   compact?: boolean;
+  masked?: boolean;
+  onReveal?: () => void;
 }
 
 /**
@@ -95,6 +97,8 @@ export const MathBlockCard: React.FC<MathBlockCardProps> = ({
   proofOpen = false,
   onToggleProof,
   compact = false,
+  masked = false,
+  onReveal,
 }) => {
   const theme = BLOCK_THEMES[block.kind];
 
@@ -126,15 +130,27 @@ export const MathBlockCard: React.FC<MathBlockCardProps> = ({
       </header>
 
       <div className={`px-3.5 sm:px-5 ${compact ? 'py-3' : 'py-3.5 sm:py-4'} space-y-3 ${theme.body}`}>
-        <div
-          className={`${
-            compact ? 'text-[14.5px] sm:text-[15px]' : 'text-[15px] sm:text-[15.5px]'
-          } leading-[1.68] text-zinc-800 dark:text-slate-200 overflow-x-auto`}
-        >
-          <MathText text={block.content} />
-        </div>
+        {masked ? (
+          <button
+            type="button"
+            data-testid="reveal-block-btn"
+            onClick={onReveal}
+            className="no-print w-full min-h-[44px] px-4 py-3 rounded-md border border-dashed border-stone-300 dark:border-slate-700 bg-[#FAFAF8] dark:bg-[#0F141E] text-xs sm:text-sm font-medium text-[#1E3A8A] dark:text-blue-400 hover:border-[#1E3A8A] dark:hover:border-blue-400 transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <Eye className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>Révéler l’énoncé pour vérifier votre réponse</span>
+          </button>
+        ) : (
+          <div
+            className={`math-reader-text ${
+              compact ? 'text-[14.5px] sm:text-[15px]' : 'text-[15px] sm:text-[15.5px]'
+            } leading-[1.68] text-zinc-800 dark:text-slate-200 overflow-x-auto`}
+          >
+            <MathText text={block.content} />
+          </div>
+        )}
 
-        {block.proof && onToggleProof && (
+        {!masked && block.proof && onToggleProof && (
           <div className="pt-1">
             <button
               type="button"
@@ -150,7 +166,7 @@ export const MathBlockCard: React.FC<MathBlockCardProps> = ({
               )}
             </button>
             {proofOpen && (
-              <div className="mt-2.5 pt-3 border-t border-stone-200 dark:border-slate-700/80 text-sm leading-relaxed text-zinc-700 dark:text-slate-300 overflow-x-auto">
+              <div className="math-reader-text mt-2.5 pt-3 border-t border-stone-200 dark:border-slate-700/80 text-sm leading-relaxed text-zinc-700 dark:text-slate-300 overflow-x-auto">
                 <MathText text={block.proof} />
               </div>
             )}

@@ -89,6 +89,14 @@ La série $\zeta(s) = \sum_{n=1}^{+\infty} \frac{1}{n^s}$ converge normalement s
 $$\zeta(s) \underset{s \to 1^+}{\sim} \frac{1}{s - 1}, \qquad \lim_{s \to +\infty} \zeta(s) = 1, \qquad \forall s > 1,\quad \Gamma(s)\zeta(s) = \int_{0}^{+\infty} \frac{t^{s-1}}{e^t - 1}\,\mathrm{d}t.$$
 \end{proposition}
 
+\begin{counterexample}[Convexité stricte sans minimum, non-dérivabilité et Jensen]
+\begin{itemize}
+\item \textbf{Strictement convexe sur $\R$ sans minimum atteint :} $x \mapsto e^x$ est strictement convexe et minorée par $0$, mais n’atteint jamais sa borne inférieure (absence de coercivité $\lim_{|x|\to+\infty} f(x) = +\infty$).
+\item \textbf{Convexe non dérivable :} $x \mapsto |x|$ est convexe partout mais non dérivable en $0$ (elle admet seulement des dérivées à gauche et à droite).
+\item \textbf{Échec de Jensen hors convexité :} $f(x) = x^3$ n’est pas convexe sur $\R$ ; avec $x_1 = -2, x_2 = 0$, $f(-1) = -1 > -4 = \frac{f(-2)+f(0)}{2}$.
+\end{itemize}
+\end{counterexample}
+
 \begin{jury}[Points d'attention en leçon d'oral]
 La convexité fournit des développements rapides et élégants (inégalité arithmético-géométrique, Young/Hölder/Minkowski, log-convexité de $\Gamma$ et théorème de Bohr-Mollerup). Attention : pour montrer que $\Gamma$ est $\mathcal{C}^\infty$ par dérivation sous le signe intégral, on domine sur chaque segment $[a, b] \subset ]0, +\infty[$ et jamais globalement sur $]0, +\infty[$ !
 \end{jury}

@@ -63,6 +63,14 @@ Les programmes officiels prescrivent cinq familles d'algorithmes que le candidat
 \end{enumerate}
 \end{proposition}
 
+\begin{counterexample}[Contre-exemples didactiques clés face aux conceptions d’élèves]
+\begin{itemize}
+\item \textbf{« Strictement croissante $\Rightarrow$ tend vers $+\infty$ » (faux) :} $x \mapsto -\frac{1}{x}$ sur $]0,+\infty[$ ou $x \mapsto \arctan x$ sur $\R$ sont strictement croissantes et majorées.
+\item \textbf{« $f'(a) = 0 \Rightarrow$ extremum en $a$ » (faux) :} $x \mapsto x^3$ en $0$.
+\item \textbf{Paradoxe de Simpson en statistiques :} une fréquence de réussite peut être supérieure pour le traitement $A$ dans chaque strate (hommes et femmes séparément) mais inférieure pour $A$ sur la population globale si les effectifs sont déséquilibrés.
+\end{itemize}
+\end{counterexample}
+
 \begin{jury}[Attendus des rapports de jury sur l'écrit 2 et l'oral 1]
 Le jury rappelle qu'une séquence didactique doit toujours distinguer les \textbf{prérequis}, les \textbf{objectifs d'apprentissage}, la \textbf{trace écrite} (définitions, théorèmes, démonstrations exigibles) et les \textbf{exercices différenciés}. En Python, ne jamais tester l'égalité exacte entre deux flottants (\texttt{a == b}) mais utiliser un critère d'arrêt $|b - a| > \eps$, et commenter systématiquement l'invariant de boucle.
 \end{jury}

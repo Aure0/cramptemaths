@@ -32,6 +32,14 @@ import {
   groupMethodsByChapter,
   resolvePrimaryChapterForDemo,
 } from './chapterGrouping';
+import {
+  extractChapterSections,
+  filterOralLessonsByQuery,
+  formatCountdown,
+  getTrackedItemIds,
+  parseFontScale,
+  pickRandomItem,
+} from './studyTools';
 
 function loadAllLatexFilesFromDisk(rootDir: string): Record<string, string> {
   const result: Record<string, string> = {};
@@ -147,8 +155,8 @@ Soit $f : [a,b] \\to \\R$ continue sur $[a,b]$.
   assert.ok(!standalone.includes('\\input{preamble}'));
 });
 
-test('all 105 LaTeX source files in /latex compile cleanly including Formulaires, MPSI/MP/MP* and L1-L3 chapters', () => {
-  assert.equal(BUILT.latexFiles.length, 105, `Expected 105 .tex files, got ${BUILT.latexFiles.length}`);
+test('all 108 LaTeX source files in /latex compile cleanly including Formulaires, MPSI/MP/MP*, L1-L3 chapters, exercises and orals', () => {
+  assert.equal(BUILT.latexFiles.length, 108, `Expected 108 .tex files, got ${BUILT.latexFiles.length}`);
   assert.ok(BUILT.preambleSource.includes('\\newcommand{\\R}{\\mathbb{R}}'));
   assert.ok(BUILT.preambleSource.includes('\\newenvironment{altproof}'));
 
@@ -171,9 +179,9 @@ test('all 105 LaTeX source files in /latex compile cleanly including Formulaires
   assert.equal(licenceChapters.length, 6, `Expected 6 Licence synthesis chapters, got ${licenceChapters.length}`);
   assert.equal(BUILT.revisions.length, 64, `Expected 64 revision sheets, got ${BUILT.revisions.length}`);
   assert.ok(BUILT.methods.length >= 91, `Expected >= 91 methods, got ${BUILT.methods.length}`);
-  assert.ok(BUILT.exercises.length >= 115, `Expected >= 115 exercises, got ${BUILT.exercises.length}`);
+  assert.ok(BUILT.exercises.length >= 142, `Expected >= 142 exercises, got ${BUILT.exercises.length}`);
   assert.ok(BUILT.demonstrations.length >= 186, `Expected >= 186 demos, got ${BUILT.demonstrations.length}`);
-  assert.equal(BUILT.oralLessons.length, 44, `Expected 44 oral dossiers, got ${BUILT.oralLessons.length}`);
+  assert.equal(BUILT.oralLessons.length, 52, `Expected 52 oral dossiers, got ${BUILT.oralLessons.length}`);
 
   const multiProofDemos = BUILT.demonstrations.filter(
     (d) => d.alternativeProofs && d.alternativeProofs.length > 0
@@ -223,7 +231,19 @@ test('every LaTeX formula across all chapters, revisions, formulaires, methods, 
     const normalized = normalizeLatexInlineText(rawText);
     const segments = parseMathSegments(normalized);
     for (const seg of segments) {
-      if (seg.type === 'text') continue;
+      if (seg.type === 'text') {
+        if (
+          /\\(?:begin|end|item|textbf|textit|emph|underline|texttt|textsuperscript|dots|ldots|section|subsection)\b/.test(
+            seg.content
+          )
+        ) {
+          failures.push(`${origin} [raw-latex-text]: ${seg.content.slice(0, 100)}`);
+        }
+        continue;
+      }
+      if (/[’‘]/.test(seg.content)) {
+        failures.push(`${origin} [unicode-prime-in-math]: ${seg.content.slice(0, 80)}`);
+      }
       try {
         katex.renderToString(seg.content, {
           displayMode: seg.type === 'display-math',
@@ -295,6 +315,22 @@ test('every LaTeX formula across all chapters, revisions, formulaires, methods, 
           checkMathInText(`demo:${d.id}/alt:${alt.title}/${st.title}`, st.content);
         }
       }
+    }
+  }
+
+  for (const lesson of BUILT.oralLessons) {
+    checkMathInText(`oral:${lesson.id}`, lesson.title);
+    for (const part of lesson.suggestedPlan) {
+      checkMathInText(`oral:${lesson.id}/plan`, part.partTitle);
+      for (const bullet of part.bullets) {
+        checkMathInText(`oral:${lesson.id}/plan`, bullet);
+      }
+    }
+    for (const exp of lesson.juryExpectations) {
+      checkMathInText(`oral:${lesson.id}/jury`, exp);
+    }
+    for (const q of lesson.classicQuestions) {
+      checkMathInText(`oral:${lesson.id}/q`, q);
     }
   }
 
@@ -418,3 +454,130 @@ test('all cross-references between chapters, methods, exercises, demos, and oral
     }
   }
 });
+
+test('Lot 1 & Lot 2 quality invariants: 100% counterexample/example coverage, >=2 exercises per official chapter, progressive hints, canonical demo domains, 0 unlinked demos', () => {
+  const missingCounterexample = BUILT.chapters
+    .filter((ch) => !ch.blocks.some((b) => b.kind === 'counterexample'))
+    .map((ch) => ch.id);
+  assert.deepEqual(
+    missingCounterexample,
+    [],
+    `Chapters missing counterexample block: ${missingCounterexample.join(', ')}`
+  );
+
+  const missingExample = BUILT.chapters
+    .filter((ch) => !ch.blocks.some((b) => b.kind === 'example'))
+    .map((ch) => ch.id);
+  assert.deepEqual(
+    missingExample,
+    [],
+    `Chapters missing worked example block: ${missingExample.join(', ')}`
+  );
+
+  const officialChapters = BUILT.chapters.filter((ch) => !ch.isLicenceSynthesis);
+  const sparseChapters = officialChapters
+    .filter((ch) => BUILT.exercises.filter((e) => e.chapterId === ch.id).length < 2)
+    .map((ch) => ch.id);
+  assert.deepEqual(
+    sparseChapters,
+    [],
+    `Official chapters with fewer than 2 exercises: ${sparseChapters.join(', ')}`
+  );
+
+  const multiHintExercises = BUILT.exercises.filter((e) => e.hints.length >= 2);
+  assert.ok(
+    multiHintExercises.length >= 25,
+    `Expected >= 25 exercises with progressive hints (>=2), got ${multiHintExercises.length}`
+  );
+
+  const canonicalDemoDomains = Array.from(new Set(BUILT.demonstrations.map((d) => d.domain)));
+  assert.ok(
+    canonicalDemoDomains.length <= 8,
+    `Expected <= 8 canonical demonstration domains, got ${canonicalDemoDomains.length}: ${canonicalDemoDomains.join(', ')}`
+  );
+
+  const referencedInChapters = new Set(BUILT.chapters.flatMap((c) => c.relatedDemoIds));
+  const referencedInOrals = new Set(BUILT.oralLessons.flatMap((o) => o.linkedDemoIds));
+  const unlinkedDemos = BUILT.demonstrations
+    .filter(
+      (d) =>
+        (!d.chapterIds || d.chapterIds.length === 0) &&
+        !referencedInChapters.has(d.id) &&
+        !referencedInOrals.has(d.id)
+    )
+    .map((d) => d.id);
+  assert.deepEqual(unlinkedDemos, [], `Unlinked demonstrations found: ${unlinkedDemos.join(', ')}`);
+});
+
+test('Perfection pass invariants: 100% Fiches Express key formulas (>=2), 100% multi-step proofs (>=2), and LaTeX list/typography normalization', () => {
+  const sparseRevisions = BUILT.revisions
+    .filter((rev) => rev.keyFormulas.length < 2)
+    .map((rev) => `${rev.id} (${rev.keyFormulas.length})`);
+  assert.deepEqual(
+    sparseRevisions,
+    [],
+    `Revisions with fewer than 2 key formulas: ${sparseRevisions.join(', ')}`
+  );
+
+  const singleStepDemos = BUILT.demonstrations
+    .filter((d) => d.proofSteps.length < 2)
+    .map((d) => d.id);
+  assert.deepEqual(
+    singleStepDemos,
+    [],
+    `Demonstrations with fewer than 2 proof steps: ${singleStepDemos.join(', ')}`
+  );
+
+  // Verify nested enumerate/itemize, \textsuperscript, \dots, and math prime normalization
+  const normalizedList = normalizeLatexInlineText(
+    'Au programme de 4\\textsuperscript{e} : \\begin{enumerate}\\item Premier point $f’(x) = 0$.\\item Deuxième point\\dots\\end{enumerate}'
+  );
+  assert.ok(normalizedList.includes('4ᵉ'), `Expected superscript normalization, got: ${normalizedList}`);
+  assert.ok(normalizedList.includes("1. Premier point $f'(x) = 0$."), `Expected numbered item + ASCII prime, got: ${normalizedList}`);
+  assert.ok(normalizedList.includes('2. Deuxième point…'), `Expected ellipsis normalization, got: ${normalizedList}`);
+  assert.ok(!/\\(?:begin|end|item|dots|textsuperscript)/.test(normalizedList));
+});
+
+test('studyTools pure utilities: reading scale, oral countdown, random draw, oral search, TOC extraction, tracked items', () => {
+  assert.equal(parseFontScale('sm'), 'sm');
+  assert.equal(parseFontScale('lg'), 'lg');
+  assert.equal(parseFontScale('invalid'), 'md');
+  assert.equal(parseFontScale(null), 'md');
+
+  assert.equal(formatCountdown(1200), '20:00');
+  assert.equal(formatCountdown(65), '01:05');
+  assert.equal(formatCountdown(0), '00:00');
+  assert.equal(formatCountdown(-15), '00:00');
+
+  assert.equal(pickRandomItem([]), null);
+  assert.equal(pickRandomItem(['a', 'b', 'c'], () => 0), 'a');
+  assert.equal(pickRandomItem(['a', 'b', 'c'], () => 0.99), 'c');
+
+  const filteredOrals = filterOralLessonsByQuery(BUILT.oralLessons, 'AG-101');
+  assert.ok(filteredOrals.length >= 1);
+  assert.ok(filteredOrals.every((l) => l.code.includes('101') || l.title.toLowerCase().includes('101')));
+  assert.equal(filterOralLessonsByQuery(BUILT.oralLessons, '   ').length, BUILT.oralLessons.length);
+
+  const sampleChapter = BUILT.chapters.find((c) => c.id === 'agreg-ch-06-euclidien-hermitien')!;
+  const sections = extractChapterSections(sampleChapter.id, sampleChapter.blocks);
+  assert.ok(sections.length >= 2, `Expected >=2 TOC sections, got ${sections.length}`);
+  assert.ok(sections.every((s) => s.id.startsWith(`sec-${sampleChapter.id}-`)));
+
+  const tracked = getTrackedItemIds(
+    {
+      a: { status: 'maitrise', bookmarked: false, updatedAt: '2026-01-01T10:00:00.000Z' },
+      b: { status: 'a-revoir', bookmarked: false, updatedAt: '2026-01-02T10:00:00.000Z' },
+      c: { status: 'non-vu', bookmarked: true, updatedAt: '2026-01-03T10:00:00.000Z' },
+    },
+    6
+  );
+  assert.deepEqual(
+    tracked.map((t) => [t.id, t.reason]),
+    [
+      ['c', 'favori'],
+      ['b', 'a-revoir'],
+    ]
+  );
+});
+
+

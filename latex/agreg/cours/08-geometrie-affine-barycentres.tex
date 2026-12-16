@@ -60,6 +60,14 @@ Soit $C$ une partie convexe fermée non vide d'un espace euclidien $E$.
 Si $G$ est un sous-groupe fini du groupe affine $\operatorname{GA}(\mathcal{E})$, alors pour tout point $A \in \mathcal{E}$, l'isobarycentre $O = \frac{1}{|G|} \sum_{g \in G} g(A)$ est un point fixe commun à tous les éléments de $G$. En particulier, tout sous-groupe fini d'isométries affines fixe au moins un point.
 \end{example}
 
+\begin{counterexample}[Masse totale nulle, réunion de convexes et affinité]
+\begin{itemize}
+\item \textbf{Barycentre indéfini lorsque $\sum \alpha_i = 0$ :} si $\sum_{i=1}^k \alpha_i = 0$, la fonction vectorielle $M \mapsto \sum \alpha_i \overrightarrow{MA_i}$ est constante (ne s’annule jamais si les points ne sont pas confondus, sauf cas trivial) et définit un vecteur, non un point.
+\item \textbf{Réunion de convexes non convexe :} dans $\R^2$, deux disques disjoints sont convexes mais leur réunion ne l’est pas.
+\item \textbf{Bijection conservant les droites sans être affine :} sur $\C$ vu comme $\R$-plan affine, la conjugaison $z \mapsto \bar{z}$ est $\R$-affine mais pas $\C$-affine ; en dimension $1$, toute bijection de $\R$ conserve trivialement l’alignement sans être affine !
+\end{itemize}
+\end{counterexample}
+
 \begin{jury}[Point de vigilance du jury]
 Attention : en dimension finie, l'enveloppe convexe d'un fermé n'est \textbf{pas} nécessairement fermée. Contre-exemple classique dans $\R^2$ : l'ensemble $A = \{(x, 1/x) \mid x > 0\} \cup \{(0, 0)\}$ est fermé dans $\R^2$, mais $(1, 0) \in \overline{\operatorname{Conv}(A)} \setminus \operatorname{Conv}(A)$ (limite des combinaisons convexes de $(0,0)$ et $(n, 1/n)$).
 \end{jury}

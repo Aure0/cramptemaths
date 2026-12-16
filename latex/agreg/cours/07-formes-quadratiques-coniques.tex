@@ -59,6 +59,14 @@ Une courbe d'équation $ax^2 + 2bxy + cy^2 + 2dx + 2ey + f = 0$ ($a, b, c$ non t
 Définition bifocale / monofocale : $MF = e \cdot d(M, \mathcal{D})$ ; en polaires centrées au foyer : $r(\theta) = \frac{p}{1 + e\cos\theta}$.
 \end{proposition}
 
+\begin{counterexample}[Vecteurs isotropes, loi d’inertie et orthogonalité non supplémentaire]
+\begin{itemize}
+\item \textbf{Vecteur isotrope non nul dans une forme non dégénérée :} sur $\R^2$, $q(x, y) = x^2 - y^2$ est non dégénérée (signature $(1,1)$), mais $q(1, 1) = 0$ : l’existence de vecteurs isotropes non nuls ne signifie pas que $q$ est dégénérée.
+\item \textbf{Sous-espace non orthogonalement complémenté :} pour $q(x, y) = x^2 - y^2$ et $F = \Vect((1, 1))$, on a $F^\perp = F$, donc $F \cap F^\perp = F \neq \{0\}$.
+\item \textbf{La signature n’a pas de sens sur $\C$ :} sur $\C^2$, $x^2 + y^2$ et $x^2 - y^2$ sont congruentes via le changement $y \mapsto iy$ ; seul le rang classe les formes quadratiques complexes.
+\end{itemize}
+\end{counterexample}
+
 \begin{jury}[Point de vigilance du jury]
 Attention à ne pas confondre la \textbf{congruence} de matrices ($B = P^T A P$, qui conserve la signature et le rang) avec la \textbf{similitude} ($B = P^{-1} A P$, qui conserve les valeurs propres) ! Deux matrices symétriques peuvent être congruentes sans avoir les mêmes valeurs propres (seul le nombre de valeurs propres $> 0$, $< 0$ et $= 0$ est conservé).
 \end{jury}

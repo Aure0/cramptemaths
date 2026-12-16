@@ -55,6 +55,14 @@ Soit $f : A \times I \to \C$ ($A$ intervalle de $\R$).
 $\Gamma(x) = \int_0^{+\infty} t^{x-1} e^{-t}\,dt$ est définie et $\mathcal{C}^\infty$ sur $]0, +\infty[$ (domination sur tout segment $[a, b] \subset ]0, +\infty[$ par $\varphi(t) = t^{a-1}e^{-t}$ sur $]0, 1]$ et $t^{b-1}e^{-t}$ sur $[1, +\infty[$). Par IPP, $\Gamma(x+1) = x\Gamma(x)$, d'où $\Gamma(n+1) = n!$ et $\Gamma(1/2) = \sqrt{\pi}$.
 \end{example}
 
+\begin{counterexample}[Fubini, convergence dominée et semi-convergence]
+\begin{itemize}
+\item \textbf{Échec de Fubini sans intégrabilité globale :} pour $f(x,y) = \frac{x^2 - y^2}{(x^2 + y^2)^2}$ sur $]0,1]^2$, on calcule $\int_0^1\!\left(\int_0^1 f(x,y)\,dy\right)dx = \frac{\pi}{4}$ tandis que $\int_0^1\!\left(\int_0^1 f(x,y)\,dx\right)dy = -\frac{\pi}{4}$ (car $\iint |f| = +\infty$).
+\item \textbf{Échec du TCD sans fonction dominante intégrable :} $f_n = n\mathbf{1}_{]0, 1/n]}$ converge simplement vers $0$ sur $[0,1]$, mais $\int_0^1 f_n = 1 \not\to 0$ (l’enveloppe supérieure $\sup_n f_n(t) \approx 1/t$ n’est pas intégrable).
+\item \textbf{Intégrale semi-convergente non Lebesgue-intégrable :} $\int_0^{+\infty} \frac{\sin t}{t}\,dt = \frac{\pi}{2}$ converge au sens de Riemann impropre, mais $\int_0^{+\infty} \left|\frac{\sin t}{t}\right|dt = +\infty$ : $\frac{\sin t}{t} \notin L^1(\R_+)$.
+\end{itemize}
+\end{counterexample}
+
 \begin{jury}[Point de vigilance du jury]
 Toujours penser à la \textbf{domination locale sur tout segment $[a, b]$} : pour $\Gamma(x) = \int_0^{+\infty} t^{x-1}e^{-t}\,dt$, il n'existe \textbf{aucune} fonction dominante globale sur $]0, +\infty[$, il faut impérativement se placer sur $[a, b] \subset ]0, +\infty[$ !
 \end{jury}

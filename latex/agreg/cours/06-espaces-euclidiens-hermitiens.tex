@@ -54,6 +54,18 @@ Pour $S \in \mathcal{S}_n(\R)$ de valeurs propres $\lambda_1 \le \dots \le \lamb
 La distance d'un vecteur $x$ à $F = \Vect(x_1, \dots, x_p)$ libre est donnée par $d(x, F)^2 = \frac{G(x, x_1, \dots, x_p)}{G(x_1, \dots, x_p)}$ où $G(v_1, \dots, v_k) = \det(\langle v_i, v_j \rangle)$ est le déterminant de Gram.
 \end{proposition}
 
+\begin{example}[Orthonormalisation de Gram-Schmidt et polynômes de Legendre]
+Dans $E = \R_2[X]$ muni du produit scalaire $\langle P, Q \rangle = \int_{-1}^1 P(t)Q(t)\,dt$, l’algorithme de Gram-Schmidt appliqué à $(1, X, X^2)$ produit la famille orthogonale $L_0 = 1$, $L_1 = X$, $L_2 = X^2 - \frac{1}{3}$ (polynômes de Legendre à normalisation près). La meilleure approximation quadratique de $X^2$ par une fonction affine sur $[-1,1]$ est donc la constante $\frac{1}{3}$.
+\end{example}
+
+\begin{counterexample}[Symétrique complexe non diagonalisable et préhilbertien infini]
+\begin{itemize}
+\item \textbf{Matrice symétrique COMPLEXE non diagonalisable :} $A = \begin{pmatrix} 1 & i \\ i & -1 \end{pmatrix} \in \M_2(\C)$ vérifie $A^\top = A$ mais $A^2 = 0$ avec $A \neq 0$ ! Sur $\C$, c’est l’hypothèse \textbf{hermitienne} ($A^* = A$) — et non symétrique — qui assure la diagonalisabilité unitaire.
+\item \textbf{Matrice normale réelle non symétrique :} la rotation $R_{\pi/2} = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ vérifie $R^\top R = R R^\top$ sans être diagonalisable sur $\R$.
+\item \textbf{Sous-espace sans supplémentaire orthogonal en dimension infinie :} dans l’espace préhilbertien $\R[X]$ muni de $\langle P, Q \rangle = \int_0^1 P(t)Q(t)\,dt$, l’hyperplan $H = \{P \in \R[X] \mid P(0) = 0\}$ vérifie $H^\perp = \{0\}$ (par densité de $H$ pour $\|\cdot\|_2$), donc $H \oplus H^\perp \neq \R[X]$.
+\end{itemize}
+\end{counterexample}
+
 \begin{jury}[Point de vigilance du jury]
 Vérifier l'existence de la racine carrée positive \textbf{et son unicité} ! L'unicité s'obtient en montrant que $R$ laisse stables les sous-espaces propres de $S = R^2$ (car $R$ commute avec $S$), puis qu'une matrice symétrique positive de carré $\lambda I$ vaut nécessairement $\sqrt{\lambda} I$.
 \end{jury}

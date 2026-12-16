@@ -58,6 +58,18 @@ Pour démontrer qu'une boucle \texttt{while} est correcte :
 \end{itemize}
 \end{proposition}
 
+\begin{example}[Algorithme de Dijkstra et complexité du tri fusion]
+Dans un graphe pondéré à poids positifs $A \xrightarrow{2} B \xrightarrow{3} D$, $A \xrightarrow{6} C \xrightarrow{1} D$, Dijkstra visite successivement $A(0)$, $B(2)$, $D(5)$ et conclut $d(A,D)=5$. Pour le tri fusion, la relation $T(n) = 2T(n/2) + O(n)$ se résout par le théorème maître en $T(n) = O(n \log n)$.
+\end{example}
+
+\begin{counterexample}[Limites de Dijkstra, graphes eulériens et virgule flottante]
+\begin{itemize}
+\item \textbf{Échec de Dijkstra avec une arête de poids négatif :} avec $A \xrightarrow{4} B$, $A \xrightarrow{5} C$ et $C \xrightarrow{-3} B$, Dijkstra verrouille définitivement $d(B) = 4$ alors que le chemin $A \to C \to B$ coûte $2$.
+\item \textbf{Graphe connexe non eulérien :} le graphe complet $K_4$ a $4$ sommets de degré $3$ (impair), donc ne possède ni cycle ni chaîne eulérienne.
+\item \textbf{Arithmétique flottante IEEE 754 :} en Python, \texttt{0.1 + 0.2 == 0.3} renvoie \texttt{False} ; un test d’arrêt numérique doit toujours utiliser une tolérance \texttt{abs(x - y) < eps}.
+\end{itemize}
+\end{counterexample}
+
 \begin{jury}[Point de vigilance du jury]
 Dans les chaînes de Markov (convention programme de Terminale Expertes), la distribution $\pi_n$ est un \textbf{vecteur ligne} et on multiplie à droite : $\pi_{n+1} = \pi_n P$. Bien préciser la convention choisie (ligne ou colonne) dès la première ligne de la copie ou du tableau !
 \end{jury}

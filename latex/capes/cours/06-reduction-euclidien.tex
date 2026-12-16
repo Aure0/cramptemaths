@@ -63,6 +63,18 @@ et $p_F(x)$ est l'unique vecteur de $F$ minimisant la distance $\|x - y\|$ pour 
 Toute matrice symétrique réelle $S \in \mathcal{S}_n(\R)$ est diagonalisable dans une base orthonormée : il existe $P \in O_n(\R)$ et $D$ diagonale réelle telles que $S = P D P^T$.
 \end{theorem}
 
+\begin{example}[Diagonalisation orthogonale d’une matrice symétrique réelle]
+Soit $A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix} \in \mathcal{S}_2(\R)$. Son polynôme caractéristique est $\chi_A(X) = (X-2)^2 - 1 = (X-3)(X-1)$. Les sous-espaces propres $E_3 = \Vect((1,1))$ et $E_1 = \Vect((1,-1))$ sont automatiquement orthogonaux ; en normant, $P = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix} \in O_2(\R)$ vérifie $P^\top A P = \operatorname{diag}(3, 1)$.
+\end{example}
+
+\begin{counterexample}[Obstacles à la diagonalisation sur $\R$ et $\C$]
+\begin{itemize}
+\item \textbf{Scindée mais non diagonalisable :} $T = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ a $\chi_T(X) = (X-1)^2$ mais $\dim E_1 = 1 < 2$.
+\item \textbf{Diagonalisable sur $\C$, pas sur $\R$ :} la rotation $R = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ a $\chi_R(X) = X^2 + 1$ sans racine réelle.
+\item \textbf{Somme de deux matrices diagonalisables non diagonalisable :} $\begin{pmatrix} 1 & 1 \\ 0 & 0 \end{pmatrix} + \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ (elles ne commutent pas !).
+\end{itemize}
+\end{counterexample}
+
 \begin{jury}[Point de vigilance du jury]
 Un vecteur propre est par définition \textbf{non nul} ! Par ailleurs, une matrice réelle peut être diagonalisable dans $\C$ sans l'être dans $\R$ (exemple : la matrice de rotation $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$).
 \end{jury}

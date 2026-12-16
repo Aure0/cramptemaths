@@ -1,9 +1,13 @@
-import React from 'react';
-import { ArrowRight, Moon, Sun } from 'lucide-react';
+import React, { useMemo } from 'react';
+import { ArrowRight, Moon, Shuffle, Sun } from 'lucide-react';
 import {
   ALL_CHAPTERS,
   ALL_DEMONSTRATIONS,
+  ALL_EXERCISES,
   ALL_FORMULAIRES,
+  ALL_METHODS,
+  ALL_ORAL_LESSONS,
+  ALL_REVISION_SHEETS,
   getAllConcoursItemIds,
   getChaptersByConcours,
   getDemonstrationsByConcours,
@@ -14,6 +18,7 @@ import {
 import { CONCOURS_META } from '../data/concoursMeta';
 import type { AppRoute, ProgressMap } from '../types/content';
 import { computeProgressStats } from '../utils/progressStore';
+import { getTrackedItemIds, pickRandomItem } from '../utils/studyTools';
 import { MathText } from './MathText';
 
 interface HomeViewProps {
@@ -40,6 +45,100 @@ export const HomeView: React.FC<HomeViewProps> = ({
     ...getMethodsByConcours('capes').slice(0, 2),
     ...getMethodsByConcours('agreg').slice(0, 2),
   ];
+
+  const trackedItems = useMemo(() => {
+    const raw = getTrackedItemIds(progress, 6);
+    const resolved: {
+      id: string;
+      title: string;
+      kindLabel: string;
+      reason: 'a-revoir' | 'favori';
+      route: AppRoute;
+    }[] = [];
+
+    for (const item of raw) {
+      const ch = ALL_CHAPTERS.find((c) => c.id === item.id);
+      if (ch) {
+        resolved.push({
+          id: item.id,
+          title: ch.title,
+          kindLabel: `Cours · ${ch.concours === 'capes' ? 'CAPES' : 'Agrégation'}`,
+          reason: item.reason,
+          route: { page: ch.concours, tab: 'cours', itemId: ch.id },
+        });
+        continue;
+      }
+      const rev = ALL_REVISION_SHEETS.find((r) => r.id === item.id);
+      if (rev) {
+        resolved.push({
+          id: item.id,
+          title: rev.chapterTitle,
+          kindLabel: `Fiche · ${rev.concours === 'capes' ? 'CAPES' : 'Agrégation'}`,
+          reason: item.reason,
+          route: { page: rev.concours, tab: 'fiches', itemId: rev.id },
+        });
+        continue;
+      }
+      const ex = ALL_EXERCISES.find((e) => e.id === item.id);
+      if (ex) {
+        resolved.push({
+          id: item.id,
+          title: ex.title,
+          kindLabel: `Exercice · ${ex.concours === 'capes' ? 'CAPES' : 'Agrégation'}`,
+          reason: item.reason,
+          route: { page: ex.concours, tab: 'exercices', itemId: ex.id },
+        });
+        continue;
+      }
+      const demo = ALL_DEMONSTRATIONS.find((d) => d.id === item.id);
+      if (demo) {
+        resolved.push({
+          id: item.id,
+          title: demo.title,
+          kindLabel: 'Démonstration',
+          reason: item.reason,
+          route: { page: 'demonstrations', tab: 'demonstrations', itemId: demo.id },
+        });
+        continue;
+      }
+      const method = ALL_METHODS.find((m) => m.id === item.id);
+      if (method) {
+        resolved.push({
+          id: item.id,
+          title: method.title,
+          kindLabel: `Méthode · ${method.concours === 'capes' ? 'CAPES' : 'Agrégation'}`,
+          reason: item.reason,
+          route: { page: method.concours, tab: 'methodes', itemId: method.id },
+        });
+        continue;
+      }
+      const oral = ALL_ORAL_LESSONS.find((o) => o.id === item.id);
+      if (oral) {
+        resolved.push({
+          id: item.id,
+          title: `${oral.code} — ${oral.title}`,
+          kindLabel: `Oral · ${oral.concours === 'capes' ? 'CAPES' : 'Agrégation'}`,
+          reason: item.reason,
+          route: { page: oral.concours, tab: 'oraux', itemId: oral.id },
+        });
+      }
+    }
+    return resolved;
+  }, [progress]);
+
+  const handleDrawRandomExercise = (concours: 'capes' | 'agreg') => {
+    const picked = pickRandomItem(getExercisesByConcours(concours));
+    if (picked) {
+      onNavigate({ page: concours, tab: 'exercices', itemId: picked.id });
+    }
+  };
+
+  const handleDrawRandomDemo = (concours: 'capes' | 'agreg') => {
+    const picked = pickRandomItem(getDemonstrationsByConcours(concours));
+    if (picked) {
+      onNavigate({ page: concours, tab: 'demonstrations', itemId: picked.id });
+    }
+  };
 
   return (
     <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-6 sm:py-10 lg:py-12 space-y-10 sm:space-y-14">
@@ -238,6 +337,103 @@ export const HomeView: React.FC<HomeViewProps> = ({
               </button>
             </div>
           </article>
+        </div>
+      </section>
+
+      {/* Conditional Resume Strip (shown only when user has marked items to review or bookmarked) */}
+      {trackedItems.length > 0 && (
+        <section
+          aria-labelledby="resume-strip-heading"
+          data-testid="resume-strip"
+          className="space-y-4 pt-6 border-t border-stone-200 dark:border-slate-800"
+        >
+          <h2
+            id="resume-strip-heading"
+            className="font-editorial text-xl sm:text-2xl font-semibold text-zinc-950 dark:text-white"
+          >
+            Reprendre vos révisions
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+            {trackedItems.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onNavigate(item.route)}
+                className="text-left p-4 rounded-xl border border-stone-200 dark:border-slate-800 bg-white dark:bg-[#161D2B] hover:border-[#1E3A8A] dark:hover:border-blue-400 transition-colors flex flex-col justify-between gap-2 cursor-pointer"
+              >
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <span className="text-zinc-500 dark:text-slate-400">{item.kindLabel}</span>
+                  <span
+                    className={`font-semibold ${
+                      item.reason === 'a-revoir'
+                        ? 'text-amber-800 dark:text-amber-300'
+                        : 'text-[#1E3A8A] dark:text-blue-400'
+                    }`}
+                  >
+                    {item.reason === 'a-revoir' ? 'À revoir' : 'Favori'}
+                  </span>
+                </div>
+                <div className="font-editorial text-base font-medium text-zinc-950 dark:text-white leading-snug">
+                  <MathText text={item.title} as="span" />
+                </div>
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Random Draw (Mode Jury) */}
+      <section
+        aria-labelledby="random-draw-heading"
+        data-testid="random-draw-section"
+        className="p-4 sm:p-6 rounded-xl border border-stone-200 dark:border-slate-800 bg-white dark:bg-[#161D2B] flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+      >
+        <div className="space-y-1">
+          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-600 dark:text-slate-400">
+            <Shuffle className="w-3.5 h-3.5 text-[#1E3A8A] dark:text-blue-400" aria-hidden="true" />
+            <span>Entraînement en conditions de jury</span>
+          </div>
+          <h2
+            id="random-draw-heading"
+            className="font-editorial text-lg sm:text-xl font-semibold text-zinc-950 dark:text-white"
+          >
+            Tirage aléatoire d’un sujet ou d’un développement
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 shrink-0">
+          <button
+            type="button"
+            data-testid="draw-capes-exercise"
+            onClick={() => handleDrawRandomExercise('capes')}
+            className="min-h-[40px] px-3.5 py-2 text-xs font-medium rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAFAF8] dark:bg-[#0F141E] text-[#1E3A8A] dark:text-blue-300 hover:border-[#1E3A8A] transition-colors cursor-pointer"
+          >
+            Exercice CAPES
+          </button>
+          <button
+            type="button"
+            data-testid="draw-capes-demo"
+            onClick={() => handleDrawRandomDemo('capes')}
+            className="min-h-[40px] px-3.5 py-2 text-xs font-medium rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAFAF8] dark:bg-[#0F141E] text-[#1E3A8A] dark:text-blue-300 hover:border-[#1E3A8A] transition-colors cursor-pointer"
+          >
+            Démo CAPES
+          </button>
+          <button
+            type="button"
+            data-testid="draw-agreg-exercise"
+            onClick={() => handleDrawRandomExercise('agreg')}
+            className="min-h-[40px] px-3.5 py-2 text-xs font-medium rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAFAF8] dark:bg-[#0F141E] text-[#0F766E] dark:text-teal-300 hover:border-[#0F766E] transition-colors cursor-pointer"
+          >
+            Exercice Agrég
+          </button>
+          <button
+            type="button"
+            data-testid="draw-agreg-demo"
+            onClick={() => handleDrawRandomDemo('agreg')}
+            className="min-h-[40px] px-3.5 py-2 text-xs font-medium rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAFAF8] dark:bg-[#0F141E] text-[#0F766E] dark:text-teal-300 hover:border-[#0F766E] transition-colors cursor-pointer"
+          >
+            Démo Agrég
+          </button>
         </div>
       </section>
 

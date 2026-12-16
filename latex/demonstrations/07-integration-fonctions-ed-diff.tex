@@ -23,12 +23,14 @@
 $I = \int_0^{+\infty} e^{-t^2}\,dt = \frac{\sqrt{\pi}}{2}$, et $\int_{-\infty}^{+\infty} e^{-t^2}\,dt = \sqrt{\pi}$.
 \end{statement}
 \begin{proof}
-\begin{step}[Méthode 2D par Fubini--Tonelli et polaires]
-$t \mapsto e^{-t^2}$ est positive et intégrable sur $\R_+$ (dominée par $e^{-t}$ sur $[1,+\infty[$). Par Tonelli :
+\begin{step}[Intégrabilité et produit par Fubini--Tonelli]
+La fonction $t \mapsto e^{-t^2}$ est continue, positive et intégrable sur $\R_+$ (dominée par $e^{-t}$ sur $[1,+\infty[$). Par le théorème de Tonelli pour la fonction positive $(x, y) \mapsto e^{-(x^2+y^2)}$ sur $\R_+^2$ :
 $$I^2 = \int_0^{+\infty}\int_0^{+\infty} e^{-(x^2+y^2)}\,dx\,dy.$$
-En passant en coordonnées polaires $(x, y) = (r\cos\theta, r\sin\theta)$ sur $]0, +\infty[ \times ]0, \pi/2[$ ($dx\,dy = r\,dr\,d\theta$) :
+\end{step}
+\begin{step}[Passage en coordonnées polaires et conclusion]
+En effectuant le $\mathcal{C}^1$-difféomorphisme polaire $(x, y) = (r\cos\theta, r\sin\theta)$ de $]0, +\infty[ \times ]0, \pi/2[$ sur $]0, +\infty[^2$ (de jacobien $r$, $dx\,dy = r\,dr\,d\theta$) :
 $$I^2 = \int_0^{\pi/2} d\theta \int_0^{+\infty} r e^{-r^2}\,dr = \frac{\pi}{2} \left[-\frac{1}{2}e^{-r^2}\right]_0^{+\infty} = \frac{\pi}{4}.$$
-Comme $I > 0$, $I = \frac{\sqrt{\pi}}{2}$, et par parité $\int_{-\infty}^{+\infty} e^{-t^2}\,dt = \sqrt{\pi}$.
+Comme $I > 0$, on obtient $I = \frac{\sqrt{\pi}}{2}$, et par parité $\int_{-\infty}^{+\infty} e^{-t^2}\,dt = \sqrt{\pi}$.
 \end{step}
 \end{proof}
 \begin{altproof}[Fonction auxiliaire 1D (sans Fubini, niveau CAPES/MPSI)]
@@ -280,10 +282,12 @@ La décroissance de $t \mapsto t^{-x}$ sur $[1, +\infty[$ fournit $\int_1^{+\inf
 Si la suite $(a_n z_0^n)$ est bornée ($z_0 \in \C^*$), alors pour tout $z \in \C$ tel que $|z| < |z_0|$, la série $\sum a_n z^n$ converge absolument (et normalement sur tout disque fermé $\overline{D}(0, r)$ avec $r < |z_0|$).
 \end{statement}
 \begin{proof}
-\begin{step}[Comparaison géométrique]
-Soit $M \ge 0$ tel que $\forall n \in \N,\; |a_n z_0^n| \le M$. Pour tout $z \in \overline{D}(0, r)$ ($0 \le r < |z_0|$), posons $q = \frac{r}{|z_0|} \in [0, 1[$. Alors :
+\begin{step}[Majoration géométrique uniforme]
+Par hypothèse, il existe $M \ge 0$ tel que $\forall n \in \N,\; |a_n z_0^n| \le M$. Fixons $r \in [0, |z_0|[$ et posons $q = \frac{r}{|z_0|} \in [0, 1[$. Pour tout $z \in \overline{D}(0, r)$ et tout $n \in \N$ :
 $$|a_n z^n| = |a_n z_0^n| \left|\frac{z}{z_0}\right|^n \le M q^n.$$
-La série géométrique $\sum M q^n$ convergeant, $\sum a_n z^n$ converge normalement sur $\overline{D}(0, r)$.
+\end{step}
+\begin{step}[Convergence normale sur tout disque fermé]
+On en déduit $\sup_{|z| \le r} |a_n z^n| \le M q^n$. Comme $q \in [0, 1[$, la série géométrique $\sum_{n=0}^{+\infty} M q^n$ converge, donc la série de fonctions $\sum a_n z^n$ converge normalement sur $\overline{D}(0, r)$, et en particulier absolument pour tout $z$ tel que $|z| < |z_0|$.
 \end{step}
 \end{proof}
 \begin{jury}

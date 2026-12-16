@@ -55,6 +55,18 @@ Toute isométrie du plan est la composée d'au plus $3$ réflexions :
 \end{itemize}
 \end{theorem}
 
+\begin{example}[Distance d’un point à un plan dans l’espace euclidien]
+Soient $A(1, 2, 3)$ et le plan $P : 2x - y + 2z - 4 = 0$ de vecteur normal $\vec{n}(2, -1, 2)$ ($\|\vec{n}\| = 3$). La distance de $A$ à $P$ vaut $d(A, P) = \frac{|2(1) - 2 + 2(3) - 4|}{\sqrt{2^2 + (-1)^2 + 2^2}} = \frac{2}{3}$, et le projeté orthogonal $H$ de $A$ sur $P$ vérifie $\overrightarrow{AH} = -\frac{2}{9}\vec{n}$.
+\end{example}
+
+\begin{counterexample}[Pièges géométriques en dimension $2$ et $3$]
+\begin{itemize}
+\item \textbf{Non-associativité du produit vectoriel :} dans $\R^3$, $(\vec{i} \wedge \vec{i}) \wedge \vec{j} = \vec{0}$ alors que $\vec{i} \wedge (\vec{i} \wedge \vec{j}) = \vec{i} \wedge \vec{k} = -\vec{j} \neq \vec{0}$.
+\item \textbf{Droites de l’espace non parallèles mais disjointes :} $(Ox)$ et la droite $\{(0, t, 1) \mid t \in \R\}$ ne sont ni parallèles ni sécantes (non coplanaires).
+\item \textbf{Composée de deux rotations de centres distincts :} si $\theta_1 + \theta_2 \equiv 0 \pmod{2\pi}$ avec $O_1 \neq O_2$, $r(O_2, \theta_2) \circ r(O_1, \theta_1)$ est une translation non nulle, pas une rotation !
+\end{itemize}
+\end{counterexample}
+
 \begin{jury}[Point de vigilance du jury du CAPES]
 À l'oral du CAPES, savoir montrer comment le même résultat (ex. cocourance des médianes ou des hauteurs, Al-Kashi) peut être prouvé à différents niveaux : géométrie synthétique de collège, outil vectoriel/produit scalaire de Première, ou affixes complexes de Terminale Experte.
 \end{jury}

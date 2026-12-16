@@ -220,9 +220,13 @@ En prenant le déterminant : $\Delta_n = \det(P^\top A P) = \Delta_{n-1} \cdot q
 Dans tout triangle $ABC$ de côtés $a = BC$, $b = AC$, $c = AB$, on a $a^2 = b^2 + c^2 - 2bc\cos(\widehat{A})$.
 \end{statement}
 \begin{proof}
-\begin{step}[Développement vectoriel]
-Par la relation de Chasles, $\overrightarrow{BC} = \overrightarrow{AC} - \overrightarrow{AB}$, donc :
-$$BC^2 = \|\overrightarrow{AC} - \overrightarrow{AB}\|^2 = AC^2 + AB^2 - 2 \overrightarrow{AB} \cdot \overrightarrow{AC} = b^2 + c^2 - 2bc\cos(\widehat{A}).$$
+\begin{step}[Relation de Chasles et développement de la norme]
+Par la relation de Chasles, $\overrightarrow{BC} = \overrightarrow{AC} - \overrightarrow{AB}$. En développant le carré scalaire par bilinéarité et symétrie :
+$$BC^2 = \|\overrightarrow{AC} - \overrightarrow{AB}\|^2 = AC^2 + AB^2 - 2\,\overrightarrow{AB} \cdot \overrightarrow{AC}.$$
+\end{step}
+\begin{step}[Expression trigonométrique du produit scalaire]
+Par définition du produit scalaire dans le plan euclidien, $\overrightarrow{AB} \cdot \overrightarrow{AC} = AB \cdot AC \cos(\widehat{A}) = bc\cos(\widehat{A})$. En reportant dans l'égalité précédente, on obtient :
+$$a^2 = b^2 + c^2 - 2bc\cos(\widehat{A}).$$
 \end{step}
 \end{proof}
 \begin{jury}
@@ -295,11 +299,14 @@ En additionnant : $(\overrightarrow{OB}, \overrightarrow{OA}) \equiv 2\pi - 2(\o
 Dans un repère orthonormé de $\R^3$, la distance d'un point $M(x_M, y_M, z_M)$ au plan $\mathcal{P} : ax + by + cz + d = 0$ vaut $d(M, \mathcal{P}) = \frac{|ax_M + by_M + cz_M + d|}{\sqrt{a^2 + b^2 + c^2}}$.
 \end{statement}
 \begin{proof}
-\begin{step}[Double calcul de $|\overrightarrow{HM} \cdot \vec{n}|$]
-Soit $H(x_H, y_H, z_H)$ le projeté orthogonal de $M$ sur $\mathcal{P}$. Comme $\overrightarrow{HM}$ est colinéaire à $\vec{n}(a,b,c)$, on a $|\overrightarrow{HM} \cdot \vec{n}| = HM \cdot \|\vec{n}\| = d(M, \mathcal{P}) \sqrt{a^2+b^2+c^2}$.
-D'autre part, en coordonnées et sachant $ax_H + by_H + cz_H = -d$ :
+\begin{step}[Expression géométrique de $|\overrightarrow{HM} \cdot \vec{n}|$]
+Soit $H(x_H, y_H, z_H)$ le projeté orthogonal de $M$ sur le plan $\mathcal{P}$. Le vecteur $\overrightarrow{HM}$ étant orthogonal à $\mathcal{P}$, il est colinéaire au vecteur normal non nul $\vec{n}(a, b, c)$, donc :
+$$|\overrightarrow{HM} \cdot \vec{n}| = HM \cdot \|\vec{n}\| = d(M, \mathcal{P})\sqrt{a^2 + b^2 + c^2}.$$
+\end{step}
+\begin{step}[Calcul analytique en coordonnées et conclusion]
+En coordonnées dans le repère orthonormé, et puisque $H \in \mathcal{P}$ vérifie $ax_H + by_H + cz_H = -d$ :
 $$\overrightarrow{HM} \cdot \vec{n} = a(x_M - x_H) + b(y_M - y_H) + c(z_M - z_H) = ax_M + by_M + cz_M + d.$$
-En divisant par $\|\vec{n}\| > 0$, on obtient la formule.
+En divisant l'égalité des valeurs absolues par $\|\vec{n}\| = \sqrt{a^2 + b^2 + c^2} > 0$, on obtient la formule annoncée.
 \end{step}
 \end{proof}
 \begin{jury}

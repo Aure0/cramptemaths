@@ -61,6 +61,10 @@ Soit $f : [a, b[ \to \C$ continue par morceaux ($b \in ]a, +\infty]$). On dit qu
 Construire une fonction continue positive $f$ constituée de pics triangulaires de hauteur $1$ et de base $2^{-n}$ centrés en $n \in \N^*$ : $\int_0^{+\infty} f(t)\,dt = \sum_{n=1}^{+\infty} \frac{1}{2^{n+1}} = \frac{1}{2} < +\infty$, pourtant $f(n) = 1 \not\to 0$.
 \end{counterexample}
 
+\begin{example}[Étude complète et calcul de $\int_0^{+\infty} \frac{\ln t}{1+t^2}\,dt$]
+La fonction $f(t) = \frac{\ln t}{1+t^2}$ est continue sur $]0,+\infty[$. En $0^+$, $|f(t)| \sim |\ln t| = o(t^{-1/2})$ donc $f$ est intégrable près de $0$. En $+\infty$, $t^{3/2} f(t) \to 0$ donc $f$ est intégrable en $+\infty$. Le changement de variable $u = 1/t$ donne $I = -I$, d’où $I = 0$.
+\end{example}
+
 \begin{jury}[Point de vigilance du jury]
 Toujours \textbf{couper l'intégrale} s'il y a deux bornes problématiques (ex. $\int_0^{+\infty} \frac{dt}{t^\alpha(1+t)}$ doit être étudiée en $0^+$ ET en $+\infty$ séparément). Ne jamais écrire $\int_{-\infty}^{+\infty} f = \lim_{A \to +\infty} \int_{-A}^A f$ (la valeur principale peut exister pour $f(t) = t$ alors que l'intégrale diverge !).
 \end{jury}

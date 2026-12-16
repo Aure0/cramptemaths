@@ -4,6 +4,7 @@ import { FULL_CORPUS } from '../data/corpus';
 import { searchCorpus, type GlobalSearchResult } from '../utils/searchAndFilter';
 import type { AppRoute } from '../types/content';
 import { MathText } from './MathText';
+import { useFocusTrap } from '../hooks/useFocusTrap';
 
 interface SearchModalProps {
   open: boolean;
@@ -25,6 +26,8 @@ const SUGGESTED_QUERIES = [
 export const SearchModal: React.FC<SearchModalProps> = ({ open, onClose, onNavigate }) => {
   const [query, setQuery] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(dialogRef, open);
 
   useEffect(() => {
     if (open) {
@@ -67,7 +70,9 @@ export const SearchModal: React.FC<SearchModalProps> = ({ open, onClose, onNavig
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl rounded-xl border border-stone-200 dark:border-slate-700 bg-white dark:bg-[#161D2B] shadow-xl overflow-hidden"
+        ref={dialogRef}
+        tabIndex={-1}
+        className="w-full max-w-2xl rounded-xl border border-stone-200 dark:border-slate-700 bg-white dark:bg-[#161D2B] shadow-xl overflow-hidden focus:outline-none"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-2.5 px-3.5 sm:px-4 py-3 border-b border-stone-200 dark:border-slate-800">

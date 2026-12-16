@@ -61,6 +61,19 @@ Si $X$ admet une variance, pour tout $\eps > 0$ :
 $$\P(|X - \E(X)| \ge \eps) \le \frac{\V(X)}{\eps^2}.$$
 \end{theorem}
 
+\begin{example}[Formule de Bayes et test de dépistage]
+Pour une maladie de prévalence $\mathbb{P}(M) = 0{,}01$, un test a une sensibilité $\mathbb{P}(T^+ \mid M) = 0{,}99$ et un taux de faux positifs $\mathbb{P}(T^+ \mid \overline{M}) = 0{,}05$. Par la formule des probabilités totales et Bayes :
+$$\mathbb{P}(M \mid T^+) = \frac{0{,}01 \times 0{,}99}{0{,}01 \times 0{,}99 + 0{,}99 \times 0{,}05} = \frac{1}{6} \approx 16{,}7\,\%.$$
+\end{example}
+
+\begin{counterexample}[Indépendance, corrélation et existence de l’espérance]
+\begin{itemize}
+\item \textbf{Indépendance deux à deux $\not\Rightarrow$ indépendance mutuelle :} pour deux lancers indépendants d’une pièce équilibrée, $A = \{\text{pièce 1} = P\}$, $B = \{\text{pièce 2} = P\}$ et $C = \{\text{même face}\}$ sont indépendants deux à deux ($\mathbb{P}=1/2$, intersections $1/4$), mais $\mathbb{P}(A \cap B \cap C) = 1/4 \neq 1/8$.
+\item \textbf{Covariance nulle $\not\Rightarrow$ indépendance :} si $X$ est uniforme sur $\{-1, 0, 1\}$ et $Y = X^2$, alors $\operatorname{Cov}(X, Y) = \E(X^3) - \E(X)\E(X^2) = 0$ alors que $Y$ dépend entièrement de $X$.
+\item \textbf{Variable discrète sans espérance :} $\mathbb{P}(X = n) = \frac{6}{\pi^2 n^2}$ ($n \ge 1$) définit une loi de probabilité mais $\sum_{n \ge 1} n\mathbb{P}(X=n) = +\infty$.
+\end{itemize}
+\end{counterexample}
+
 \begin{jury}[Point de vigilance du jury]
 Toujours distinguer \textbf{incompatibilité} ($A \cap B = \emptyset$) et \textbf{indépendance} ($\P(A \cap B) = \P(A)\P(B)$) : deux événements de probabilités non nulles qui sont incompatibles ne sont \textbf{jamais} indépendants !
 \end{jury}

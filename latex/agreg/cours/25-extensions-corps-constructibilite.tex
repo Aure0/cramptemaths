@@ -60,6 +60,14 @@ En particulier (condition nécessaire) : si $x$ est constructible, alors $x$ est
 \end{enumerate}
 \end{corollary}
 
+\begin{counterexample}[Impossibilités géométriques et extensions non normales]
+\begin{itemize}
+\item \textbf{Duplication du cube et trisection de l’angle impossibles à la règle et au compas :} $[\Q(\sqrt[3]{2}) : \Q] = 3$ et $[\Q(\cos(\pi/9)) : \Q] = 3$ (polynôme minimal $8X^3 - 6X - 1$ irréductible sur $\Q$) ne sont pas des puissances de $2$ (théorème de Wantzel).
+\item \textbf{Quadrature du cercle impossible :} $\pi$ est transcendant sur $\Q$ (Lindemann, 1882), donc $[\Q(\sqrt{\pi}) : \Q] = +\infty$.
+\item \textbf{Extension algébrique non normale (non galoisienne) :} $\Q(\sqrt[3]{2})/\Q$ contient une racine de $X^3 - 2$ mais pas les racines complexes $j\sqrt[3]{2}, j^2\sqrt[3]{2}$.
+\end{itemize}
+\end{counterexample}
+
 \begin{jury}[Vigilance du jury : réciproque de Wantzel]
 Attention ! Avoir un degré $[\Q(x) : \Q] = 2^k$ est une condition \textbf{nécessaire} mais \textbf{non suffisante} pour que $x$ soit constructible (il existe des polynômes irréductibles de degré $4$ sur $\Q$, de groupe de Galois $\mathfrak{S}_4$, dont les racines ne sont pas constructibles). En revanche, c'est suffisant pour le degré $2$ (résolution par radicaux carrés).
 \end{jury}

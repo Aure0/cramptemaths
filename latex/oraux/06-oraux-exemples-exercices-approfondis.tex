@@ -1,0 +1,297 @@
+\documentclass[11pt,a4paper]{article}
+\input{../preamble}
+
+\title{Dossiers Oraux Complémentaires — CAPES Externe \& Agrégation Interne (Oral 2 : Exemples et Exercices)}
+\concours{agreg}
+\domain{Oral 1 \& Oral 2 · Exemples et Exercices}
+\sourcelabel{Programmes officiels BOEN, agreg.org, capes-math.org \& Bibm@th}
+\sourceurl{https://agreg.org/}
+
+\begin{document}
+\maketitle
+
+% =================== CAPES ORAL 1 & 2 (3 nouveaux dossiers) ===================
+
+\begin{orallesson}[Continuité, théorème des valeurs intermédiaires et résolutions approchées]
+\meta{id}{oral-capes-l18}
+\meta{concours}{capes}
+\meta{code}{CAPES-L18}
+\meta{oralpart}{lecon}
+\meta{oralpartlabel}{Oral 1 · Leçon}
+\meta{domain}{Analyse}
+\meta{levelscope}{Terminale Spécialité · L1/L2 (Heine, point fixe, dichotomie)}
+\meta{demos}{demo-capes-tvi, demo-dichotomie-vitesse}
+\meta{exercises}{ex-capes-cont-2, ex-capes-cont-3}
+\meta{biblio}{Bibm@th — Continuité et TVI; Éduscol Terminale Spécialité; Rapports de jury CAPES externe}
+\begin{jury}
+\item Distinguer nettement la continuité ponctuelle, la continuité sur un intervalle et la continuité uniforme (théorème de Heine sur un segment, contre-exemple de $x \mapsto x^2$ sur $\R$).
+\item Montrer concrètement le lien entre le TVI, son corollaire (théorème de la bijection monotone) et la résolution numérique d'équations par dichotomie en Python.
+\item Prévoir des contre-exemples simples montrant le rôle indispensable de chaque hypothèse (intervalle connexe, continuité, segment fermé borné).
+\end{jury}
+\begin{planpart}[I. Continuité sur un intervalle et théorème des valeurs intermédiaires]
+\item Continuité en un point, opérations, caractérisation séquentielle et prolongement par continuité.
+\item Énoncé et preuve constructive du TVI par dichotomie ; corollaire de la bijection continue strictement monotone et application aux fonctions réciproques ($\ln$, $\arcsin$, $\arctan$).
+\end{planpart}
+\begin{planpart}[II. Image d'un segment et continuité uniforme]
+\item Théorème des bornes atteintes (Weierstrass) sur un segment $[a, b]$ et lien avec la compacité séquentielle (Bolzano-Weierstrass).
+\item Continuité uniforme et théorème de Heine ; contre-exemples sur un intervalle non borné ou ouvert ($1/x$ sur $]0, 1]$, $x^2$ sur $\R$).
+\end{planpart}
+\begin{planpart}[III. Applications : point fixe, algorithmes et contre-exemples]
+\item Existence d'un point fixe pour $f : [0, 1] \to [0, 1]$ continue et corde horizontale.
+\item Mise en œuvre Python de la dichotomie avec critère d'arrêt rigoureux \texttt{b - a > eps} et majoration d'erreur $\frac{b - a}{2^n}$.
+\end{planpart}
+\begin{questions}
+\item Une fonction vérifiant la propriété des valeurs intermédiaires est-elle nécessairement continue ? (Non : $x \mapsto \sin(1/x)$ prolongée par $0$ en $0$, ou dérivée de $x^2\sin(1/x)$ par Darboux !)
+\item Une fonction continue et bornée sur $\R$ est-elle uniformément continue ? (Non : $x \mapsto \sin(x^2)$ !)
+\item Comment expliquer le TVI en Terminale sans la construction de $\R$ par coupures ou suites adjacentes ?
+\end{questions}
+\end{orallesson}
+
+\begin{orallesson}[Équations différentielles linéaires et modélisation dynamique]
+\meta{id}{oral-capes-l19}
+\meta{concours}{capes}
+\meta{code}{CAPES-L19}
+\meta{oralpart}{lecon}
+\meta{oralpartlabel}{Oral 1 · Leçon}
+\meta{domain}{Analyse}
+\meta{levelscope}{Terminale Spécialité · Terminale Maths Complémentaires · L1/L2}
+\meta{demos}{demo-capes-ed-ordre1, demo-ed-ordre2-cc}
+\meta{exercises}{ex-capes-ed-2}
+\meta{biblio}{Bibm@th — Équations différentielles; Éduscol Terminale; Exo7 — Équations différentielles}
+\begin{jury}
+\item Insister sur la structure d'espace affine de l'ensemble des solutions (solution particulière $+$ espace vectoriel des solutions homogènes) et le rôle fondamental de l'intervalle d'étude.
+\item Relier l'enseignement du lycée ($y' = ay + b$, loi de refroidissement de Newton, modèle logistique par Euler) aux méthodes universitaires (variation de la constante, raccordement, Cauchy-Lipschitz).
+\item Présenter un contre-exemple de non-unicité ($y' = \sqrt{|y|}$) ou de raccordement non trivial ($x y' - 2y = 0$).
+\end{jury}
+\begin{planpart}[I. Équations différentielles linéaires du premier ordre]
+\item Équation $y' = a y + b$ à coefficients constants (Terminale) : preuve de l'unicité par dérivation de $x \mapsto y(x)e^{-ax}$ et applications physiques (radioactivité, circuit RC, Newton).
+\item Coefficients continus $y' + a(t)y = b(t)$ sur un intervalle $I$ : solution homogène, méthode de variation de la constante et théorème de Cauchy linéaire.
+\end{planpart}
+\begin{planpart}[II. Équations linéaires du second ordre à coefficients constants]
+\item Équation caractéristique $ar^2 + br + c = 0$, discussion selon le signe du discriminant $\Delta$ (régimes apériodique, critique, pseudo-périodique).
+\item Recherche de solutions particulières pour un second membre polynôme-exponentielle ou trigonométrique (principe de superposition).
+\end{planpart}
+\begin{planpart}[III. Problèmes de raccordement et méthode numérique d'Euler]
+\item Étude d'une équation non normalisée ($x y' - 2y = x^3 e^x$) : résolution sur $\R_-^*$ et $\R_+^*$ puis discussion de la régularité en $0$.
+\item Méthode d'Euler explicite en Python pour une équation non résoluble analytiquement (modèle logistique $y' = r y(1 - y/K)$).
+\end{planpart}
+\begin{questions}
+\item Pourquoi l'espace des solutions de $x y' - 2y = 0$ sur $\R$ est-il de dimension $2$ alors que l'équation est d'ordre $1$ ?
+\item Que se passe-t-il pour $y' = y^2$ avec $y(0) = 1$ ? (Explosion en temps fini $t = 1$.)
+\item Quelle erreur commet-on en résolvant $y' = ay + b$ sans préciser l'intervalle ?
+\end{questions}
+\end{orallesson}
+
+\begin{orallesson}[Probabilités conditionnelles, indépendance et modélisation aléatoire au lycée]
+\meta{id}{oral-capes-l22}
+\meta{concours}{capes}
+\meta{code}{CAPES-L22}
+\meta{oralpart}{lecon}
+\meta{oralpartlabel}{Oral 1 · Leçon}
+\meta{domain}{Probabilités \& Statistiques}
+\meta{levelscope}{Seconde · Première · Terminale Spécialité · L1/L2}
+\meta{demos}{demo-capes-bienayme-tchebychev, demo-capes-exp-sans-memoire}
+\meta{exercises}{ex-capes-prob-2, ex-capes-dens-2, ex-capes-graph-2}
+\meta{biblio}{Bibm@th — Probabilités; Éduscol Lycée; Rapports de jury CAPES externe}
+\begin{jury}
+\item Articuler arbres pondérés (Première), formule des probabilités totales, formule de Bayes (test diagnostique et biais de taux de base) et indépendance d'événements / de variables aléatoires.
+\item Combattre explicitement la confusion classique entre événements incompatibles et événements indépendants.
+\item Illustrer la loi des grands nombres par une simulation Monte-Carlo en Python et le calcul d'un intervalle de fluctuation / confiance.
+\end{jury}
+\begin{planpart}[I. Probabilités conditionnelles et formule de Bayes]
+\item Définition de $\mathbb{P}_A(B)$ ($\mathbb{P}(A) > 0$), formule des probabilités composées et arbres pondérés.
+\item Formule des probabilités totales, théorème de Bayes et étude complète d'un test médical (prévalence, valeur prédictive positive).
+\end{planpart}
+\begin{planpart}[II. Indépendance, schémas de Bernoulli et chaînes élémentaires]
+\item Indépendance de deux événements vs incompatibilité ; indépendance deux à deux vs indépendance mutuelle (contre-exemple des deux pièces).
+\item Loi binomiale, loi géométrique (absence de mémoire, minimum de deux lois géométriques) et chaîne de Markov à deux états.
+\end{planpart}
+\begin{planpart}[III. Fluctuation d'échantillonnage et convergence]
+\item Inégalité de Bienaymé-Tchebychev, loi faible des grands nombres et intervalle de confiance asymptotique d'une proportion.
+\item Ouverture continue : loi exponentielle sans mémoire et demi-vie radioactive.
+\end{planpart}
+\begin{questions}
+\item Deux événements de probabilités non nulles peuvent-ils être à la fois incompatibles et indépendants ? (Jamais !)
+\item Comment interpréter intuitivement la faiblesse de $\mathbb{P}(M \mid T^+) \approx 16{,}7\,\%$ pour un test fiable à $99\,\%$ sur une maladie rare ?
+\item En quoi la loi géométrique est-elle l'analogue discret de la loi exponentielle ?
+\end{questions}
+\end{orallesson}
+
+% =================== AGRÉGATION INTERNE ORAL 2 (5 nouveaux dossiers) ===================
+
+\begin{orallesson}[Oral 2 — Polynômes, irréductibilité et arithmétique dans $\K[X]$ et $\Z[X]$]
+\meta{id}{oral-agreg-o2-08}
+\meta{concours}{agreg}
+\meta{code}{AG-O2-08}
+\meta{oralpart}{oral2}
+\meta{oralpartlabel}{Oral 2 · Exemples \& Exercices}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{levelscope}{CPGE MPSI/MP · L2/L3 · Agrégation Interne}
+\meta{demos}{demo-lagrange}
+\meta{exercises}{ex-agreg-poly-2}
+\meta{biblio}{Gourdon — Algèbre; Bibm@th — Polynômes et irréductibilité; Rapport de jury Agrégation interne}
+\begin{jury}
+\item L'épreuve d'Oral 2 exige un choix cohérent et hiérarchisé d'exercices et de contre-exemples illustrant les méthodes d'irréductibilité (réduction mod $p$, Eisenstein, translation, lemme de Gauss).
+\item Savoir montrer sur des exemples précis pourquoi les réciproques échouent ($X^4 + 4$ réductible sans racine, $X^4 + 1$ réductible modulo tout $p$ mais irréductible dans $\Q[X]$).
+\item Proposer au moins une application géométrique ou algébrique (polynômes cyclotomiques $\Phi_p$, construction de corps finis $\F_{p^n}$, non-constructibilité).
+\end{jury}
+\begin{planpart}[I. Critères d'irréductibilité et pièges classiques]
+\item Exercice de base : irréductibilité de $\Phi_p(X) = \frac{X^p - 1}{X - 1}$ dans $\Q[X]$ par translation $X \mapsto X+1$ et critère d'Eisenstein.
+\item Contre-exemples commentés : $X^4 + 4$ (Sophie Germain) et $X^4 + 1$ (irréductible dans $\Q[X]$ mais réductible dans $\F_p[X]$ pour tout premier $p$).
+\end{planpart}
+\begin{planpart}[II. Division euclidienne, racines multiples et polynômes orthogonaux]
+\item Caractérisation des racines multiples par le $\pgcd(P, P')$ et décomposition en éléments simples.
+\item Polynômes de Tchebychev : localisation des racines simples dans $]-1, 1[$ et meilleure approximation uniforme de $X^n$.
+\end{planpart}
+\begin{planpart}[III. Ouverture : corps finis et extensions de corps]
+\item Construction explicite de $\F_4$, $\F_8$, $\F_9$ comme quotients $\F_p[X]/(P)$ et comptage des polynômes irréductibles de petit degré.
+\item Lien avec la non-constructibilité à la règle et au compas ($8X^3 - 6X - 1$ irréductible sur $\Q$).
+\end{planpart}
+\begin{questions}
+\item Comment démontrer que $X^4 + 1$ est réductible dans $\F_p[X]$ pour tout premier $p$ ?
+\item Le lemme de Gauss reste-t-il valable dans un anneau intègre non factoriel ? (Non, il faut la factorialité.)
+\item Combien existe-t-il de polynômes unitaires irréductibles de degré $3$ sur $\F_2$ ? ($2$ : $X^3+X+1$ et $X^3+X^2+1$.)
+\end{questions}
+\end{orallesson}
+
+\begin{orallesson}[Oral 2 — Formes quadratiques, réduction de Gauss et groupes orthogonaux]
+\meta{id}{oral-agreg-o2-09}
+\meta{concours}{agreg}
+\meta{code}{AG-O2-09}
+\meta{oralpart}{oral2}
+\meta{oralpartlabel}{Oral 2 · Exemples \& Exercices}
+\meta{domain}{Algèbre bilinéaire \& Géométrie}
+\meta{levelscope}{CPGE MP · L2/L3 · Agrégation Interne}
+\meta{demos}{demo-spectral-symetrique, demo-gram-schmidt}
+\meta{exercises}{ex-agreg-quad-2, ex-agreg-isom-2}
+\meta{biblio}{Audin — Géométrie; Gourdon — Algèbre; Bibm@th — Formes quadratiques et isométries}
+\begin{jury}
+\item Mettre en valeur le contraste entre réduction simultanée de deux formes quadratiques (dont une définie positive), loi d'inertie de Sylvester sur $\R$ et classification par le seul rang sur $\C$.
+\item Présenter un contre-exemple net sur les vecteurs isotropes ($q(x,y) = x^2 - y^2$ non dégénérée avec cône isotrope non trivial) et sur les matrices symétriques complexes ($\begin{pmatrix}1 & i \\ i & -1\end{pmatrix}$).
+\item Illustrer la génération de $O(E)$ par les réflexions (Cartan-Dieudonné) et la classification concrète des isométries en dimension $3$.
+\end{jury}
+\begin{planpart}[I. Algorithme de Gauss, signature et classification]
+\item Exercice guidé : réduction de Gauss complète de $q(x,y,z) = x^2 + 2xy + 2xz + 2yz + z^2$, signature $(1,1)$, noyau et base $q$-orthogonale.
+\item Critère de Sylvester (mineurs principaux strictement positifs) et lien avec les points critiques d'une fonction $\mathcal{C}^2$ (hessienne).
+\end{planpart}
+\begin{planpart}[II. Isométries vectorielles et géométrie euclidienne]
+\item Théorème de Cartan-Dieudonné (génération de $O(E)$ par au plus $n$ réflexions) et génération de $\SO(E)$ ($n \ge 3$) par des retournements.
+\item Classification complète d'une matrice de $\SO_3(\R)$ par trace, axe fixe et orientation de l'angle.
+\end{planpart}
+\begin{planpart}[III. Applications géométriques et probabilistes]
+\item Réduction métrique d'une conique ou quadrique par diagonalisation orthogonale de la partie quadratique.
+\item Application de la réduction simultanée : quotient de Rayleigh et théorème min-max sur la sphère unité.
+\end{planpart}
+\begin{questions}
+\item Une matrice symétrique réelle dont tous les mineurs principaux dominants sont positifs ou nuls est-elle positive ? (Non ! $\operatorname{diag}(0, -1)$ a pour mineurs principaux dominants $0$ et $0$ : il faut TOUS les mineurs principaux $\ge 0$.)
+\item Pourquoi le groupe $O_n(\R)$ est-il compact mais non connexe ?
+\item Comment reconnaître un vissage parmi les isométries affines de $\R^3$ ?
+\end{questions}
+\end{orallesson}
+
+\begin{orallesson}[Oral 2 — Extrema, calcul différentiel et multiplicateurs de Lagrange]
+\meta{id}{oral-agreg-o2-10}
+\meta{concours}{agreg}
+\meta{code}{AG-O2-10}
+\meta{oralpart}{oral2}
+\meta{oralpartlabel}{Oral 2 · Exemples \& Exercices}
+\meta{domain}{Analyse \& Topologie}
+\meta{levelscope}{CPGE MP · L2/L3 · Agrégation Interne}
+\meta{demos}{demo-banach-point-fixe, demo-inversion-locale-idea}
+\meta{exercises}{ex-agreg-diff-2}
+\meta{biblio}{Rouvière — Petit guide de calcul différentiel; Bibm@th — Calcul différentiel}
+\begin{jury}
+\item Présenter un panel gradué d'exercices : différentiabilité en un point, contre-exemples sur les dérivées partielles et Schwarz, extrema libres (hessienne) et extrema liés (multiplicateurs de Lagrange).
+\item Exiger la vérification systématique de la condition de qualification (submersion / indépendance des gradients des contraintes) avant d'appliquer Lagrange.
+\item Montrer la puissance géométrique des extrema liés en redémontrant un théorème d'algèbre ou une inégalité classique (théorème spectral via Rayleigh, inégalité arithmético-géométrique ou Hadamard).
+\end{jury}
+\begin{planpart}[I. Pièges de différentiabilité et théorème de Schwarz]
+\item Hiérarchie stricte : dérivées partielles $\not\Rightarrow$ continuité ($\frac{xy}{x^2+y^2}$), dérivées directionnelles dans toutes les directions $\not\Rightarrow$ continuité ($\frac{x^2 y}{x^4+y^2}$), différentiable $\not\Rightarrow \mathcal{C}^1$.
+\item Contre-exemple de Schwarz hors $\mathcal{C}^2$ ($xy\frac{x^2-y^2}{x^2+y^2}$) et calcul des différentielles matricielles ($A \mapsto A^{-1}$, $A \mapsto \det A$).
+\end{planpart}
+\begin{planpart}[II. Extrema libres et optimisation sur un compact]
+\item Étude complète des points critiques via la signature de la matrice hessienne (elliptique, hyperbolique / selle, cas dégénéré traité par développement local).
+\item Existence d'un extremum global sur un compact (étude séparée de l'intérieur ouvert et du bord) ou sur $\R^n$ par coercivité.
+\end{planpart}
+\begin{planpart}[III. Extrema liés et applications remarquables]
+\item Exercice phare : maximisation de $\langle Sx, x \rangle$ sur la sphère unité $\mathbb{S}^{n-1}$ donnant le plus grand vecteur propre d'une matrice symétrique (preuve variationnelle du théorème spectral).
+\item Démonstration par multiplicateurs de Lagrange de l'inégalité arithmético-géométrique et de l'inégalité de Hadamard.
+\end{planpart}
+\begin{questions}
+\item Un point critique qui est l'unique minimum local d'une fonction $\mathcal{C}^\infty$ sur $\R^2$ est-il nécessairement un minimum global ? (Non ! $f(x,y) = x^2 + y^2(1+x)^3$ en $(0,0)$.)
+\item Que se passe-t-il si le gradient de la contrainte s'annule au point d'extremum lié ? (Donner un exemple sur le cusp $y^2 - x^3 = 0$.)
+\item Comment relier le théorème des fonctions implicites à l'existence d'un multiplicateur de Lagrange ?
+\end{questions}
+\end{orallesson}
+
+\begin{orallesson}[Oral 2 — Séries de fonctions, séries de Fourier et analyse hilbertienne]
+\meta{id}{oral-agreg-o2-11}
+\meta{concours}{agreg}
+\meta{code}{AG-O2-11}
+\meta{oralpart}{oral2}
+\meta{oralpartlabel}{Oral 2 · Exemples \& Exercices}
+\meta{domain}{Analyse \& Topologie}
+\meta{levelscope}{CPGE MP · L2/L3 · Agrégation Interne}
+\meta{demos}{demo-parseval-fourier, demo-weierstrass-bernstein, demo-baire}
+\meta{exercises}{ex-agreg-sfn-2, ex-agreg-se-2, ex-agreg-fourier-2}
+\meta{biblio}{Gourdon — Analyse; Zuily-Queffélec; Bibm@th — Séries de fonctions et de Fourier}
+\begin{jury}
+\item Construire une progression claire entre convergence simple, uniforme, normale, convergence en moyenne quadratique ($L^2$) et interversions (continuité, dérivation, intégration, limite à l'infini).
+\item Illustrer chaque théorème d'interversion par un exercice positif ET par le contre-exemple minimal lorsque l'hypothèse manque ($\frac{1}{n}\mathbf{1}_{[0,n]}$, $x^n$ sur $[0,1]$, phénomène de Gibbs).
+\item Savoir exploiter Fourier et Parseval pour calculer des sommes de séries célèbres ($\zeta(2), \zeta(4)$) et résoudre une EDP ou EDO classique.
+\end{jury}
+\begin{planpart}[I. Séries de fonctions : régularité et comportement asymptotique]
+\item Étude complète de $S(x) = \sum_{n=1}^{+\infty} \frac{1}{n^2 + x^2}$ : convergence normale, régularité $\mathcal{C}^1$ sur tout compact, limite en $+\infty$ et équivalent $\frac{\pi}{2x}$ par comparaison série-intégrale.
+\item Contre-exemples clés : convergence uniforme sans convergence normale ($\sum \frac{(-1)^n}{n+x^2}$), échec de l'interversion $\lim/\int$ sur $\R_+$ ($\frac{1}{n}\mathbf{1}_{[0,n]}$).
+\end{planpart}
+\begin{planpart}[II. Séries entières et équations différentielles]
+\item Résolution par série entière de l'équation singulière de Bessel $x y'' + y' + y = 0$ : rayon infini et étude du signe par CSSA.
+\item Théorème d'Abel radial et calcul de sommes au bord du disque de convergence ($\ln 2$, $\pi/4$).
+\end{planpart}
+\begin{planpart}[III. Séries de Fourier, Parseval et espace $L^2$]
+\item Développement de $t \mapsto t^2$ sur $[-\pi, \pi]$ : calcul de $\zeta(2) = \frac{\pi^2}{6}$ par Dirichlet et de $\zeta(4) = \frac{\pi^4}{90}$ par Parseval.
+\item Contrastes $L^2$ vs ponctuel : phénomène de Gibbs près d'un saut et existence d'une fonction continue à série de Fourier divergente en $0$.
+\end{planpart}
+\begin{questions}
+\item Pourquoi la convergence uniforme sur tout segment $[a, b] \subset \R$ suffit-elle pour prouver la continuité sur $\R$, mais pas pour intervertir $\lim_{x \to +\infty}$ et $\sum$ ?
+\item Si une fonction continue $2\pi$-périodique a tous ses coefficients de Fourier nuls, pourquoi est-elle identiquement nulle ? (Fejér ou Parseval.)
+\item Quelle est la vitesse de décroissance des coefficients de Fourier d'une fonction $\mathcal{C}^k$ périodique ? ($o(1/n^k)$ par IPP et Riemann-Lebesgue.)
+\end{questions}
+\end{orallesson}
+
+\begin{orallesson}[Oral 2 — Convergences en probabilités, vecteurs gaussiens et théorèmes limites]
+\meta{id}{oral-agreg-o2-12}
+\meta{concours}{agreg}
+\meta{code}{AG-O2-12}
+\meta{oralpart}{oral2}
+\meta{oralpartlabel}{Oral 2 · Exemples \& Exercices}
+\meta{domain}{Probabilités \& Statistiques}
+\meta{levelscope}{L3 · Agrégation Interne (Oral 2)}
+\meta{demos}{demo-capes-bienayme-tchebychev, demo-weierstrass-bernstein}
+\meta{exercises}{ex-agreg-prob-2, ex-agreg-gauss-2, ex-agreg-conv-2}
+\meta{biblio}{Ouvrard — Probabilités; Barbe-Ledoux; Bibm@th — Convergences de variables aléatoires}
+\begin{jury}
+\item Maîtriser parfaitement le diagramme des implications entre convergences ($L^p$, presque sûre, en probabilité, en loi) et connaître par cœur le contre-exemple minimal réfutant chaque réciproque !
+\item Proposer des exercices variés mêlant calcul explicite (fonctions génératrices, changement de variable de Box-Muller) et applications théoriques des probabilités à l'analyse (polynômes de Bernstein / Weierstrass).
+\item Vérifier systématiquement les hypothèses d'indépendance, d'intégrabilité (contre-exemple de Cauchy pour la LGN) et de moment d'ordre $2$ (pour le TCL).
+\end{jury}
+\begin{planpart}[I. Diagramme des convergences et contre-exemples minimaux]
+\item Rappels des implications ($L^2 \Rightarrow L^1 \Rightarrow \mathbb{P} \Rightarrow \mathcal{L}$ et p.s. $\Rightarrow \mathbb{P}$) et critères pratiques (Borel-Cantelli pour p.s., fonction caractéristique de Paul Lévy pour $\mathcal{L}$).
+\item Les trois contre-exemples essentiels : machine à écrire ($\mathbb{P}, L^1 \not\Rightarrow$ p.s.), pics $n\mathbf{1}_{[0,1/n]}$ (p.s. $\not\Rightarrow L^1$), $X_n = (-1)^n X$ ($\mathcal{L} \not\Rightarrow \mathbb{P}$).
+\end{planpart}
+\begin{planpart}[II. Outils transformés : fonctions génératrices et changements de variables]
+\item Somme aléatoire $S = \sum_{k=1}^N X_k$ : composition $G_S = G_N \circ G_X$ et formules de Wald pour $\E(S)$ et $\operatorname{Var}(S)$.
+\item Méthode de Box-Muller : transformation d'un couple uniforme $(U, V)$ en couple gaussien standard indépendant $(X, Y)$ (application à la simulation numérique).
+\end{planpart}
+\begin{planpart}[III. Théorèmes limites et pont avec l'analyse]
+\item Preuve probabiliste du théorème d'approximation de Weierstrass par les polynômes de Bernstein et Bienaymé-Tchebychev.
+\item Limites de la LGN (loi de Cauchy) et application statistique du TCL (intervalle de confiance, théorème de Cochran).
+\end{planpart}
+\begin{questions}
+\item Dans quel cas la convergence en loi entraîne-t-elle la convergence en probabilité ? (Lorsque la limite est une constante déterministe $c \in \R$ !)
+\item Pourquoi deux variables marginalement gaussiennes ne forment-elles pas toujours un vecteur gaussien ? (Donner le contre-exemple $Y = \varepsilon X$.)
+\item Comment montrer la convergence presque sûre de $S_n / n$ si l'on suppose un moment d'ordre $4$ fini ? (Markov à l'ordre $4$ donnant $\sum \mathbb{P}(|S_n/n| > \eps) < +\infty$ puis Borel-Cantelli !)
+\end{questions}
+\end{orallesson}
+
+\end{document}

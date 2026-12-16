@@ -57,6 +57,20 @@ $$\lim_{n \to +\infty} \frac{b-a}{n} \sum_{k=0}^{n-1} f\!\left(a + k\frac{b-a}{n
 Si $f$ est $K$-lipschitzienne sur $[a, b]$, l'erreur est majorée par $\frac{K(b-a)^2}{2n}$.
 \end{theorem}
 
+\begin{example}[Intégration par parties et somme de Riemann]
+En posant $u(x) = \arctan x$ et $v'(x) = 1$, on obtient :
+$$\int_0^1 \arctan x\,dx = \Big[x\arctan x\Big]_0^1 - \int_0^1 \frac{x}{1+x^2}\,dx = \frac{\pi}{4} - \frac{1}{2}\ln 2.$$
+Par ailleurs, $S_n = \frac{1}{n}\sum_{k=1}^n \frac{1}{1+k/n}$ est une somme de Riemann de $t \mapsto \frac{1}{1+t}$ (continue sur $[0,1]$), donc $S_n \to \int_0^1 \frac{dt}{1+t} = \ln 2$.
+\end{example}
+
+\begin{counterexample}[Positivité stricte, intégrabilité de Riemann et interversion limite-intégrale]
+\begin{itemize}
+\item \textbf{Intégrale nulle sans nullité ponctuelle (hors continuité) :} $f = \mathbf{1}_{\{0\}}$ sur $[0,1]$ est positive d’intégrale nulle, mais $f(0) = 1 \neq 0$.
+\item \textbf{Fonction bornée non Riemann-intégrable :} la fonction de Dirichlet $\mathbf{1}_{\Q \cap [0,1]}$ a une somme de Darboux inférieure nulle et une somme supérieure égale à $1$.
+\item \textbf{Échec de $\lim \int f_n = \int \lim f_n$ sans convergence uniforme :} $f_n(x) = n x e^{-n x^2}$ sur $[0,1]$ converge simplement vers $0$ mais $\int_0^1 f_n(x)\,dx = \frac{1 - e^{-n}}{2} \to \frac{1}{2} \neq 0$.
+\end{itemize}
+\end{counterexample}
+
 \begin{jury}[Point de vigilance du jury]
 Dans le théorème de changement de variable sur un segment, $\varphi$ n'a \textbf{pas besoin d'être bijective} (seulement de classe $\mathcal{C}^1$ à valeurs dans le domaine de continuité de $f$). En revanche, pour une intégrale \textbf{impropre}, $\varphi$ doit être un $\mathcal{C}^1$-difféomorphisme strictement monotone !
 \end{jury}

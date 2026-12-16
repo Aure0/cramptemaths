@@ -65,6 +65,14 @@ Soient $p \in [1, +\infty]$ et $q \in [1, +\infty]$ conjugués ($\frac{1}{p} + \
 La « bosse glissante » $f_n = \mathbf{1}_{[n, n+1]}$ converge simplement vers $0$ sur $\R$, mais $\int_\R f_n = 1 \not\to 0$ (pas de fonction dominante intégrable). Pour Fubini, $f(x, y) = \frac{x^2 - y^2}{(x^2 + y^2)^2}$ sur $[0, 1]^2$ vérifie $\int_0^1 \left(\int_0^1 f\,dy\right)dx = \frac{\pi}{4}$ mais $\int_0^1 \left(\int_0^1 f\,dx\right)dy = -\frac{\pi}{4}$ car $f \notin L^1([0,1]^2)$.
 \end{example}
 
+\begin{counterexample}[Inclusions $L^p$, Fatou strict, ensemble de Cantor et ensemble de Vitali]
+\begin{itemize}
+\item \textbf{Aucune inclusion entre $L^1(\R)$ et $L^2(\R)$ :} $f(x) = x^{-1/2}\mathbf{1}_{]0,1]}$ appartient à $L^1(\R) \setminus L^2(\R)$, tandis que $g(x) = (1+x)^{-1}\mathbf{1}_{[0,+\infty[}$ appartient à $L^2(\R) \setminus L^1(\R)$ (les inclusions $L^q \subset L^p$ pour $q > p$ nécessitent une mesure finie !).
+\item \textbf{Inégalité de Fatou stricte :} $f_n = \mathbf{1}_{[n, n+1]}$ donne $0 = \int \liminf f_n < \liminf \int f_n = 1$.
+\item \textbf{Ensemble non dénombrable de mesure nulle :} l’ensemble triadique de Cantor a le cardinal de $\R$ mais sa mesure de Lebesgue vaut $0$. À l’inverse, l’ensemble de Vitali (construit via l’axiome du choix sur $\R/\Q$) n’est pas Lebesgue-mesurable.
+\end{itemize}
+\end{counterexample}
+
 \begin{jury}[Vigilance du jury : différence entre $\mathcal{L}^p$ et $L^p$]
 Ne pas confondre une fonction et sa classe d'équivalence presque partout : sur $\mathcal{L}^1(\R)$, $\|f\|_1 = 0$ n'implique pas $f = 0$ partout mais seulement $f = 0$ presque partout (ex. $\mathbf{1}_\Q$). En revanche, si $f$ est \textbf{continue} et $\int |f| = 0$, alors $f$ est identiquement nulle.
 \end{jury}

@@ -63,6 +63,14 @@ Pour $ay'' + by' + cy = P(x)e^{mx}$, il existe une solution particulière de la 
 Pour $y'' + \omega^2 y = \cos(\omega x)$ ($\omega > 0$), $i\omega$ est racine simple de $r^2 + \omega^2 = 0$. En passant aux complexes $z'' + \omega^2 z = e^{i\omega x}$, on cherche $z_p(x) = \alpha x e^{i\omega x}$, ce qui donne $2i\omega \alpha = 1$, soit $y_p(x) = \operatorname{Re}\!\left(\frac{x}{2i\omega}e^{i\omega x}\right) = \frac{x}{2\omega}\sin(\omega x)$ (phénomène de résonance).
 \end{example}
 
+\begin{counterexample}[Non-unicité, explosion en temps fini et raccordement singulier]
+\begin{itemize}
+\item \textbf{Échec de l’unicité sans hypothèse lipschitzienne :} le problème de Cauchy $y' = \sqrt{|y|}$, $y(0) = 0$ admet $y \equiv 0$ mais aussi la famille infinie $y_c(t) = \frac{(t-c)^2}{4}\mathbf{1}_{t \ge c}$ pour tout $c \ge 0$.
+\item \textbf{Explosion en temps fini (équation non linéaire) :} $y' = y^2$ avec $y(0) = 1$ a pour solution maximale $y(t) = \frac{1}{1-t}$ sur $]-\infty, 1[$ : pas de solution globale !
+\item \textbf{Équation linéaire non normalisée :} $t y' - y = 0$ admet un espace de solutions $\mathcal{C}^1$ sur $\R$ de dimension $2$ ($C_1 t$ sur $\R_-$ et $C_2 t$ sur $\R_+$) car le coefficient de $y'$ s’annule en $0$.
+\end{itemize}
+\end{counterexample}
+
 \begin{jury}[Point de vigilance du jury]
 Toujours préciser l'\textbf{intervalle de résolution} ! Pour une équation non normalisée comme $xy' - y = 0$, la résolution se fait séparément sur $]-\infty, 0[$ et $]0, +\infty[$ ($y(x) = C_1 x$ sur $\R_-^*$ et $C_2 x$ sur $\R_+^*$) avant d'étudier l'existence d'un prolongement $\mathcal{C}^1$ en $0$ (ici $C_1 = C_2$).
 \end{jury}

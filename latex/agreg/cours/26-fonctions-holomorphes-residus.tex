@@ -62,6 +62,15 @@ $$\int_\gamma f(z)\,dz = 2i\pi \sum_{k=1}^m \operatorname{Res}(f, a_k).$$
 Pour $f(z) = \frac{e^{iz}}{1 + z^2}$ intégrée sur le demi-cercle supérieur de rayon $R > 1$, le seul pôle intérieur est $z = i$ (pôle simple) de résidu $\frac{e^{i \cdot i}}{2i} = \frac{e^{-1}}{2i}$. Par le lemme de Jordan, l'intégrale sur le demi-cercle tend vers $0$ quand $R \to +\infty$, d'où $\int_{-\infty}^{+\infty} \frac{e^{ix}}{1 + x^2}\,dx = 2i\pi \cdot \frac{e^{-1}}{2i} = \frac{\pi}{e}$. En prenant la partie réelle, $\int_{-\infty}^{+\infty} \frac{\cos x}{1 + x^2}\,dx = \frac{\pi}{e}$.
 \end{example}
 
+\begin{counterexample}[Cauchy-Riemann, simple connexité, Liouville et singularité essentielle]
+\begin{itemize}
+\item \textbf{$\mathcal{C}^\infty$ au sens réel mais nulle part holomorphe :} $f(z) = \bar{z}$ est $\R$-linéaire (donc $\mathcal{C}^\infty$ sur $\R^2$) mais $\frac{\partial f}{\partial \bar{z}} = 1 \neq 0$, elle n’est $\C$-dérivable en aucun point.
+\item \textbf{Échec de Cauchy sur un ouvert non simplement connexe :} $z \mapsto 1/z$ est holomorphe sur $\C^*$, pourtant $\int_{|z|=1} \frac{dz}{z} = 2i\pi \neq 0$ (elle n’admet aucune primitive globale sur $\C^*$).
+\item \textbf{Singularité essentielle (Casorati-Weierstrass) :} $z \mapsto e^{1/z}$ n’a ni limite finie ni limite infinie en $0$ ; l’image de tout disque épointé $D^*(0, r)$ est dense dans $\C$.
+\item \textbf{Bornée sur $\R$ $\neq$ bornée sur $\C$ :} $\sin z$ est entière et bornée par $1$ sur $\R$, mais $|\sin(iy)| = \sinh(|y|) \to +\infty$ (aucune contradiction avec Liouville !).
+\end{itemize}
+\end{counterexample}
+
 \begin{jury}[Vigilance du jury : connexité et fonctions non holomorphes]
 La fonction $z \mapsto \bar{z}$ ou $z \mapsto |z|^2$ est $\mathcal{C}^\infty$ au sens réel sur $\R^2$, mais n'est holomorphe sur aucun ouvert (elle viole Cauchy-Riemann). Dans le principe du prolongement analytique, l'hypothèse de \textbf{connexité} de $U$ est indispensable (une fonction localement constante peut valoir $0$ sur une composante connexe et $1$ sur une autre).
 \end{jury}

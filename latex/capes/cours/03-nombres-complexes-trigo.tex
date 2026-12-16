@@ -63,6 +63,19 @@ Les points $A, B, C$ ($A \neq B$) sont alignés si et seulement si $\frac{c-a}{b
 Une similitude directe du plan est une application de la forme $z \mapsto az + b$ ($a \in \C^*$, $b \in \C$) : translation si $a=1$, composée commutative d'une rotation d'angle $\arg(a)$ et d'une homothétie de rapport $|a|$ de même centre $\omega = \frac{b}{1-a}$ si $a \neq 1$.
 \end{proposition}
 
+\begin{example}[Linéarisation et somme trigonométrique par l’angle moitié]
+Par les formules d’Euler, $\cos^3\theta = \left(\frac{e^{i\theta}+e^{-i\theta}}{2}\right)^3 = \frac{1}{4}\cos(3\theta) + \frac{3}{4}\cos\theta$. Pour $\theta \notin 2\pi\Z$, la somme $C_n = \sum_{k=0}^{n-1} \cos(k\theta) = \operatorname{Re}\!\left(\frac{1 - e^{in\theta}}{1 - e^{i\theta}}\right)$ se factorise par l’angle moitié en :
+$$C_n = \operatorname{Re}\!\left(e^{i\frac{(n-1)\theta}{2}} \frac{\sin(n\theta/2)}{\sin(\theta/2)}\right) = \frac{\cos\!\left(\frac{n-1}{2}\theta\right)\sin\!\left(\frac{n\theta}{2}\right)}{\sin(\theta/2)}.$$
+\end{example}
+
+\begin{counterexample}[Pièges classiques dans $\C$ : ordre, racine carrée et égalité triangulaire]
+\begin{itemize}
+\item \textbf{Pas d’ordre total compatible sur $\C$ :} si un ordre total compatible avec $+$ et $\times$ existait sur $\C$, tout carré non nul serait $> 0$, donc $1 = 1^2 > 0$ et $-1 = i^2 > 0$, contradiction.
+\item \textbf{Fausse règle $\sqrt{zz'} = \sqrt{z}\sqrt{z'}$ :} même en prolongeant la racine, pour $z = z' = -1$, $\sqrt{(-1)(-1)} = \sqrt{1} = 1 \neq i \cdot i = -1$.
+\item \textbf{Égalité triangulaire stricte :} $|1 + i| = \sqrt{2} < 2 = |1| + |i|$ car $1$ et $i$ ne sont pas positivement colinéaires.
+\end{itemize}
+\end{counterexample}
+
 \begin{jury}[Vigilance CAPES sur les écritures complexes]
 Ne jamais écrire $\sqrt{z}$ pour un nombre complexe non réel positif ! Pour résoudre $z^2 = \Delta$ avec $\Delta \in \C \setminus \R_+$, résoudre algébriquement le système sur $(x,y) \in \R^2$ : $x^2 - y^2 = \operatorname{Re}(\Delta)$, $x^2 + y^2 = |\Delta|$ et $2xy = \operatorname{Im}(\Delta)$.
 \end{jury}

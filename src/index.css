@@ -60,6 +60,22 @@
   color: #f1f5f9;
 }
 
+/* Scoped reading comfort scale (A- / A / A+) affecting article prose & math without shifting navigation */
+.reader-scale-sm .math-reader-text {
+  font-size: 0.92rem;
+  line-height: 1.62;
+}
+.reader-scale-lg .math-reader-text {
+  font-size: 1.09rem;
+  line-height: 1.75;
+}
+.reader-scale-sm .math-reader-text .katex {
+  font-size: 0.98em;
+}
+.reader-scale-lg .math-reader-text .katex {
+  font-size: 1.1em;
+}
+
 /* Print & A4 PDF Export styles for compiled LaTeX documents */
 @page {
   size: A4 portrait;

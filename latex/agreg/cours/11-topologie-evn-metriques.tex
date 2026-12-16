@@ -55,6 +55,10 @@ Dans un $\K$-espace vectoriel de \textbf{dimension finie}, toutes les normes son
 Sur $E = \mathcal{C}^0([0, 1], \R)$, les normes $\|f\|_1 = \int_0^1 |f|$ et $\|f\|_\infty = \sup_{[0,1]} |f|$ ne sont pas équivalentes : pour $f_n(t) = t^n$, $\|f_n\|_\infty = 1$ mais $\|f_n\|_1 = \frac{1}{n+1} \to 0$. Ainsi l'évaluation $\varphi : f \mapsto f(1)$ est continue pour $\|\cdot\|_\infty$ mais \textbf{discontinue} pour $\|\cdot\|_1$ (son noyau est un hyperplan dense !).
 \end{counterexample}
 
+\begin{example}[Densité et continuité d’une application linéaire en dimension infinie]
+Sur $E = \mathcal{C}([0,1], \R)$, l’application linéaire $\varphi : f \mapsto f(0)$ est continue pour $\|\cdot\|_\infty$ (car $|\varphi(f)| \le \|f\|_\infty$, de norme subordonnée $1$), mais discontinue pour $\|\cdot\|_1$ (la suite $f_n(t) = (1-t)^n$ vérifie $\|f_n\|_1 = \frac{1}{n+1} \to 0$ tandis que $\varphi(f_n) = 1$).
+\end{example}
+
 \begin{jury}[Point de vigilance du jury]
 Pour une forme linéaire $\varphi \in E^*$ sur un EVN quelconque : $\varphi$ est continue $\iff$ $\Ker(\varphi)$ est fermé ; sinon $\Ker(\varphi)$ est \textbf{dense} dans $E$. C'est un résultat classique et rapide à démontrer à l'oral !
 \end{jury}

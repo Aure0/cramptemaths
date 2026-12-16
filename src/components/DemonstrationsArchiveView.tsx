@@ -49,6 +49,7 @@ export const DemonstrationsArchiveView: React.FC<DemonstrationsArchiveViewProps>
   const [domainFilter, setDomainFilter] = useState<string>('all');
   const [groupMode, setGroupMode] = useState<'chapter' | 'domain'>('chapter');
   const [query, setQuery] = useState('');
+  const [visibleChapterGroups, setVisibleChapterGroups] = useState(8);
 
   useEffect(() => {
     if (!targetItemId) return;
@@ -57,6 +58,7 @@ export const DemonstrationsArchiveView: React.FC<DemonstrationsArchiveViewProps>
     setExigFilter('all');
     setDomainFilter('all');
     setQuery('');
+    setVisibleChapterGroups(Number.MAX_SAFE_INTEGER);
     const timer = window.setTimeout(() => {
       const el = document.getElementById(`item-${targetItemId}`);
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -69,7 +71,7 @@ export const DemonstrationsArchiveView: React.FC<DemonstrationsArchiveViewProps>
   }, [concoursFilter]);
 
   const domains = useMemo(
-    () => Array.from(new Set(ALL_DEMONSTRATIONS.map((d) => d.domain))),
+    () => Array.from(new Set(ALL_DEMONSTRATIONS.map((d) => d.domain))).sort((a, b) => a.localeCompare(b, 'fr')),
     []
   );
 
@@ -116,6 +118,23 @@ export const DemonstrationsArchiveView: React.FC<DemonstrationsArchiveViewProps>
     }
     return Array.from(map.entries()).map(([domain, items]) => ({ domain, items }));
   }, [filtered]);
+
+  const hasActiveFilter =
+    Boolean(targetItemId) ||
+    concoursFilter !== 'all' ||
+    chapterFilter !== 'all' ||
+    exigFilter !== 'all' ||
+    domainFilter !== 'all' ||
+    Boolean(query.trim());
+
+  const effectiveVisibleChapterGroups = hasActiveFilter
+    ? groupedByChapter.length
+    : visibleChapterGroups;
+  const displayedChapterGroups = groupedByChapter.slice(0, effectiveVisibleChapterGroups);
+  const remainingChapterGroups = Math.max(
+    0,
+    groupedByChapter.length - effectiveVisibleChapterGroups
+  );
 
   const stats = useMemo(
     () =>
@@ -299,7 +318,7 @@ export const DemonstrationsArchiveView: React.FC<DemonstrationsArchiveViewProps>
         </div>
       ) : groupMode === 'chapter' ? (
         <div className="space-y-8 sm:space-y-10" data-testid="demos-grouped-by-chapter">
-          {groupedByChapter.map(({ chapter, items }) => (
+          {displayedChapterGroups.map(({ chapter, items }) => (
             <section key={chapter.id} className="space-y-3.5 sm:space-y-4">
               <header className="px-4 sm:px-5 py-3 sm:py-3.5 rounded-lg border border-stone-200 dark:border-slate-800 bg-[#F4F3EE] dark:bg-[#141B29] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                 <div className="space-y-0.5 min-w-0">
@@ -363,6 +382,28 @@ export const DemonstrationsArchiveView: React.FC<DemonstrationsArchiveViewProps>
               </div>
             </section>
           ))}
+
+          {remainingChapterGroups > 0 && (
+            <div className="no-print flex flex-wrap items-center justify-center gap-3 pt-2">
+              <button
+                type="button"
+                data-testid="demos-load-more"
+                onClick={() => setVisibleChapterGroups((v) => v + 10)}
+                className="min-h-[44px] px-5 py-2.5 text-sm font-medium rounded-lg border border-stone-300 dark:border-slate-700 bg-white dark:bg-[#161D2B] text-zinc-900 dark:text-slate-100 hover:border-[#1E3A8A] dark:hover:border-blue-400 transition-colors cursor-pointer"
+              >
+                Afficher plus ({remainingChapterGroups} chapitre
+                {remainingChapterGroups > 1 ? 's' : ''} restant
+                {remainingChapterGroups > 1 ? 's' : ''})
+              </button>
+              <button
+                type="button"
+                onClick={() => setVisibleChapterGroups(groupedByChapter.length)}
+                className="min-h-[44px] px-4 py-2.5 text-xs font-medium rounded-lg text-[#1E3A8A] dark:text-blue-400 hover:underline cursor-pointer"
+              >
+                Tout afficher ({groupedByChapter.length})
+              </button>
+            </div>
+          )}
         </div>
       ) : (
         <div className="space-y-8 sm:space-y-10">

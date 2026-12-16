@@ -66,6 +66,18 @@ $$P(X) = \sum_{i=0}^n y_i L_i(X), \qquad L_i(X) = \prod_{\substack{0 \le j \le n
 Soit $F = \frac{P}{Q} \in \C(X)$ de partie entière $E$. Si $a$ est un pôle simple de $F$ ($Q(a) = 0, Q'(a) \neq 0$), le coefficient de $\frac{1}{X-a}$ dans la décomposition en éléments simples vaut $\frac{P(a)}{Q'(a)}$.
 \end{proposition}
 
+\begin{example}[Décomposition en éléments simples sur $\R$]
+Pour décomposer $F(X) = \frac{1}{X(X^2+1)}$ dans $\R(X)$, on écrit $F(X) = \frac{a}{X} + \frac{bX+c}{X^2+1}$. En multipliant par $X$ et en évaluant en $0$, on obtient $a = 1$. En multipliant par $X$ et en faisant tendre $X \to +\infty$, $0 = a + b$ donc $b = -1$. Par parité ($F(-X) = -F(X)$), $c = 0$, d’où $\frac{1}{X(X^2+1)} = \frac{1}{X} - \frac{X}{X^2+1}$.
+\end{example}
+
+\begin{counterexample}[Polynômes formels, irréductibilité et anneaux non intègres]
+\begin{itemize}
+\item \textbf{Polynôme non nul à fonction polynomiale nulle (corps fini) :} sur $\F_p$, $P = X^p - X \neq 0$ de degré $p$, mais $\tilde{P}(x) = 0$ pour tout $x \in \F_p$ (petit théorème de Fermat).
+\item \textbf{Sans racine n’implique pas irréductible en degré $\ge 4$ :} dans $\R[X]$, $X^4 + 1$ n’a aucune racine réelle mais se factorise en $(X^2 - \sqrt{2}X + 1)(X^2 + \sqrt{2}X + 1)$.
+\item \textbf{Échec de $\deg(PQ) = \deg P + \deg Q$ hors anneau intègre :} dans $(\Z/6\Z)[X]$, $(2X)(3X) = 0$ bien que $\deg(2X) = \deg(3X) = 1$.
+\end{itemize}
+\end{counterexample}
+
 \begin{jury}[Point de vigilance du jury]
 Toujours vérifier que le polynôme est de degré $\le n$ avant de conclure qu'il est nul parce qu'il s'annule en $n+1$ points ! Ne pas oublier la partie entière $E$ lors d'une décomposition en éléments simples lorsque $\deg(P) \ge \deg(Q)$.
 \end{jury}

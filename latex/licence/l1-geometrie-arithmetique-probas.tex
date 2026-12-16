@@ -65,6 +65,14 @@ $$\left|\bigcup_{i=1}^n A_i\right| = \sum_{k=1}^n (-1)^{k-1} \sum_{1 \le i_1 < \
 Le nombre $D_n$ de permutations de $\{1, \dots, n\}$ sans point fixe vaut $D_n = n! - \left|\bigcup_{i=1}^n F_i\right|$ où $F_i = \{\sigma \mid \sigma(i) = i\}$. Comme $|F_{i_1} \cap \dots \cap F_{i_k}| = (n - k)!$, on obtient $D_n = n!\sum_{k=0}^n \frac{(-1)^k}{k!}$, d'où la probabilité $\frac{D_n}{n!} \to e^{-1} \approx 0{,}368$.
 \end{example}
 
+\begin{counterexample}[Arithmétique et probabilités : réciproques fausses célèbres]
+\begin{itemize}
+\item \textbf{Réciproque du petit théorème de Fermat fausse (Carmichael) :} $561 = 3 \times 11 \times 17$ est composé mais vérifie $a^{560} \equiv 1 \pmod{561}$ pour tout $a$ premier avec $561$.
+\item \textbf{Lemme de Gauss sans coprimalité :} $6 \mid 4 \times 3$, mais $6 \nmid 4$ et $6 \nmid 3$.
+\item \textbf{Incompatibles $\neq$ indépendants :} si $A \cap B = \emptyset$ avec $\mathbb{P}(A) > 0$ et $\mathbb{P}(B) > 0$, alors $\mathbb{P}(A \cap B) = 0 \neq \mathbb{P}(A)\mathbb{P}(B)$ : deux événements disjoints non négligeables ne sont jamais indépendants.
+\end{itemize}
+\end{counterexample}
+
 \begin{jury}[Vigilance du jury en géométrie et probabilités L1]
 En arithmétique, toujours vérifier la \textbf{réciproque} lors de la résolution par analyse-synthèse d'une équation diophantienne. En probabilités, ne jamais confondre événements \textbf{incompatibles} ($A \cap B = \emptyset$) et événements \textbf{indépendants} ($\P(A \cap B) = \P(A)\P(B)$) : deux événements de probabilités non nulles ne peuvent jamais être à la fois incompatibles et indépendants !
 \end{jury}

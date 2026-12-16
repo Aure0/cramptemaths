@@ -88,6 +88,10 @@ Soient $a_0, \dots, a_n \in \K$ distincts. Les formes linéaires d'évaluation $
 $$L_k(X) = \prod_{\substack{0 \le j \le n \\ j \ne k}} \frac{X - a_j}{a_k - a_j}, \qquad \varepsilon_i(L_k) = L_k(a_i) = \delta_{ik}.$$
 \end{proposition}
 
+\begin{example}[Calcul d’un déterminant circulant $3 \times 3$ et Vandermonde]
+Pour la matrice circulante $C(a,b,c) = \begin{pmatrix} a & b & c \\ c & a & b \\ b & c & a \end{pmatrix}$, les vecteurs $(1, \omega, \omega^2)^\top$ ($\omega \in \mathbb{U}_3$) sont propres pour les valeurs propres $a + b\omega + c\omega^2$, d’où $\det C = (a+b+c)(a+bj+cj^2)(a+bj^2+cj) = a^3 + b^3 + c^3 - 3abc$.
+\end{example}
+
 \begin{jury}[Ce qu'attend le jury d'Agrégation interne]
 Savoir passer instantanément d'un point de vue matriciel (rang, déterminant de Vandermonde) à un point de vue géométrique ou dual (indépendance des formes d'évaluation, équation d'hyperplan $\Ker \varphi$). Pour les déterminants par blocs, toujours vérifier la commutativité avant d'écrire $\det(AD - BC)$ ou préférer la factorisation par blocs triangulaires.
 \end{jury}

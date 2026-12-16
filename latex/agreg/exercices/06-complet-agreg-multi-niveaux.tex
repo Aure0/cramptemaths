@@ -1,0 +1,407 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Exercices Agrégation Interne (Tome 6) — Complément complet des chapitres (Indices progressifs \& Niveau Oral 2)}
+\concours{agreg}
+\domain{Exercices Agrégation}
+\sourcelabel{Bibm@th Agrégation Interne, Cassini, Gourdon \& Annales}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+
+\begin{document}
+\maketitle
+
+% --- agreg-ch-03-polynomes ---
+\begin{exercise}[Irréductibilité sur $\Q$ par translation et critère d'Eisenstein]
+\meta{id}{ex-agreg-poly-2}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-03-polynomes}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-eisenstein-irred}
+Soit $p$ un nombre premier. Montrer que le $p$-ième polynôme cyclotomique $\Phi_p(X) = 1 + X + \dots + X^{p-1} = \frac{X^p - 1}{X - 1}$ est irréductible dans $\Q[X]$.
+\begin{hint}
+L'irréductibilité de $\Phi_p(X)$ est équivalente à celle du polynôme translaté $Q(X) = \Phi_p(X + 1)$.
+\end{hint}
+\begin{hint}
+Développer $Q(X) = \frac{(X+1)^p - 1}{X} = \sum_{k=1}^p \binom{p}{k} X^{k-1}$ et appliquer le critère d'Eisenstein pour le nombre premier $p$.
+\end{hint}
+\begin{solution}
+$X \mapsto X + 1$ est un automorphisme d'anneau de $\Q[X]$, donc $\Phi_p$ est irréductible dans $\Q[X]$ ssi $Q(X) = \Phi_p(X+1)$ l'est. Or :
+$$Q(X) = \frac{(X+1)^p - 1}{X} = X^{p-1} + \sum_{k=1}^{p-1} \binom{p}{k} X^{k-1}.$$
+Le coefficient dominant vaut $1$ (non divisible par $p$), pour $1 \le k \le p-1$ le nombre premier $p$ divise $\binom{p}{k} = \frac{p}{k}\binom{p-1}{k-1}$ par le lemme de Gauss, et le terme constant vaut $\binom{p}{1} = p$, non divisible par $p^2$. Par le critère d'Eisenstein, $Q$ est irréductible dans $\Q[X]$, donc $\Phi_p$ aussi.
+\end{solution}
+\end{exercise}
+
+% --- agreg-ch-04-algebre-lineaire ---
+\begin{exercise}[Hyperplans de $\M_n(\K)$ et caractérisation de la trace]
+\meta{id}{ex-agreg-lin-2}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-04-algebre-lineaire}
+\meta{domain}{Algèbre linéaire}
+\meta{difficulty}{3}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-dualite-hyperplans}
+Soit $\K$ un corps de caractéristique nulle et $n \ge 1$.
+\begin{enumerate}
+\item Montrer que toute forme linéaire $\varphi \in \M_n(\K)^*$ vérifiant $\forall A, B \in \M_n(\K),\; \varphi(AB) = \varphi(BA)$ est proportionnelle à la trace.
+\item En déduire que l'hyperplan $\Ker(\tr)$ est exactement le sous-espace engendré par les commutateurs $AB - BA$.
+\end{enumerate}
+\begin{hint}
+Évaluer $\varphi$ sur la base canonique $(E_{ij})$ en utilisant les relations $E_{ij} = E_{ik}E_{kj}$ ($i \neq j$) et $E_{ii} - E_{jj} = E_{ij}E_{ji} - E_{ji}E_{ij}$.
+\end{hint}
+\begin{hint}
+Pour 2, noter $W = \Vect\{AB - BA\}$ : on a $W \subset \Ker(\tr)$ ; si $W \subsetneq \Ker(\tr)$, construire une forme linéaire non proportionnelle à $\tr$ qui s'annule sur $W$, ou montrer directement que $\dim W = n^2 - 1$.
+\end{hint}
+\begin{solution}
+1. Pour $i \neq j$, $E_{ij} = E_{ii}E_{ij}$ tandis que $E_{ij}E_{ii} = 0$, donc $\varphi(E_{ij}) = \varphi(E_{ii}E_{ij}) = \varphi(E_{ij}E_{ii}) = 0$.
+Pour tous $i, j$, $\varphi(E_{ii}) = \varphi(E_{ij}E_{ji}) = \varphi(E_{ji}E_{ij}) = \varphi(E_{jj})$. Notons $\lambda$ cette valeur commune : pour toute matrice $A = (a_{ij})$, $\varphi(A) = \sum_i a_{ii}\varphi(E_{ii}) = \lambda \tr(A)$.
+2. Tout commutateur est de trace nulle donc $W \subset \Ker(\tr)$. Or d'après 1, l'orthogonal $W^\circ$ dans $\M_n(\K)^*$ est exactement $\K \cdot \tr$, de dimension $1$. Par dualité en dimension finie, $\dim W = n^2 - \dim W^\circ = n^2 - 1 = \dim \Ker(\tr)$, d'où $W = \Ker(\tr)$.
+\end{solution}
+\end{exercise}
+
+% --- agreg-ch-07-quadratiques ---
+\begin{exercise}[Réduction de Gauss, signature et classification d'une conique]
+\meta{id}{ex-agreg-quad-2}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-07-quadratiques}
+\meta{domain}{Algèbre bilinéaire \& Géométrie}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-reduction-gauss-signature}
+Déterminer le rang, la signature et une base $q$-orthogonale de la forme quadratique sur $\R^3$ :
+$$q(x, y, z) = x^2 + 2xy + 2xz + 2yz + z^2.$$
+\begin{hint}
+Regrouper tous les termes contenant $x$ dans un premier carré parfait $(x + y + z)^2$.
+\end{hint}
+\begin{hint}
+Réduire le reste en $(y, z)$ : attention, s'il ne reste qu'un terme croisé $yz$, utiliser l'identité $ab = \frac{1}{4}(a+b)^2 - \frac{1}{4}(a-b)^2$ !
+\end{hint}
+\begin{solution}
+On complète le carré en $x$ :
+$$q(x, y, z) = (x + y + z)^2 - y^2 - z^2 - 2yz + 2yz + z^2 = (x + y + z)^2 - y^2.$$
+Les deux formes linéaires $\ell_1(x,y,z) = x+y+z$ et $\ell_2(x,y,z) = y$ sont linéairement indépendantes (on complète avec $\ell_3(x,y,z) = z$).
+Par la loi d'inertie de Sylvester, le rang est $2$, la signature est $(1, 1)$ et le noyau (cône des vecteurs $q$-orthogonaux à $\R^3$) est $\Ker q = \Vect((-1, 0, 1))$. Une base $q$-orthogonale (duale de $(\ell_1, \ell_2, \ell_3)$) est $e_1 = (1, 0, 0)$, $e_2 = (-1, 1, 0)$, $e_3 = (-1, 0, 1)$.
+\end{solution}
+\end{exercise}
+
+% --- agreg-ch-08-geometrie-affine ---
+\begin{exercise}[Théorème de Ceva par les barycentres]
+\meta{id}{ex-agreg-aff-2}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-08-geometrie-affine}
+\meta{domain}{Géométrie}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-barycentres-affine}
+Soit $ABC$ un triangle non aplati et $A' \in (BC)$, $B' \in (CA)$, $C' \in (AB)$ trois points distincts des sommets. Démontrer que les droites $(AA')$, $(BB')$, $(CC')$ sont concourantes ou parallèles si et seulement si :
+$$\frac{\overline{A'B}}{\overline{A'C}} \cdot \frac{\overline{B'C}}{\overline{B'A}} \cdot \frac{\overline{C'A}}{\overline{C'B}} = -1.$$
+\begin{hint}
+Traduire l'appartenance de $A', B', C'$ aux côtés en écrivant chacun comme barycentre de deux sommets, par exemple $A' = \operatorname{bar}\{(B, \beta), (C, \gamma)\}$ avec $\frac{\overline{A'B}}{\overline{A'C}} = -\frac{\gamma}{\beta}$.
+\end{hint}
+\begin{hint}
+Si le produit vaut $-1$, ajuster les masses $\alpha, \beta, \gamma$ de sorte que $A', B', C'$ soient les barycentres partiels des mêmes poids $(\alpha, \beta, \gamma)$, et distinguer les cas $\alpha + \beta + \gamma \neq 0$ (concourantes au barycentre $G$) et $\alpha + \beta + \gamma = 0$ (parallèles).
+\end{hint}
+\begin{solution}
+Écrivons $A' = \operatorname{bar}\{(B, \beta), (C, \gamma)\}$ ($\beta, \gamma \neq 0$), $B' = \operatorname{bar}\{(C, \gamma), (A, \alpha)\}$ (en normalisant le poids de $C$ à $\gamma$), et $C' = \operatorname{bar}\{(A, \alpha'), (B, \beta)\}$. Alors :
+$$\frac{\overline{A'B}}{\overline{A'C}} \cdot \frac{\overline{B'C}}{\overline{B'A}} \cdot \frac{\overline{C'A}}{\overline{C'B}} = \left(-\frac{\gamma}{\beta}\right)\left(-\frac{\alpha}{\gamma}\right)\left(-\frac{\beta}{\alpha'}\right) = -\frac{\alpha}{\alpha'}.$$
+Ainsi le produit vaut $-1$ ssi $\alpha = \alpha'$. Dans ce cas :
+- si $\alpha + \beta + \gamma \neq 0$, le barycentre $G = \operatorname{bar}\{(A,\alpha),(B,\beta),(C,\gamma)\}$ appartient aux trois droites $(AA')$, $(BB')$ et $(CC')$ par associativité ;
+- si $\alpha + \beta + \gamma = 0$, alors $(\beta + \gamma)\overrightarrow{AA'} = \beta\overrightarrow{AB} + \gamma\overrightarrow{AC} = \alpha\overrightarrow{BA} + \gamma\overrightarrow{BC} = (\alpha+\gamma)\overrightarrow{BB'}$, donc les trois droites sont parallèles.
+Réciproquement, si elles concourent en $G$ (de coordonnées barycentriques $(\alpha,\beta,\gamma)$) ou sont parallèles de direction $u = \alpha\overrightarrow{OA} + \beta\overrightarrow{OB} + \gamma\overrightarrow{OC}$ ($\alpha+\beta+\gamma=0$), on obtient $\alpha = \alpha'$, d'où le produit égal à $-1$.
+\end{solution}
+\end{exercise}
+
+% --- agreg-ch-09-isometries ---
+\begin{exercise}[Génération de $\SO_n(\R)$ par des retournements et réflexions]
+\meta{id}{ex-agreg-isom-2}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-09-isometries}
+\meta{domain}{Géométrie}
+\meta{difficulty}{4}
+\meta{examtype}{Oral}
+\meta{methods}{m-agreg-classifier-isometrie-r3}
+Soit $E$ un espace euclidien de dimension $n \ge 2$.
+\begin{enumerate}
+\item Montrer par récurrence sur $n$ que toute isométrie $u \in O(E)$ est produit d'au plus $n$ réflexions orthogonales (théorème de Cartan-Dieudonné).
+\item En déduire que pour $n \ge 3$, tout élément de $\SO(E)$ est produit de retournements (symétries orthogonales par rapport à des sous-espaces de codimension $2$).
+\end{enumerate}
+\begin{hint}
+Pour 1, si $u(e) = e$ pour un vecteur unitaire $e$, restreindre $u$ à $e^\perp$. Sinon, composer $u$ par la réflexion $s$ par rapport à $(u(e) - e)^\perp$ qui échange $e$ et $u(e)$.
+\end{hint}
+\begin{hint}
+Pour 2, écrire $u \in \SO(E)$ comme produit d'un nombre pair de réflexions $s_1 s_2 \cdots s_{2k}$, puis regrouper chaque paire $s_{2j-1} s_{2j}$ en utilisant une réflexion intermédiaire $r$ qui commute avec $s_{2j-1}$ et $s_{2j}$ (possible dès $n \ge 3$ !).
+\end{hint}
+\begin{solution}
+1. Si $n = 1$, $O(\R) = \{\id, -\id\}$ ($0$ ou $1$ réflexion). Supposons le résultat vrai en dimension $n - 1$ et soit $e \in E$ unitaire. Si $u(e) = e$, $u$ stabilise $e^\perp$ et l'hypothèse de récurrence conclut en $\le n - 1$ réflexions (chacune fixant $e$). Sinon $v = u(e) - e \neq 0$, et la réflexion $s_v$ par rapport à $v^\perp$ vérifie $s_v(u(e)) = e$ (car $\|u(e)\| = \|e\|$). Donc $s_v \circ u$ fixe $e$, s'écrit comme produit de $\le n - 1$ réflexions, et $u = s_v \circ (s_v \circ u)$ est produit d'au plus $n$ réflexions.
+2. Si $u \in \SO(E)$, $\det(u) = +1$, donc $u = s_1 s_2 \cdots s_{2k}$. Pour toute paire de réflexions $(s_H, s_{H'})$ d'hyperplans $H, H'$, comme $n \ge 3$, $\dim(H \cap H') \ge n - 2 \ge 1$ : choisissons $w \in H \cap H'$ unitaire et posons $r = s_{w^\perp}$. Alors $s_H \circ r$ et $r \circ s_{H'}$ sont deux retournements (symétries par rapport à $H \cap w^\perp$ et $H' \cap w^\perp$, de codimension $2$), et $s_H s_{H'} = (s_H r)(r s_{H'})$.
+\end{solution}
+\end{exercise}
+
+% --- agreg-ch-10-courbes-surfaces ---
+\begin{exercise}[Longueur et courbure de la chaînette et de l'hélice circulaire]
+\meta{id}{ex-agreg-courb-2}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-10-courbes-surfaces}
+\meta{domain}{Géométrie}
+\meta{difficulty}{1}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-courbe-stationnaire-courbure}
+\begin{enumerate}
+\item Calculer la longueur d'arc de la chaînette $y = \cosh x$ pour $x \in [0, a]$ ($a > 0$) et sa courbure au point d'abscisse $x$.
+\item Pour l'hélice circulaire $\gamma(t) = (R\cos t, R\sin t, h t)$ ($R > 0$, $h \neq 0$), déterminer le paramétrage par abscisse curviligne, la courbure $\kappa$ et la torsion $\tau$.
+\end{enumerate}
+\begin{hint}
+Pour 1, utiliser l'identité $1 + \sinh^2 x = \cosh^2 x$ et la formule $\kappa(x) = \frac{|y''|}{(1 + y'^2)^{3/2}}$.
+\end{hint}
+\begin{hint}
+Pour 2, calculer $\|\gamma'(t)\| = \sqrt{R^2 + h^2}$ (constante !), ce qui rend la reparamétrisation linéaire $s = t\sqrt{R^2 + h^2}$ immédiate.
+\end{hint}
+\begin{solution}
+1. $L(a) = \int_0^a \sqrt{1 + \sinh^2 x}\,dx = \int_0^a \cosh x\,dx = \sinh a$. La courbure vaut $\kappa(x) = \frac{\cosh x}{(1 + \sinh^2 x)^{3/2}} = \frac{1}{\cosh^2 x}$.
+2. On a $\|\gamma'(t)\| = \sqrt{R^2 + h^2} = c$. En posant $s = ct$, le vecteur tangent unitaire est $T(s) = \frac{1}{c}(-R\sin(s/c), R\cos(s/c), h)$, d'où $\frac{dT}{ds} = \frac{R}{c^2}(-\cos(s/c), -\sin(s/c), 0)$. La courbure constante vaut $\kappa = \frac{R}{R^2 + h^2}$, et le calcul de $B = T \wedge N$ donne la torsion constante $\tau = \frac{h}{R^2 + h^2}$.
+\end{solution}
+\end{exercise}
+
+% --- agreg-ch-11-topologie-evn ---
+\begin{exercise}[Norme d'opérateur de l'opérateur de Volterra sur $\mathcal{C}([0, 1])$]
+\meta{id}{ex-agreg-topo-2}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-11-topologie-evn}
+\meta{domain}{Analyse \& Topologie}
+\meta{difficulty}{3}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-continuite-app-lineaire}
+Sur $E = \mathcal{C}([0, 1], \R)$ muni de $\|\cdot\|_\infty$, on définit l'opérateur linéaire $V(f)(x) = \int_0^x f(t)\,dt$.
+\begin{enumerate}
+\item Montrer par récurrence que pour tout $n \ge 1$ et tout $x \in [0, 1]$, $|V^n(f)(x)| \le \frac{x^n}{n!}\|f\|_\infty$.
+\item En déduire la norme d'opérateur $\|V^n\|_{\mathrm{op}}$, le rayon spectral de $V$ et le fait que $\id_E - \lambda V$ est inversible pour tout $\lambda \in \C$.
+\end{enumerate}
+\begin{hint}
+Pour 1, intégrer l'inégalité au rang $n$ entre $0$ et $x$ ; tester sur la fonction constante $f \equiv 1$ pour montrer que l'inégalité est atteinte.
+\end{hint}
+\begin{hint}
+Pour 2, la série de Neumann $\sum_{n=0}^{+\infty} \lambda^n V^n$ converge normalement dans $\mathcal{L}_c(E)$ (qui est un espace de Banach car $E$ est complet).
+\end{hint}
+\begin{solution}
+1. Pour $n = 1$, $|V(f)(x)| \le \int_0^x |f(t)|\,dt \le x\|f\|_\infty$. Par récurrence, $|V^{n+1}(f)(x)| \le \int_0^x \frac{t^n}{n!}\|f\|_\infty\,dt = \frac{x^{n+1}}{(n+1)!}\|f\|_\infty$.
+2. On en déduit $\|V^n\|_{\mathrm{op}} \le \frac{1}{n!}$, et pour $f \equiv 1$ ($\|f\|_\infty = 1$), $V^n(1)(x) = \frac{x^n}{n!}$ atteint $\frac{1}{n!}$ en $x = 1$, donc $\|V^n\|_{\mathrm{op}} = \frac{1}{n!}$. Le rayon spectral vaut $\lim_{n\to\infty} (1/n!)^{1/n} = 0$. Pour tout $\lambda \in \C$, la série $\sum_{n \ge 0} \lambda^n V^n$ converge absolument dans l'algèbre de Banach $\mathcal{L}_c(E)$ vers $(\id_E - \lambda V)^{-1}$ (opérateur quasi-nilpotent sans valeur propre).
+\end{solution}
+\end{exercise}
+
+% --- agreg-ch-14-suites-fonctions ---
+\begin{exercise}[Série de fonctions $\sum \frac{1}{n^2 + x^2}$ : régularité $\mathcal{C}^\infty$ et équivalent en $+\infty$]
+\meta{id}{ex-agreg-sfn-2}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-14-suites-fonctions}
+\meta{domain}{Analyse \& Topologie}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-cvu-interversion}
+On pose $S(x) = \sum_{n=1}^{+\infty} \frac{1}{n^2 + x^2}$ pour $x \in \R$.
+\begin{enumerate}
+\item Montrer que $S$ est bien définie, continue et de classe $\mathcal{C}^1$ sur $\R$.
+\item Déterminer $\lim_{x \to +\infty} S(x)$, puis donner un équivalent de $S(x)$ quand $x \to +\infty$ par comparaison série-intégrale.
+\end{enumerate}
+\begin{hint}
+Pour 1, majorer $|u_n(x)| \le \frac{1}{n^2}$ et $|u_n'(x)| = \frac{2|x|}{(n^2 + x^2)^2} \le \frac{2A}{n^4}$ sur tout segment $[-A, A]$.
+\end{hint}
+\begin{hint}
+Pour 2, la fonction $t \mapsto \frac{1}{t^2 + x^2}$ est décroissante sur $[0, +\infty[$ : encadrer $S(x)$ par $\int_1^{+\infty} \frac{dt}{t^2 + x^2}$ et $\int_0^{+\infty} \frac{dt}{t^2 + x^2} = \frac{\pi}{2x}$.
+\end{hint}
+\begin{solution}
+1. Pour tout $x \in \R$, $0 \le \frac{1}{n^2 + x^2} \le \frac{1}{n^2}$, terme général d'une série convergente : $\sum u_n$ converge normalement sur $\R$, donc $S$ est continue sur $\R$ et $\lim_{x\to+\infty} S(x) = \sum_{n=1}^{+\infty} 0 = 0$ par interversion limite-somme (convergence uniforme sur $\R$). De plus, $u_n'(x) = \frac{-2x}{(n^2+x^2)^2}$ vérifie sur $[-A, A]$ : $|u_n'(x)| \le \frac{2A}{n^4}$, donc $\sum u_n'$ converge normalement sur tout compact de $\R$ et $S \in \mathcal{C}^1(\R)$.
+2. Par décroissance de $t \mapsto \frac{1}{t^2 + x^2}$ sur $\R_+$ :
+$$\int_1^{+\infty} \frac{dt}{t^2 + x^2} \le S(x) \le \int_0^{+\infty} \frac{dt}{t^2 + x^2}.$$
+Or $\int_0^{+\infty} \frac{dt}{t^2 + x^2} = \frac{\pi}{2x}$ et $\int_0^1 \frac{dt}{t^2 + x^2} \le \frac{1}{x^2} = o\!\left(\frac{1}{x}\right)$, d'où $S(x) \underset{x\to+\infty}{\sim} \frac{\pi}{2x}$.
+\end{solution}
+\end{exercise}
+
+% --- agreg-ch-15-series-entieres ---
+\begin{exercise}[Développement en série entière et résolution d'une EDO singulière]
+\meta{id}{ex-agreg-se-2}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-15-series-entieres}
+\meta{domain}{Analyse \& Topologie}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-rayon-convergence,m-agreg-dse-equadiff}
+Chercher les solutions développables en série entière en $0$ de l'équation différentielle $x y'' + y' + y = 0$ (fonction de Bessel $J_0(2\sqrt{x})$), déterminer le rayon de convergence de la série trouvée et montrer qu'elle ne s'annule pas sur $[0, 1[$.
+\begin{hint}
+Injecter $y(x) = \sum_{n=0}^{+\infty} a_n x^n$ dans l'équation et identifier les coefficients de $x^n$ pour obtenir la relation de récurrence $(n+1)^2 a_{n+1} + a_n = 0$.
+\end{hint}
+\begin{hint}
+Exprimer $a_n = \frac{(-1)^n}{(n!)^2} a_0$, appliquer d'Alembert pour trouver $R = +\infty$, puis utiliser le CSSA pour $x \in [0, 1[$.
+\end{hint}
+\begin{solution}
+Soit $y(x) = \sum_{n=0}^{+\infty} a_n x^n$ de rayon $R > 0$. On a $x y''(x) = \sum_{n=1}^{+\infty} n(n-1)a_n x^{n-1} = \sum_{n=0}^{+\infty} (n+1)n a_{n+1} x^n$ et $y'(x) = \sum_{n=0}^{+\infty} (n+1) a_{n+1} x^n$.
+Ainsi $x y'' + y' + y = \sum_{n=0}^{+\infty} \bigl((n+1)^2 a_{n+1} + a_n\bigr) x^n = 0$, d'où $(n+1)^2 a_{n+1} = -a_n$ pour tout $n \ge 0$, et par récurrence :
+$$a_n = \frac{(-1)^n}{(n!)^2} a_0.$$
+Pour $a_0 \neq 0$, $\left|\frac{a_{n+1}}{a_n}\right| = \frac{1}{(n+1)^2} \to 0$, donc le rayon de convergence est $R = +\infty$. Pour $a_0 = 1$ et $x \in ]0, 1[$, la série alternée $\sum \frac{(-1)^n x^n}{(n!)^2}$ vérifie le CSSA (suite strictement décroissante dès $n = 0$), donc sa somme vérifie $y(x) > 1 - x > 0$.
+\end{solution}
+\end{exercise}
+
+% --- agreg-ch-16-fourier-hilbert ---
+\begin{exercise}[Formule de Parseval et calcul de $\zeta(2)$ et $\zeta(4)$]
+\meta{id}{ex-agreg-fourier-2}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-16-fourier-hilbert}
+\meta{domain}{Analyse \& Topologie}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-fourier-parseval}
+Soit $f : \R \to \R$ la fonction $2\pi$-périodique telle que $f(t) = t^2$ sur $[-\pi, \pi]$.
+\begin{enumerate}
+\item Calculer les coefficients de Fourier réels $a_n(f)$ et $b_n(f)$.
+\item En appliquant le théorème de Dirichlet puis l'égalité de Parseval, calculer $\sum_{n=1}^{+\infty} \frac{1}{n^2}$ et $\sum_{n=1}^{+\infty} \frac{1}{n^4}$.
+\end{enumerate}
+\begin{hint}
+$f$ est paire donc $b_n(f) = 0$ pour tout $n \ge 1$ ; calculer $a_n(f) = \frac{2}{\pi}\int_0^\pi t^2 \cos(nt)\,dt$ par deux intégrations par parties successives.
+\end{hint}
+\begin{hint}
+$f$ est continue et $\mathcal{C}^1$ par morceaux sur $\R$ : évaluer sa série de Fourier en $t = \pi$ pour $\zeta(2)$, puis écrire Parseval $\frac{1}{2\pi}\int_{-\pi}^\pi f(t)^2\,dt = a_0^2 + \frac{1}{2}\sum_{n\ge 1} a_n^2$ pour $\zeta(4)$.
+\end{hint}
+\begin{solution}
+1. $f$ est paire donc $b_n = 0$. On a $a_0 = \frac{1}{\pi}\int_0^\pi t^2\,dt = \frac{\pi^2}{3}$, et pour $n \ge 1$ deux IPP donnent :
+$$a_n = \frac{2}{\pi}\int_0^\pi t^2 \cos(nt)\,dt = \frac{4(-1)^n}{n^2}.$$
+2. $f$ est continue et $\mathcal{C}^1$ par morceaux donc égale partout à sa série de Fourier : $t^2 = \frac{\pi^2}{3} + 4\sum_{n=1}^{+\infty} \frac{(-1)^n}{n^2}\cos(nt)$. En $t = \pi$, $\pi^2 = \frac{\pi^2}{3} + 4\sum_{n=1}^{+\infty} \frac{1}{n^2}$, d'où $\zeta(2) = \frac{\pi^2}{6}$.
+Par Parseval : $\frac{1}{\pi}\int_0^\pi t^4\,dt = \frac{\pi^4}{5} = \left(\frac{\pi^2}{3}\right)^2 + \frac{1}{2}\sum_{n=1}^{+\infty} \frac{16}{n^4} = \frac{\pi^4}{9} + 8\zeta(4)$, d'où $\zeta(4) = \frac{1}{8}\!\left(\frac{1}{5} - \frac{1}{9}\right)\pi^4 = \frac{\pi^4}{90}$.
+\end{solution}
+\end{exercise}
+
+% --- agreg-ch-18-calcul-diff ---
+\begin{exercise}[Extrema liés sur la sphère unité et inégalité de Hadamard]
+\meta{id}{ex-agreg-diff-2}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-18-calcul-diff}
+\meta{domain}{Analyse \& Topologie}
+\meta{difficulty}{4}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-extrema-lies,m-agreg-extrema-hessienne}
+Soit $S \in \mathcal{S}_n(\R)$ une matrice symétrique réelle. On considère $f(x) = \langle Sx, x \rangle$ sur la sphère unité $\mathbb{S}^{n-1} = \{x \in \R^n \mid \|x\|_2^2 = 1\}$.
+\begin{enumerate}
+\item Justifier l'existence d'un maximum global de $f$ sur $\mathbb{S}^{n-1}$.
+\item En appliquant le théorème des extrema liés, montrer qu'un point réalisant ce maximum est un vecteur propre de $S$ associé à la plus grande valeur propre $\lambda_{\max}(S)$.
+\item Application : pour $x_1, \dots, x_n \ge 0$ de somme $s$, maximiser $\prod_{i=1}^n x_i$ pour retrouver l'inégalité arithmético-géométrique.
+\end{enumerate}
+\begin{hint}
+$\mathbb{S}^{n-1}$ est compacte et $f$ est continue ; vérifier que $g(x) = \|x\|_2^2 - 1$ a un gradient non nul $2x \neq 0$ en tout point de $\mathbb{S}^{n-1}$.
+\end{hint}
+\begin{hint}
+Écrire $\nabla f(x_0) = \lambda \nabla g(x_0)$ avec $\nabla f(x) = 2Sx$ et $\nabla g(x) = 2x$.
+\end{hint}
+\begin{solution}
+1. $\mathbb{S}^{n-1}$ est fermée bornée dans $\R^n$ donc compacte, et $f$ est continue, donc $f$ atteint son maximum en un point $x_0 \in \mathbb{S}^{n-1}$.
+2. Posons $g(x) = \|x\|_2^2 - 1$. En $x_0 \in \mathbb{S}^{n-1}$, $dg(x_0)(h) = 2\langle x_0, h \rangle \neq 0$ est surjective sur $\R$. Par le théorème des extrema liés, il existe $\lambda \in \R$ tel que $df(x_0) = \lambda dg(x_0)$. Comme $S$ est symétrique, $df(x_0)(h) = 2\langle Sx_0, h \rangle$, donc $Sx_0 = \lambda x_0$ : $x_0$ est vecteur propre de $S$ et $f(x_0) = \lambda \|x_0\|_2^2 = \lambda$. Pour toute autre valeur propre $\mu$ (de vecteur propre unitaire $v$), $\mu = f(v) \le f(x_0) = \lambda$, donc $\lambda = \lambda_{\max}(S)$.
+3. Le compact $K = \{x \in \R_+^n \mid \sum x_i = s\}$ admet un maximum pour $P(x) = \prod x_i$ nécessairement atteint dans l'intérieur ouvert (car $P = 0$ sur le bord). Sur cet ouvert, les multiplicateurs de Lagrange donnent $\frac{P(x)}{x_i} = \lambda$ indépendant de $i$, donc $x_1 = \dots = x_n = s/n$, d'où $\prod x_i \le (s/n)^n$.
+\end{solution}
+\end{exercise}
+
+% --- agreg-ch-19-equadiff ---
+\begin{exercise}[Système différentiel linéaire et exponentielle d'une matrice nilpotente]
+\meta{id}{ex-agreg-edo-2}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-19-equadiff}
+\meta{domain}{Analyse \& Topologie}
+\meta{difficulty}{1}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-systeme-diff-exp}
+Résoudre sur $\R$ le système différentiel $X'(t) = A X(t)$ de condition initiale $X(0) = (1, 0, 2)^\top$, où :
+$$A = \begin{pmatrix} 2 & 1 & 0 \\ 0 & 2 & 1 \\ 0 & 0 & 2 \end{pmatrix}.$$
+\begin{hint}
+Décomposer $A = 2 I_3 + N$ où $N$ est strictement triangulaire supérieure et commute avec $2I_3$.
+\end{hint}
+\begin{hint}
+Calculer $N^2$ et $N^3 = 0$, puis écrire $\exp(tA) = e^{2t}\left(I_3 + tN + \frac{t^2}{2}N^2\right)$.
+\end{hint}
+\begin{solution}
+On écrit $A = 2 I_3 + N$ avec $N = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix}$. Comme $2I_3$ et $N$ commutent et $N^3 = 0$, on a :
+$$e^{tA} = e^{2t} e^{tN} = e^{2t}\left(I_3 + tN + \frac{t^2}{2}N^2\right) = e^{2t}\begin{pmatrix} 1 & t & \frac{t^2}{2} \\ 0 & 1 & t \\ 0 & 0 & 1 \end{pmatrix}.$$
+La solution unique du problème de Cauchy est $X(t) = e^{tA} X(0) = e^{2t}\begin{pmatrix} 1 + t^2 \\ 2t \\ 2 \end{pmatrix}$.
+\end{solution}
+\end{exercise}
+
+% --- agreg-ch-20-probas-discretes ---
+\begin{exercise}[Fonction génératrice et processus de Galton-Watson élémentaire]
+\meta{id}{ex-agreg-prob-2}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-20-probas-discretes}
+\meta{domain}{Probabilités \& Statistiques}
+\meta{difficulty}{3}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-borel-cantelli-fg}
+Soit $(X_n)_{n \ge 1}$ une suite de variables aléatoires i.i.d. de loi de Poisson $\mathcal{P}(\lambda)$ ($\lambda > 0$), indépendante d'une variable $N \sim \mathcal{G}(p)$ ($p \in ]0, 1[$).
+\begin{enumerate}
+\item Calculer la fonction génératrice $G_S(s) = \E(s^S)$ de la somme aléatoire $S = \sum_{k=1}^N X_k$.
+\item En déduire $\E(S)$ et $\operatorname{Var}(S)$ (formules de Wald).
+\end{enumerate}
+\begin{hint}
+Conditionner par le système complet $(\{N = n\})_{n \ge 1}$ pour obtenir la formule de composition $G_S(s) = G_N(G_X(s))$.
+\end{hint}
+\begin{hint}
+Rappeler $G_X(s) = e^{\lambda(s-1)}$ et $G_N(u) = \frac{pu}{1 - (1-p)u}$, puis utiliser $\E(S) = G_S'(1)$ et $\operatorname{Var}(S) = G_S''(1) + G_S'(1) - G_S'(1)^2$.
+\end{hint}
+\begin{solution}
+1. Par indépendance et théorème de transfert (série à termes positifs pour $s \in [0, 1]$) :
+$$G_S(s) = \sum_{n=1}^{+\infty} \mathbb{P}(N = n) \E(s^{X_1 + \dots + X_n}) = \sum_{n=1}^{+\infty} \mathbb{P}(N = n) \bigl(G_X(s)\bigr)^n = G_N\bigl(G_X(s)\bigr) = \frac{p e^{\lambda(s-1)}}{1 - (1-p)e^{\lambda(s-1)}}.$$
+2. En dérivant $G_S = G_N \circ G_X$ en $1$ (avec $G_X(1) = 1$, $G_X'(1) = \E(X) = \lambda$, $G_X''(1) = \lambda^2$, $G_N'(1) = \frac{1}{p}$, $\operatorname{Var}(N) = \frac{1-p}{p^2}$) :
+$$\E(S) = G_N'(1) G_X'(1) = \frac{\lambda}{p}, \qquad \operatorname{Var}(S) = \E(N)\operatorname{Var}(X) + \operatorname{Var}(N)\E(X)^2 = \frac{\lambda}{p} + \frac{(1-p)\lambda^2}{p^2}.$$
+\end{solution}
+\end{exercise}
+
+% --- agreg-ch-21-densite-gaussiens ---
+\begin{exercise}[Méthode de Box-Muller par changement de variables dans $\R^2$]
+\meta{id}{ex-agreg-gauss-2}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-21-densite-gaussiens}
+\meta{domain}{Probabilités \& Statistiques}
+\meta{difficulty}{3}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-agreg-changement-variable-densite}
+Soient $U$ et $V$ deux variables aléatoires indépendantes uniformes sur $]0, 1[$. On pose :
+$$X = \sqrt{-2\ln U}\cos(2\pi V), \qquad Y = \sqrt{-2\ln U}\sin(2\pi V).$$
+Montrer que $X$ et $Y$ sont indépendantes et suivent toutes deux la loi normale centrée réduite $\mathcal{N}(0, 1)$.
+\begin{hint}
+Calculer pour toute fonction borélienne bornée $h : \R^2 \to \R$ l'espérance $\E[h(X, Y)] = \iint_{]0,1[^2} h(\sqrt{-2\ln u}\cos(2\pi v), \sqrt{-2\ln u}\sin(2\pi v))\,du\,dv$.
+\end{hint}
+\begin{hint}
+Effectuer le changement de variables $(r, \theta) = (\sqrt{-2\ln u}, 2\pi v)$, c'est-à-dire $u = e^{-r^2/2}$ et $v = \frac{\theta}{2\pi}$, puis passer en coordonnées cartésiennes $(x, y) = (r\cos\theta, r\sin\theta)$.
+\end{hint}
+\begin{solution}
+Le difféomorphisme $\Psi : ]0, +\infty[ \times ]0, 2\pi[ \to ]0, 1[^2$, $(r, \theta) \mapsto (e^{-r^2/2}, \frac{\theta}{2\pi})$ a pour jacobien $|\det J_\Psi(r, \theta)| = \frac{r e^{-r^2/2}}{2\pi}$. Pour toute $h$ borélienne bornée :
+$$\E[h(X, Y)] = \int_0^{+\infty}\!\!\int_0^{2\pi} h(r\cos\theta, r\sin\theta) \frac{e^{-r^2/2}}{2\pi} r\,dr\,d\theta = \iint_{\R^2} h(x, y) \frac{e^{-(x^2+y^2)/2}}{2\pi}\,dx\,dy.$$
+La densité conjointe se factorise en $\frac{1}{\sqrt{2\pi}}e^{-x^2/2} \cdot \frac{1}{\sqrt{2\pi}}e^{-y^2/2}$, prouvant que $X, Y$ sont indépendantes de loi $\mathcal{N}(0, 1)$.
+\end{solution}
+\end{exercise}
+
+% --- agreg-ch-22-convergences-limites ---
+\begin{exercise}[Approximation polynomiale de Weierstrass par la loi faible des grands nombres]
+\meta{id}{ex-agreg-conv-2}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-22-convergences-limites}
+\meta{domain}{Probabilités \& Statistiques}
+\meta{difficulty}{4}
+\meta{examtype}{Oral}
+\meta{methods}{m-agreg-convergences-probas}
+Soit $f \in \mathcal{C}([0, 1], \R)$. Pour tout $n \ge 1$, on définit le $n$-ième polynôme de Bernstein de $f$ par :
+$$B_n(f)(x) = \sum_{k=0}^n f\!\left(\frac{k}{n}\right) \binom{n}{k} x^k (1 - x)^{n-k}.$$
+Démontrer par l'inégalité de Bienaymé-Tchebychev que $\|B_n(f) - f\|_\infty \xrightarrow[n\to+\infty]{} 0$.
+\begin{hint}
+Pour $x \in [0, 1]$ fixé, interpréter $B_n(f)(x) = \E\!\left[f(S_n / n)\right]$ où $S_n \sim \mathcal{B}(n, x)$.
+\end{hint}
+\begin{hint}
+Fixer $\eps > 0$, utiliser la continuité uniforme de $f$ sur $[0, 1]$ pour obtenir $\delta > 0$, puis découper l'espérance de $|f(S_n/n) - f(x)|$ selon l'événement $\{|S_n/n - x| \le \delta\}$ et son complémentaire.
+\end{hint}
+\begin{hint}
+Majorer $\operatorname{Var}(S_n / n) = \frac{x(1-x)}{n} \le \frac{1}{4n}$ indépendamment de $x \in [0, 1]$ !
+\end{hint}
+\begin{solution}
+Soit $\eps > 0$. Par le théorème de Heine, $f$ est uniformément continue sur $[0, 1]$ : il existe $\delta > 0$ tel que $|u - v| \le \delta \implies |f(u) - f(v)| \le \eps / 2$. Notons $M = \|f\|_\infty$.
+Pour tout $x \in [0, 1]$, soit $S_n \sim \mathcal{B}(n, x)$ ($\E(S_n/n) = x$, $\operatorname{Var}(S_n/n) = \frac{x(1-x)}{n} \le \frac{1}{4n}$). Alors :
+$$|B_n(f)(x) - f(x)| \le \E\bigl[|f(S_n/n) - f(x)|\bigr] \le \frac{\eps}{2} + 2M\,\mathbb{P}\!\left(\left|\frac{S_n}{n} - x\right| > \delta\right).$$
+Par Bienaymé-Tchebychev, $\mathbb{P}\!\left(|S_n/n - x| > \delta\right) \le \frac{x(1-x)}{n\delta^2} \le \frac{1}{4n\delta^2}$, d'où :
+$$\sup_{x \in [0,1]} |B_n(f)(x) - f(x)| \le \frac{\eps}{2} + \frac{M}{2n\delta^2} \le \eps \qquad \text{dès que } n \ge \frac{M}{\eps\delta^2}.$$
+\end{solution}
+\end{exercise}
+
+\end{document}

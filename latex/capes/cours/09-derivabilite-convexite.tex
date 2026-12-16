@@ -73,6 +73,19 @@ $$f(tx + (1-t)y) \le t f(x) + (1-t) f(y).$$
 \end{enumerate}
 \end{theorem}
 
+\begin{example}[Encadrement du logarithme par concavité et TAF]
+La fonction $x \mapsto \ln(1+x)$ est concave sur $]-1,+\infty[$ car sa dérivée seconde $-\frac{1}{(1+x)^2}$ est négative ; sa courbe est sous sa tangente en $0$, d’où $\ln(1+x) \le x$. Sur $[0, x]$ ($x > 0$), le théorème des accroissements finis appliqué à $\ln(1+t)$ donne $c \in ]0, x[$ tel que $\ln(1+x) = \frac{x}{1+c} \ge \frac{x}{1+x}$.
+\end{example}
+
+\begin{counterexample}[Dérivabilité, classe $\mathcal{C}^1$, extrema et Rolle complexe]
+\begin{itemize}
+\item \textbf{Continue non dérivable :} $x \mapsto |x|$ est continue en $0$ mais $f_g'(0) = -1 \neq 1 = f_d'(0)$.
+\item \textbf{Dérivable partout mais non $\mathcal{C}^1$ :} $f(x) = x^2 \sin(1/x)$ ($f(0)=0$) est dérivable sur $\R$ avec $f'(0) = 0$, mais $f'(x) = 2x\sin(1/x) - \cos(1/x)$ n’a pas de limite en $0$.
+\item \textbf{Point critique sans extremum :} $f(x) = x^3$ vérifie $f'(0) = 0$ sans extremum local en $0$.
+\item \textbf{Échec de Rolle à valeurs complexes :} $f(t) = e^{it}$ sur $[0, 2\pi]$ vérifie $f(0) = f(2\pi) = 1$, pourtant $|f'(t)| = 1 \neq 0$ pour tout $t$.
+\end{itemize}
+\end{counterexample}
+
 \begin{jury}[Point de vigilance du jury]
 Le théorème de Rolle et l'égalité des accroissements finis sont \textbf{faux pour les fonctions à valeurs complexes} ! Contre-exemple : $f(t) = e^{it}$ sur $[0, 2\pi]$ vérifie $f(0) = f(2\pi) = 1$ mais $|f'(t)| = 1 \neq 0$ partout. En revanche, l'\textbf{inégalité} des accroissements finis reste vraie dans $\C$.
 \end{jury}

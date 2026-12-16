@@ -65,6 +65,14 @@ $$\left|\int_a^b f(t)\,dt - S_n(f)\right| \le \frac{(b - a)^5}{2880 n^4} \|f^{(4
 \end{enumerate}
 \end{theorem}
 
+\begin{counterexample}[Phénomène de Runge, échec de Newton et mauvais conditionnement]
+\begin{itemize}
+\item \textbf{Phénomène de Runge :} l’interpolation polynomiale de $f(x) = \frac{1}{1+25x^2}$ sur $[-1,1]$ en $n+1$ points équidistants vérifie $\|f - P_n\|_\infty \to +\infty$ quand $n \to +\infty$ (contourné par les nœuds de Tchebychev ou les splines).
+\item \textbf{Cycle périodique dans la méthode de Newton :} pour $f(x) = x^3 - 2x + 2$ initialisée en $x_0 = 0$, la suite de Newton oscille indéfiniment $0 \to 1 \to 0 \to 1 \dots$ sans jamais converger vers la racine réelle.
+\item \textbf{Mauvais conditionnement (matrice de Hilbert) :} $H_n = \left(\frac{1}{i+j-1}\right)_{1\le i,j\le n}$ est symétrique définie positive mais son conditionnement $\kappa_2(H_n)$ croît exponentiellement ($> 10^{13}$ dès $n = 10$), rendant toute résolution directe instable.
+\end{itemize}
+\end{counterexample}
+
 \begin{jury}[Vigilance du jury à l'Agrégation interne]
 Toujours comparer le \textbf{coût algorithmique} (nombre d'évaluations ou d'opérations en $O(n^3)$ vs $O(n^2)$) et la \textbf{vitesse de convergence} (linéaire pour la dichotomie, quadratique pour Newton ; $O(h^2)$ pour les trapèzes, $O(h^4)$ pour Simpson), et rappeler que le conditionnement $\kappa(A) = \|A\|\,\|A^{-1}\|$ gouverne la sensibilité aux erreurs d'arrondi.
 \end{jury}

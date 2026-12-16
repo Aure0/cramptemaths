@@ -8,6 +8,7 @@ import { SourcesAndDeployView } from './components/SourcesAndDeployView';
 import { LatexStudioModal, type LatexStudioDoc } from './components/LatexStudioModal';
 import { LatexPrintSheet } from './components/LatexPrintSheet';
 import { FormulaModal } from './components/FormulaModal';
+import { OfflineIndicator } from './components/OfflineIndicator';
 import type { AppRoute, MasteryStatus, ProgressMap } from './types/content';
 import { parseHashRoute, serializeHashRoute } from './utils/hashRouter';
 import {
@@ -15,6 +16,11 @@ import {
   setItemStatus,
   toggleItemBookmark,
 } from './utils/progressStore';
+import {
+  FONT_SCALE_STORAGE_KEY,
+  parseFontScale,
+  type FontScale,
+} from './utils/studyTools';
 
 const THEME_STORAGE_KEY = 'mathconcours_theme_v1';
 
@@ -40,12 +46,21 @@ function loadInitialDarkMode(): boolean {
   return false;
 }
 
+function loadInitialFontScale(): FontScale {
+  try {
+    return parseFontScale(window.localStorage.getItem(FONT_SCALE_STORAGE_KEY));
+  } catch {
+    return 'md';
+  }
+}
+
 export default function App() {
   const [route, setRoute] = useState<AppRoute>(() =>
     parseHashRoute(typeof window !== 'undefined' ? window.location.hash : '')
   );
   const [progress, setProgress] = useState<ProgressMap>(loadInitialProgress);
   const [darkMode, setDarkMode] = useState<boolean>(loadInitialDarkMode);
+  const [fontScale, setFontScale] = useState<FontScale>(loadInitialFontScale);
   const [searchOpen, setSearchOpen] = useState(false);
   const [studioDoc, setStudioDoc] = useState<LatexStudioDoc | null>(null);
   const [printDoc, setPrintDoc] = useState<LatexStudioDoc | null>(null);
@@ -74,6 +89,15 @@ export default function App() {
       // ignore
     }
   }, [progress]);
+
+  // Persist reading font scale
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(FONT_SCALE_STORAGE_KEY, fontScale);
+    } catch {
+      // ignore
+    }
+  }, [fontScale]);
 
   // Listen to browser hashchange (back/forward navigation & GitHub Pages deep links)
   useEffect(() => {
@@ -161,13 +185,26 @@ export default function App() {
   return (
     <>
       <div className="app-shell-screen min-h-screen flex flex-col bg-[#FAFAF8] text-zinc-900 dark:bg-[#0F141E] dark:text-slate-100 transition-colors">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-[#1E3A8A] focus:text-white focus:text-sm focus:font-medium focus:shadow-lg"
+        >
+          Aller au contenu principal
+        </a>
+
         <TopBar
           route={route}
           onNavigate={navigate}
           onOpenSearch={() => setSearchOpen(true)}
         />
 
-        <main className="flex-1">
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className={`flex-1 focus:outline-none ${
+            fontScale === 'sm' ? 'reader-scale-sm' : fontScale === 'lg' ? 'reader-scale-lg' : ''
+          }`}
+        >
           {route.page === 'home' && (
             <HomeView
               progress={progress}
@@ -185,6 +222,8 @@ export default function App() {
               targetItemId={route.itemId}
               progress={progress}
               darkMode={darkMode}
+              fontScale={fontScale}
+              onSetFontScale={setFontScale}
               onToggleDarkMode={handleToggleDarkMode}
               onSetStatus={handleSetStatus}
               onToggleBookmark={handleToggleBookmark}
@@ -286,6 +325,8 @@ export default function App() {
           onOpenLatexStudio={handleOpenLatexStudio}
           onExportPdf={handleExportPdf}
         />
+
+        <OfflineIndicator />
       </div>
 
       <LatexPrintSheet doc={printDoc} />

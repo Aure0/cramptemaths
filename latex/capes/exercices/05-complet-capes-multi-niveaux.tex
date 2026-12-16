@@ -1,0 +1,336 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Exercices CAPES Externe (Tome 5) — Renforcement complet multi-niveaux (Indices progressifs)}
+\concours{capes}
+\domain{Exercices CAPES}
+\sourcelabel{Bibm@th CAPES, Exo7 \& Annales CAPES Externe}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=capes/index}
+
+\begin{document}
+\maketitle
+
+% --- capes-ch-04-polynomes (Diff 1 + Diff 4) ---
+\begin{exercise}[Racines multiples et division euclidienne de polynômes]
+\meta{id}{ex-capes-poly-2}
+\meta{concours}{capes}
+\meta{chapterid}{capes-ch-04-polynomes}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{difficulty}{1}
+\meta{examtype}{Écrit}
+\meta{methods}{m-capes-polynomes-racines}
+Soit $P(X) = X^4 - 4X^3 + 6X^2 - 4X + 1 \in \R[X]$ et $Q(X) = X^n - nX + n - 1$ ($n \ge 2$).
+\begin{enumerate}
+\item Déterminer la multiplicité de $1$ comme racine de $P$ à l'aide des dérivées successives, puis factoriser $P$.
+\item Montrer que $(X - 1)^2$ divise $Q(X)$ dans $\R[X]$.
+\end{enumerate}
+\begin{hint}
+Rappeler qu'un scalaire $a$ est racine de multiplicité au moins $k$ de $P$ si et seulement si $P(a) = P'(a) = \dots = P^{(k-1)}(a) = 0$.
+\end{hint}
+\begin{hint}
+Pour $Q$, calculer simplement $Q(1)$ et $Q'(1)$ ; vérifier si $Q''(1)$ s'annule ou non pour connaître la multiplicité exacte.
+\end{hint}
+\begin{solution}
+1. On reconnaît la formule du binôme : $P(X) = (X - 1)^4$. Par les dérivées successives : $P(1) = P'(1) = P''(1) = P^{(3)}(1) = 0$ et $P^{(4)}(1) = 24 \neq 0$, donc $1$ est racine d'ordre $4$ de $P$.
+2. On a $Q(1) = 1 - n + n - 1 = 0$ et $Q'(X) = n X^{n-1} - n$, donc $Q'(1) = n - n = 0$. Ainsi $1$ est racine au moins double de $Q$, c'est-à-dire $(X - 1)^2 \mid Q(X)$ dans $\R[X]$ (et comme $Q''(1) = n(n-1) \neq 0$, la multiplicité est exactement $2$).
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[Polynômes de Tchebychev et racines dans $]-1, 1[$]
+\meta{id}{ex-capes-poly-3}
+\meta{concours}{capes}
+\meta{chapterid}{capes-ch-04-polynomes}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{difficulty}{4}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-polynomes-racines}
+On définit $(T_n)_{n \in \N}$ dans $\R[X]$ par $T_0 = 1$, $T_1 = X$ et $T_{n+2} = 2X T_{n+1} - T_n$.
+\begin{enumerate}
+\item Montrer que pour tout $n \in \N$ et tout $\theta \in \R$, $T_n(\cos\theta) = \cos(n\theta)$.
+\item Déterminer le degré, le coefficient dominant et toutes les racines de $T_n$ pour $n \ge 1$.
+\item En déduire que $\min_{P \in \R_{n-1}[X]} \sup_{x \in [-1,1]} |x^n - P(x)| = \frac{1}{2^{n-1}}$.
+\end{enumerate}
+\begin{hint}
+Pour 1, utiliser la formule trigonométrique $\cos((n+2)\theta) + \cos(n\theta) = 2\cos\theta \cos((n+1)\theta)$ dans une récurrence double.
+\end{hint}
+\begin{hint}
+Pour 2, résoudre $\cos(n\theta) = 0$ sur $[0, \pi]$ pour trouver $n$ racines distinctes dans $]-1, 1[$.
+\end{hint}
+\begin{hint}
+Pour 3, supposer par l'absurde qu'il existe $Q$ unitaire de degré $n$ tel que $\|Q\|_\infty < \frac{1}{2^{n-1}}$ et étudier les changements de signe de $\tilde{T}_n - Q$ aux $n+1$ points $x_k = \cos(k\pi/n)$ ($0 \le k \le n$).
+\end{hint}
+\begin{solution}
+1. Récurrence immédiate : vrai pour $n=0$ ($1=\cos 0$) et $n=1$ ($\cos\theta=\cos\theta$). Si vrai aux rangs $n$ et $n+1$, $T_{n+2}(\cos\theta) = 2\cos\theta\cos((n+1)\theta) - \cos(n\theta) = \cos((n+2)\theta)$.
+2. Par récurrence, $\deg T_n = n$ et pour $n \ge 1$ le coefficient dominant de $T_n$ est $2^{n-1}$. Les $n$ réels $r_k = \cos\!\left(\frac{(2k+1)\pi}{2n}\right)$ ($0 \le k \le n-1$) sont deux à deux distincts dans $]-1,1[$ et annulent $T_n$ : ce sont toutes les racines (simples) de $T_n$.
+3. Le polynôme unitaire $\tilde{T}_n = 2^{1-n} T_n$ vérifie $\|\tilde{T}_n\|_\infty = 2^{1-n}$ et prend alternativement les valeurs $(-1)^k 2^{1-n}$ aux $n+1$ points $x_k = \cos(k\pi/n)$. Si un polynôme unitaire $Q$ de degré $n$ vérifiait $\|Q\|_\infty < 2^{1-n}$, alors $D = \tilde{T}_n - Q \in \R_{n-1}[X]$ changerait strictement de signe entre $x_k$ et $x_{k+1}$ pour $0 \le k \le n-1$, possédant donc $n$ racines distinctes par le TVI : contradiction avec $\deg D \le n-1$ et $D \neq 0$.
+\end{solution}
+\end{exercise}
+
+% --- capes-ch-08-continuite (Diff 1 + Diff 3) ---
+\begin{exercise}[Point fixe d'une fonction continue sur $[0, 1]$ et corde horizontale]
+\meta{id}{ex-capes-cont-2}
+\meta{concours}{capes}
+\meta{chapterid}{capes-ch-08-continuite}
+\meta{domain}{Analyse}
+\meta{difficulty}{1}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-tvi-bijection}
+Soit $f : [0, 1] \to [0, 1]$ une fonction continue.
+\begin{enumerate}
+\item Démontrer que $f$ admet au moins un point fixe dans $[0, 1]$.
+\item On suppose de plus que $f(0) = f(1)$. Montrer qu'il existe $c \in [0, 1/2]$ tel que $f(c + 1/2) = f(c)$.
+\end{enumerate}
+\begin{hint}
+Pour 1, introduire la fonction auxiliaire $g(x) = f(x) - x$ et évaluer ses signes en $0$ et en $1$.
+\end{hint}
+\begin{hint}
+Pour 2, introduire $h(x) = f(x + 1/2) - f(x)$ sur $[0, 1/2]$ et remarquer que $h(0) + h(1/2) = 0$.
+\end{hint}
+\begin{solution}
+1. La fonction $g(x) = f(x) - x$ est continue sur $[0, 1]$, avec $g(0) = f(0) \ge 0$ et $g(1) = f(1) - 1 \le 0$. D'après le théorème des valeurs intermédiaires, il existe $x_0 \in [0, 1]$ tel que $g(x_0) = 0$, soit $f(x_0) = x_0$.
+2. La fonction $h(x) = f(x + 1/2) - f(x)$ est continue sur $[0, 1/2]$. Or $h(0) = f(1/2) - f(0)$ et $h(1/2) = f(1) - f(1/2) = f(0) - f(1/2) = -h(0)$. Donc $h(0)$ et $h(1/2)$ sont de signes opposés (ou nuls), et le TVI assure l'existence de $c \in [0, 1/2]$ tel que $h(c) = 0$, i.e. $f(c + 1/2) = f(c)$.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[Continuité uniforme d'une fonction continue admettant une limite finie en $+\infty$]
+\meta{id}{ex-capes-cont-3}
+\meta{concours}{capes}
+\meta{chapterid}{capes-ch-08-continuite}
+\meta{domain}{Analyse}
+\meta{difficulty}{3}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-tvi-bijection}
+Soit $f : [0, +\infty[ \to \R$ une fonction continue admettant une limite finie $\ell \in \R$ en $+\infty$.
+Démontrer que $f$ est uniformément continue sur $[0, +\infty[$.
+\begin{hint}
+Pour $\eps > 0$ donné, utiliser la définition de $\lim_{+\infty} f = \ell$ pour trouver un seuil $A > 0$ au-delà duquel $|f(x) - f(y)| < \eps$.
+\end{hint}
+\begin{hint}
+Sur le segment compact $[0, A + 1]$, appliquer le théorème de Heine, puis choisir $\eta = \min(\eta_1, 1)$ afin de couvrir le cas où $x \le A$ et $y > A$ !
+\end{hint}
+\begin{solution}
+Soit $\eps > 0$. Comme $f(x) \to \ell$ en $+\infty$, il existe $A > 0$ tel que pour tout $x \ge A$, $|f(x) - \ell| < \eps / 2$. Ainsi, pour tous $x, y \ge A$, $|f(x) - f(y)| \le |f(x) - \ell| + |f(y) - \ell| < \eps$.
+Sur le segment $[0, A + 1]$, $f$ est continue donc uniformément continue par le théorème de Heine : il existe $\eta_1 > 0$ tel que pour tous $x, y \in [0, A+1]$, $|x - y| \le \eta_1 \implies |f(x) - f(y)| < \eps$.
+Posons $\eta = \min(\eta_1, 1) > 0$. Soient $x, y \in [0, +\infty[$ tels que $|x - y| \le \eta$ :
+\begin{itemize}
+\item si $\min(x, y) \ge A$, alors $x, y \ge A$ donc $|f(x) - f(y)| < \eps$ ;
+\item sinon $\min(x, y) < A$, donc $\max(x, y) \le \min(x, y) + \eta < A + 1$, d'où $x, y \in [0, A + 1]$ et $|f(x) - f(y)| < \eps$.
+\end{itemize}
+Ainsi $f$ est uniformément continue sur $[0, +\infty[$.
+\end{solution}
+\end{exercise}
+
+% --- capes-ch-10-asymptotique-dl (Diff 1 + Diff 3) ---
+\begin{exercise}[Limites classiques et asymptote oblique par développements limités]
+\meta{id}{ex-capes-dl-2}
+\meta{concours}{capes}
+\meta{chapterid}{capes-ch-10-asymptotique-dl}
+\meta{domain}{Analyse}
+\meta{difficulty}{1}
+\meta{examtype}{Écrit}
+\meta{methods}{m-capes-dl-limites}
+\begin{enumerate}
+\item Calculer $\lim_{x \to 0} \frac{e^x - 1 - x - \frac{x^2}{2}}{x - \sin x}$.
+\item Déterminer l'asymptote oblique en $+\infty$ et la position de la courbe par rapport à cette asymptote pour $f(x) = \sqrt{x^2 + x + 1}$.
+\end{enumerate}
+\begin{hint}
+Pour 1, pousser les DL du numérateur et du dénominateur jusqu'au premier terme non nul (ordre $3$).
+\end{hint}
+\begin{hint}
+Pour 2, factoriser par $x > 0$ : $f(x) = x\sqrt{1 + \frac{1}{x} + \frac{1}{x^2}}$, puis effectuer un DL en $u = \frac{1}{x} \to 0$ à l'ordre $2$.
+\end{hint}
+\begin{solution}
+1. En $0$, $e^x - 1 - x - \frac{x^2}{2} = \frac{x^3}{6} + o(x^3)$ et $x - \sin x = \frac{x^3}{6} + o(x^3)$, donc le quotient tend vers $\frac{1/6}{1/6} = 1$.
+2. Pour $x > 0$, posons $u = \frac{1}{x} \to 0^+$. Alors :
+$$f(x) = x\left(1 + u + u^2\right)^{1/2} = x\left(1 + \frac{1}{2}(u + u^2) - \frac{1}{8}u^2 + o(u^2)\right) = x + \frac{1}{2} + \frac{3}{8x} + o\!\left(\frac{1}{x}\right).$$
+La droite $y = x + \frac{1}{2}$ est asymptote oblique en $+\infty$, et comme $\frac{3}{8x} > 0$, la courbe est au-dessus de son asymptote au voisinage de $+\infty$.
+\end{solution}
+\end{exercise}
+
+% --- capes-ch-12-series (Diff 2 + Diff 4) ---
+\begin{exercise}[Nature de séries numériques et développement asymptotique de la série harmonique]
+\meta{id}{ex-capes-ser-2}
+\meta{concours}{capes}
+\meta{chapterid}{capes-ch-12-series}
+\meta{domain}{Analyse}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-nature-serie}
+\begin{enumerate}
+\item Déterminer la nature des séries $\sum_{n \ge 1} \frac{n!}{n^n}$ et $\sum_{n \ge 2} \frac{(-1)^n}{\sqrt{n} + (-1)^n}$.
+\item Montrer que la suite $u_n = \sum_{k=1}^n \frac{1}{k} - \ln n$ converge vers une constante $\gamma \in ]0, 1[$ (constante d'Euler).
+\end{enumerate}
+\begin{hint}
+Pour la première série, appliquer la règle de d'Alembert ; pour la seconde, effectuer un développement asymptotique du terme général en $1/\sqrt{n}$ !
+\end{hint}
+\begin{hint}
+Pour 2, étudier la série télescopique $\sum (u_{n+1} - u_n)$ en développant $\ln(1 + 1/n)$ à l'ordre $2$.
+\end{hint}
+\begin{solution}
+1. Pour $a_n = \frac{n!}{n^n} > 0$, $\frac{a_{n+1}}{a_n} = \frac{1}{(1 + 1/n)^n} \to \frac{1}{e} < 1$, donc $\sum a_n$ converge par d'Alembert.
+Pour $b_n = \frac{(-1)^n}{\sqrt{n} + (-1)^n} = \frac{(-1)^n}{\sqrt{n}} \cdot \frac{1}{1 + \frac{(-1)^n}{\sqrt{n}}} = \frac{(-1)^n}{\sqrt{n}} - \frac{1}{n} + O\!\left(\frac{1}{n^{3/2}}\right)$. La série $\sum \frac{(-1)^n}{\sqrt{n}}$ converge (CSSA), $\sum O(n^{-3/2})$ converge absolument, mais $\sum \frac{-1}{n}$ diverge : ainsi $\sum b_n$ diverge ! (Piège classique : on ne peut pas remplacer une série à termes non constants en signe par son équivalent $\frac{(-1)^n}{\sqrt{n}}$.)
+2. On a $u_{n+1} - u_n = \frac{1}{n+1} - \ln\!\left(1 + \frac{1}{n}\right) = \left(\frac{1}{n} - \frac{1}{n^2} + o(n^{-2})\right) - \left(\frac{1}{n} - \frac{1}{2n^2} + o(n^{-2})\right) \sim -\frac{1}{2n^2}$. La série $\sum (u_{n+1} - u_n)$ converge donc absolument, ce qui prouve la convergence de $(u_n)$ vers $\gamma \in \R$.
+\end{solution}
+\end{exercise}
+
+% --- capes-ch-13-integrales-impropres (Diff 2) ---
+\begin{exercise}[Intégrales impropres à paramètre et comparaison]
+\meta{id}{ex-capes-intimp-2}
+\meta{concours}{capes}
+\meta{chapterid}{capes-ch-13-integrales-impropres}
+\meta{domain}{Analyse}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-integrale-impropre}
+Étudier la convergence des intégrales impropres suivantes selon $\alpha \in \R$ :
+$$I(\alpha) = \int_0^{+\infty} \frac{\sin t}{t^\alpha}\,dt \qquad (\text{convergence absolue}), \qquad J = \int_0^1 \frac{\ln t}{\sqrt{1 - t}}\,dt.$$
+\begin{hint}
+Pour $I(\alpha)$, couper en $t = 1$ et étudier séparément le voisinage de $0^+$ (équivalent $|\sin t|/t^\alpha \sim t^{1-\alpha}$) et le voisinage de $+\infty$.
+\end{hint}
+\begin{hint}
+Pour $J$, tester la convergence en $0^+$ (comparaison à $t^{-1/2}$) et en $1^-$ (équivalent $\ln t \sim t - 1$), puis calculer $J$ via $u = \sqrt{1 - t}$.
+\end{hint}
+\begin{solution}
+Pour $I(\alpha)$ en convergence absolue : en $0^+$, $\frac{|\sin t|}{t^\alpha} \sim t^{1-\alpha}$, intégrable ssi $\alpha - 1 < 1$, i.e. $\alpha < 2$. En $+\infty$, si $\alpha > 1$, $\frac{|\sin t|}{t^\alpha} \le \frac{1}{t^\alpha}$ qui est intégrable ; si $\alpha \le 1$, comme $|\sin t| \ge \sin^2 t = \frac{1 - \cos(2t)}{2}$, on minore sur $[k\pi, (k+1)\pi]$ et l'intégrale diverge. Ainsi $I(\alpha)$ converge absolument ssi $1 < \alpha < 2$.
+Pour $J$ : $t \mapsto \frac{\ln t}{\sqrt{1-t}}$ est continue sur $]0, 1[$. En $0^+$, $\frac{\ln t}{\sqrt{1-t}} \sim \ln t = o(t^{-1/2})$ (intégrable). En $1^-$, $\frac{\ln t}{\sqrt{1-t}} \sim -\sqrt{1-t} \to 0$ (faussement impropre). Donc $J$ converge. Avec $u = \sqrt{1-t}$ ($t = 1-u^2$, $dt = -2u\,du$) : $J = 2\int_0^1 \ln(1 - u^2)\,du = 2\int_0^1 (\ln(1-u) + \ln(1+u))\,du = 4(\ln 2 - 1)$.
+\end{solution}
+\end{exercise}
+
+% --- capes-ch-14-equadiff (Diff 1 + Diff 3) ---
+\begin{exercise}[Équation différentielle linéaire d'ordre 1 et raccordement en $0$]
+\meta{id}{ex-capes-ed-2}
+\meta{concours}{capes}
+\meta{chapterid}{capes-ch-14-equadiff}
+\meta{domain}{Analyse}
+\meta{difficulty}{3}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-equadiff-varconst}
+Résoudre sur $]-\infty, 0[$, sur $]0, +\infty[$, puis sur $\R$ tout entier l'équation différentielle :
+$$(E) : \quad x y'(x) - 2 y(x) = x^3 e^x.$$
+\begin{hint}
+Sur chaque intervalle ne contenant pas $0$, diviser par $x$ pour mettre l'équation sous forme normalisée $y' - \frac{2}{x}y = x^2 e^x$.
+\end{hint}
+\begin{hint}
+Résoudre l'équation homogène ($y_h(x) = C x^2$), trouver une solution particulière par variation de la constante, puis étudier la continuité et la dérivabilité en $0$ du raccordement $(C_-, C_+)$.
+\end{hint}
+\begin{solution}
+Sur $I_+ = ]0, +\infty[$ et $I_- = ]-\infty, 0[$, l'équation homogène $y' = \frac{2}{x}y$ a pour solutions $y_h(x) = C x^2$ ($C \in \R$).
+En posant $y(x) = C(x) x^2$, on obtient $C'(x) x^3 = x^3 e^x$, soit $C'(x) = e^x$ et $C(x) = e^x + K$.
+Ainsi sur $I_+$, $y(x) = x^2(e^x + K_+)$, et sur $I_-$, $y(x) = x^2(e^x + K_-)$.
+Raccordement en $0$ : toute telle fonction prolongée par $y(0) = 0$ est continue en $0$. De plus, $\frac{y(x) - y(0)}{x} = x(e^x + K_\pm) \xrightarrow[x \to 0^\pm]{} 0$, donc $y$ est dérivable en $0$ avec $y'(0) = 0$, et $0 \cdot y'(0) - 2y(0) = 0 = 0^3 e^0$. L'espace des solutions sur $\R$ est donc de dimension $2$ (paramétré par $(K_-, K_+) \in \R^2$) !
+\end{solution}
+\end{exercise}
+
+% --- capes-ch-15-geometrie (Diff 1 + Diff 2) ---
+\begin{exercise}[Orthocentre, droite d'Euler et projeté orthogonal dans l'espace]
+\meta{id}{ex-capes-geom-2}
+\meta{concours}{capes}
+\meta{chapterid}{capes-ch-15-geometrie}
+\meta{domain}{Géométrie}
+\meta{difficulty}{1}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-geom-distance-proj}
+Dans l'espace euclidien $\R^3$ muni de sa base orthonormée canonique, on considère les points $A(1, 0, 1)$, $B(2, 1, 0)$, $C(0, 2, 1)$ et $M(3, 3, 4)$.
+\begin{enumerate}
+\item Montrer que $A, B, C$ définissent un plan $P$ et déterminer une équation cartésienne de $P$.
+\item Calculer la distance $d(M, P)$ et les coordonnées du projeté orthogonal $H$ de $M$ sur $P$.
+\end{enumerate}
+\begin{hint}
+Calculer le produit vectoriel $\vec{n} = \overrightarrow{AB} \wedge \overrightarrow{AC}$ : s'il est non nul, il fournit directement un vecteur normal au plan $P$.
+\end{hint}
+\begin{hint}
+Écrire $\overrightarrow{MH} = t \vec{n}$ et déterminer $t$ en substituant $H = M + t\vec{n}$ dans l'équation cartésienne de $P$.
+\end{hint}
+\begin{solution}
+1. On a $\overrightarrow{AB} = (1, 1, -1)$ et $\overrightarrow{AC} = (-1, 2, 0)$. Leur produit vectoriel vaut $\vec{n} = \overrightarrow{AB} \wedge \overrightarrow{AC} = (2, 1, 3) \neq \vec{0}$, donc $A, B, C$ ne sont pas alignés. Le plan $P$ a pour équation $2(x-1) + 1(y-0) + 3(z-1) = 0$, soit $2x + y + 3z - 5 = 0$.
+2. On a $\|\vec{n}\| = \sqrt{4 + 1 + 9} = \sqrt{14}$, donc :
+$$d(M, P) = \frac{|2(3) + 3 + 3(4) - 5|}{\sqrt{14}} = \frac{16}{\sqrt{14}} = \frac{8\sqrt{14}}{7}.$$
+Le projeté $H = M + t\vec{n}$ vérifie $2(3+2t) + (3+t) + 3(4+3t) - 5 = 0 \iff 14t + 16 = 0 \iff t = -\frac{8}{7}$, d'où $H = \left(\frac{5}{7},\, \frac{13}{7},\, \frac{4}{7}\right)$.
+\end{solution}
+\end{exercise}
+
+% --- capes-ch-16-probas-discretes (Diff 2 + Diff 3) ---
+\begin{exercise}[Minimum de deux lois géométriques indépendantes]
+\meta{id}{ex-capes-prob-2}
+\meta{concours}{capes}
+\meta{chapterid}{capes-ch-16-probas-discretes}
+\meta{domain}{Probabilités \& Statistiques}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-va-discrete,m-capes-bayes-totales}
+Soient $X \sim \mathcal{G}(p)$ et $Y \sim \mathcal{G}(q)$ deux variables aléatoires indépendantes à valeurs dans $\N^*$ ($p, q \in ]0, 1[$).
+\begin{enumerate}
+\item Déterminer la loi de $Z = \min(X, Y)$ en calculant $\mathbb{P}(Z > k)$ pour $k \in \N$.
+\item Calculer $\mathbb{P}(X = Y)$ et $\mathbb{P}(X < Y)$.
+\end{enumerate}
+\begin{hint}
+Utiliser l'équivalence $\{ \min(X, Y) > k \} = \{ X > k \} \cap \{ Y > k \}$ et l'indépendance de $X$ et $Y$.
+\end{hint}
+\begin{hint}
+Pour 2, décomposer l'événement $\{X = Y\}$ selon le système complet d'événements $(\{X = k\})_{k \ge 1}$ et sommer une série géométrique.
+\end{hint}
+\begin{solution}
+1. Pour $k \in \N$, $\mathbb{P}(X > k) = (1-p)^k$ et $\mathbb{P}(Y > k) = (1-q)^k$. Par indépendance :
+$$\mathbb{P}(Z > k) = \mathbb{P}(X > k)\mathbb{P}(Y > k) = \bigl((1-p)(1-q)\bigr)^k = (1 - r)^k,$$
+où $r = 1 - (1-p)(1-q) = p + q - pq \in ]0, 1[$. Donc $Z \sim \mathcal{G}(p + q - pq)$.
+2. Par indépendance et $\sigma$-additivité :
+$$\mathbb{P}(X = Y) = \sum_{k=1}^{+\infty} \mathbb{P}(X = k)\mathbb{P}(Y = k) = pq \sum_{k=1}^{+\infty} \bigl((1-p)(1-q)\bigr)^{k-1} = \frac{pq}{p + q - pq}.$$
+De même, $\mathbb{P}(X < Y) = \sum_{k=1}^{+\infty} \mathbb{P}(X = k)\mathbb{P}(Y > k) = p \sum_{k=1}^{+\infty} (1-p)^{k-1}(1-q)^k = \frac{p(1-q)}{p + q - pq}$.
+\end{solution}
+\end{exercise}
+
+% --- capes-ch-17-densite-stats (Diff 1 + Diff 3) ---
+\begin{exercise}[Loi exponentielle sans mémoire et intervalle de confiance asymptotique]
+\meta{id}{ex-capes-dens-2}
+\meta{concours}{capes}
+\meta{chapterid}{capes-ch-17-densite-stats}
+\meta{domain}{Probabilités \& Statistiques}
+\meta{difficulty}{1}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-loi-densite}
+\begin{enumerate}
+\item Soit $T \sim \mathcal{E}(\lambda)$ ($\lambda > 0$). Montrer que pour tous $s, t \ge 0$, $\mathbb{P}(T > s + t \mid T > s) = \mathbb{P}(T > t)$, puis calculer la demi-vie $m$ telle que $\mathbb{P}(T > m) = \frac{1}{2}$.
+\item On observe $n = 400$ tirages indépendants de Bernoulli de paramètre inconnu $p$ donnant $220$ succès. Construire un intervalle de confiance asymptotique de $p$ au niveau de confiance $95\,\%$ (avec $u_{0,975} \approx 1{,}96$).
+\end{enumerate}
+\begin{hint}
+Rappeler que pour $T \sim \mathcal{E}(\lambda)$, $\mathbb{P}(T > t) = e^{-\lambda t}$ pour tout $t \ge 0$.
+\end{hint}
+\begin{hint}
+Pour 2, utiliser le théorème central limite donnant $\frac{\hat{p}_n - p}{\sqrt{\hat{p}_n(1-\hat{p}_n)/n}} \xrightarrow{\mathcal{L}} \mathcal{N}(0, 1)$, ou la majoration conservatrice $\frac{1}{\sqrt{n}}$.
+\end{hint}
+\begin{solution}
+1. $\mathbb{P}(T > s + t \mid T > s) = \frac{\mathbb{P}(T > s + t)}{\mathbb{P}(T > s)} = \frac{e^{-\lambda(s+t)}}{e^{-\lambda s}} = e^{-\lambda t} = \mathbb{P}(T > t)$. La médiane $m$ vérifie $e^{-\lambda m} = \frac{1}{2}$, d'où $m = \frac{\ln 2}{\lambda}$.
+2. Ici $\hat{p} = \frac{220}{400} = 0{,}55$ et $\sqrt{\frac{\hat{p}(1-\hat{p})}{n}} = \sqrt{\frac{0{,}55 \times 0{,}45}{400}} \approx 0{,}02487$. L'intervalle de confiance asymptotique à $95\,\%$ est $\left[0{,}55 - 1{,}96 \times 0{,}02487;\; 0{,}55 + 1{,}96 \times 0{,}02487\right] \approx [0{,}501;\; 0{,}599]$ (ou $[0{,}50;\; 0{,}60]$ avec la borne conservatrice $\pm \frac{1}{\sqrt{n}} = \pm 0{,}05$).
+\end{solution}
+\end{exercise}
+
+% --- capes-ch-18-graphes-algo (Diff 2 + Diff 4) ---
+\begin{exercise}[Chaîne de Markov à deux états et convergence géométrique]
+\meta{id}{ex-capes-graph-2}
+\meta{concours}{capes}
+\meta{chapterid}{capes-ch-18-graphes-algo}
+\meta{domain}{Algorithmique \& Graphes}
+\meta{difficulty}{2}
+\meta{examtype}{Écrit & Oral}
+\meta{methods}{m-capes-markov-graphes}
+Soit $P = \begin{pmatrix} 1 - a & a \\ b & 1 - b \end{pmatrix}$ la matrice de transition d'une chaîne de Markov sur $\{1, 2\}$ avec $a, b \in ]0, 1[$.
+\begin{enumerate}
+\item Déterminer les valeurs propres de $P$ et l'unique probabilité stationnaire $\pi = (\pi_1, \pi_2)$.
+\item Calculer $P^n$ pour tout $n \in \N$ et montrer que $P^n \xrightarrow[n\to+\infty]{} \begin{pmatrix} \pi_1 & \pi_2 \\ \pi_1 & \pi_2 \end{pmatrix}$.
+\end{enumerate}
+\begin{hint}
+La somme des coefficients de chaque ligne vaut $1$, donc $1$ est valeur propre de $P$ ; obtenir la seconde valeur propre directement par la trace $\tr(P) = 2 - a - b$.
+\end{hint}
+\begin{hint}
+Résoudre $\pi P = \pi$ avec $\pi_1 + \pi_2 = 1$, puis décomposer $P = \Pi + (1 - a - b)(I_2 - \Pi)$ où $\Pi$ est la matrice limite (vérifier $\Pi^2 = \Pi$).
+\end{hint}
+\begin{solution}
+1. Les valeurs propres de $P$ sont $\lambda_1 = 1$ et $\lambda_2 = \tr(P) - 1 = 1 - a - b \in ]-1, 1[$ (car $0 < a+b < 2$).
+L'équation $\pi P = \pi$ se réduit à $-a\pi_1 + b\pi_2 = 0$, et avec $\pi_1 + \pi_2 = 1$ on trouve $\pi = \left(\frac{b}{a+b},\; \frac{a}{a+b}\right)$.
+2. Posons $\Pi = \frac{1}{a+b}\begin{pmatrix} b & a \\ b & a \end{pmatrix}$. On vérifie directement $\Pi^2 = \Pi$ et $P = \Pi + (1 - a - b)(I_2 - \Pi)$ avec $\Pi(I_2 - \Pi) = 0$. Par récurrence immédiate :
+$$P^n = \Pi + (1 - a - b)^n (I_2 - \Pi).$$
+Comme $|1 - a - b| < 1$, $(1 - a - b)^n \to 0$, d'où $P^n \to \Pi$ à vitesse géométrique.
+\end{solution}
+\end{exercise}
+
+\end{document}

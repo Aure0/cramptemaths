@@ -65,6 +65,15 @@ convergent uniformément vers $f$ (preuve probabiliste via l'inégalité de Bien
 \end{enumerate}
 \end{theorem}
 
+\begin{counterexample}[Interversions limite/intégrale/dérivée et Dini]
+\begin{itemize}
+\item \textbf{Convergence uniforme sur $\R_+$ ne suffit pas pour intervertir $\lim$ et $\int$ :} $f_n = \frac{1}{n}\mathbf{1}_{[0, n]}$ converge uniformément vers $0$ sur $\R_+$ ($\|f_n\|_\infty = 1/n \to 0$), mais $\int_0^{+\infty} f_n = 1 \not\to 0$.
+\item \textbf{Convergence uniforme de $(f_n)$ n’implique pas convergence de $(f_n')$ :} $f_n(x) = \frac{\sin(nx)}{n}$ converge uniformément vers $0$ sur $\R$, mais $f_n'(x) = \cos(nx)$ diverge en presque tout point.
+\item \textbf{Échec du théorème de Dini si la limite n’est pas continue :} $f_n(x) = x^n$ décroît simplement vers $\mathbf{1}_{\{1\}}$ sur le compact $[0,1]$, sans convergence uniforme.
+\item \textbf{Convergence uniforme sans convergence normale :} $\sum_{n \ge 1} \frac{(-1)^n}{n + x^2}$ converge uniformément sur $\R$ (CSSA), mais $\sup_{x \in \R} \frac{1}{n + x^2} = \frac{1}{n}$ diverge.
+\end{itemize}
+\end{counterexample}
+
 \begin{jury}[Point de vigilance du jury]
 Sur un intervalle \textbf{non borné} (ex. $\R_+$), la convergence uniforme ne permet \textbf{pas} d'intervertir limite et intégrale (contre-exemple : $f_n(x) = \frac{1}{n}\mathbf{1}_{[0, n]}(x)$ converge uniformément vers $0$ mais $\int_0^{+\infty} f_n = 1$ !). Il faut alors le théorème de convergence dominée.
 \end{jury}

@@ -76,6 +76,14 @@ $$\E(AX + b) = A\E(X) + b, \qquad \Sigma_{AX + b} = A \Sigma_X {}^t A.$$
 Un vecteur aléatoire $X = {}^t(X_1, \dots, X_d)$ est dit gaussien si toute combinaison linéaire $\sum_{i=1}^d a_i X_i$ suit une loi normale (éventuellement dégénérée). Sa loi est entièrement déterminée par $(m, \Sigma_X)$, de fonction caractéristique $\varphi_X(u) = \exp\bigl(i\,{}^t u m - \frac{1}{2}\,{}^t u \Sigma_X u\bigr)$. Dans un vecteur gaussien, les composantes $X_1, \dots, X_d$ sont indépendantes si et seulement si $\Sigma_X$ est diagonale.
 \end{proposition}
 
+\begin{counterexample}[Irréductibilité, apériodicité et récurrence nulle]
+\begin{itemize}
+\item \textbf{Chaîne réductible (non-unicité de la loi stationnaire) :} pour $P = I_2$, toute loi $(p, 1-p)$ sur $\{1, 2\}$ est invariante.
+\item \textbf{Chaîne irréductible périodique (non-convergence de $P^n$) :} pour $P = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$, $\pi = (1/2, 1/2)$ est l’unique loi stationnaire, mais $P^{2k} = I_2$ et $P^{2k+1} = P$ ne converge pas !
+\item \textbf{Chaîne irréductible récurrente sans probabilité invariante (espace infini) :} la marche aléatoire symétrique sur $\Z$ est irréductible et récurrente nulle (temps moyen de retour infini) : toute mesure invariante est proportionnelle à la mesure de comptage, de masse totale infinie.
+\end{itemize}
+\end{counterexample}
+
 \begin{jury}[Passerelle Lycée / Supérieur très appréciée à l'oral]
 Les chaînes de Markov à 2 ou 3 états figurent explicitement en Terminale Maths Expertes ! À l'oral de l'Agrégation interne, coupler un exemple accessible de graphe probabiliste (météo, marche aléatoire d'Ehrenfest) avec l'étude spectrale (norme $\|\cdot\|_\infty$, rayon spectral, réduction de $P$) est une valeur sûre.
 \end{jury}

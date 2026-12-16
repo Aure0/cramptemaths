@@ -82,6 +82,14 @@ $$\Phi : \Orth_n(\R) \times \mathcal{S}_n^{++}(\R) \longrightarrow \GL_n(\R), \q
 est un homéomorphisme. En particulier, toute matrice $M \in \GL_n(\R)$ s'écrit de manière unique $M = OS$ avec $O \in \Orth_n(\R)$ et $S \in \mathcal{S}_n^{++}(\R)$, où $S = \sqrt{{}^t M M}$ et $O = M S^{-1}$.
 \end{theorem}
 
+\begin{counterexample}[Non-surjectivité de $\exp$ sur $\GL_n^+(\R)$ et non-commutativité]
+\begin{itemize}
+\item \textbf{$\exp : \M_n(\R) \to \GL_n^+(\R)$ n’est PAS surjective dès $n \ge 2$ :} la matrice $M = \begin{pmatrix} -1 & 1 \\ 0 & -1 \end{pmatrix} \in \GL_2^+(\R)$ (ou $\operatorname{diag}(-1, -2)$) n’est l’exponentielle d’aucune matrice réelle ! En effet, toute valeur propre réelle négative d’une exponentielle réelle $e^A$ doit apparaître dans des blocs de Jordan en nombre pair.
+\item \textbf{Échec de $\exp(A+B) = \exp(A)\exp(B)$ sans commutation :} pour $A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$ et $B = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}$, $e^A e^B = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$ n’est même pas symétrique, alors que $A+B$ est symétrique donc $e^{A+B}$ l’est !
+\item \textbf{$\SL_n(\R)$ n’est pas compact ($n \ge 2$) :} les matrices $\operatorname{diag}(k, 1/k, 1, \dots, 1)$ appartiennent à $\SL_n(\R)$ mais sont de norme non bornée.
+\end{itemize}
+\end{counterexample}
+
 \begin{jury}[Piège classique sur $\exp(A+B)$]
 Ne jamais écrire $\exp(A+B) = \exp(A)\exp(B)$ sans vérifier explicitement que $A$ et $B$ commutent ! En revanche, dans la décomposition de Dunford $A = D + N$ ($D$ diagonalisable, $N$ nilpotente, $DN = ND$), la commutation est garantie et donne $\exp(A) = \exp(D)\sum_{k=0}^{n-1} \frac{N^k}{k!}$.
 \end{jury}

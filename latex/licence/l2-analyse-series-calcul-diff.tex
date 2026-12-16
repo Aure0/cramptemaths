@@ -55,6 +55,14 @@ Par comparaison série-intégrale appliquée à $t \mapsto \frac{1}{t}$, on obti
 Pour $x > 0$, posons $F(x) = \int_0^{+\infty} e^{-xt}\frac{\sin t}{t}\,dt$. Sur $[a, +\infty[$ ($a > 0$), $\left|\frac{\partial}{\partial x}\!\left(e^{-xt}\frac{\sin t}{t}\right)\right| = |e^{-xt}\sin t| \le e^{-at} \in L^1(\R_+)$. Donc $F$ est $\mathcal{C}^1$ sur $\R_+^*$ et $F'(x) = -\int_0^{+\infty} e^{-xt}\sin t\,dt = -\frac{1}{1 + x^2}$. Comme $F(x) \to 0$ en $+\infty$, on obtient $F(x) = \frac{\pi}{2} - \arctan x$, puis par continuité en $0^+$ (IPP), $\int_0^{+\infty} \frac{\sin t}{t}\,dt = \frac{\pi}{2}$.
 \end{example}
 
+\begin{counterexample}[Séries et calcul différentiel L2 : hypothèses critiques]
+\begin{itemize}
+\item \textbf{Terme général nul à l’infini $\not\Rightarrow$ série convergente :} $\sum \frac{1}{n} = +\infty$ bien que $\frac{1}{n} \to 0$.
+\item \textbf{Dérivées directionnelles toutes nulles sans continuité :} $f(x,y) = \frac{x^2 y}{x^4 + y^2}$ ($f(0,0)=0$) admet une dérivée directionnelle nulle dans chaque direction en $(0,0)$, mais $f(t, t^2) = \frac{1}{2} \not\to 0$.
+\item \textbf{Échec de Schwarz sans classe $\mathcal{C}^2$ :} $f(x,y) = xy\frac{x^2 - y^2}{x^2 + y^2}$ ($f(0,0)=0$) vérifie $\partial_{xy} f(0,0) = -1 \neq 1 = \partial_{yx} f(0,0)$.
+\end{itemize}
+\end{counterexample}
+
 \begin{jury}[Vigilance du jury en analyse L2]
 Ne jamais appliquer le théorème d'équivalence des séries à termes positifs à une série qui change de signe ! Contre-exemple classique : $u_n = \frac{(-1)^n}{\sqrt{n}} + \frac{1}{n}$ vérifie $u_n \sim \frac{(-1)^n}{\sqrt{n}}$ (série convergente par Leibniz), mais $\sum u_n$ diverge car c'est la somme d'une série convergente et de la série harmonique divergente.
 \end{jury}

@@ -67,6 +67,10 @@ e^x &= 1 + x + \frac{x^2}{2!} + \dots + \frac{x^n}{n!} + o(x^n) \\
 \end{align*}
 \end{proposition}
 
+\begin{example}[Limite et position par rapport à la tangente via DL]
+En $0$, $\tan x = x + \frac{x^3}{3} + o(x^3)$ et $\sin x = x - \frac{x^3}{6} + o(x^3)$, d’où $\tan x - \sin x = \frac{x^3}{2} + o(x^3)$ et $\lim_{x\to 0} \frac{\tan x - \sin x}{x^3} = \frac{1}{2}$. De même, $\ln(1+x) = x - \frac{x^2}{2} + o(x^2)$ prouve que la courbe est localement sous sa tangente $y = x$ au voisinage de $0$.
+\end{example}
+
 \begin{jury}[Point de vigilance du jury]
 On peut toujours \textbf{primitiver} un DL terme à terme (ce qui augmente l'ordre de $1$), mais on ne peut \textbf{pas dériver} un DL sans savoir a priori que $f'$ possède un DL (par exemple si $f$ est $\mathcal{C}^n$). Contre-exemple : $f(x) = x^3 \sin(1/x^2)$ admet le $\mathrm{DL}_2(0)$ $f(x) = 0 + o(x^2)$ mais $f'(x)$ n'a même pas de limite en $0$.
 \end{jury}

@@ -65,10 +65,12 @@ En sommant sur $k = 1, \dots, n$, on obtient $\left(\min_k d_k\right) \|x\|_1 \l
 Soit $u : (E, \|\cdot\|_E) \to (F, \|\cdot\|_F)$ linéaire. Sont équivalentes : (1) $u$ est continue sur $E$ ; (2) $u$ est continue en $0$ ; (3) $\exists C \ge 0,\; \forall x \in E,\; \|u(x)\|_F \le C\|x\|_E$ ; (4) $u$ est lipschitzienne.
 \end{statement}
 \begin{proof}
-\begin{step}[Cycle d'implications]
-$(4) \implies (1) \implies (2)$ est trivial.
-$(2) \implies (3)$ : par continuité en $0$ avec $\varepsilon = 1$, il existe $\eta > 0$ tel que $\|h\|_E \le \eta \implies \|u(h)\|_F \le 1$. Pour tout $x \in E \setminus \{0\}$, $h = \frac{\eta}{\|x\|_E} x$ a pour norme $\eta$, donc $\|u(h)\|_F \le 1$, soit $\|u(x)\|_F \le \frac{1}{\eta}\|x\|_E$.
-$(3) \implies (4)$ : par linéarité, $\|u(x) - u(y)\|_F = \|u(x - y)\|_F \le C\|x - y\|_E$.
+\begin{step}[Implications directes et majoration depuis la continuité en $0$]
+Les implications $(4) \implies (1) \implies (2)$ sont immédiates.
+Supposons $(2)$ : par continuité de $u$ en $0$ avec $\varepsilon = 1$, il existe $\eta > 0$ tel que $\|h\|_E \le \eta \implies \|u(h)\|_F \le 1$. Pour tout $x \in E \setminus \{0\}$, le vecteur $h = \frac{\eta}{\|x\|_E} x$ vérifie $\|h\|_E = \eta$, donc $\|u(h)\|_F \le 1$. Par homogénéité de $u$ et de la norme, on obtient $\|u(x)\|_F \le \frac{1}{\eta}\|x\|_E$ (inégalité triviale pour $x = 0$), ce qui donne $(3)$ avec $C = \frac{1}{\eta}$.
+\end{step}
+\begin{step}[De la majoration au caractère lipschitzien]
+Supposons $(3)$ : pour tous $x, y \in E$, la linéarité de $u$ donne $\|u(x) - u(y)\|_F = \|u(x - y)\|_F \le C\|x - y\|_E$, donc $u$ est $C$-lipschitzienne, ce qui établit $(4)$ et boucle le cycle d'équivalences.
 \end{step}
 \end{proof}
 \begin{jury}
@@ -164,10 +166,13 @@ $(x_n)$ est donc de Cauchy dans l'espace complet $E$, donc converge vers $\ell \
 Toute application continue $f : (K, d) \to (F, \delta)$ d'un espace métrique compact dans un espace métrique est uniformément continue.
 \end{statement}
 \begin{proof}
-\begin{step}[Preuve séquentielle par l'absurde]
-Supposons qu'il existe $\varepsilon_0 > 0$ et deux suites $(x_n), (y_n)$ de $K$ telles que $d(x_n, y_n) < \frac{1}{n}$ et $\delta(f(x_n), f(y_n)) \ge \varepsilon_0$.
-Par compacité séquentielle de $K$, il existe une sous-suite $x_{\varphi(n)} \to a \in K$. Comme $d(y_{\varphi(n)}, a) \le d(y_{\varphi(n)}, x_{\varphi(n)}) + d(x_{\varphi(n)}, a) \to 0$, on a aussi $y_{\varphi(n)} \to a$.
-Par continuité de $f$ en $a$, $\delta(f(x_{\varphi(n)}), f(y_{\varphi(n)})) \to \delta(f(a), f(a)) = 0$, contradiction !
+\begin{step}[Mise en place par l'absurde et extraction]
+Supposons par l'absurde que $f$ ne soit pas uniformément continue sur $K$. Il existe alors $\varepsilon_0 > 0$ et deux suites $(x_n), (y_n)$ de $K$ telles que, pour tout $n \ge 1$, $d(x_n, y_n) < \frac{1}{n}$ et $\delta(f(x_n), f(y_n)) \ge \varepsilon_0$.
+Par compacité séquentielle de l'espace métrique $K$, on peut extraire une sous-suite $(x_{\varphi(n)})$ convergeant vers un point $a \in K$.
+\end{step}
+\begin{step}[Limite commune et contradiction par continuité]
+Par inégalité triangulaire, $d(y_{\varphi(n)}, a) \le d(y_{\varphi(n)}, x_{\varphi(n)}) + d(x_{\varphi(n)}, a) < \frac{1}{\varphi(n)} + d(x_{\varphi(n)}, a) \to 0$, donc $(y_{\varphi(n)})$ converge aussi vers $a$.
+Par continuité de $f$ en $a$, $f(x_{\varphi(n)}) \to f(a)$ et $f(y_{\varphi(n)}) \to f(a)$, d'où $\delta(f(x_{\varphi(n)}), f(y_{\varphi(n)})) \to 0$, contredisant $\delta(f(x_{\varphi(n)}), f(y_{\varphi(n)})) \ge \varepsilon_0$.
 \end{step}
 \end{proof}
 \begin{jury}
@@ -216,10 +221,13 @@ La suite $(B_n)$ est une suite décroissante de fermés non vides dont le diamè
 Si $(A_i)_{i \in I}$ est un système complet d'événements de probabilités non nulles et $B$ un événement, alors $\P(B) = \sum_{i \in I} \P(A_i)\P_{A_i}(B)$. Si de plus $\P(B) > 0$, $\P_B(A_k) = \frac{\P(A_k)\P_{A_k}(B)}{\sum_{i \in I} \P(A_i)\P_{A_i}(B)}$.
 \end{statement}
 \begin{proof}
-\begin{step}[Partition de $B$ et définition du conditionnement]
-Comme $(A_i)_{i \in I}$ partitionne $\Omega$, les événements $(B \cap A_i)_{i \in I}$ sont deux à deux incompatibles et de réunion $B$.
-Par $\sigma$-additivité de $\P$, $\P(B) = \sum_{i \in I} \P(B \cap A_i) = \sum_{i \in I} \P(A_i)\P_{A_i}(B)$.
-Si $\P(B) > 0$, par symétrie de $A_k \cap B$, $\P_B(A_k) = \frac{\P(A_k \cap B)}{\P(B)} = \frac{\P(A_k)\P_{A_k}(B)}{\sum_{i \in I} \P(A_i)\P_{A_i}(B)}$.
+\begin{step}[Formule des probabilités totales par partition de $B$]
+Comme $(A_i)_{i \in I}$ est un système complet d'événements, les événements $(B \cap A_i)_{i \in I}$ sont deux à deux incompatibles et leur réunion vaut $B$. Par $\sigma$-additivité de $\P$ et définition de la probabilité conditionnelle ($\P(A_i) > 0$) :
+$$\P(B) = \sum_{i \in I} \P(B \cap A_i) = \sum_{i \in I} \P(A_i)\P_{A_i}(B).$$
+\end{step}
+\begin{step}[Formule de Bayes par symétrie de l'intersection]
+Si de plus $\P(B) > 0$, la symétrie de $A_k \cap B = B \cap A_k$ donne $\P(B)\P_B(A_k) = \P(A_k \cap B) = \P(A_k)\P_{A_k}(B)$. En divisant par $\P(B)$ et en remplaçant le dénominateur par la formule des probabilités totales :
+$$\P_B(A_k) = \frac{\P(A_k)\P_{A_k}(B)}{\sum_{i \in I} \P(A_i)\P_{A_i}(B)}.$$
 \end{step}
 \end{proof}
 \begin{jury}
@@ -357,9 +365,13 @@ Le minimum est atteint de façon unique pour $c = 0$ (donc $b = \bar{y} - a\bar{
 Dans tout graphe simple non orienté $G = (V, E)$, $\sum_{v \in V} \deg(v) = 2|E|$. En particulier, le nombre de sommets de degré impair est pair.
 \end{statement}
 \begin{proof}
-\begin{step}[Double comptage des incidences]
-Comptons le nombre de couples $(v, e) \in V \times E$ tels que $v$ soit une extrémité de $e$. En sommant sur les sommets $v \in V$, on obtient $\sum_{v \in V} \deg(v)$ ; en sommant sur les arêtes $e \in E$ (chacune ayant exactement $2$ extrémités), on obtient $2|E|$.
-Réduite modulo $2$, l'égalité montre que le nombre de sommets de degré impair est pair.
+\begin{step}[Double comptage des couples d'incidence]
+Considérons l'ensemble $I = \{(v, e) \in V \times E \mid v \text{ est une extrémité de } e\}$.
+En regroupant par sommets, chaque $v \in V$ appartient à exactement $\deg(v)$ arêtes, donc $|I| = \sum_{v \in V} \deg(v)$.
+En regroupant par arêtes, chaque arête $e \in E$ d'un graphe simple possède exactement $2$ extrémités distinctes, donc $|I| = 2|E|$, d'où $\sum_{v \in V} \deg(v) = 2|E|$.
+\end{step}
+\begin{step}[Parité du nombre de sommets de degré impair]
+Séparons la somme selon la parité des degrés : $\sum_{\deg(v) \text{ pair}} \deg(v) + \sum_{\deg(v) \text{ impair}} \deg(v) = 2|E|$. En réduisant modulo $2$, on obtient le nombre de sommets de degré impair congru à $0 \pmod{2}$, donc ce nombre est pair.
 \end{step}
 \end{proof}
 \begin{jury}
@@ -462,12 +474,14 @@ Comme les termes sont positifs, par convergence monotone (ou Abel radial), $\lim
 Si $X$ et $Y$ sont indépendantes de densités $f_X$ et $f_Y$, alors $X + Y$ admet pour densité le produit de convolution $(f_X * f_Y)(z) = \int_{\R} f_X(x) f_Y(z - x)\,dx$.
 \end{statement}
 \begin{proof}
-\begin{step}[Méthode de la fonction test et changement de variable]
-Soit $h : \R \to \R_+$ borélienne. Par indépendance et Fubini--Tonelli :
+\begin{step}[Méthode de la fonction test et Fubini--Tonelli]
+Soit $h : \R \to \R_+$ une fonction borélienne positive. Comme $X$ et $Y$ sont indépendantes de densités $f_X$ et $f_Y$, le couple $(X, Y)$ a pour densité $(x, y) \mapsto f_X(x) f_Y(y)$. Par le théorème de transfert et Fubini--Tonelli :
 $$\E[h(X + Y)] = \int_{\R} f_X(x) \left(\int_{\R} h(x + y) f_Y(y)\,dy\right) dx.$$
-À $x$ fixé, le changement de variable $z = x + y$ ($dy = dz$) donne :
-$$\E[h(X + Y)] = \int_{\R} f_X(x) \left(\int_{\R} h(z) f_Y(z - x)\,dz\right) dx = \int_{\R} h(z) \left(\int_{\R} f_X(x) f_Y(z - x)\,dx\right) dz$$
-par une seconde application de Tonelli. Donc $X + Y$ a pour densité $f_X * f_Y$.
+\end{step}
+\begin{step}[Changement de variable affine et identification de la densité]
+À $x \in \R$ fixé, effectuons le changement de variable $z = x + y$ ($dy = dz$), puis appliquons de nouveau Tonelli (fonctions positives) :
+$$\E[h(X + Y)] = \int_{\R} f_X(x) \left(\int_{\R} h(z) f_Y(z - x)\,dz\right) dx = \int_{\R} h(z) \left(\int_{\R} f_X(x) f_Y(z - x)\,dx\right) dz.$$
+Cette identité valant pour toute borélienne $h \ge 0$, $X + Y$ admet pour densité la fonction positive $f_X * f_Y$.
 \end{step}
 \end{proof}
 \begin{jury}
@@ -487,10 +501,14 @@ par une seconde application de Tonelli. Donc $X + Y$ a pour densité $f_X * f_Y$
 Si $U, V \sim \mathcal{U}(]0, 1[)$ sont indépendantes, alors $X = \sqrt{-2\ln U}\cos(2\pi V)$ et $Y = \sqrt{-2\ln U}\sin(2\pi V)$ sont indépendantes et suivent $\mathcal{N}(0, 1)$.
 \end{statement}
 \begin{proof}
-\begin{step}[Changement de variable polaire sur la fonction test]
-Pour toute $h : \R^2 \to \R_+$ borélienne, posons $r = \sqrt{-2\ln u}$ ($u = e^{-r^2/2}$, $du = -r e^{-r^2/2}\,dr$) et $\theta = 2\pi v$ ($dv = \frac{d\theta}{2\pi}$) :
-$$\E[h(X, Y)] = \int_0^{+\infty}\int_0^{2\pi} h(r\cos\theta, r\sin\theta) \frac{1}{2\pi} e^{-r^2/2} r\,dr\,d\theta = \iint_{\R^2} h(x, y) \frac{e^{-x^2/2}}{\sqrt{2\pi}} \frac{e^{-y^2/2}}{\sqrt{2\pi}}\,dx\,dy.$$
-Par factorisation de la densité jointe, $X$ et $Y$ sont indépendantes de loi $\mathcal{N}(0, 1)$.
+\begin{step}[Changement de variable polaire $(u, v) \mapsto (r, \theta)$]
+Soit $h : \R^2 \to \R_+$ borélienne. Par indépendance de $U, V \sim \mathcal{U}(]0, 1[)$, on pose $r = \sqrt{-2\ln u} \in ]0, +\infty[$ ($u = e^{-r^2/2}$, $du = -r e^{-r^2/2}\,dr$) et $\theta = 2\pi v \in ]0, 2\pi[$ ($dv = \frac{d\theta}{2\pi}$) :
+$$\E[h(X, Y)] = \int_0^1 \int_0^1 h\!\left(\sqrt{-2\ln u}\cos(2\pi v),\, \sqrt{-2\ln u}\sin(2\pi v)\right) du\,dv = \int_0^{+\infty}\int_0^{2\pi} h(r\cos\theta, r\sin\theta) \frac{1}{2\pi} e^{-r^2/2} r\,dr\,d\theta.$$
+\end{step}
+\begin{step}[Retour en coordonnées cartésiennes et indépendance]
+Par le $\mathcal{C}^1$-difféomorphisme polaire $(x, y) = (r\cos\theta, r\sin\theta)$ sur $\R^2 \setminus (\R_+ \times \{0\})$ (de jacobien $r$, $dx\,dy = r\,dr\,d\theta$) :
+$$\E[h(X, Y)] = \iint_{\R^2} h(x, y) \frac{e^{-x^2/2}}{\sqrt{2\pi}} \frac{e^{-y^2/2}}{\sqrt{2\pi}}\,dx\,dy.$$
+La densité du couple $(X, Y)$ se factorise en le produit de deux densités $\mathcal{N}(0, 1)$ : donc $X$ et $Y$ sont indépendantes et suivent chacune la loi $\mathcal{N}(0, 1)$.
 \end{step}
 \end{proof}
 \begin{jury}

@@ -68,6 +68,10 @@ Soit $f : I \to I$ continue sur un intervalle stable $I$ et $u_0 \in I$.
 \end{enumerate}
 \end{proposition}
 
+\begin{example}[Suite de Héron vers $\sqrt{2}$]
+La suite définie par $u_0 = 2$ et $u_{n+1} = \frac{1}{2}\!\left(u_n + \frac{2}{u_n}\right)$ vérifie $u_{n+1} - \sqrt{2} = \frac{(u_n - \sqrt{2})^2}{2u_n} \ge 0$ et $u_{n+1} - u_n = \frac{2 - u_n^2}{2u_n} \le 0$. Décroissante et minorée par $\sqrt{2}$, elle converge vers l’unique point fixe positif $\ell = \sqrt{2}$ à vitesse quadratique.
+\end{example}
+
 \begin{jury}[Point de vigilance du jury]
 Si $I$ n'est pas fermé, la limite $\ell$ de $(u_n)$ peut appartenir à l'adhérence $\overline{I} \setminus I$ où $f$ n'est pas définie ou pas continue ! Toujours vérifier l'appartenance de $\ell$ au domaine de continuité de $f$.
 \end{jury}

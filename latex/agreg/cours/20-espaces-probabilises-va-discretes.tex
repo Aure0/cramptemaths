@@ -59,6 +59,13 @@ Soit $X$ une variable aléatoire réelle :
 Si $Z_0 = 1$ et $Z_{n+1} = \sum_{k=1}^{Z_n} X_{n,k}$ où les $X_{n,k}$ sont i.i.d. de fonction génératrice $G$, alors $G_{Z_n} = G^{\circ n}$ et la probabilité d'extinction $q = \P(\exists n,\, Z_n = 0)$ est le plus petit point fixe de $G$ dans $[0,1]$ ($q = 1$ ssi $G'(1^-) \le 1$ dans le cas non dégénéré).
 \end{example}
 
+\begin{counterexample}[Borel-Cantelli sans indépendance et indépendance deux à deux]
+\begin{itemize}
+\item \textbf{Échec du second lemme de Borel-Cantelli sans indépendance :} prenons un événement $A$ de probabilité $1/2$ et posons $A_n = A$ pour tout $n$. Alors $\sum \mathbb{P}(A_n) = +\infty$, mais $\mathbb{P}(\limsup A_n) = \mathbb{P}(A) = 1/2 \neq 1$.
+\item \textbf{Indépendance deux à deux $\not\Rightarrow$ indépendance mutuelle :} pour $X, Y$ i.i.d. de Rademacher ($\pm 1$), le triplet $(X, Y, XY)$ est indépendant deux à deux mais $XY$ est déterminé par $(X, Y)$.
+\end{itemize}
+\end{counterexample}
+
 \begin{jury}[Point de vigilance du jury]
 Ne jamais oublier l'hypothèse d'\textbf{indépendance mutuelle} dans le second lemme de Borel-Cantelli ! Contre-exemple : si $A_n = A$ pour tout $n$ avec $\P(A) = \frac{1}{2}$, alors $\sum \P(A_n) = +\infty$, mais $\P(\limsup A_n) = \P(A) = \frac{1}{2} \neq 1$.
 \end{jury}

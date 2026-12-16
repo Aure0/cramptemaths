@@ -63,6 +63,14 @@ Soit $f$ la fonction $2\pi$-périodique paire valant $t^2$ sur $[-\pi, \pi]$. El
 \end{itemize}
 \end{example}
 
+\begin{counterexample}[Convergence ponctuelle de Fourier, phénomène de Gibbs et sous-espace non fermé]
+\begin{itemize}
+\item \textbf{Fonction continue $2\pi$-périodique à série de Fourier divergente en $0$ (du Bois-Reymond) :} les normes des noyaux de Dirichlet vérifient $\|D_N\|_1 \sim \frac{4}{\pi^2}\ln N \to +\infty$, donc par Banach-Steinhaus il existe $f \in \mathcal{C}_{2\pi}(\R)$ dont la série de Fourier diverge en $0$.
+\item \textbf{Phénomène de Gibbs :} près d’une discontinuité de première espèce (créneau), les sommes partielles $S_N(f)$ convergent simplement vers la demi-somme mais présentent un dépassement persistant d’environ $9\,\%$ du saut, empêchant la convergence uniforme.
+\item \textbf{Sous-espace non fermé dans un Hilbert :} dans $L^2([0,1])$, $F = \R[X]$ est dense donc $F^\perp = \{0\}$, mais $F \oplus F^\perp = F \neq L^2([0,1])$ : la fermeture est indispensable dans le théorème de projection orthogonale !
+\end{itemize}
+\end{counterexample}
+
 \begin{jury}[Point de vigilance du jury]
 Vérifier la \textbf{continuité aux bornes de la période} ($f(-\pi) = f(\pi)$) avant d'invoquer la convergence normale ! La fonction $2\pi$-périodique coïncidant avec $x \mapsto x$ sur $]-\pi, \pi[$ est $\mathcal{C}^\infty$ sur $]-\pi, \pi[$, mais discontinue en $\pi + 2\pi\Z$ : sa série de Fourier ne converge pas uniformément (phénomène de Gibbs).
 \end{jury}

@@ -62,6 +62,14 @@ Soit $(X, \mathcal{A}, \mu)$ un espace mesuré.
 Si $f \in \mathcal{C}^0([0, 1], \R)$ vérifie $\int_0^1 t^n f(t)\,dt = 0$ pour tout $n \in \N$, alors par linéarité $\int_0^1 P(t) f(t)\,dt = 0$ pour tout polynôme $P$. Par Weierstrass, il existe $(P_k)$ convergeant uniformément vers $f$ sur $[0, 1]$, donc $\int_0^1 f(t)^2\,dt = \lim_{k \to \infty} \int_0^1 P_k(t)f(t)\,dt = 0$, d'où $f \equiv 0$ par continuité.
 \end{example}
 
+\begin{counterexample}[Topologie en dimension infinie et théorie de la mesure L3]
+\begin{itemize}
+\item \textbf{Fermé borné non compact (théorème de Riesz) :} dans $\ell^2(\N)$, la sphère unité est fermée bornée mais la base canonique $(e_n)$ vérifie $\|e_n - e_m\|_2 = \sqrt{2}$ ($n \neq m$), sans aucune sous-suite convergente.
+\item \textbf{Connexe non connexe par arcs :} l’adhérence du graphe de $\sin(1/x)$ sur $]0,1]$ dans $\R^2$ est connexe mais aucun chemin continu ne relie $(0,0)$ à $(1,\sin 1)$.
+\item \textbf{Inégalité de Fatou stricte :} $f_n = \mathbf{1}_{[n, n+1]}$ sur $\R$ vérifie $0 = \int \liminf f_n < \liminf \int f_n = 1$ (la masse s’échappe à l’infini).
+\end{itemize}
+\end{counterexample}
+
 \begin{jury}[Vigilance du jury L3 / Agrégation]
 En dimension infinie, une partie fermée et bornée n'est \textbf{pas} nécessairement compacte (ex. la suite $(e_n)$ dans la sphère unité de $\ell^2(\N)$ vérifie $\|e_n - e_m\|_2 = \sqrt{2}$ pour $n \neq m$, donc aucune sous-suite n'est de Cauchy). Ne jamais appliquer l'équivalence des normes en dimension infinie !
 \end{jury}

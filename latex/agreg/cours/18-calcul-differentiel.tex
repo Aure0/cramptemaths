@@ -55,6 +55,10 @@ Soit $f : U \to \R$ de classe $\mathcal{C}^2$ sur un ouvert $U \subset \R^n$.
 La fonction $f(x, y) = \frac{xy}{x^2+y^2}$ si $(x,y) \neq (0,0)$ et $f(0,0)=0$ admet des dérivées partielles nulles en $(0,0)$, mais n'est même pas continue en $(0,0)$ car $f(t, t) = \frac{1}{2} \neq 0$.
 \end{counterexample}
 
+\begin{example}[Différentielle de l’inversion matricielle et du déterminant]
+Pour $A \in \GL_n(\R)$ et $H \in \M_n(\R)$ assez petit, $(A + H)^{-1} = (I + A^{-1}H)^{-1}A^{-1} = A^{-1} - A^{-1}HA^{-1} + o(\|H\|)$, d’où $d(\operatorname{inv})_A(H) = -A^{-1}HA^{-1}$. De même, $\det(I_n + H) = 1 + \tr(H) + o(\|H\|)$, ce qui donne $d(\det)_A(H) = \tr(\,^t\operatorname{com}(A)\,H)$.
+\end{example}
+
 \begin{jury}[Point de vigilance du jury]
 Pour un extremum \textbf{global} sur un ouvert $U$ (comme $\R^n$), la hessienne ne suffit pas ! Vérifier soit la convexité de $f$, soit la \textbf{coercivité} ($\lim_{\|x\| \to +\infty} f(x) = +\infty$) qui ramène la recherche du minimum global à un compact fermé borné.
 \end{jury}

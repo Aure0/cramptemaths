@@ -63,6 +63,14 @@ Soit $P \in \M_N(\R_+)$ une matrice stochastique (chaque ligne somme à $1$). Si
 Pour approcher $I = \int_0^1 f(x)\,dx$ avec $f \in L^2([0,1])$, on tire $U_1, \dots, U_n$ i.i.d. uniformes sur $[0,1]$. Par la LFGN, $\hat{I}_n = \frac{1}{n}\sum_{k=1}^n f(U_k) \xrightarrow{\mathrm{p.s.}} I$, et par le TCL + Slutsky, un intervalle de confiance asymptotique au niveau $1-\alpha$ est $\left[\hat{I}_n - q_{1-\alpha/2}\frac{S_n}{\sqrt{n}},\, \hat{I}_n + q_{1-\alpha/2}\frac{S_n}{\sqrt{n}}\right]$.
 \end{example}
 
+\begin{counterexample}[Séparation stricte de tous les modes de convergence stochastique]
+\begin{itemize}
+\item \textbf{En probabilité et $L^1$ $\not\Rightarrow$ presque sûre :} la suite « machine à écrire » $X_n = \mathbf{1}_{I_n}$ sur $[0,1]$ (intervalles dyadiques de longueur $2^{-k}$ balayant $[0,1]$) vérifie $\E(|X_n|) \to 0$ mais ne converge en aucun point $\omega$.
+\item \textbf{Presque sûre $\not\Rightarrow$ $L^1$ :} $X_n = n\mathbf{1}_{[0, 1/n]}$ sur $[0,1]$ tend presque sûrement vers $0$ (pour tout $\omega > 0$) mais $\E(X_n) = 1 \not\to 0$.
+\item \textbf{En loi $\not\Rightarrow$ en probabilité :} si $X$ suit une loi symétrique non nulle (ex. Rademacher $\pm 1$) et $X_n = (-1)^n X$, alors $X_n \xrightarrow{\mathcal{L}} X$, mais $|X_{n+1} - X_n| = 2|X| = 2$ ne tend pas vers $0$.
+\end{itemize}
+\end{counterexample}
+
 \begin{jury}[Point de vigilance du jury]
 Savoir donner un contre-exemple simple montrant que $X_n \xrightarrow{\P} 0$ n'implique pas $X_n \xrightarrow{\mathrm{p.s.}} 0$ : prendre des variables indépendantes $X_n \sim \mathcal{B}(1/n)$ (par le second lemme de Borel-Cantelli, $\P(\limsup \{X_n = 1\}) = 1$ car $\sum \frac{1}{n} = +\infty$, donc $(X_n)$ ne converge pas p.s. vers $0$, bien que $\P(|X_n| > \eps) = \frac{1}{n} \to 0$).
 \end{jury}

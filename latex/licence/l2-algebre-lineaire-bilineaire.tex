@@ -61,6 +61,13 @@ Soit $(E, \langle \cdot, \cdot \rangle)$ un espace euclidien de dimension finie.
 Minimiser $\int_0^1 (t^2 - at - b)^2\,dt$ revient à projeter $t^2$ sur $F = \Vect(1, t)$ muni du produit scalaire $\langle f, g \rangle = \int_0^1 f(t)g(t)\,dt$. Les équations normales $\langle t^2 - at - b, 1 \rangle = 0$ et $\langle t^2 - at - b, t \rangle = 0$ donnent $\frac{1}{3} - \frac{a}{2} - b = 0$ et $\frac{1}{4} - \frac{a}{3} - \frac{b}{2} = 0$, soit $a = 1$, $b = -\frac{1}{6}$, et le minimum vaut $\frac{1}{180}$.
 \end{example}
 
+\begin{counterexample}[Réduction et formes bilinéaires : pièges L2/MP]
+\begin{itemize}
+\item \textbf{Même $\chi_A$ et même $\mu_A$ sans similitude en dimension $4$ :} dans $\M_4(\C)$, $A = \operatorname{diag}(J_2(0), J_2(0))$ et $B = \operatorname{diag}(J_2(0), 0, 0)$ vérifient $\chi_A = \chi_B = X^4$ et $\mu_A = \mu_B = X^2$, mais $\rg(A) = 2 \neq 1 = \rg(B)$ donc elles ne sont pas semblables.
+\item \textbf{Forme bilinéaire symétrique non dégénérée non définie positive :} $\varphi((x_1,x_2),(y_1,y_2)) = x_1 y_1 - x_2 y_2$ sur $\R^2$ admet le vecteur isotrope non nul $(1,1)$ et l’inégalité de Cauchy-Schwarz y est mise en défaut.
+\end{itemize}
+\end{counterexample}
+
 \begin{jury}[Vigilance du jury en L2 algèbre linéaire]
 Une matrice triangulaire par blocs $\begin{pmatrix} A & B \\ 0 & C \end{pmatrix}$ vérifie $\chi_M = \chi_A \chi_C$, mais la diagonalisabilité de $A$ et $C$ ne suffit pas à garantir celle de $M$ (ex. $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$). En géométrie euclidienne, ne jamais oublier de \textbf{normaliser} les vecteurs propres avant de former la matrice orthogonale $P \in O_n(\R)$ !
 \end{jury}

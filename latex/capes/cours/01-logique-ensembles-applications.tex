@@ -80,6 +80,10 @@ Une application $f : E \to F$ est bijective si et seulement s'il existe $g : F \
 Une relation binaire $\mathcal{R}$ sur $E$ est une \textbf{relation d'équivalence} si elle est réflexive, symétrique et transitive ; ses classes d'équivalence forment une partition de $E$. Elle est une \textbf{relation d'ordre} si elle est réflexive, antisymétrique et transitive.
 \end{definition}
 
+\begin{example}[Bijection de Cantor et image d’une intersection]
+L’application $\varphi : \N \times \N \to \N$ définie par $\varphi(p,q) = \frac{(p+q)(p+q+1)}{2} + q$ est bijective (parcours par diagonales $p+q=k$ constantes), prouvant que $\N^2$ est dénombrable. Par ailleurs, pour $f(x) = x^2$, $A = [-1, 0]$ et $B = [0, 1]$, on a $f(A \cap B) = \{0\} \subsetneq [0, 1] = f(A) \cap f(B)$, illustrant que l’inclusion $f(A \cap B) \subset f(A) \cap f(B)$ peut être stricte dès que $f$ n’est pas injective.
+\end{example}
+
 \begin{jury}[Erreurs classiques sanctionnées au CAPES]
 Ne jamais écrire « Soit $\mathcal{P}(n) : \forall n \in \N, \dots$ » dans une récurrence (le quantificateur ne fait pas partie de $\mathcal{P}(n)$). Ne jamais confondre l'image réciproque $f^{-1}(B)$ (qui existe pour toute application $f$) avec l'application réciproque $f^{-1}$ (qui n'existe que si $f$ est bijective).
 \end{jury}

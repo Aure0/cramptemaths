@@ -50,6 +50,14 @@ $$F = E + \sum_{i=1}^r \sum_{k=1}^{m_i} \frac{A_{i,k}}{Q_i^k},$$
 où $E \in \K[X]$ est la partie entière, $Q = c \prod_{i=1}^r Q_i^{m_i}$ est la factorisation en irréductibles et $\deg(A_{i,k}) < \deg(Q_i)$.
 \end{theorem}
 
+\begin{counterexample}[Pièges d’irréductibilité sur $\Q$, $\Z$ et $\F_p$]
+\begin{itemize}
+\item \textbf{Irréductible sur $\Q$ mais réductible modulo tout nombre premier $p$ :} $P(X) = X^4 + 1$ est irréductible dans $\Q[X]$, pourtant pour tout premier $p$, l’un des éléments $-1$, $2$ ou $-2$ est un carré dans $\F_p$ (multiplicativité du symbole de Legendre), ce qui factorise $X^4 + 1$ dans $\F_p[X]$ !
+\item \textbf{Identité de Sophie Germain (degré $4$ sans racine mais réductible sur $\Z$) :} $X^4 + 4 = (X^2 - 2X + 2)(X^2 + 2X + 2)$ est réductible dans $\Z[X]$ bien qu’il n’ait aucune racine réelle.
+\item \textbf{Critère d’Eisenstein non nécessaire :} $X^2 + 1$ est irréductible sur $\Q$ mais ne vérifie Eisenstein directement pour aucun $p$ (il faut translater $X \mapsto X + 1$ pour obtenir $X^2 + 2X + 2$ avec $p = 2$).
+\end{itemize}
+\end{counterexample}
+
 \begin{jury}[Point de vigilance du jury]
 En cas de réduction modulo $p$ pour prouver l'irréductibilité dans $\Q[X]$, ne jamais oublier la condition $\deg(\bar{P}) = \deg(P)$ (c'est-à-dire $p \nmid a_n$, le coefficient dominant ne doit pas s'annuler modulo $p$ !).
 \end{jury}

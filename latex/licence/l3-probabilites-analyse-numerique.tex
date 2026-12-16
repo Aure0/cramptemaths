@@ -60,6 +60,13 @@ $$X(t) = e^{(t - t_0)A} X_0 + \int_{t_0}^t e^{(t - s)A} B(s)\,ds.$$
 Si $X \sim \mathcal{E}(\lambda)$ et $Y \sim \mathcal{E}(\mu)$ sont indépendantes, alors $\P(\min(X, Y) > t) = \P(X > t)\P(Y > t) = e^{-(\lambda + \mu)t}$, donc $\min(X, Y) \sim \mathcal{E}(\lambda + \mu)$ et $\P(X < Y) = \frac{\lambda}{\lambda + \mu}$. Si $U, V \sim \mathcal{U}(]0, 1[)$ sont indépendantes, alors $X = \sqrt{-2\ln U}\cos(2\pi V)$ et $Y = \sqrt{-2\ln U}\sin(2\pi V)$ sont indépendantes de loi $\mathcal{N}(0, 1)$ (algorithme de Box-Muller).
 \end{example}
 
+\begin{counterexample}[Convergences stochastiques et interpolation numérique L3]
+\begin{itemize}
+\item \textbf{Convergence $L^1$ et en probabilité $\not\Rightarrow$ convergence presque sûre :} la suite « machine à écrire » $X_n = \mathbf{1}_{I_n}$ sur $[0,1]$ (intervalles dyadiques de longueur $2^{-k}$ balayant $[0,1]$) vérifie $\E(|X_n|) \to 0$ mais $\limsup X_n(\omega) = 1$ et $\liminf X_n(\omega) = 0$ pour tout $\omega \in [0,1]$.
+\item \textbf{Phénomène de Runge :} les polynômes d’interpolation de Lagrange à nœuds équidistants de $x \mapsto \frac{1}{1 + 25x^2}$ sur $[-1, 1]$ divergent uniformément près de $\pm 1$ lorsque $n \to +\infty$ (résolu par les nœuds de Tchebychev).
+\end{itemize}
+\end{counterexample}
+
 \begin{jury}[Vigilance du jury sur les convergences et systèmes dynamiques]
 Ne jamais oublier que la somme de deux variables normales \textbf{non indépendantes} n'est pas forcément normale (contre-exemple : $X \sim \mathcal{N}(0,1)$, $\eps$ indépendant uniforme sur $\{-1, 1\}$, $Y = \eps X$ suit $\mathcal{N}(0,1)$ mais $\P(X + Y = 0) = \frac{1}{2}$). C'est le caractère \textbf{vecteur gaussien} $(X, Y)$ qui garantit la normalité des combinaisons linéaires.
 \end{jury}

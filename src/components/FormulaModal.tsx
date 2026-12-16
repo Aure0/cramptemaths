@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Code2, FileDown, X } from 'lucide-react';
 import { ALL_FORMULAIRES } from '../data/corpus';
 import type { FormulaireSheet } from '../types/content';
 import type { LatexStudioDoc } from './LatexStudioModal';
 import { MathText } from './MathText';
+import { useFocusTrap } from '../hooks/useFocusTrap';
 
 interface FormulaModalProps {
   initialFormulaireId: string | null;
@@ -21,6 +22,8 @@ export const FormulaModal: React.FC<FormulaModalProps> = ({
   const [selectedId, setSelectedId] = useState<string>(
     initialFormulaireId || ALL_FORMULAIRES[0]?.id || ''
   );
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(dialogRef, Boolean(initialFormulaireId));
 
   useEffect(() => {
     if (initialFormulaireId) {
@@ -52,7 +55,9 @@ export const FormulaModal: React.FC<FormulaModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-5xl h-[100dvh] sm:h-auto sm:max-h-[90vh] flex flex-col rounded-none sm:rounded-xl border-0 sm:border border-stone-300 dark:border-slate-700 bg-white dark:bg-[#131A27] shadow-2xl overflow-hidden"
+        ref={dialogRef}
+        tabIndex={-1}
+        className="w-full max-w-5xl h-[100dvh] sm:h-auto sm:max-h-[90vh] flex flex-col rounded-none sm:rounded-xl border-0 sm:border border-stone-300 dark:border-slate-700 bg-white dark:bg-[#131A27] shadow-2xl overflow-hidden focus:outline-none"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Top Header */}

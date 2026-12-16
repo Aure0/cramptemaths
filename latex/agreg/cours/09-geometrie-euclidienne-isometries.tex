@@ -48,6 +48,18 @@ Toute isométrie affine $f$ d'un espace affine euclidien $\mathcal{E}$ se décom
 Quatre points distincts $A, B, C, D$ du plan euclidien orienté sont alignés ou cocycliques si et seulement si les angles de droites vérifient $(\overrightarrow{CA}, \overrightarrow{CB}) \equiv (\overrightarrow{DA}, \overrightarrow{DB}) \pmod \pi$, ce qui équivaut en affixes complexes à $\frac{c-a}{c-b} : \frac{d-a}{d-b} \in \R$ (birapport réel).
 \end{proposition}
 
+\begin{example}[Classification d’une isométrie de $\R^3$ par trace et axe]
+Soit $M = \frac{1}{3}\begin{pmatrix} 2 & -1 & 2 \\ 2 & 2 & -1 \\ -1 & 2 & 2 \end{pmatrix}$. On vérifie $M^\top M = I_3$ et $\det M = +1$, donc $M \in \SO_3(\R)$. L’axe est dirigé par $u = (1, 1, 1)^\top$ ($Mu = u$) et $\tr(M) = 1 + 2\cos\theta = 2$, d’où $\cos\theta = \frac{1}{2}$ et $\theta = \pm\frac{\pi}{3}$ (signe fixé par $\det(u, e_1, Me_1) > 0$).
+\end{example}
+
+\begin{counterexample}[Connexité de $O_n(\R)$, non-commutativité et vissages]
+\begin{itemize}
+\item \textbf{$O_n(\R)$ n’est pas connexe :} l’image continue $\det(O_n(\R)) = \{-1, +1\}$ possède deux composantes connexes ($\SO_n(\R)$ et $O_n^-(\R)$).
+\item \textbf{$\SO_3(\R)$ n’est pas commutatif (contrairement à $\SO_2(\R)$) :} les rotations d’angle $\pi/2$ autour de $(Ox)$ et $(Oz)$ ne commutent pas.
+\item \textbf{Isométrie affine directe de $\R^3$ sans point fixe :} un vissage (rotation d’axe $D$ composée avec une translation non nulle selon $D$) est dans $\operatorname{Isom}^+(\R^3)$ sans aucun point fixe !
+\end{itemize}
+\end{counterexample}
+
 \begin{jury}[Point de vigilance du jury]
 Pour déterminer le \textbf{signe} de l'angle d'une rotation dans $\R^3$, la trace $1 + 2\cos\theta$ ne suffit jamais ! Il faut orienter l'axe par un vecteur unitaire $\vec{k}$, choisir un vecteur $x \perp \vec{k}$ non nul et calculer le produit mixte $\det(x, u(x), \vec{k}) = \|x\|^2 \sin\theta$.
 \end{jury}

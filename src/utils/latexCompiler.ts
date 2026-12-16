@@ -120,11 +120,17 @@ function readOptionalBracket(
   while (idx < source.length && (source[idx] === ' ' || source[idx] === '\t')) idx++;
   if (source[idx] !== '[') return null;
   let depth = 0;
+  let inMath = false;
   for (let i = idx; i < source.length; i++) {
     if (source[i] === '\\') {
       i++;
       continue;
     }
+    if (source[i] === '$') {
+      inMath = !inMath;
+      continue;
+    }
+    if (inMath) continue;
     if (source[i] === '[') depth++;
     else if (source[i] === ']') {
       depth--;
@@ -136,8 +142,36 @@ function readOptionalBracket(
   return null;
 }
 
+const SUPERSCRIPT_MAP: Record<string, string> = {
+  '0': '⁰',
+  '1': '¹',
+  '2': '²',
+  '3': '³',
+  '4': '⁴',
+  '5': '⁵',
+  '6': '⁶',
+  '7': '⁷',
+  '8': '⁸',
+  '9': '⁹',
+  e: 'ᵉ',
+  r: 'ʳ',
+  n: 'ⁿ',
+  s: 'ˢ',
+  t: 'ᵗ',
+  d: 'ᵈ',
+  a: 'ᵃ',
+  o: 'ᵒ',
+};
+
+function toUnicodeSuperscript(text: string): string {
+  return Array.from(text)
+    .map((ch) => SUPERSCRIPT_MAP[ch] ?? ch)
+    .join('');
+}
+
 /**
  * Clean inline LaTeX text escapes outside math mode (e.g. \& -> &, -- -> –, ~ -> non-breaking space).
+ * Also recursively converts nested enumerate/itemize environments into clean numbered/bulleted lines.
  */
 export function normalizeLatexInlineText(input: string): string {
   // Split around math segments so we never corrupt LaTeX inside math mode ($...$, $$...$$, \[...\], \(...\))
@@ -156,13 +190,16 @@ export function normalizeLatexInlineText(input: string): string {
       .replace(/~/g, '\u00A0')
       .replace(/\\og\b/g, '«\u00A0')
       .replace(/\\fg\b/g, '\u00A0»')
+      .replace(/\\(?:l?dots)\b/g, '…')
+      .replace(/\\textsuperscript\{([^{}]*)\}/g, (_, inner: string) => toUnicodeSuperscript(inner))
       .replace(/\\newline\b|\\\\/g, '\n')
       .replace(/\\par\b/g, '\n\n')
       .replace(/\\noindent\b/g, '')
       .replace(/\\smallskip\b|\\medskip\b|\\bigskip\b/g, '')
       .replace(/\\qquad\b/g, '\u2003\u2003')
       .replace(/\\quad\b/g, '\u2003')
-      .replace(/\\hfill\b/g, ' ');
+      .replace(/\\hfill\b/g, ' ')
+      .replace(/(?:^|\n)\s*\\item(?:\[[^\]]*\])?\s+/g, '\n• ');
     // Unwrap \textbf{...}, \emph{...}, \textit{...}, \texttt{...} while preserving text
     cleaned = cleaned.replace(/\\(?:textbf|textit|emph|underline|texttt)\{([^{}]*)\}/g, '$1');
     parts.push(cleaned);
@@ -175,7 +212,7 @@ export function normalizeLatexInlineText(input: string): string {
       const end = input.indexOf('$$', i + 2);
       if (end !== -1) {
         flushText();
-        parts.push(input.slice(i, end + 2));
+        parts.push(input.slice(i, end + 2).replace(/’/g, "'"));
         i = end + 2;
         continue;
       }
@@ -185,7 +222,7 @@ export function normalizeLatexInlineText(input: string): string {
       const end = input.indexOf('\\]', i + 2);
       if (end !== -1) {
         flushText();
-        parts.push(`$$${input.slice(i + 2, end)}$$`);
+        parts.push(`$$${input.slice(i + 2, end).replace(/’/g, "'")}$$`);
         i = end + 2;
         continue;
       }
@@ -195,7 +232,7 @@ export function normalizeLatexInlineText(input: string): string {
       const end = input.indexOf('\\)', i + 2);
       if (end !== -1) {
         flushText();
-        parts.push(`$${input.slice(i + 2, end)}$`);
+        parts.push(`$${input.slice(i + 2, end).replace(/’/g, "'")}$`);
         i = end + 2;
         continue;
       }
@@ -209,8 +246,29 @@ export function normalizeLatexInlineText(input: string): string {
       }
       if (j < input.length) {
         flushText();
-        parts.push(input.slice(i, j + 1));
+        parts.push(input.slice(i, j + 1).replace(/’/g, "'"));
         i = j + 1;
+        continue;
+      }
+    }
+    // Nested enumerate / itemize environments inside inline text (e.g. exercises, solutions, nested lists)
+    if (input.startsWith('\\begin{enumerate}', i) || input.startsWith('\\begin{itemize}', i)) {
+      const isEnum = input.startsWith('\\begin{enumerate}', i);
+      const envName = isEnum ? 'enumerate' : 'itemize';
+      const beginLen = `\\begin{${envName}}`.length;
+      const endPos = findMatchingEnd(input, envName, i + beginLen);
+      if (endPos !== -1) {
+        flushText();
+        let cursor = i + beginLen;
+        const opt = readOptionalBracket(input, cursor);
+        if (opt) cursor = opt.endIndex;
+        const rawInner = input.slice(cursor, endPos).trim();
+        const items = parseLatexListItems(rawInner);
+        const formatted = items
+          .map((item, idx) => (isEnum ? `${idx + 1}. ${item}` : `• ${item}`))
+          .join('\n');
+        parts.push(`\n${formatted}\n`);
+        i = endPos + `\\end{${envName}}`.length;
         continue;
       }
     }
@@ -222,7 +280,7 @@ export function normalizeLatexInlineText(input: string): string {
       const end = input.indexOf(endTag, i);
       if (end !== -1) {
         flushText();
-        const inner = input.slice(i + `\\begin{${envName}}`.length, end).trim();
+        const inner = input.slice(i + `\\begin{${envName}}`.length, end).trim().replace(/’/g, "'");
         parts.push(`$$\\begin{aligned}${inner}\\end{aligned}$$`);
         i = end + endTag.length;
         continue;
@@ -235,10 +293,26 @@ export function normalizeLatexInlineText(input: string): string {
       const end = input.indexOf(endTag, i);
       if (end !== -1) {
         flushText();
-        const inner = input.slice(i + `\\begin{${envName}}`.length, end).trim();
+        const inner = input.slice(i + `\\begin{${envName}}`.length, end).trim().replace(/’/g, "'");
         parts.push(`$$${inner}$$`);
         i = end + endTag.length;
         continue;
+      }
+    }
+
+    // Inline formatting commands outside math mode (may contain inline math $...$)
+    if (input[i] === '\\') {
+      const fmtMatch = input
+        .slice(i)
+        .match(/^\\(?:textbf|textit|emph|underline|texttt)\{/);
+      if (fmtMatch) {
+        const braced = readBalancedBraces(input, i + fmtMatch[0].length - 1);
+        if (braced) {
+          flushText();
+          parts.push(normalizeLatexInlineText(braced.value));
+          i = braced.endIndex;
+          continue;
+        }
       }
     }
 
@@ -692,6 +766,36 @@ export function deriveRevisionSheetFromChapter(chapter: CourseChapter): Revision
     }
   }
 
+  // Fallback: when a chapter uses inline math ($...$) rather than display math ($$...$$),
+  // extract self-contained key identities/relations (length >= 10, containing an explicit operator)
+  // so every Fiche Express offers a compact formula recap.
+  if (keyFormulas.length < 2) {
+    const inlineMathRegex = /(?<!\$)\$(?!\$)([^$\n]+?)(?<!\$)\$(?!\$)/g;
+    const relationOp = /=|\\le|\\ge|\\leq|\\geq|\\iff|\\implies|\\sim|\\equiv|\\subset|\\subseteq|\\to|\\mapsto|\\approx|\\neq|\\in\s|\\sum|\\int|\\prod/;
+    const scanSources = [
+      ...essentialBlocks,
+      ...chapter.blocks.filter((b) => b.kind === 'remark' || b.kind === 'example'),
+    ];
+    for (const b of scanSources) {
+      if (keyFormulas.length >= 4) break;
+      const stripped = b.content.replace(/\$\$[\s\S]+?\$\$/g, ' ');
+      let m: RegExpExecArray | null;
+      while ((m = inlineMathRegex.exec(stripped)) !== null) {
+        const candidate = m[1].trim();
+        if (
+          candidate.length >= 10 &&
+          candidate.length <= 160 &&
+          relationOp.test(candidate) &&
+          !seenFormulas.has(candidate)
+        ) {
+          seenFormulas.add(candidate);
+          keyFormulas.push({ label: b.title, formula: candidate });
+          break; // at most one fallback formula per block to keep variety across the chapter
+        }
+      }
+    }
+  }
+
   if (mustKnowResults.length === 0) {
     mustKnowResults.push(...essentialBlocks.slice(0, 6).map((b) => b.title));
   }
@@ -878,6 +982,58 @@ function parseProofStepsFromRaw(proofRaw: string): { title: string; content: str
   return [];
 }
 
+export function normalizeCanonicalDomain(rawDomain: string, latexPath = ''): string {
+  const norm = rawDomain
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
+  const pathLower = latexPath.toLowerCase();
+
+  if (norm.includes('complexe')) return 'Analyse complexe';
+  if (norm.includes('probabilit') || norm.includes('statistique')) {
+    return 'Probabilités & Statistiques';
+  }
+  if (
+    norm.includes('numerique') ||
+    norm.includes('algorithm') ||
+    norm.includes('graphe')
+  ) {
+    return 'Analyse numérique & Algorithmique';
+  }
+  if (
+    norm.includes('lineaire') ||
+    norm.includes('reduction') ||
+    pathLower.includes('algebre-lineaire') ||
+    pathLower.includes('reduction')
+  ) {
+    if (norm.includes('euclidien') || norm.includes('geometr')) {
+      return 'Géométrie & Courbes';
+    }
+    return 'Algèbre linéaire & Réduction';
+  }
+  if (norm.includes('geometr') && !norm.includes('algebre')) {
+    return 'Géométrie & Courbes';
+  }
+  if (norm.includes('algebre') && norm.includes('geometr')) {
+    if (pathLower.includes('euclidien') || pathLower.includes('geometrie')) {
+      return 'Géométrie & Courbes';
+    }
+    return 'Algèbre & Arithmétique';
+  }
+  if (norm.includes('algebre') || norm.includes('arithmetique')) {
+    return 'Algèbre & Arithmétique';
+  }
+  if (
+    norm.includes('analyse') ||
+    norm.includes('topologie') ||
+    norm.includes('fonctionnelle')
+  ) {
+    return 'Analyse & Topologie';
+  }
+  return rawDomain.trim() || 'Analyse & Topologie';
+}
+
 export function parseDemonstrationsFromLatex(
   rawSource: string,
   latexPath: string
@@ -936,11 +1092,13 @@ export function parseDemonstrationsFromLatex(
       .map((s) => s.trim())
       .filter(Boolean);
 
+    const rawDomain = meta.domain || fileMeta.domain || 'Analyse & Topologie';
+
     return {
       id: meta.id || `demo-tex-${idx + 1}`,
       concours: concoursRaw.length > 0 ? concoursRaw : ['capes', 'agreg'],
       chapterIds: explicitChapterIds.length > 0 ? explicitChapterIds : undefined,
-      domain: meta.domain || fileMeta.domain || 'Mathématiques générales',
+      domain: normalizeCanonicalDomain(rawDomain, latexPath),
       title: blk.title || meta.title || `Démonstration ${idx + 1}`,
       exigibilite: exig,
       boardTime: meta.boardtime || '6 min',
@@ -1077,7 +1235,11 @@ export function parseExercisesFromLatex(rawSource: string, latexPath: string): E
             .map((s) => s.trim())
             .filter(Boolean)
         : [],
-      juryNote: juryBlocks[0] ? normalizeLatexInlineText(juryBlocks[0].rawInner) : undefined,
+      juryNote: juryBlocks[0]
+        ? juryBlocks[0].rawInner.includes('\\item')
+          ? parseLatexListItems(juryBlocks[0].rawInner).join('\n• ').replace(/^/, '')
+          : normalizeLatexInlineText(juryBlocks[0].rawInner)
+        : undefined,
       sourceRef: {
         label: meta.sourcelabel || fileMeta.sourcelabel || 'Bibm@th — Feuille d’exercices',
         url:

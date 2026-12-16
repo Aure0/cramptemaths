@@ -70,6 +70,14 @@ Toute partie non vide et majorée de $\R$ admet une borne supérieure $\sup A$ c
 Pour déterminer $\lim_{x \to 0} \frac{\sin x - x\cos x}{x^3}$, on écrit $\sin x = x - \frac{x^3}{6} + o(x^3)$ et $x\cos x = x - \frac{x^3}{2} + o(x^3)$, d'où $\sin x - x\cos x = \left(-\frac{1}{6} + \frac{1}{2}\right)x^3 + o(x^3) = \frac{1}{3}x^3 + o(x^3)$. La limite vaut donc $\frac{1}{3}$.
 \end{example}
 
+\begin{counterexample}[Contre-exemples indispensables du socle L1]
+\begin{itemize}
+\item \textbf{Absence de borne supérieure dans $\Q$ :} $A = \{q \in \Q \mid q^2 < 2\}$ est non vide et majorée par $2$ dans $\Q$, mais n’admet pas de borne supérieure dans $\Q$ ($\sqrt{2} \notin \Q$).
+\item \textbf{Interdiction d’additionner des équivalents :} $u_n = n + 1 \sim n$ et $v_n = -n \sim -n$, mais $u_n + v_n = 1 \not\sim 0$.
+\item \textbf{$u_{n+1} - u_n \to 0$ n’implique pas la convergence :} $u_n = \ln n$ ou $H_n = \sum_{k=1}^n \frac{1}{k}$ vérifient $u_{n+1} - u_n \to 0$ tout en divergeant vers $+\infty$.
+\end{itemize}
+\end{counterexample}
+
 \begin{jury}[Erreur L1 fréquemment sanctionnée aux concours]
 On ne peut \textbf{jamais additionner des équivalents} ni les composer sans précaution (ex. $e^{x + x^2} \not\sim e^x$ en $+\infty$ car $e^{x^2} \to +\infty$ !). Dès qu'une somme d'équivalents s'annule ou qu'on passe à l'exponentielle, passer impérativement aux \textbf{développements limités} (ou asymptotiques).
 \end{jury}
