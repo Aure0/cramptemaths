@@ -2,9 +2,6 @@ name: Compile LaTeX Sources to PDF (Optional)
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'latex/**/*.tex'
 
 jobs:
   build-pdfs:

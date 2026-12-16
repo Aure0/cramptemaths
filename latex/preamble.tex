@@ -7,11 +7,19 @@
 \usepackage[french]{babel}
 \usepackage{lmodern}
 \usepackage[a4paper,margin=2cm]{geometry}
-\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,stmaryrd}
 \usepackage{enumitem}
 \usepackage{hyperref}
 \usepackage{xcolor}
 \usepackage[most]{tcolorbox}
+
+% Support UTF-8 typographique sous pdflatex
+\DeclareUnicodeCharacter{2019}{'}
+\DeclareUnicodeCharacter{2018}{`}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{00A0}{~}
 
 % Raccourcis mathématiques standards
 \newcommand{\N}{\mathbb{N}}
@@ -97,7 +105,7 @@
 \newtheorem{corollary}[definition]{Corollaire}
 
 \newenvironment{objectives}{\begin{tcolorbox}[title=Attendus du programme,colback=blue!3,colframe=blue!45!black]\begin{itemize}}{\end{itemize}\end{tcolorbox}}
-\newenvironment{jury}[1][Attention jury]{\begin{tcolorbox}[title=#1,colback=amber!5,colframe=orange!60!black]}{\end{tcolorbox}}
+\newenvironment{jury}[1][Attention jury]{\begin{tcolorbox}[title=#1,colback=orange!6,colframe=orange!60!black]}{\end{tcolorbox}}
 \newenvironment{method}[1][Méthode]{\begin{tcolorbox}[title=#1,colback=blue!2,colframe=blue!55!black]}{\end{tcolorbox}}
 \newenvironment{workedexample}[1][Exercice type résolu]{\begin{tcolorbox}[title=#1,colback=gray!4,colframe=gray!50]}{\end{tcolorbox}}
 \newenvironment{hint}[1][Indice]{\par\smallskip\noindent\textbf{#1.} }{\par\smallskip}
