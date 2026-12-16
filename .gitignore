@@ -1,8 +1,20 @@
 node_modules/
 build/
 dist/
+dev-dist/
 coverage/
+.playwright-cli/
 .DS_Store
 *.log
 .env*
 !.env.example
+
+# Fichiers auxiliaires LaTeX
+latex/**/*.aux
+latex/**/*.log
+latex/**/*.out
+latex/**/*.toc
+latex/**/*.fls
+latex/**/*.fdb_latexmk
+latex/**/*.synctex.gz
+latex/**/*.pdf

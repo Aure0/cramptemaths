@@ -59,6 +59,17 @@ Sur $E = \mathcal{C}^0([0, 1], \R)$, les normes $\|f\|_1 = \int_0^1 |f|$ et $\|f
 Sur $E = \mathcal{C}([0,1], \R)$, l’application linéaire $\varphi : f \mapsto f(0)$ est continue pour $\|\cdot\|_\infty$ (car $|\varphi(f)| \le \|f\|_\infty$, de norme subordonnée $1$), mais discontinue pour $\|\cdot\|_1$ (la suite $f_n(t) = (1-t)^n$ vérifie $\|f_n\|_1 = \frac{1}{n+1} \to 0$ tandis que $\varphi(f_n) = 1$).
 \end{example}
 
+\begin{counterexample}[Adhérence d'une boule ouverte et bijection linéaire continue à réciproque discontinue]
+\begin{itemize}
+\item \textbf{En espace métrique général, $\overline{B(a, r)} \neq B_f(a, r)$ :} dans un espace métrique discret ($d(x, y) = 1$ si $x \neq y$), $B(a, 1) = \{a\}$ est déjà fermé, donc $\overline{B(a, 1)} = \{a\} \subsetneq E = B_f(a, 1)$ (l'égalité est en revanche toujours vraie dans un espace vectoriel normé !).
+\item \textbf{Bijection linéaire continue dont la réciproque est discontinue :} l'identité $\id : (\mathcal{C}([0,1], \R), \|\cdot\|_\infty) \to (\mathcal{C}([0,1], \R), \|\cdot\|_1)$ est linéaire bijective et $1$-lipschitzienne ($\|f\|_1 \le \|f\|_\infty$), mais sa réciproque n'est pas continue (l'espace d'arrivée n'est pas complet, donc Banach-Schauder ne s'applique pas).
+\end{itemize}
+\end{counterexample}
+
+\begin{remark}[Réflexes topologiques en exercice]
+Pour prouver qu'une partie $A$ est fermée ou ouverte sans manipuler de boules, chercher à l'écrire comme image réciproque $f^{-1}(F)$ ou $f^{-1}(U)$ par une application continue simple (ex. $\GL_n(\K) = \det^{-1}(\K^*)$ est ouvert, $O_n(\R) = \{M \mid {}^t M M = I_n\}$ est fermé borné donc compact). Pour montrer la densité de $\GL_n(\K)$ dans $\M_n(\K)$, perturber $A$ en $A - \varepsilon I_n$ pour $\varepsilon$ hors du spectre fini de $A$.
+\end{remark}
+
 \begin{jury}[Point de vigilance du jury]
 Pour une forme linéaire $\varphi \in E^*$ sur un EVN quelconque : $\varphi$ est continue $\iff$ $\Ker(\varphi)$ est fermé ; sinon $\Ker(\varphi)$ est \textbf{dense} dans $E$. C'est un résultat classique et rapide à démontrer à l'oral !
 \end{jury}

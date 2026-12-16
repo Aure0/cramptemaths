@@ -1,0 +1,45 @@
+name: Proposition de contenu pédagogique
+description: Proposer un nouveau contre-exemple, une variante de méthode, un exercice, une démonstration ou un dossier d'oral.
+title: "[Contenu] "
+labels: ["contenu", "amelioration"]
+body:
+  - type: dropdown
+    id: concours
+    attributes:
+      label: Concours ciblé
+      options:
+        - CAPES Externe
+        - Agrégation Interne
+        - Commun (CAPES & Agrégation)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Nature de l'ajout
+      options:
+        - Variante de méthode / Astuce d'exercice
+        - Contre-exemple classique
+        - Exercice corrigé
+        - Démonstration / Développement d'oral
+        - Dossier d'oral
+        - Formulaire / Fiche de synthèse
+    validations:
+      required: true
+
+  - type: input
+    id: chapter
+    attributes:
+      label: Chapitre ou domaine rattaché
+      placeholder: "Ex. Séries numériques, Réduction des endomorphismes..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Contenu proposé (texte ou LaTeX)
+      description: Décrivez l'idée pédagogique ou collez directement votre brouillon LaTeX.
+    validations:
+      required: true

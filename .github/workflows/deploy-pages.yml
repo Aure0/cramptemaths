@@ -31,6 +31,10 @@ jobs:
           else
             npm install --no-audit --no-fund
           fi
+      - name: TypeScript lint
+        run: npm run lint
+      - name: Corpus & KaTeX tests
+        run: npm test
       - name: Build static site
         run: npm run build
       - name: Upload artifact

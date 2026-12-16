@@ -1,0 +1,653 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Fiches Méthodes CAPES Externe — Méthodes complémentaires, variantes et savoir-faire d'exercice}
+\concours{capes}
+\domain{Méthodologie transversale}
+\sourcelabel{Bibm@th \& Exo7 — Fiches méthodes et savoir-faire CAPES}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=capes/index}
+
+\begin{document}
+\maketitle
+
+\section{Algèbre, Complexes, Polynômes et Structures}
+
+\begin{method}[Résoudre $z^n = a$ et interpréter géométriquement avec les nombres complexes]
+\meta{id}{m-capes-complexes-racines-geom}
+\meta{chapterid}{capes-ch-03-complexes}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{whentouse}{Pour déterminer toutes les racines $n$-ièmes d'un complexe $a \neq 0$, calculer une racine carrée algébrique $z^2 = a+ib$, ou caractériser alignement, orthogonalité, cocyclicité et similitudes planes.}
+\meta{exercises}{ex-capes-comp-2}
+\begin{enumerate}
+\item \textbf{Racines $n$-ièmes ($n \ge 2$)} : écrire $a$ sous forme exponentielle $a = r e^{i\theta}$ ($r > 0$, $\theta \in \R$), puis écrire $z = \rho e^{i\varphi}$ ($\rho > 0$). L'égalité $z^n = a$ donne $\rho = r^{1/n}$ et $n\varphi \equiv \theta \pmod{2\pi}$, soit les $n$ solutions distinctes :
+$$z_k = r^{1/n} e^{i(\theta + 2k\pi)/n}, \qquad k \in \{0, 1, \dots, n-1\}.$$
+\item \textbf{Interprétation géométrique} : les points images des $z_k$ forment les sommets d'un polygone régulier à $n$ côtés inscrit dans le cercle de centre $O$ et de rayon $r^{1/n}$ ; en particulier $\sum_{k=0}^{n-1} z_k = 0$.
+\item \textbf{Quotient complexe et configurations} : pour $A(a), B(b), C(c)$ deux à deux distincts, le rapport $q = \frac{c-a}{b-a}$ encode à la fois le rapport des longueurs $|q| = \frac{AC}{AB}$ et l'angle orienté $\arg(q) \equiv (\overrightarrow{AB},\overrightarrow{AC}) \pmod{2\pi}$.
+\item En déduire : $A,B,C$ alignés $\iff q \in \R$ ; $(AB)\perp(AC) \iff q \in i\R^*$ ; $ABC$ équilatéral direct $\iff q = e^{i\pi/3}$ (ou $a + jb + j^2c = 0$ avec $j = e^{2i\pi/3}$).
+\end{enumerate}
+\begin{variants}
+\item \textbf{Racine carrée sous forme algébrique ($n=2$)} : lorsque l'argument de $a + ib$ n'est pas remarquable, poser $z = x + iy$ et résoudre le système à trois équations $x^2 - y^2 = a$, $x^2 + y^2 = \sqrt{a^2+b^2}$ et $2xy = b$ (le signe de $b$ fixe le signe relatif de $x$ et $y$).
+\item \textbf{Cocyclicité (birapport)} : quatre points distincts $A,B,C,D$ sont cocycliques ou alignés si et seulement si le birapport $\frac{(c-a)(d-b)}{(c-b)(d-a)}$ appartient à $\R$.
+\end{variants}
+\begin{tips}
+\item Penser au réflexe $\sum_{\omega \in \mathbb{U}_n} \omega^p = n$ si $n \mid p$ et $0$ sinon : il règle instantanément la plupart des sommes de racines de l'unité.
+\item Pour factoriser $z^n - 1$ dans $\R[X]$, regrouper les racines conjuguées $e^{2ik\pi/n}$ et $e^{-2ik\pi/n}$ via $(X - e^{i\theta})(X - e^{-i\theta}) = X^2 - 2\cos(\theta) X + 1$.
+\end{tips}
+\begin{workedexample}
+Déterminer les racines carrées complexes de $3 - 4i$ sous forme algébrique, puis résoudre $z^4 = -4$.
+\begin{solution}
+Pour $z = x + iy$ avec $z^2 = 3 - 4i$, on a $|z|^2 = x^2 + y^2 = \sqrt{9+16} = 5$, $x^2 - y^2 = 3$ et $2xy = -4 < 0$. Par somme et différence : $2x^2 = 8 \implies x = \pm 2$ et $2y^2 = 2 \implies y = \pm 1$. Comme $xy < 0$, les deux racines carrées sont $2 - i$ et $-2 + i$.
+Pour $z^4 = -4 = 4 e^{i\pi}$, on a $r^{1/4} = \sqrt{2}$ et les quatre solutions sont $z_k = \sqrt{2} e^{i(\pi + 2k\pi)/4}$ ($k \in \{0,1,2,3\}$), soit $1+i$, $-1+i$, $-1-i$ et $1-i$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne jamais utiliser le symbole $\sqrt{z}$ pour un nombre complexe non réel positif : écrire « les racines carrées de $z$ ».
+\item Vérifier systématiquement que le nombre de solutions trouvées pour $z^n = a$ ($a \neq 0$) est exactement $n$.
+\end{jury}
+\end{method}
+
+\begin{method}[Décomposer une fraction rationnelle en éléments simples dans $\C(X)$ et $\R(X)$]
+\meta{id}{m-capes-des-fractions}
+\meta{chapterid}{capes-ch-04-polynomes}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{whentouse}{Pour primitiver une fraction rationnelle, calculer une somme télescopique, inverser une transformée ou calculer la dérivée $n$-ième d'une fonction rationnelle.}
+\meta{exercises}{ex-capes-poly-1,ex-capes-poly-2}
+\begin{enumerate}
+\item \textbf{Partie entière} : si $\deg(P) \ge \deg(Q)$, effectuer la division euclidienne $P = E Q + R$ avec $\deg(R) < \deg(Q)$ pour se ramener à $F = E + \frac{R}{Q}$.
+\item \textbf{Factoriser le dénominateur} $Q$ en facteurs irréductibles (de degré $1$ dans $\C[X]$, de degré $1$ ou $2$ à discriminant négatif dans $\R[X]$) et écrire la forme théorique de la décomposition.
+\item \textbf{Pôles simples $a$} : multiplier par $(X-a)$ et évaluer en $a$ : le coefficient vaut $\frac{P(a)}{Q'(a)}$ (formule directe si $a$ est racine simple de $Q$).
+\item \textbf{Pôles multiples $(X-a)^m$} : obtenir le terme de plus haut degré $c_m$ en évaluant $(X-a)^m F(X)$ en $a$, ou effectuer le changement $h = X-a$ puis une division selon les puissances croissantes.
+\item \textbf{Terminer les coefficients restants} par des astuces rapides : parité ($F(-X) = \pm F(X)$), conjugaison ($\overline{F(\bar{z})} = F(z)$ pour $F \in \R(X)$), limite de $x F(x)$ en $+\infty$, et évaluation en des valeurs simples ($0$, $1$, $-1$).
+\end{enumerate}
+\begin{variants}
+\item \textbf{Décomposition dans $\R(X)$ via $\C(X)$} : décomposer d'abord dans $\C(X)$ (où tous les pôles sont de degré $1$), puis sommer chaque couple de termes conjugués $\frac{\alpha}{X-z_0} + \frac{\overline{\alpha}}{X-\overline{z_0}}$ pour obtenir directement le terme réel $\frac{aX+b}{X^2+pX+q}$.
+\item \textbf{Dérivation $n$-ième} : utiliser la décomposition dans $\C(X)$ pour dériver $n$ fois $\frac{1}{X-a}$ via $\left(\frac{1}{X-a}\right)^{(n)} = \frac{(-1)^n n!}{(X-a)^{n+1}}$ sans jamais passer par la formule de Leibniz sur un quotient.
+\end{variants}
+\begin{tips}
+\item Avant d'identifier brutalement un gros système linéaire, vérifier toujours la parité/imparité de $F$ : elle divise par deux le nombre d'inconnues.
+\item Pour contrôler une décomposition en fin de calcul, évaluer les deux membres en une valeur non pôle (souvent $X=0$ ou $X=2$) : cela détecte instantanément une erreur de signe.
+\end{tips}
+\begin{workedexample}
+Décomposer $F(X) = \frac{1}{X(X^2+1)}$ dans $\R(X)$ puis dans $\C(X)$.
+\begin{solution}
+La partie entière est nulle car $\deg(1) < 3$. Dans $\R(X)$, on écrit $\frac{1}{X(X^2+1)} = \frac{a}{X} + \frac{bX+c}{X^2+1}$.
+En multipliant par $X$ et en évaluant en $0$, on obtient $a = 1$. Comme $F$ est impaire, $c = 0$. En multipliant par $X$ et en faisant tendre $X \to +\infty$, $0 = a + b$, d'où $b = -1$. Ainsi :
+$$\frac{1}{X(X^2+1)} = \frac{1}{X} - \frac{X}{X^2+1}.$$
+Dans $\C(X)$, comme $-\frac{X}{X^2+1} = -\frac{1/2}{X-i} - \frac{1/2}{X+i}$, on obtient $F(X) = \frac{1}{X} - \frac{1/2}{X-i} - \frac{1/2}{X+i}$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item L'oubli de la partie entière lorsque $\deg(P) \ge \deg(Q)$ rend toute la décomposition fausse.
+\item Ne pas oublier que pour un pôle multiple $(X-a)^m$, il y a $m$ fractions $\frac{c_1}{X-a} + \dots + \frac{c_m}{(X-a)^m}$ et non une seule.
+\end{jury}
+\end{method}
+
+\begin{method}[Décomposer une permutation de $\mathfrak{S}_n$ en cycles disjoints, ordre et signature]
+\meta{id}{m-capes-permutation-cycles}
+\meta{chapterid}{capes-ch-21-structures}
+\meta{domain}{Algèbre \& Arithmétique}
+\meta{whentouse}{Pour calculer la puissance $\sigma^k$, l'ordre, la signature ou la classe de conjugaison d'une permutation $\sigma \in \mathfrak{S}_n$.}
+\meta{exercises}{ex-capes-grp-2}
+\begin{enumerate}
+\item Suivre l'orbite de $1$ : $1 \mapsto \sigma(1) \mapsto \sigma^2(1) \mapsto \dots$ jusqu'à revenir à $1$, puis recommencer avec le plus petit entier non encore visité, jusqu'à épuiser $\{1,\dots,n\}$.
+\item Écrire $\sigma = c_1 c_2 \cdots c_r$ comme produit de cycles à supports deux à deux disjoints (qui \textbf{commutent} entre eux) ; omettre les points fixes (cycles de longueur $1$).
+\item \textbf{Ordre} : si les longueurs des cycles disjoints sont $\ell_1, \dots, \ell_r$, l'ordre de $\sigma$ vaut $\operatorname{ord}(\sigma) = \ppcm(\ell_1, \dots, \ell_r)$.
+\item \textbf{Signature} : un $k$-cycle se décompose en $k-1$ transpositions, donc $\varepsilon(c_i) = (-1)^{\ell_i - 1}$ et $\varepsilon(\sigma) = (-1)^{\sum_{i=1}^r (\ell_i - 1)}$.
+\item \textbf{Puissances} : puisque les cycles disjoints commutent, $\sigma^m = c_1^m \cdots c_r^m$ et chaque $c_i^m = c_i^{m \bmod \ell_i}$.
+\end{enumerate}
+\begin{variants}
+\item \textbf{Calcul de signature par nombre d'inversions} : pour une petite permutation, on peut aussi compter le nombre $I(\sigma)$ de couples $(i<j)$ tels que $\sigma(i) > \sigma(j)$ et utiliser $\varepsilon(\sigma) = (-1)^{I(\sigma)}$.
+\item \textbf{Conjugaison dans $\mathfrak{S}_n$} : pour tout $\tau \in \mathfrak{S}_n$, le conjugué $\tau (a_1\,\dots\,a_k) \tau^{-1}$ est tout simplement le cycle $(\tau(a_1)\,\dots\,\tau(a_k))$ ; deux permutations sont donc conjuguées dans $\mathfrak{S}_n$ si et seulement si elles ont le même type cyclique.
+\end{variants}
+\begin{tips}
+\item Attention au sens de composition : dans $\mathfrak{S}_n$, $(1\;2)(2\;3)$ s'applique de \textbf{droite à gauche} : $3 \mapsto 2 \mapsto 1$, $2 \mapsto 3$, $1 \mapsto 2$, donc $(1\;2)(2\;3) = (1\;2\;3)$.
+\item Vérifier systématiquement que la somme des longueurs de tous les cycles (y compris les points fixes) vaut bien $n$.
+\end{tips}
+\begin{workedexample}
+Décomposer $\sigma = \begin{pmatrix} 1 & 2 & 3 & 4 & 5 & 6 & 7 \\ 3 & 5 & 4 & 1 & 7 & 6 & 2 \end{pmatrix}$ en cycles disjoints, puis donner son ordre, sa signature et $\sigma^{2026}$.
+\begin{solution}
+$1 \mapsto 3 \mapsto 4 \mapsto 1$ donne $(1\;3\;4)$ ; $2 \mapsto 5 \mapsto 7 \mapsto 2$ donne $(2\;5\;7)$ ; $6$ est fixe. Donc $\sigma = (1\;3\;4)(2\;5\;7)$.
+L'ordre de $\sigma$ est $\ppcm(3,3) = 3$. Sa signature est $(-1)^{(3-1)+(3-1)} = (-1)^4 = +1$ ($\sigma \in \mathfrak{A}_7$).
+Comme $2026 = 3 \times 675 + 1$, on a $\sigma^{2026} = \sigma^1 = \sigma$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item La formule $\operatorname{ord}(\sigma) = \ppcm(\ell_1,\dots,\ell_r)$ est \textbf{fausse} si les cycles ne sont pas à supports disjoints (par exemple $(1\;2)(2\;3) = (1\;2\;3)$ est d'ordre $3$ et non $\ppcm(2,2)=2$).
+\item Un cycle de longueur \textbf{impaire} est une permutation \textbf{paire} ($\varepsilon = +1$), tandis qu'un cycle de longueur paire est impair.
+\end{jury}
+\end{method}
+
+\section{Analyse : Continuité, Asymptotique, Séries, Intégrales et EDO}
+
+\begin{method}[Étudier la continuité uniforme et le prolongement par continuité]
+\meta{id}{m-capes-continuite-uniforme}
+\meta{chapterid}{capes-ch-08-continuite}
+\meta{domain}{Analyse}
+\meta{whentouse}{Pour montrer qu'une fonction $f : I \to \R$ est uniformément continue ou non sur un intervalle $I$, ou justifier qu'elle se prolonge par continuité aux bornes.}
+\meta{exercises}{ex-capes-cont-3}
+\begin{enumerate}
+\item \textbf{Si $I = [a,b]$ est un segment} : le théorème de \textbf{Heine} donne immédiatement la continuité uniforme dès que $f$ est continue sur $[a,b]$.
+\item \textbf{Si $f$ est dérivable à dérivée bornée} : par l'inégalité des accroissements finis, $|f(x)-f(y)| \le \|f'\|_\infty |x-y|$, donc $f$ est lipschitzienne, a fortiori uniformément continue.
+\item \textbf{Si $I = [a,+\infty[$ et $\lim_{+\infty} f = \ell \in \R$} : découper $I = [a, A] \cup [A, +\infty[$ : à $\eps > 0$ fixé, choisir $A$ tel que $|f(x)-\ell| \le \eps/2$ sur $[A,+\infty[$, puis appliquer Heine sur $[a, A+1]$.
+\item \textbf{Pour montrer la non-continuité uniforme} : exhiber deux suites $(x_n), (y_n)$ dans $I$ telles que $|x_n - y_n| \to 0$ mais $|f(x_n) - f(y_n)| \not\to 0$.
+\end{enumerate}
+\begin{variants}
+\item \textbf{Fonction continue et périodique sur $\R$} : toute fonction continue $T$-périodique est uniformément continue sur $\R$ (appliquer Heine sur $[0, 2T]$).
+\item \textbf{Sous-additivité / module de continuité} : pour $x \mapsto \sqrt{x}$ sur $\R_+$, utiliser $|\sqrt{x} - \sqrt{y}| \le \sqrt{|x-y|}$ (non lipschitzienne en $0$, mais uniformément continue !).
+\end{variants}
+\begin{tips}
+\item Pour construire les suites $(x_n), (y_n)$ réfutant la continuité uniforme de $f(x)=x^2$ sur $\R$, prendre $x_n = n + \frac{1}{n}$ et $y_n = n$ : $x_n - y_n = \frac{1}{n} \to 0$, mais $x_n^2 - y_n^2 = 2 + \frac{1}{n^2} \to 2 \neq 0$.
+\item Pour $f(x) = \sin(1/x)$ sur $]0,1]$, choisir $x_n = \frac{1}{2n\pi}$ et $y_n = \frac{1}{2n\pi + \pi/2}$ : $|x_n - y_n| \to 0$, mais $|f(x_n)-f(y_n)| = 1$.
+\end{tips}
+\begin{workedexample}
+Montrer que $f : x \mapsto \sqrt{x}$ est uniformément continue sur $[0,+\infty[$, alors que $g : x \mapsto x^2$ ne l'est pas sur $\R$.
+\begin{solution}
+Pour tous $x,y \ge 0$, on suppose sans perte de généralité $x \ge y$. Comme $(\sqrt{x}-\sqrt{y})^2 = x + y - 2\sqrt{xy} \le x - y = |x-y|$ (car $y \le \sqrt{xy}$), on obtient $|\sqrt{x}-\sqrt{y}| \le \sqrt{|x-y|}$. Pour tout $\eps > 0$, $\delta = \eps^2$ convient donc : $f$ est uniformément continue sur $\R_+$.
+Pour $g(x)=x^2$, les suites $x_n = n + \frac{1}{n}$ et $y_n = n$ vérifient $|x_n-y_n| = \frac{1}{n} \to 0$ mais $|g(x_n)-g(y_n)| = 2 + \frac{1}{n^2} \ge 2$, donc $g$ n'est pas uniformément continue sur $\R$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Dans le découpage $[a,A] \cup [A,+\infty[$, appliquer Heine sur $[a, A+1]$ (avec recouvrement!) et non uniquement sur $[a,A]$, pour traiter le cas $x < A < y$ avec $|x-y| < \min(\delta, 1)$.
+\item Ne pas croire qu'une fonction uniformément continue est nécessairement bornée ou lipschitzienne ($x \mapsto x$ n'est pas bornée ; $x \mapsto \sqrt{x}$ n'est pas lipschitzienne sur $\R_+$).
+\end{jury}
+\end{method}
+
+\begin{method}[Établir un développement asymptotique de suite ou de fonction]
+\meta{id}{m-capes-dev-asymptotique}
+\meta{chapterid}{capes-ch-10-asymptotique-dl}
+\meta{domain}{Analyse}
+\meta{whentouse}{Pour préciser le comportement d'une suite $(u_n)$ au-delà de sa limite ou de son équivalent (suite implicite $f(u_n)=n$, suite récurrente $u_{n+1} = f(u_n)$, ou série harmonique).}
+\meta{exercises}{ex-capes-dl-1,ex-capes-dl-2}
+\begin{enumerate}
+\item \textbf{Trouver le premier terme} : déterminer la limite $\ell$ (souvent par monotonie/encadrement) puis un premier équivalent $u_n \sim a_n$.
+\item \textbf{Raffiner par soustraction} : poser $v_n = u_n - a_n = o(a_n)$ et réinjecter $u_n = a_n + v_n$ dans la relation définissant $u_n$, en développant à l'ordre adapté via les DL usuels.
+\item \textbf{Suites récurrentes $u_{n+1} = f(u_n)$ tendant vers $0$ avec $f(x) = x - c x^\alpha + o(x^\alpha)$ ($\alpha > 1$)} : poser $w_n = u_n^{1-\alpha}$ et montrer que $w_{n+1} - w_n \to (\alpha - 1)c$, puis appliquer le \textbf{théorème de Cesàro} pour obtenir $w_n \sim (\alpha-1)c n$, d'où $u_n \sim \left((\alpha-1)c n\right)^{-\frac{1}{\alpha-1}}$.
+\item \textbf{Sommes partielles} : utiliser la comparaison série-intégrale ou un télescopage $S_n = \sum_{k=1}^n (v_{k+1} - v_k)$ pour extraire le terme principal et une constante (ex. constante d'Euler $\gamma$).
+\end{enumerate}
+\begin{variants}
+\item \textbf{Équation implicite $x + \ln x = n$} : isoler d'abord $x_n \sim n$, écrire $x_n = n - \ln(x_n) = n - \ln(n(1 + o(1))) = n - \ln n + o(1)$, puis réinjecter une fois de plus pour obtenir $x_n = n - \ln n + \frac{\ln n}{n} + o\!\left(\frac{\ln n}{n}\right)$ (méthode d'itérations successives / bootstrap).
+\item \textbf{Asymptote oblique d'une courbe $y = f(x)$} : poser $h = 1/x \to 0$ et effectuer un DL de $f(1/h)$ à l'ordre $1$ ou $2$ : $f(x) = ax + b + \frac{c}{x} + o(1/x)$ donne immédiatement l'asymptote $y = ax+b$ et la position relative (signe de $c/x$).
+\end{variants}
+\begin{tips}
+\item Ne jamais additionner ou composer deux équivalents directement : toujours passer en notation $o(\cdot)$ (ex. $u_n = a_n + o(a_n)$) avant d'additionner ou de composer par $\exp$.
+\item Pour la suite $u_{n+1} = \sin(u_n)$ ($u_0 \in ]0,\pi[$), l'exposant est $\alpha = 3$ (car $\sin x = x - \frac{x^3}{6} + o(x^3)$), donc la bonne puissance est $u_n^{-2}$ : $u_{n+1}^{-2} - u_n^{-2} \to \frac{1}{3}$, d'où $u_n \sim \sqrt{\frac{3}{n}}$.
+\end{tips}
+\begin{workedexample}
+Pour $u_0 \in ]0,1]$ et $u_{n+1} = u_n - u_n^2$, déterminer un équivalent de $u_n$ quand $n \to +\infty$.
+\begin{solution}
+La suite $(u_n)$ est décroissante, minorée par $0$, donc converge vers un point fixe $\ell \in [0,1]$ de $x \mapsto x - x^2$, soit $\ell = 0$.
+Comme $u_n > 0$ pour tout $n$, on calcule :
+$$\frac{1}{u_{n+1}} - \frac{1}{u_n} = \frac{1}{u_n(1-u_n)} - \frac{1}{u_n} = \frac{1}{1-u_n} \xrightarrow[n\to+\infty]{} 1.$$
+Par le théorème de Cesàro, $\frac{1}{n}\sum_{k=0}^{n-1} \left(\frac{1}{u_{k+1}} - \frac{1}{u_k}\right) = \frac{1}{n}\left(\frac{1}{u_n} - \frac{1}{u_0}\right) \to 1$, donc $\frac{1}{u_n} \sim n$, soit $u_n \sim \frac{1}{n}$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Vérifier explicitement que $u_n > 0$ pour tout $n$ avant de diviser par $u_n$ ou de prendre $u_n^{1-\alpha}$.
+\item Citer clairement le théorème de Cesàro lors du passage de $w_{n+1} - w_n \to \ell$ à $w_n \sim n\ell$.
+\end{jury}
+\end{method}
+
+\begin{method}[Calculer la somme exacte d'une série numérique convergente]
+\meta{id}{m-capes-somme-serie}
+\meta{chapterid}{capes-ch-12-series}
+\meta{domain}{Analyse}
+\meta{whentouse}{Lorsque l'énoncé ne demande pas seulement la nature de $\sum u_n$, mais la valeur exacte de sa somme $\sum_{n=n_0}^{+\infty} u_n$.}
+\meta{exercises}{ex-capes-serie-1,ex-capes-ser-2}
+\begin{enumerate}
+\item \textbf{Séries télescopiques} : si $u_n$ est une fraction rationnelle en $n$ (ex. $\frac{1}{n(n+1)(n+2)}$) ou un logarithme $\ln\!\left(1+\frac{1}{n}\right)$, décomposer en éléments simples pour faire apparaître $v_{n+1} - v_n$, calculer $S_N$ exactement puis passer à la limite $N \to +\infty$.
+\item \textbf{Séries géométriques et dérivées} : pour $\sum P(n) q^n$ ($|q|<1$), décomposer $P(n)$ dans la base des factorielles descendantes $1, n, n(n-1), \dots$ afin d'utiliser $\sum_{n=0}^{+\infty} q^n = \frac{1}{1-q}$, $\sum_{n=1}^{+\infty} n q^{n-1} = \frac{1}{(1-q)^2}$ et $\sum_{n=2}^{+\infty} n(n-1) q^{n-2} = \frac{2}{(1-q)^3}$.
+\item \textbf{Séries exponentielles} : pour $\sum \frac{P(n)}{n!} x^n$, écrire $P(n)$ comme combinaison de $1, n, n(n-1), \dots$ et simplifier $\frac{n}{n!} = \frac{1}{(n-1)!}$ pour reconnaître $e^x$.
+\item \textbf{Séries logarithmiques / arctangente / intégration} : reconnaître $\sum_{n=1}^{+\infty} \frac{(-1)^{n-1}}{n} = \ln 2$ ou écrire $\frac{1}{n+k} = \int_0^1 t^{n+k-1}\,dt$ puis intervertir somme et intégrale (avec justification !).
+\end{enumerate}
+\begin{variants}
+\item \textbf{Passage par une série entière} : remplacer une constante (ex. $1/2$ ou $1/3$) par une variable $x$, sommer $f(x) = \sum a_n x^n$ par dérivation/intégration terme à terme sur $]-R,R[$, puis évaluer en $x_0$.
+\item \textbf{Séparation pairs / impairs} : pour une série de type $\sum \frac{x^{2n}}{(2n)!} = \ch x$ ou $\sum \frac{(-1)^n}{(2n+1)!} = \sin 1$, utiliser $\frac{f(x)+f(-x)}{2}$ et $\frac{f(x)-f(-x)}{2}$.
+\end{variants}
+\begin{tips}
+\item Toujours vérifier l'indice de départ ($n=0$, $n=1$ ou $n=2$ !) avant de conclure : une erreur de $1$ sur l'indice décale toute la somme.
+\item Pour un télescopage à trois termes $\frac{a}{n} + \frac{b}{n+1} + \frac{c}{n+2}$, vérifier que $a + b + c = 0$ (condition nécessaire pour que les termes centraux s'annulent et que la série converge).
+\end{tips}
+\begin{workedexample}
+Calculer $\sum_{n=0}^{+\infty} \frac{n^2 + 1}{n!}$.
+\begin{solution}
+Écrivons $n^2 + 1 = n(n-1) + n + 1$. La série converge absolument par comparaison/d'Alembert et par linéarité :
+$$\sum_{n=0}^{+\infty} \frac{n^2+1}{n!} = \sum_{n=2}^{+\infty} \frac{n(n-1)}{n!} + \sum_{n=1}^{+\infty} \frac{n}{n!} + \sum_{n=0}^{+\infty} \frac{1}{n!} = \sum_{n=2}^{+\infty} \frac{1}{(n-2)!} + \sum_{n=1}^{+\infty} \frac{1}{(n-1)!} + e = e + e + e = 3e.$$
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne jamais séparer $\sum (a_n + b_n)$ en $\sum a_n + \sum b_n$ avant d'avoir prouvé la convergence de chacune des séries séparées (passer par les sommes partielles $S_N$ pour les séries télescopiques !).
+\item En cas d'utilisation de $\sum_{n=1}^{+\infty} \frac{(-1)^{n-1}}{n} = \ln 2$, savoir la redémontrer en trois lignes via $\int_0^1 \frac{dt}{1+t} = \int_0^1 \sum_{k=0}^{N-1}(-t)^k\,dt + (-1)^N \int_0^1 \frac{t^N}{1+t}\,dt$.
+\end{jury}
+\end{method}
+
+\begin{method}[Prouver une semi-convergence ou calculer une intégrale impropre]
+\meta{id}{m-capes-semiconv-calcul-int}
+\meta{chapterid}{capes-ch-13-integrales-impropres}
+\meta{domain}{Analyse}
+\meta{whentouse}{Pour traiter une intégrale impropre oscillante (type $\int_1^{+\infty} \frac{\sin t}{t^\alpha}\,dt$) ou calculer exactement une intégrale généralisée par changement de variable, IPP ou symétrie.}
+\meta{exercises}{ex-capes-impropre-1,ex-capes-intimp-2}
+\begin{enumerate}
+\item \textbf{Démontrer la convergence d'une intégrale oscillante $\int_a^{+\infty} f(t)g(t)\,dt$} : intégrer par parties sur un segment $[a, X]$ en primitivant le facteur oscillant (ex. $\sin t \mapsto -\cos t$) et en dérivant le facteur décroissant ($1/t^\alpha \mapsto -\alpha / t^{\alpha+1}$).
+\item Vérifier que le crochet $[F(t)g(t)]_a^X$ admet une limite finie quand $X \to +\infty$ et que l'intégrale restante est \textbf{absolument convergente} (Riemann).
+\item \textbf{Réfuter la convergence absolue} : minorer $|\sin t|$ par $\sin^2 t = \frac{1 - \cos(2t)}{2}$, ou découper en arches $[k\pi, (k+1)\pi]$ pour minorer par une série harmonique divergente.
+\item \textbf{Calcul exact} : tester un changement de variable involutif ($t \mapsto 1/t$ sur $]0,+\infty[$, $t \mapsto \pi/2 - t$ sur $[0,\pi/2]$), une IPP donnant une relation de récurrence (intégrales de Wallis, $\Gamma(n+1)=n!$), ou une décomposition en éléments simples.
+\end{enumerate}
+\begin{variants}
+\item \textbf{Critère des séries alternées sur les arches} : écrire $\int_0^{+\infty} \frac{\sin t}{t}\,dt = \sum_{k=0}^{+\infty} (-1)^k a_k$ avec $a_k = \int_{k\pi}^{(k+1)\pi} \frac{|\sin t|}{t}\,dt$ décroissante vers $0$, puis contrôler le reste entre $N\pi$ et $X$.
+\item \textbf{Règle d'Abel pour les intégrales} : si $f \in \mathcal{C}^1([a,+\infty[)$ est décroissante vers $0$ et si $G(X) = \int_a^X g(t)\,dt$ est bornée, alors $\int_a^{+\infty} f(t)g(t)\,dt$ converge.
+\end{variants}
+\begin{tips}
+\item Le changement $u = 1/t$ sur $]0,+\infty[$ échange les bornes $0$ et $+\infty$ et calcule instantanément $\int_0^{+\infty} \frac{\ln t}{1+t^2}\,dt = 0$ (après avoir justifié la convergence !).
+\item Pour toute intégrale $\int_0^{\pi/2} f(\sin t, \cos t)\,dt$, tester $u = \frac{\pi}{2} - t$ ; pour $\int_0^\pi t f(\sin t)\,dt$, tester $u = \pi - t$.
+\end{tips}
+\begin{workedexample}
+Justifier la convergence de $I = \int_0^{+\infty} \frac{\ln t}{1+t^2}\,dt$ puis calculer sa valeur.
+\begin{solution}
+La fonction $f(t) = \frac{\ln t}{1+t^2}$ est continue sur $]0,+\infty[$. En $0^+$, $|f(t)| \sim |\ln t| = o(t^{-1/2})$ qui est intégrable en $0^+$. En $+\infty$, $|f(t)| = o(t^{-3/2})$ qui est intégrable en $+\infty$. Donc $I$ converge absolument.
+Le changement de variable $\mathcal{C}^1$-bijectif $t = 1/u$ ($dt = -du/u^2$) donne :
+$$I = \int_{+\infty}^{0} \frac{\ln(1/u)}{1 + 1/u^2} \left(-\frac{du}{u^2}\right) = -\int_0^{+\infty} \frac{\ln u}{u^2 + 1}\,du = -I,$$
+d'où $2I = 0$ et $I = 0$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne \textbf{jamais} conclure $I = -I \implies I = 0$ avant d'avoir prouvé que $I$ est convergente (un contre-exemple classique est $\int_0^{+\infty} \frac{\ln t}{t}\,dt$ qui diverge !).
+\item En IPP sur une intégrale impropre, toujours travailler d'abord sur un segment $[a, X]$ puis faire tendre $X \to +\infty$ : la limite du crochet doit exister.
+\end{jury}
+\end{method}
+
+\begin{method}[Traiter un raccordement de solutions pour une EDO linéaire non normalisée]
+\meta{id}{m-capes-equadiff-raccord}
+\meta{chapterid}{capes-ch-14-equadiff}
+\meta{domain}{Analyse}
+\meta{whentouse}{Pour résoudre sur tout $\R$ une équation $a(x)y' + b(x)y = c(x)$ (ou d'ordre $2$) lorsque le coefficient dominant $a(x)$ s'annule en un point $x_0$.}
+\meta{exercises}{ex-capes-ed-1,ex-capes-ed-2}
+\begin{enumerate}
+\item \textbf{Résoudre séparément sur chaque intervalle} où $a(x) \neq 0$ (ex. $I_- = ]-\infty, x_0[$ et $I_+ = ]x_0, +\infty[$), avec des constantes d'intégration \textbf{a priori distinctes} $C_-$ sur $I_-$ et $C_+$ sur $I_+$.
+\item \textbf{Condition de continuité en $x_0$} : étudier $\lim_{x\to x_0^-} y(x)$ et $\lim_{x\to x_0^+} y(x)$ ; elles doivent être finies et égales à une valeur commune $y(x_0)$ (qui doit de plus vérifier $b(x_0)y(x_0) = c(x_0)$).
+\item \textbf{Condition de dérivabilité en $x_0$} : vérifier si $\lim_{x\to x_0^\pm} y'(x)$ existe et coïncide (théorème de prolongement de la dérivée / taux d'accroissement $\frac{y(x)-y(x_0)}{x-x_0}$).
+\item \textbf{Conclure} en précisant la dimension de l'espace affine des solutions sur $\R$ (qui peut être $0$, $1$ ou $2$, contrairement au cas normalisé où elle vaut toujours $1$ à l'ordre $1$ !).
+\end{enumerate}
+\begin{variants}
+\item \textbf{Recherche de solution développable en série entière} : au voisinage d'un point singulier régulier $x_0 = 0$ (ex. $xy'' + y' + y = 0$), substituer $y(x) = \sum_{n=0}^{+\infty} a_n x^n$ pour obtenir une relation de récurrence sur $(a_n)$ et un rayon de convergence $R > 0$.
+\item \textbf{Équation de Bernoulli $y' + a(x)y = b(x)y^\alpha$} : diviser par $y^\alpha$ (hors $y=0$) et poser $z = y^{1-\alpha}$ pour se ramener à une EDO linéaire d'ordre $1$.
+\end{variants}
+\begin{tips}
+\item Sur $I_-$ et $I_+$, écrire $\ln|x - x_0|$ (et jamais $\ln(x - x_0)$) lors de la recherche de primitive de $\frac{1}{x - x_0}$, puis faire sortir le signe dans la constante multiplicative $C_\pm \in \R$.
+\item Pour vérifier la dérivabilité en $x_0$, un développement limité de $y(x)$ à l'ordre $1$ en $x_0^-$ et $x_0^+$ donne à la fois la continuité, la dérivabilité et la valeur de $y'(x_0)$.
+\end{tips}
+\begin{workedexample}
+Résoudre sur $\R$ l'équation différentielle $(E) : x y' - 2y = 0$.
+\begin{solution}
+Sur $]-\infty, 0[$ et sur $]0,+\infty[$, l'équation s'écrit $y' - \frac{2}{x} y = 0$. Une primitive de $2/x$ est $2\ln|x|$, donc les solutions sont $y(x) = C_- x^2$ sur $]-\infty,0[$ et $y(x) = C_+ x^2$ sur $]0,+\infty[$ ($C_-, C_+ \in \R$).
+En $0$, $\lim_{x\to 0^-} y(x) = 0 = \lim_{x\to 0^+} y(x)$, donc $y$ se prolonge par continuité en posant $y(0) = 0$ (qui vérifie $0\cdot y'(0) - 2\cdot 0 = 0$).
+De plus $\frac{y(x)-y(0)}{x-0} = C_\pm x \to 0$ des deux côtés : $y$ est dérivable en $0$ avec $y'(0)=0$ pour \textbf{tout} couple $(C_-, C_+) \in \R^2$. L'espace des solutions sur $\R$ est de dimension $2$ !
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Utiliser la même constante $C$ sur $]-\infty, 0[$ et $]0, +\infty[$ est une erreur éliminatoire : le théorème de Cauchy-Lipschitz ne s'applique que sur un intervalle où le coefficient dominant ne s'annule pas.
+\item Vérifier systématiquement la dérivabilité en $x_0$ : la continuité seule ne suffit pas pour être solution d'une EDO sur $\R$.
+\end{jury}
+\end{method}
+
+\section{Géométrie, Courbes, Fonctions de deux variables, Probabilités et Algorithmique}
+
+\begin{method}[Caractériser une isométrie ou similitude plane par les complexes et les points fixes]
+\meta{id}{m-capes-isometries-similitudes-plan}
+\meta{chapterid}{capes-ch-15-geometrie}
+\meta{domain}{Géométrie \& Probabilités}
+\meta{whentouse}{Pour identifier géométriquement une transformation du plan ($z' = az + b$ ou $z' = a\bar{z} + b$), composer deux transformations ou exploiter une invariance géométrique au CAPES.}
+\meta{exercises}{ex-capes-geom-2}
+\begin{enumerate}
+\item \textbf{Similitude directe $f(z) = az + b$ ($a \in \C^*$)} :
+  \begin{itemize}
+  \item Si $a = 1$, $f$ est la \textbf{translation} de vecteur d'affixe $b$.
+  \item Si $a \neq 1$, $f$ admet un unique point fixe $\omega = \frac{b}{1-a}$ ; c'est la similitude directe de centre $\omega$, de rapport $k = |a|$ et d'angle $\theta = \arg(a)$ (une \textbf{rotation} si $|a|=1$, une \textbf{homothétie} si $a \in \R^*$).
+  \end{itemize}
+\item \textbf{Similitude indirecte $f(z) = a\bar{z} + b$ ($a \in \C^*$)} : le rapport vaut $k = |a|$.
+  \begin{itemize}
+  \item Si $k = 1$, calculer $f \circ f(z) = z + (a\bar{b}+b)$ : c'est une translation de vecteur $2\vec{u}$ ($a\bar{b}+b = 0 \iff$ réflexion pure ; sinon \textbf{symétrie glissée}).
+  \item Si $k \neq 1$, résoudre $z = a\bar{z}+b$ pour trouver l'unique point fixe $\omega$, puis trouver l'axe (direction propre associée à $+k$).
+  \end{itemize}
+\item \textbf{Composition de deux réflexions $s_{D_2} \circ s_{D_1}$} : si $D_1 \parallel D_2$, c'est la translation de vecteur $2\overrightarrow{H_1 H_2}$ ; si $D_1 \cap D_2 = \{O\}$, c'est la rotation de centre $O$ et d'angle $2(\overrightarrow{D_1}, \overrightarrow{D_2})$.
+\end{enumerate}
+\begin{variants}
+\item \textbf{Méthode purement géométrique (décomposition en réflexions)} : pour composer deux rotations $r(A,\alpha) \circ r(B,\beta)$, écrire $r(B,\beta) = s_{AB} \circ s_{D_1}$ et $r(A,\alpha) = s_{D_2} \circ s_{AB}$ afin que $s_{AB} \circ s_{AB} = \id$ se simplifie immédiatement !
+\end{variants}
+\begin{tips}
+\item Pour toute isométrie du plan, le nombre de points fixes fixe sa nature : $3$ points non alignés $\implies \id$ ; une droite $\implies$ réflexion ; un point unique $\implies$ rotation ($\theta \not\equiv 0$) ; aucun point fixe $\implies$ translation ou symétrie glissée.
+\item Pour trouver l'axe d'une réflexion $z' = a\bar{z} + b$ ($|a|=1$, $a\bar{b}+b=0$), il suffit de résoudre $z = a\bar{z} + b$ (deux points suffisent).
+\end{tips}
+\begin{workedexample}
+Identifier la transformation plane $f : z \mapsto i z + 2$.
+\begin{solution}
+C'est une similitude directe de rapport $|i| = 1$ et d'angle $\arg(i) = \frac{\pi}{2} \pmod{2\pi}$, donc une rotation d'angle $\frac{\pi}{2}$.
+Son centre $\omega$ vérifie $\omega = i\omega + 2 \iff \omega(1-i) = 2 \iff \omega = \frac{2}{1-i} = 1 + i$.
+Ainsi $f$ est la rotation de centre $\Omega(1,1)$ et d'angle $+\frac{\pi}{2}$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne pas confondre l'angle entre deux droites de réflexions $\theta$ et l'angle de la rotation composée $2\theta$ (facteur $2$ fondamental).
+\item Bien distinguer une symétrie axiale (antidéplacement, renverse l'orientation) d'une symétrie centrale (rotation d'angle $\pi$, déplacement).
+\end{jury}
+\end{method}
+
+\begin{method}[Étudier un point singulier, les branches infinies et la longueur d'une courbe paramétrée]
+\meta{id}{m-capes-courbe-singulier-longueur}
+\meta{chapterid}{capes-ch-19-courbes}
+\meta{domain}{Géométrie}
+\meta{whentouse}{Lorsque la dérivée $M'(t_0) = (0,0)$ s'annule (point stationnaire), pour déterminer la nature du point (rebroussement / inflexion), une asymptote ou la longueur d'arc.}
+\meta{exercises}{ex-capes-courbe-1,ex-capes-courbe-2}
+\begin{enumerate}
+\item \textbf{Point stationnaire $M'(t_0) = \vec{0}$} : effectuer un développement limité de $M(t_0+h) - M(t_0)$ :
+$$M(t_0+h) - M(t_0) = \frac{h^p}{p!}\vec{v} + \frac{h^q}{q!}\vec{w} + o(h^q)$$
+où $p \ge 2$ est le plus petit entier tel que $\vec{v} = M^{(p)}(t_0) \neq \vec{0}$, et $q > p$ le plus petit entier tel que $(\vec{v}, \vec{w})$ soit libre.
+\item La tangente en $t_0$ est dirigée par $\vec{v}$, et la parité du couple $(p,q)$ donne l'allure locale :
+  \begin{itemize}
+  \item $p$ impair, $q$ pair : point ordinaire (la courbe reste du même côté de la tangente) ;
+  \item $p$ impair, $q$ impair : point d'inflexion (la courbe traverse la tangente) ;
+  \item $p$ pair, $q$ impair : \textbf{rebroussement de première espèce} (en pointe, de part et d'autre de la tangente) ;
+  \item $p$ pair, $q$ pair : \textbf{rebroussement de seconde espèce} (du même côté de la tangente).
+  \end{itemize}
+\item \textbf{Branches infinies} ($t \to t_0$ avec $|x(t)|$ ou $|y(t)| \to +\infty$) : si $|x(t)| \to +\infty$ et $|y(t)| \to +\infty$, calculer $a = \lim \frac{y(t)}{x(t)}$ puis $b = \lim (y(t) - ax(t))$ ; si $a, b \in \R$, $y = ax+b$ est asymptote oblique.
+\item \textbf{Longueur d'arc sur $[a,b]$} : $L = \int_a^b \|M'(t)\|\,dt = \int_a^b \sqrt{x'(t)^2 + y'(t)^2}\,dt$.
+\end{enumerate}
+\begin{variants}
+\item \textbf{Courbe en polaires $r = \rho(\theta)$} : en un point de l'origine ($\rho(\theta_0)=0$), la tangente fait l'angle $\theta_0$ avec $(Ox)$, et la longueur d'arc vaut $L = \int_{\theta_1}^{\theta_2} \sqrt{\rho(\theta)^2 + \rho'(\theta)^2}\,d\theta$.
+\end{variants}
+\begin{tips}
+\item Dans le calcul de $\sqrt{x'(t)^2 + y'(t)^2}$, chercher systématiquement un carré parfait trigonométrique ($1 - \cos t = 2\sin^2(t/2)$) et ne \textbf{jamais} oublier la valeur absolue $\sqrt{\sin^2(t/2)} = |\sin(t/2)|$ !
+\item Avant d'étudier toute courbe, réduire au maximum le domaine de $t$ par périodicité et symétries ($t \mapsto -t$, $t \mapsto \pi - t$, $t \mapsto 1/t$).
+\end{tips}
+\begin{workedexample}
+Déterminer la nature du point $t = 0$ pour la courbe $x(t) = t^2$, $y(t) = t^3$.
+\begin{solution}
+$M(0)=(0,0)$ et $M'(0)=(0,0)$ : le point est stationnaire. Directement $M(t) = t^2(1,0) + t^3(0,1)$, donc $p = 2$ (pair), $q = 3$ (impair), $\vec{v} = (1,0)$ et $\vec{w} = (0,1)$ forment une base.
+La tangente en $0$ est l'axe $(Ox)$ et l'origine est un point de \textbf{rebroussement de première espèce} (parabole semi-cubique $y^2 = x^3$).
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne pas oublier de vérifier que $\vec{v}$ et $\vec{w}$ sont bien linéairement indépendants pour déterminer $q$.
+\item Pour une longueur d'arc, l'oubli de la valeur absolue dans $\sqrt{u(t)^2} = |u(t)|$ conduit souvent à une longueur nulle ou négative !
+\end{jury}
+\end{method}
+
+\begin{method}[Étudier continuité, différentiabilité et plan tangent d'une fonction de deux variables]
+\meta{id}{m-capes-continuite-diff-2var}
+\meta{chapterid}{capes-ch-20-multivar}
+\meta{domain}{Analyse}
+\meta{whentouse}{Pour tester si $f(x,y)$ est continue ou différentiable en un point singulier $(0,0)$, prouver une discontinuité ou déterminer l'équation du plan tangent à la surface $z = f(x,y)$.}
+\meta{exercises}{ex-capes-2var-2}
+\begin{enumerate}
+\item \textbf{Prouver la discontinuité en $(0,0)$} : tester des chemins simples $y = kx$ (droites), $y = kx^2$ (paraboles) ou $x = 0$ ; si la limite dépend de $k$ ou diffère de $f(0,0)$, $f$ n'est pas continue en $(0,0)$.
+\item \textbf{Prouver la continuité en $(0,0)$} : majorer $|f(x,y) - f(0,0)|$ par une fonction de $r = \sqrt{x^2+y^2}$ (passage en coordonnées polaires $x = r\cos\theta$, $y = r\sin\theta$) \textbf{uniformément en $\theta$}, ou via les inégalités élémentaires $|xy| \le \frac{x^2+y^2}{2}$ et $|x|, |y| \le \sqrt{x^2+y^2}$.
+\item \textbf{Prouver la différentiabilité en $(x_0, y_0)$} :
+  \begin{itemize}
+  \item Voie rapide : montrer que $f$ est de classe $\mathcal{C}^1$ au voisinage de $(x_0, y_0)$ (dérivées partielles existantes et continues).
+  \item Voie directe (si $\mathcal{C}^1$ échoue ou au point singulier) : calculer $\partial_x f(x_0,y_0)$ et $\partial_y f(x_0,y_0)$ par taux d'accroissement, puis vérifier que
+  $$\frac{f(x_0+h, y_0+k) - f(x_0,y_0) - h\,\partial_x f(x_0,y_0) - k\,\partial_y f(x_0,y_0)}{\sqrt{h^2+k^2}} \xrightarrow[(h,k)\to(0,0)]{} 0.$$
+  \end{itemize}
+\item \textbf{Plan tangent en $(x_0,y_0)$} : si $f$ est différentiable, son équation est $z = f(x_0,y_0) + \partial_x f(x_0,y_0)(x-x_0) + \partial_y f(x_0,y_0)(y-y_0)$.
+\end{enumerate}
+\begin{variants}
+\item \textbf{Inégalité de Young / AM-GM} : pour majorer $|x^\alpha y^\beta|/(x^2+y^2)$ en $(0,0)$, utiliser $r^{\alpha+\beta-2}|\cos\theta|^\alpha|\sin\theta|^\beta \le r^{\alpha+\beta-2}$, qui tend vers $0$ dès que $\alpha + \beta > 2$.
+\end{variants}
+\begin{tips}
+\item L'existence des deux dérivées partielles $\partial_x f(0,0)$ et $\partial_y f(0,0)$ (et même de toutes les dérivées directionnelles) n'implique \textbf{ni} la différentiabilité \textbf{ni} la continuité !
+\item En polaires, $\lim_{r\to 0} g(r,\theta) = 0$ pour chaque $\theta$ fixé ne suffit PAS : il faut $\sup_{\theta \in [0,2\pi]} |g(r,\theta)| \to 0$.
+\end{tips}
+\begin{workedexample}
+Étudier la continuité et la différentiabilité en $(0,0)$ de $f(x,y) = \frac{x^2 y}{x^2 + y^2}$ pour $(x,y) \neq (0,0)$, avec $f(0,0)=0$.
+\begin{solution}
+En polaires, $|f(r\cos\theta, r\sin\theta)| = r|\cos^2\theta \sin\theta| \le r \to 0$ indépendamment de $\theta$, donc $f$ est continue en $(0,0)$.
+Les dérivées partielles en $(0,0)$ valent $\partial_x f(0,0) = \lim_{h\to 0} \frac{f(h,0)}{h} = 0$ et $\partial_y f(0,0) = 0$.
+Pour la différentiabilité, posons $h = k = t > 0$ : $\frac{f(t,t) - 0}{\sqrt{2t^2}} = \frac{t^3/(2t^2)}{t\sqrt{2}} = \frac{1}{2\sqrt{2}} \not\to 0$. Donc $f$ n'est \textbf{pas} différentiable en $(0,0)$ bien qu'elle soit continue et admette des dérivées partielles.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne jamais conclure à la continuité en vérifiant uniquement les droites $y = kx$ (contre-exemple classique : $\frac{x^2 y}{x^4 + y^2}$ tend vers $0$ sur toute droite, mais vaut $1/2$ sur la parabole $y = x^2$).
+\item Rappeler que le plan tangent existe dès que $f$ est différentiable (la classe $\mathcal{C}^1$ est suffisante mais pas nécessaire).
+\end{jury}
+\end{method}
+
+\begin{method}[Calculer espérance/variance à densité et construire un intervalle de confiance]
+\meta{id}{m-capes-densite-ic-transfert}
+\meta{chapterid}{capes-ch-17-densite-stats}
+\meta{domain}{Géométrie \& Probabilités}
+\meta{whentouse}{Pour calculer $\E[g(X)]$, exploiter la propriété d'absence de mémoire de la loi exponentielle, ou déterminer un intervalle de confiance asymptotique pour une proportion $p$ ou une moyenne $\mu$.}
+\meta{exercises}{ex-capes-dens-2}
+\begin{enumerate}
+\item \textbf{Théorème de transfert} : si $X$ admet la densité $f$, alors $g(X)$ admet une espérance si et seulement si $\int_{-\infty}^{+\infty} |g(x)| f(x)\,dx < +\infty$, auquel cas $\E[g(X)] = \int_{-\infty}^{+\infty} g(x) f(x)\,dx$.
+\item \textbf{Absence de mémoire ($\mathcal{E}(\lambda)$)} : vérifier que pour $s, t \ge 0$, $\P(X > s+t \mid X > s) = \frac{e^{-\lambda(s+t)}}{e^{-\lambda s}} = e^{-\lambda t} = \P(X > t)$.
+\item \textbf{Intervalle de confiance asymptotique d'une proportion $p$ au niveau $1-\alpha$} : pour une fréquence observée $\hat{p}_n = \frac{1}{n}\sum_{k=1}^n X_k$ ($X_k \sim \mathcal{B}(p)$ i.i.d.), le TCL donne $\frac{\sqrt{n}(\hat{p}_n - p)}{\sqrt{p(1-p)}} \xrightarrow{\mathcal{L}} \mathcal{N}(0,1)$.
+\item En utilisant $p(1-p) \le \frac{1}{4}$ (borne prudente) ou l'estimateur $\sqrt{\hat{p}_n(1-\hat{p}_n)}$ (Slutsky), obtenir l'intervalle au niveau $95\%$ ($u_{0{,}975} \approx 1{,}96$) :
+$$I_n = \left[\hat{p}_n - \frac{u_{1-\alpha/2}}{2\sqrt{n}},\; \hat{p}_n + \frac{u_{1-\alpha/2}}{2\sqrt{n}}\right] \quad \text{ou} \quad \left[\hat{p}_n - u_{1-\alpha/2}\sqrt{\frac{\hat{p}_n(1-\hat{p}_n)}{n}},\; \hat{p}_n + u_{1-\alpha/2}\sqrt{\frac{\hat{p}_n(1-\hat{p}_n)}{n}}\right].$$
+\end{enumerate}
+\begin{variants}
+\item \textbf{Formule de la queue pour $X \ge 0$} : pour toute variable aléatoire positive à densité, $\E[X] = \int_0^{+\infty} \P(X > t)\,dt$ (par Fubini-Tonelli). Cela évite une IPP sur $\int_0^{+\infty} t f(t)\,dt$ lorsque la fonction de survie $\P(X > t)$ est plus simple que la densité !
+\item \textbf{Intervalle garanti par Bienaymé-Tchebychev} : sans recours au TCL asymptotique, $\P(|\hat{p}_n - p| \ge \eps) \le \frac{1}{4n\eps^2}$ fournit une borne valable pour tout $n \ge 1$ (mais beaucoup plus large).
+\end{variants}
+\begin{tips}
+\item Toujours retenir les quantiles de la loi normale centrée réduite : $u_{0{,}95} \approx 1{,}645$ (niveau $90\%$), $u_{0{,}975} \approx 1{,}96$ (niveau $95\%$), $u_{0{,}995} \approx 2{,}576$ (niveau $99\%$).
+\item Pour centrer-réduire $X \sim \mathcal{N}(\mu, \sigma^2)$, poser $Z = \frac{X-\mu}{\sigma} \sim \mathcal{N}(0,1)$ et vérifier que $\sigma$ est l'\textbf{écart-type} (et non la variance $\sigma^2$ !).
+\end{tips}
+\begin{workedexample}
+Sur un échantillon de $n = 400$ personnes, on observe $240$ réponses positives ($\hat{p}_n = 0{,}6$). Donner un intervalle de confiance asymptotique de $p$ au seuil $95\%$.
+\begin{solution}
+Avec la borne majorante $p(1-p) \le 1/4$ et $u_{0{,}975} \approx 1{,}96$, la demi-largeur vaut $\frac{1{,}96}{2\sqrt{400}} = \frac{1{,}96}{40} = 0{,}049$, d'où $I_{\text{prudent}} = [0{,}551;\, 0{,}649]$.
+Avec l'estimateur de variance $\sqrt{\hat{p}_n(1-\hat{p}_n)} = \sqrt{0{,}24} \approx 0{,}4899$, la demi-largeur vaut $1{,}96 \times \frac{0{,}4899}{20} \approx 0{,}048$, soit $I_{\text{Slutsky}} \approx [0{,}552;\, 0{,}648]$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne jamais dire « $p$ a $95\%$ de chance d'appartenir à $[0{,}551;\, 0{,}649]$ » : $p$ est un paramètre déterministe fixe ; c'est l'intervalle aléatoire $I_n$ qui recouvre $p$ avec probabilité asymptotique au moins $0{,}95$.
+\item Préciser la justification du passage de $\sqrt{p(1-p)}$ à $\sqrt{\hat{p}_n(1-\hat{p}_n)}$ (loi faible des grands nombres + continuité + lemme de Slutsky).
+\end{jury}
+\end{method}
+
+\begin{method}[Prouver la terminaison, la correction et la complexité d'un algorithme (Python)]
+\meta{id}{m-capes-algo-variant-invariant}
+\meta{chapterid}{capes-ch-18-graphes-algo}
+\meta{domain}{Géométrie \& Probabilités}
+\meta{whentouse}{Pour justifier rigoureusement un algorithme itératif ou récursif (dichotomie, Euclide, exponentiation rapide, parcours de graphe) à l'écrit ou à l'oral du CAPES.}
+\meta{exercises}{ex-capes-graph-2}
+\begin{enumerate}
+\item \textbf{Terminaison (variant de boucle)} : exhiber une quantité entière $v \in \N$ (ex. $b - a$ pour la dichotomie, $b$ pour Euclide, l'exposant $n$ pour l'exponentiation rapide) qui décroît \textbf{strictement} à chaque itération ; comme toute suite strictement décroissante d'entiers naturels est finie, la boucle termine.
+\item \textbf{Correction partielle (invariant de boucle)} : formuler une propriété $\mathcal{I}$ vraie avant la boucle, conservée par le corps de la boucle (preuve par récurrence sur le numéro d'itération), et montrer qu'à la sortie ($\mathcal{I}$ + négation de la condition de boucle), le résultat retourné est bien celui attendu.
+\item \textbf{Complexité temporelle} : compter le nombre d'opérations élémentaires en fonction de la taille $n$ de l'entrée (boucle simple $\mathcal{O}(n)$, double boucle $\mathcal{O}(n^2)$, division par $2$ à chaque étape $\mathcal{O}(\log n)$).
+\end{enumerate}
+\begin{variants}
+\item \textbf{Algorithme récursif} : prouver terminaison et correction simultanément par récurrence forte sur la taille de l'entrée, et établir une équation de récurrence sur la complexité $T(n)$ (ex. $T(n) = T(\lfloor n/2 \rfloor) + \mathcal{O}(1) \implies T(n) = \mathcal{O}(\log n)$).
+\end{variants}
+\begin{tips}
+\item Pour l'exponentiation rapide (calcul de $a^n$), l'invariant clé est $r \cdot x^k = a^n$ (initialisé à $r=1, x=a, k=n$), le variant est $k \in \N$ divisé par $2$ à chaque tour, et la complexité est $\mathcal{O}(\log n)$ multiplications.
+\item En Python, attention aux flottants : tester $|b-a| > \eps$ plutôt qu'une égalité exacte $f(m) == 0$, et préférer `//` pour la division entière.
+\end{tips}
+\begin{workedexample}
+Prouver la terminaison, la correction et la complexité de l'algorithme d'exponentiation rapide itérative calculant $a^n$ ($n \in \N$).
+\begin{solution}
+On initialise $r \leftarrow 1$, $x \leftarrow a$, $k \leftarrow n$. Tant que $k > 0$ : si $k$ est impair, $r \leftarrow r \cdot x$ ; puis $x \leftarrow x^2$ et $k \leftarrow \lfloor k/2 \rfloor$.
+\emph{Terminaison} : $k \in \N$ vérifie $0 \le \lfloor k/2 \rfloor < k$ dès que $k > 0$, donc $k$ est un variant strictement décroissant dans $\N$.
+\emph{Invariant} : $\mathcal{I} : r \cdot x^k = a^n$. Initialement $1 \cdot a^n = a^n$. Si $k = 2q$, $(r)(x^2)^q = r x^{2q} = a^n$ ; si $k = 2q+1$, $(rx)(x^2)^q = r x^{2q+1} = a^n$. À la sortie $k = 0$, donc $r = r \cdot x^0 = a^n$.
+\emph{Complexité} : $k$ est divisé par au moins $2$ à chaque itération, donc au plus $\lfloor \log_2 n \rfloor + 1$ tours, soit $\mathcal{O}(\log n)$ multiplications.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne pas confondre \textbf{variant} (entier naturel qui décroît strictement $\to$ terminaison) et \textbf{invariant} (propriété vraie à chaque tour $\to$ correction).
+\item Pour la dichotomie sur entiers (`m = (a + b) // 2`), vérifier que les bornes progressent strictement (`a = m + 1` ou `b = m`) pour éviter toute boucle infinie lorsque $b = a + 1$.
+\end{jury}
+\end{method}
+
+\section{Synthèses Licence L1–L2 (CAPES)}
+
+\begin{method}[Étudier une suite récurrente $u_{n+1} = f(u_n)$ (Socle L1)]
+\meta{id}{m-capes-l1-suite-recurrente}
+\meta{chapterid}{licence-l1-algebre-analyse}
+\meta{domain}{Parcours Licence L1}
+\meta{whentouse}{Pour prouver la bonne définition, la monotonie, la convergence et la limite d'une suite définie par récurrence $u_{n+1} = f(u_n)$.}
+\meta{exercises}{ex-l1-suites-1}
+\begin{enumerate}
+\item \textbf{Intervalle stable} : déterminer un intervalle $I$ tel que $u_0 \in I$ et $f(I) \subset I$, et en déduire par récurrence que $\forall n \in \N,\; u_n \in I$.
+\item \textbf{Cas $f$ croissante sur $I$} : la suite $(u_n)$ est \textbf{monotone} dès le rang $0$, de même sens que le signe de $u_1 - u_0 = f(u_0) - u_0$ (preuve immédiate par récurrence).
+\item \textbf{Cas $f$ décroissante sur $I$} : $f \circ f$ est croissante, donc les suites extraites $(u_{2n})$ et $(u_{2n+1})$ sont monotones de sens contraires (souvent adjacentes !).
+\item \textbf{Passage à la limite} : si $u_n \to \ell \in I$ et $f$ est continue en $\ell$, alors $f(\ell) = \ell$. Résoudre $f(x) = x$ sur $I$ pour identifier $\ell$ (en éliminant les points fixes incompatibles avec l'encadrement de $u_n$).
+\end{enumerate}
+\begin{variants}
+\item \textbf{Méthode du point fixe contractant} : s'il existe $k \in [0,1[$ tel que $|f'(x)| \le k$ sur $I$ (et $\ell \in I$ vérifie $f(\ell)=\ell$), alors $|u_n - \ell| \le k^n |u_0 - \ell| \to 0$ directement, sans étudier la monotonie, et avec une vitesse géométrique explicite !
+\item \textbf{Suite homographique $u_{n+1} = \frac{au_n+b}{cu_n+d}$} : si $f$ a deux points fixes distincts $\alpha, \beta$, la suite $v_n = \frac{u_n - \alpha}{u_n - \beta}$ est géométrique ; s'il y a un point fixe double $\alpha$, $w_n = \frac{1}{u_n - \alpha}$ est arithmétique.
+\end{variants}
+\begin{tips}
+\item Pour la suite de Héron $u_{n+1} = \frac{1}{2}(u_n + \frac{a}{u_n})$, écrire $u_{n+1} - \sqrt{a} = \frac{(u_n - \sqrt{a})^2}{2u_n} \ge 0$ : cette identité prouve à la fois la minoration par $\sqrt{a}$ dès $n \ge 1$ et la convergence quadratique !
+\item Toujours tracer un schéma en escargot ou en escalier au brouillon : il prédit instantanément la monotonie, les bornes et la limite.
+\end{tips}
+\begin{workedexample}
+Soit $u_0 = 2$ et $u_{n+1} = \frac{1}{2}\left(u_n + \frac{2}{u_n}\right)$. Montrer que $(u_n)$ converge vers $\sqrt{2}$.
+\begin{solution}
+Par récurrence, $u_n > 0$ pour tout $n$. De plus, pour tout $n \ge 0$, $u_{n+1} - \sqrt{2} = \frac{(u_n - \sqrt{2})^2}{2u_n} \ge 0$, donc $u_n \ge \sqrt{2}$ pour tout $n \ge 0$.
+Ensuite $u_{n+1} - u_n = \frac{2 - u_n^2}{2u_n} \le 0$ puisque $u_n \ge \sqrt{2}$. La suite est décroissante et minorée par $\sqrt{2}$, donc converge vers $\ell \ge \sqrt{2}$. Par continuité, $\ell = \frac{1}{2}(\ell + \frac{2}{\ell}) \iff \ell^2 = 2$, d'où $\ell = \sqrt{2}$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne pas confondre « $f$ est croissante » (qui entraîne que $(u_n)$ est monotone, croissante \emph{ou} décroissante selon le signe de $u_1 - u_0$) avec « $(u_n)$ est croissante ».
+\item Pour $f$ décroissante, vérifier que $(u_{2n})$ et $(u_{2n+1})$ ont la \textbf{même} limite (un point fixe de $f \circ f$ n'est pas forcément point fixe de $f$ !).
+\end{jury}
+\end{method}
+
+\begin{method}[Résoudre un problème d'arithmétique par valuation $p$-adique, Bézout et théorème chinois (Socle L1)]
+\meta{id}{m-capes-l1-arith-chinois}
+\meta{chapterid}{licence-l1-geom-arith-probas}
+\meta{domain}{Parcours Licence L1}
+\meta{whentouse}{Pour résoudre un système de congruences, montrer qu'un entier est une puissance $k$-ième, ou calculer $\pgcd$/$\ppcm$ par décomposition en facteurs premiers.}
+\meta{exercises}{ex-l1-arith-1}
+\begin{enumerate}
+\item \textbf{Réflexe valuation $p$-adique $v_p(n)$} : traduire la divisibilité $a \mid b$ par $\forall p \text{ premier},\; v_p(a) \le v_p(b)$, et la coprimalité $\pgcd(a,b)=1$ par $\forall p,\; \min(v_p(a), v_p(b)) = 0$.
+\item \textbf{Produit égal à une puissance} : si $ab = c^k$ avec $\pgcd(a,b)=1$ et $a,b \ge 1$, alors pour tout $p$, soit $v_p(a)=0$ soit $v_p(b)=0$, donc $k \mid v_p(a)$ et $k \mid v_p(b)$ : $a$ et $b$ sont chacun des puissances $k$-ièmes !
+\item \textbf{Système de congruences} $\begin{cases} x \equiv a \pmod m \\ x \equiv b \pmod n \end{cases}$ avec $\pgcd(m,n)=1$ : trouver $u,v \in \Z$ tels que $mu + nv = 1$ (Euclide étendu), puis poser $x_0 = a nv + b mu$ ; les solutions sont $x \equiv x_0 \pmod{mn}$.
+\item \textbf{Congruences modulo un produit $n = p_1 \cdots p_r$ ($p_i$ premiers distincts)} : démontrer la congruence modulo chaque $p_i$ séparément (Fermat), puis conclure modulo $n$ par le lemme de Gauss.
+\end{enumerate}
+\begin{variants}
+\item \textbf{Méthode par substitution pour le théorème chinois} : écrire $x = a + mk$, injecter dans $a + mk \equiv b \pmod n$, inverser $m$ modulo $n$ pour trouver $k \equiv k_0 \pmod n$, puis substituer $k = k_0 + nq$.
+\end{variants}
+\begin{tips}
+\item Pour prouver que $n(n^2-1)$ est divisible par $6$, ou que $n^5 - n$ est divisible par $30 = 2 \times 3 \times 5$, tester séparément modulo $2$, $3$ et $5$ (Fermat !).
+\item Penser à la formule de Legendre pour la valuation d'une factorielle : $v_p(n!) = \sum_{k \ge 1} \lfloor n/p^k \rfloor$.
+\end{tips}
+\begin{workedexample}
+Résoudre dans $\Z$ le système $\begin{cases} x \equiv 2 \pmod 5 \\ x \equiv 3 \pmod 7 \end{cases}$.
+\begin{solution}
+Comme $\pgcd(5,7)=1$, le théorème chinois garantit une unique solution modulo $35$.
+On a $3 \times 5 - 2 \times 7 = 1$. Par la formule de Bézout : $x_0 = 2 \times (-2 \times 7) + 3 \times (3 \times 5) = -28 + 45 = 17$.
+Vérification : $17 = 3 \times 5 + 2 \equiv 2 \pmod 5$ et $17 = 2 \times 7 + 3 \equiv 3 \pmod 7$. Les solutions sont les entiers $x = 17 + 35k$ ($k \in \Z$).
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne jamais appliquer le théorème chinois sans vérifier $\pgcd(m,n) = 1$ (si $d = \pgcd(m,n) > 1$, le système a des solutions si et seulement si $a \equiv b \pmod d$).
+\item Toujours effectuer la vérification rapide de $x_0$ dans les deux équations du système.
+\end{jury}
+\end{method}
+
+\begin{method}[Modéliser un problème de dénombrement et de probabilités finies (Socle L1)]
+\meta{id}{m-capes-l1-denombrement-bayes}
+\meta{chapterid}{licence-l1-geom-arith-probas}
+\meta{domain}{Parcours Licence L1}
+\meta{whentouse}{Pour choisir la bonne formule de dénombrement (listes, arrangements, combinaisons), calculer une probabilité conditionnelle (Bayes) ou une espérance par indicatrices.}
+\meta{exercises}{ex-capes-proba-1,ex-capes-prob-2}
+\begin{enumerate}
+\item \textbf{Identifier l'univers $\Omega$ et l'équiprobabilité} : distinguer explicitement si l'ordre compte (listes $n^p$ avec remise, arrangements $A_n^p$ sans remise) ou ne compte pas (combinaisons $\binom{n}{p}$ sans remise).
+\item \textbf{Système complet d'événements $(A_i)$} : décomposer un événement $B$ via la formule des probabilités totales $\P(B) = \sum_i \P(A_i)\P(B \mid A_i)$, puis inverser le conditionnement par \textbf{Bayes} :
+$$\P(A_k \mid B) = \frac{\P(A_k)\P(B \mid A_k)}{\sum_i \P(A_i)\P(B \mid A_i)}.$$
+\item \textbf{Astuce des variables indicatrices} : pour calculer l'espérance d'un nombre de succès $X = \sum_{k=1}^n \mathbf{1}_{E_k}$, utiliser la \textbf{linéarité de l'espérance} $\E[X] = \sum_{k=1}^n \P(E_k)$, qui ne nécessite \textbf{aucune indépendance} !
+\item \textbf{Complémentaire} : pour « au moins un », passer par $1 - \P(\text{aucun})$.
+\end{enumerate}
+\begin{variants}
+\item \textbf{Formule du crible (inclusion-exclusion)} : pour l'union de $n$ événements non disjoints, $\P\left(\bigcup_{i=1}^n A_i\right) = \sum_{k=1}^n (-1)^{k-1} \sum_{i_1 < \dots < i_k} \P(A_{i_1} \cap \dots \cap A_{i_k})$ (problème des dérangements !).
+\end{variants}
+\begin{tips}
+\item La linéarité de l'espérance avec indicatrices donne en deux lignes le nombre moyen de points fixes d'une permutation aléatoire de $\mathfrak{S}_n$ : $\E[X] = \sum_{i=1}^n \frac{1}{n} = 1$, indépendant de $n$ !
+\item Toujours contrôler que la somme des probabilités d'une loi discrète vaut $1$ et qu'aucune probabilité ne sort de $[0,1]$.
+\end{tips}
+\begin{workedexample}
+Dans une urne contenant $n$ boules numérotées de $1$ à $n$, on tire toutes les boules une à une sans remise. Quel est le nombre moyen de coïncidences (boule $k$ tirée au rang $k$) ?
+\begin{solution}
+Notons $X = \sum_{k=1}^n X_k$ où $X_k = \mathbf{1}_{\{\text{boule } k \text{ au rang } k\}}$.
+Pour chaque $k \in \{1,\dots,n\}$, par symétrie des $n!$ permutations équiprobables, exactement $(n-1)!$ fixent $k$, donc $\P(X_k = 1) = \frac{(n-1)!}{n!} = \frac{1}{n}$.
+Bien que les $X_k$ ne soient \textbf{pas} indépendantes, par linéarité de l'espérance :
+$$\E[X] = \sum_{k=1}^n \E[X_k] = \sum_{k=1}^n \frac{1}{n} = 1.$$
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne jamais utiliser $\Var(X+Y) = \Var(X)+\Var(Y)$ sans avoir justifié que $\Cov(X,Y) = 0$ (contrairement à l'espérance qui est toujours linéaire).
+\item Bien expliciter le système complet d'événements (disjoints deux à deux, réunion égale à $\Omega$, probabilités non nulles) avant d'appliquer la formule des probabilités totales.
+\end{jury}
+\end{method}
+
+\begin{method}[Calculer $A^n$ et discuter la diagonalisabilité d'une matrice à paramètre (Socle L2)]
+\meta{id}{m-capes-l2-puissance-matrice-param}
+\meta{chapterid}{licence-l2-algebre-lin-bilin}
+\meta{domain}{Parcours Licence L2}
+\meta{whentouse}{Pour discuter la diagonalisabilité d'une matrice dépendant d'un paramètre $a \in \K$ ou calculer efficacement $A^n$ pour tout $n \in \N$.}
+\meta{exercises}{ex-l2-lin-1}
+\begin{enumerate}
+\item Factoriser le polynôme caractéristique $\chi_A(X) = \det(X I_n - A)$ en gardant le paramètre $a$ (utiliser des opérations sur lignes/colonnes pour faire apparaître des facteurs communs).
+\item \textbf{Cas générique} : si $\chi_A$ est scindé à racines simples (pour $a$ hors de quelques valeurs critiques), $A$ est immédiatement diagonalisable.
+\item \textbf{Valeurs critiques} : traiter \textbf{séparément} chaque valeur du paramètre $a$ donnant une valeur propre multiple $\lambda$ ; comparer $\dim \Ker(A - \lambda I_n) = n - \rg(A - \lambda I_n)$ à la multiplicité $m(\lambda)$.
+\item \textbf{Calcul de $A^n$} : si $A = P D P^{-1}$, alors $A^n = P D^n P^{-1}$.
+\end{enumerate}
+\begin{variants}
+\item \textbf{Variante 1 — Division euclidienne par un polynôme annulateur} : si $P(A) = 0$ avec $P(X) = (X-\lambda_1)(X-\lambda_2)$ ($\lambda_1 \neq \lambda_2$), écrire $X^n = Q_n(X)P(X) + a_n X + b_n$, évaluer en $\lambda_1, \lambda_2$ pour trouver $a_n, b_n$, puis $A^n = a_n A + b_n I$ (sans jamais inverser $P$ !).
+\item \textbf{Variante 2 — Binôme de Newton ($A = \lambda I + N$)} : lorsque $A$ n'est pas diagonalisable mais $N$ est nilpotente ($N^p = 0$), comme $\lambda I$ et $N$ commutent, $A^n = \sum_{k=0}^{p-1} \binom{n}{k} \lambda^{n-k} N^k$.
+\item \textbf{Variante 3 — Matrice de rang $1$} : si $A = U V^\top$, alors $A^2 = \tr(A) A$, d'où immédiatement $A^n = (\tr A)^{n-1} A$ pour tout $n \ge 1$ !
+\end{variants}
+\begin{tips}
+\item Avant de calculer $P^{-1}$ en dimension $3$, regarder si $A$ admet un polynôme annulateur de degré $2$ (ex. $A^2 = \alpha A + \beta I$) : la variante 1 évite tout calcul de matrice de passage !
+\item Contrôler le résultat final $A^n$ aux rangs $n = 0$ (doit donner $I$) et $n = 1$ (doit donner $A$) : cela vérifie instantanément tous les coefficients.
+\end{tips}
+\begin{workedexample}
+Calculer $A^n$ pour $A = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}$ puis pour $B = \begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}$ ($n \ge 1$).
+\begin{solution}
+Pour $A$, écrivons $A = 2 I_2 + N$ avec $N = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$. Comme $N^2 = 0$ et $2I_2$ commute avec $N$, le binôme de Newton donne :
+$$A^n = (2I_2)^n + n (2I_2)^{n-1} N = \begin{pmatrix} 2^n & n 2^{n-1} \\ 0 & 2^n \end{pmatrix}.$$
+Pour $B$, les deux lignes sont proportionnelles ($\rg(B)=1$) et $\tr(B) = 5$, donc $B^2 = 5B$, et par récurrence immédiate $B^n = 5^{n-1} B$ pour tout $n \ge 1$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Dans la formule du binôme $(C+D)^n = \sum \binom{n}{k} C^k D^{n-k}$, toujours mentionner explicitement que $C$ et $D$ \textbf{commutent}.
+\item Ne pas oublier de vérifier la compatibilité de la formule $A^n$ pour $n = 0$ (pour une matrice de rang $1$ singulière, $B^n = (\tr B)^{n-1} B$ ne vaut que pour $n \ge 1$, car $B^0 = I_n$).
+\end{jury}
+\end{method}
+
+\begin{method}[Calculer un projeté orthogonal et une distance à un sous-espace (Socle L2)]
+\meta{id}{m-capes-l2-proj-distance-eucl}
+\meta{chapterid}{licence-l2-algebre-lin-bilin}
+\meta{domain}{Parcours Licence L2}
+\meta{whentouse}{Pour résoudre un problème de meilleure approximation $\inf_{y \in F} \|x - y\|$ dans $\R^n$, $\R_d[X]$ ou $\mathcal{C}([a,b])$, et choisir la méthode la plus rapide selon la base de $F$.}
+\meta{exercises}{ex-l2-eucl-1}
+\begin{enumerate}
+\item \textbf{Vérifier le produit scalaire} $\langle \cdot, \cdot \rangle$ et que $F$ est un sous-espace vectoriel de \textbf{dimension finie}.
+\item \textbf{Méthode A (base orthonormée)} : si $(e_1,\dots,e_p)$ est une BON de $F$ (obtenue par Gram-Schmidt si besoin), alors
+$$p_F(x) = \sum_{k=1}^p \langle x, e_k \rangle e_k \qquad \text{et} \qquad d(x, F)^2 = \|x\|^2 - \sum_{k=1}^p \langle x, e_k \rangle^2.$$
+\item \textbf{Méthode B (équations normales, sans Gram-Schmidt !)} : si $(u_1,\dots,u_p)$ est une base quelconque de $F$, chercher $p_F(x) = \sum_{j=1}^p \lambda_j u_j$ en traduisant $x - p_F(x) \perp u_i$ pour $1 \le i \le p$, soit le système linéaire symétrique défini positif (matrice de Gram) :
+$$\sum_{j=1}^p \lambda_j \langle u_j, u_i \rangle = \langle x, u_i \rangle, \qquad 1 \le i \le p.$$
+\item \textbf{Méthode C (hyperplan)} : si $F = n^\perp$ est un hyperplan de vecteur normal $n \neq 0$, alors directement $p_F(x) = x - \frac{\langle x, n \rangle}{\|n\|^2} n$ et $d(x, F) = \frac{|\langle x, n \rangle|}{\|n\|}$.
+\end{enumerate}
+\begin{variants}
+\item \textbf{Passage par le supplément orthogonal $F^\perp$} : lorsque $\dim F^\perp$ est bien plus petite que $\dim F$ (ex. $F$ de codimension $1$ ou $2$), calculer $p_{F^\perp}(x)$ puis utiliser $p_F(x) = x - p_{F^\perp}(x)$ et $d(x, F) = \|p_{F^\perp}(x)\|$.
+\end{variants}
+\begin{tips}
+\item En dimension $2$ ou $3$ pour $F$, la méthode B (équations normales) évite les racines carrées pénibles de la normalisation de Gram-Schmidt !
+\item Utiliser le théorème de Pythagore $\|x\|^2 = \|p_F(x)\|^2 + d(x,F)^2$ pour contrôler que $0 \le d(x,F) \le \|x\|$.
+\end{tips}
+\begin{workedexample}
+Dans $E = \R_2[X]$ muni de $\langle P, Q \rangle = \int_{-1}^1 P(t)Q(t)\,dt$, calculer la distance de $X^2$ à $F = \R_1[X]$.
+\begin{solution}
+La base $(1, X)$ de $F$ est déjà \textbf{orthogonale} car $\int_{-1}^1 t\,dt = 0$ ! On normalise facilement : $\|1\|^2 = 2$ et $\|X\|^2 = 2/3$, donc $e_1 = \frac{1}{\sqrt{2}}$ et $e_2 = \sqrt{\frac{3}{2}} X$.
+Or $\langle X^2, 1 \rangle = \int_{-1}^1 t^2\,dt = \frac{2}{3}$ et $\langle X^2, X \rangle = 0$ par imparité.
+Donc $p_F(X^2) = \frac{\langle X^2, 1 \rangle}{\|1\|^2} \cdot 1 = \frac{1}{3}$, et par Pythagore :
+$$d(X^2, F)^2 = \|X^2\|^2 - \|p_F(X^2)\|^2 = \int_{-1}^1 t^4\,dt - \int_{-1}^1 \frac{1}{9}\,dt = \frac{2}{5} - \frac{2}{9} = \frac{8}{45}, \quad d(X^2, F) = \frac{2\sqrt{2}}{3\sqrt{5}}.$$
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne pas oublier de diviser par $\|u_k\|^2$ si la base est seulement orthogonale et non orthonormée : $p_F(x) = \sum \frac{\langle x, u_k \rangle}{\|u_k\|^2} u_k$.
+\item Sur un espace préhilbertien de dimension infinie, l'existence du projeté orthogonal exige que $F$ soit de dimension finie (ou complet).
+\end{jury}
+\end{method}
+
+\end{document}

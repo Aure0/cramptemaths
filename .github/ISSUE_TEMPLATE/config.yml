@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Guide de contribution (LaTeX & développement)
+    url: https://github.com/cramptemaths/cramptemaths/blob/main/CONTRIBUTING.md
+    about: Consultez les environnements LaTeX supportés et les commandes de vérification avant de contribuer.

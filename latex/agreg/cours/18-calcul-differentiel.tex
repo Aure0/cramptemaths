@@ -59,6 +59,17 @@ La fonction $f(x, y) = \frac{xy}{x^2+y^2}$ si $(x,y) \neq (0,0)$ et $f(0,0)=0$ a
 Pour $A \in \GL_n(\R)$ et $H \in \M_n(\R)$ assez petit, $(A + H)^{-1} = (I + A^{-1}H)^{-1}A^{-1} = A^{-1} - A^{-1}HA^{-1} + o(\|H\|)$, d’où $d(\operatorname{inv})_A(H) = -A^{-1}HA^{-1}$. De même, $\det(I_n + H) = 1 + \tr(H) + o(\|H\|)$, ce qui donne $d(\det)_A(H) = \tr(\,^t\operatorname{com}(A)\,H)$.
 \end{example}
 
+\begin{counterexample}[Inversion locale $\not\Rightarrow$ inversion globale, et échec de Schwarz hors $\mathcal{C}^2$]
+\begin{itemize}
+\item \textbf{Difféomorphisme local partout sans injectivité globale :} l'application $f : \R^2 \to \R^2$, $(x, y) \mapsto (e^x \cos y, e^x \sin y)$ a un jacobien $J_f(x, y) = e^{2x} > 0$ partout sur $\R^2$, mais n'est pas injective car $2\pi$-périodique en $y$.
+\item \textbf{Contre-exemple de Peano au théorème de Schwarz :} $g(x, y) = xy\frac{x^2 - y^2}{x^2 + y^2}$ (et $g(0,0) = 0$) est de classe $\mathcal{C}^1$ sur $\R^2$ et admet des dérivées secondes croisées en $(0,0)$, mais $\frac{\partial^2 g}{\partial x \partial y}(0,0) = 1 \neq -1 = \frac{\partial^2 g}{\partial y \partial x}(0,0)$ (elles ne sont pas continues en $(0,0)$).
+\end{itemize}
+\end{counterexample}
+
+\begin{remark}[Réflexes de calcul différentiel en exercice]
+Pour calculer une différentielle $df(a)(h)$ sur un espace de matrices ou de fonctions sans coordonnées, développer $f(a + h) - f(a)$ à l'ordre $1$ en $h$ et isoler la partie linéaire en $h$ (le reste devant être $o(\|h\|)$). Pour les extrema liés sur une sous-variété compacte (ex. sphère $\|x\| = 1$ pour le quotient de Rayleigh $\langle Ax, x \rangle$), l'existence du maximum est garantie par compacité avant même d'appliquer Lagrange.
+\end{remark}
+
 \begin{jury}[Point de vigilance du jury]
 Pour un extremum \textbf{global} sur un ouvert $U$ (comme $\R^n$), la hessienne ne suffit pas ! Vérifier soit la convexité de $f$, soit la \textbf{coercivité} ($\lim_{\|x\| \to +\infty} f(x) = +\infty$) qui ramène la recherche du minimum global à un compact fermé borné.
 \end{jury}

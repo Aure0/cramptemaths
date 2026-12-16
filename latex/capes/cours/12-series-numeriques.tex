@@ -10,7 +10,7 @@
 \programref{Bibm@th CAPES · Analyse L2 (Séries numériques à termes positifs et quelconques)}
 \sourcelabel{Bibm@th — Séries numériques (CAPES)}
 \sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=capes/index}
-\linkedmethods{m-capes-nature-serie}
+\linkedmethods{m-capes-nature-serie,m-capes-somme-serie}
 \linkedexercises{ex-capes-serie-1}
 \linkeddemos{demo-riemann-series,demo-cssa,demo-stirling-wallis}
 
@@ -65,6 +65,17 @@ Les séries $\sum \frac{(-1)^n}{\sqrt{n}}$ (convergente par CSSA) et $\sum \left
 \begin{example}[Série géométrique dérivée et série harmonique alternée]
 Pour $|q| < 1$, la dérivation terme à terme donne $\sum_{n=0}^{+\infty} (n+1)q^n = \frac{1}{(1-q)^2}$, d’où pour $q = \frac{1}{2}$ : $\sum_{n=0}^{+\infty} \frac{n+1}{2^n} = 4$. Par le critère spécial des séries alternées, $\sum_{n\ge 1} \frac{(-1)^{n-1}}{n}$ converge (vers $\ln 2$) mais $\sum \frac{1}{n} = +\infty$ : elle est semi-convergente.
 \end{example}
+
+\begin{counterexample}[Semi-convergence, non-invariance par permutation et série de Bertrand]
+\begin{itemize}
+\item \textbf{Échec de la règle de comparaison pour $u_n \to 0$ :} $\sum \frac{1}{n\ln n}$ diverge (par comparaison à $\int \frac{dt}{t\ln t} = [\ln(\ln t)]$), alors que $\sum \frac{1}{n(\ln n)^2}$ converge.
+\item \textbf{Réarrangement d'une série semi-convergente (théorème de Riemann) :} la série harmonique alternée $S = \sum_{n=1}^{+\infty}\frac{(-1)^{n-1}}{n} = \ln 2$ change de somme si l'on regroupe deux termes négatifs après chaque terme positif : $1 - \frac{1}{2} - \frac{1}{4} + \frac{1}{3} - \frac{1}{6} - \frac{1}{8} + \dots = \frac{1}{2}\ln 2$.
+\end{itemize}
+\end{counterexample}
+
+\begin{remark}[Réflexes de calcul de sommes en exercice]
+Pour calculer la somme d'une série convergente $\sum u_n$, penser dans l'ordre : (1) télescopage après décomposition en éléments simples (ex. $\frac{1}{n(n+2)}$) ; (2) série géométrique ou ses dérivées $\sum n^k q^n$ ; (3) série exponentielle $\sum \frac{P(n)}{n!} x^n$ en décomposant $P(n)$ dans la base $1, n, n(n-1), \dots$ ; (4) intégration ou dérivation d'une série entière connue ($\ln(1+x)$, $\arctan x$).
+\end{remark}
 
 \begin{jury}[Point de vigilance du jury]
 Toujours vérifier la \textbf{décroissance} de $|u_n|$ dans le CSSA ! Pour une série alternée du type $\sum \frac{(-1)^n}{\sqrt{n} + (-1)^n}$, effectuer un développement asymptotique de $u_n$ pour séparer une série alternée décroissante et une série à signe constant.

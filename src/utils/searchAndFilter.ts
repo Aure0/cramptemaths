@@ -92,7 +92,7 @@ export function searchCorpus(corpus: SearchableCorpus, query: string, limit = 24
   }
 
   for (const m of corpus.methods) {
-    const hay = `${m.title} ${m.domain} ${m.whenToUse} ${m.steps.join(' ')}`;
+    const hay = `${m.title} ${m.domain} ${m.whenToUse} ${m.steps.join(' ')} ${(m.variants || []).join(' ')} ${(m.exerciseTips || []).join(' ')}`;
     if (matchesAll(hay)) {
       results.push({
         id: m.id,

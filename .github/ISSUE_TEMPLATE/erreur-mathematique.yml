@@ -1,0 +1,55 @@
+name: Erreur ou coquille mathématique
+description: Signaler une erreur de preuve, un signe erroné, une hypothèse manquante ou un défaut KaTeX.
+title: "[Maths] "
+labels: ["mathematiques", "correction"]
+body:
+  - type: dropdown
+    id: concours
+    attributes:
+      label: Concours / Espace concerné
+      options:
+        - CAPES Externe
+        - Agrégation Interne
+        - Formulaire transversal
+        - Démonstrations (banque globale)
+        - Licence L1–L3
+    validations:
+      required: true
+
+  - type: dropdown
+    id: resource_type
+    attributes:
+      label: Type de ressource
+      options:
+        - Cours / Théorème / Contre-exemple
+        - Fiche méthode
+        - Exercice / Indice / Corrigé
+        - Démonstration
+        - Dossier d'oral
+        - Formulaire
+    validations:
+      required: true
+
+  - type: input
+    id: location
+    attributes:
+      label: Chapitre, titre ou fichier .tex concerné
+      placeholder: "Ex. Agrégation — Calcul différentiel (latex/agreg/cours/18-calcul-differentiel.tex)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description précise de l'erreur
+      description: Indiquez l'énoncé exact ou la ligne fautive et expliquez pourquoi il y a une erreur ou une hypothèse manquante.
+      placeholder: "Dans le théorème..., l'hypothèse de connexité manque..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Correction proposée (optionnel)
+      description: Vous pouvez proposer directement une correction en LaTeX.
+      placeholder: "Remplacer ... par ..."

@@ -371,14 +371,66 @@ export function extractLatexMetadata(source: string): Record<string, string> {
 }
 
 /**
- * Parse \item entries inside an itemize/enumerate/objectives body.
+ * Parse top-level \item entries inside an itemize/enumerate/objectives body,
+ * preserving nested \begin{itemize}...\end{itemize} or \begin{enumerate}...\end{enumerate}
+ * blocks intact so normalizeLatexInlineText formats them cleanly.
  */
 export function parseLatexListItems(body: string): string[] {
-  const rawItems = body
-    .split(/\\item(?:\[[^\]]*\])?\s+/)
+  const chunks: string[] = [];
+  let depth = 0;
+  let currentStart = -1;
+  let i = 0;
+
+  while (i < body.length) {
+    if (
+      body.startsWith('\\begin{itemize}', i) ||
+      body.startsWith('\\begin{enumerate}', i)
+    ) {
+      depth++;
+      i += body.startsWith('\\begin{itemize}', i)
+        ? '\\begin{itemize}'.length
+        : '\\begin{enumerate}'.length;
+      continue;
+    }
+    if (
+      body.startsWith('\\end{itemize}', i) ||
+      body.startsWith('\\end{enumerate}', i)
+    ) {
+      depth = Math.max(0, depth - 1);
+      i += body.startsWith('\\end{itemize}', i)
+        ? '\\end{itemize}'.length
+        : '\\end{enumerate}'.length;
+      continue;
+    }
+    if (depth === 0 && body.startsWith('\\item', i)) {
+      const nextChar = body[i + 5];
+      if (!nextChar || /[\s\[]/.test(nextChar)) {
+        if (currentStart !== -1) {
+          chunks.push(body.slice(currentStart, i));
+        }
+        let cursor = i + 5;
+        if (body[cursor] === '[') {
+          const opt = readOptionalBracket(body, cursor);
+          if (opt) cursor = opt.endIndex;
+        }
+        while (cursor < body.length && /\s/.test(body[cursor])) cursor++;
+        currentStart = cursor;
+        i = cursor;
+        continue;
+      }
+    }
+    i++;
+  }
+
+  if (currentStart !== -1) {
+    chunks.push(body.slice(currentStart));
+  } else if (body.trim()) {
+    chunks.push(body);
+  }
+
+  return chunks
     .map((s) => normalizeLatexInlineText(s.trim()))
     .filter(Boolean);
-  return rawItems;
 }
 
 /**
@@ -1144,6 +1196,8 @@ export function parseMethodsFromLatex(rawSource: string, latexPath: string): Met
     const enumBlocks = extractEnvBlocks(body, 'enumerate');
     const workedBlocks = extractEnvBlocks(body, 'workedexample');
     const juryBlocks = extractEnvBlocks(body, 'jury');
+    const variantBlocks = extractEnvBlocks(body, 'variants');
+    const tipBlocks = extractEnvBlocks(body, 'tips');
 
     const steps = enumBlocks[0] ? parseLatexListItems(enumBlocks[0].rawInner) : [];
     const workedRaw = workedBlocks[0]?.rawInner || '';
@@ -1159,6 +1213,18 @@ export function parseMethodsFromLatex(rawSource: string, latexPath: string): Met
         : [normalizeLatexInlineText(juryBlocks[0].rawInner)]
       : [];
 
+    const variants = variantBlocks[0]
+      ? variantBlocks[0].rawInner.includes('\\item')
+        ? parseLatexListItems(variantBlocks[0].rawInner)
+        : [normalizeLatexInlineText(variantBlocks[0].rawInner)]
+      : undefined;
+
+    const exerciseTips = tipBlocks[0]
+      ? tipBlocks[0].rawInner.includes('\\item')
+        ? parseLatexListItems(tipBlocks[0].rawInner)
+        : [normalizeLatexInlineText(tipBlocks[0].rawInner)]
+      : undefined;
+
     return {
       id: meta.id || `m-tex-${idx + 1}`,
       concours,
@@ -1167,6 +1233,8 @@ export function parseMethodsFromLatex(rawSource: string, latexPath: string): Met
       title: blk.title || meta.title || `Méthode ${idx + 1}`,
       whenToUse: meta.whentouse || 'Méthode classique de concours inspirée de Bibm@th.',
       steps,
+      variants: variants && variants.length > 0 ? variants : undefined,
+      exerciseTips: exerciseTips && exerciseTips.length > 0 ? exerciseTips : undefined,
       workedExample: {
         statement: workedStatement,
         solution: workedSolution,

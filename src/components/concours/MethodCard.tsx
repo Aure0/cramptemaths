@@ -117,6 +117,42 @@ export const MethodCard: React.FC<MethodCardProps> = ({
         </div>
       </div>
 
+      {method.variants && method.variants.length > 0 && (
+        <div
+          data-testid={`method-variants-${method.id}`}
+          className="rounded-lg border border-teal-200/90 dark:border-teal-900/50 overflow-hidden"
+        >
+          <div className="px-3.5 sm:px-4 py-2 bg-[#EEF7F6] dark:bg-[#122629] border-b border-teal-200/80 dark:border-teal-900/50 text-xs font-semibold text-[#0F766E] dark:text-teal-300">
+            Variantes et approches alternatives
+          </div>
+          <ul className="p-3.5 sm:p-4 bg-[#FAFEFD] dark:bg-[#10181C] space-y-1.5 text-sm text-zinc-700 dark:text-slate-300 list-disc pl-7 sm:pl-8">
+            {method.variants.map((v, idx) => (
+              <li key={idx}>
+                <MathText text={v} as="span" />
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {method.exerciseTips && method.exerciseTips.length > 0 && (
+        <div
+          data-testid={`method-tips-${method.id}`}
+          className="rounded-lg border border-emerald-200/90 dark:border-emerald-900/50 overflow-hidden"
+        >
+          <div className="px-3.5 sm:px-4 py-2 bg-[#EFF8F3] dark:bg-[#12241C] border-b border-emerald-200/80 dark:border-emerald-900/50 text-xs font-semibold text-emerald-900 dark:text-emerald-300">
+            Réflexes et astuces en exercice
+          </div>
+          <ul className="p-3.5 sm:p-4 bg-[#FAFEFB] dark:bg-[#111916] space-y-1.5 text-sm text-zinc-700 dark:text-slate-300 list-disc pl-7 sm:pl-8">
+            {method.exerciseTips.map((tip, idx) => (
+              <li key={idx}>
+                <MathText text={tip} as="span" />
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
       {method.pitfalls.length > 0 && (
         <div className="rounded-lg border border-amber-200/90 dark:border-amber-900/50 overflow-hidden">
           <div className="px-3.5 sm:px-4 py-2 bg-[#FBF5E6] dark:bg-[#261F14] border-b border-amber-200/80 dark:border-amber-900/50 text-xs font-semibold text-amber-900 dark:text-amber-300">

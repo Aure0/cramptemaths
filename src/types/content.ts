@@ -119,6 +119,8 @@ export interface MethodSheet {
   title: string;
   whenToUse: string;
   steps: string[];
+  variants?: string[];
+  exerciseTips?: string[];
   workedExample: {
     statement: string;
     solution: string;

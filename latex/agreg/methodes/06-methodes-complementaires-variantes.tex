@@ -1,0 +1,738 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../preamble}
+
+\title{Fiches Méthodes Agrégation Interne (Tome 6) — Compléments, variantes et synthèses L2–L3}
+\concours{agreg}
+\domain{Méthodologie}
+\sourcelabel{Bibm@th Math Spé / Agrégation, Maths-France (J.-L. Rouget) \& Mathprepa (C. Bertault)}
+\sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
+
+\begin{document}
+\maketitle
+
+\begin{method}[Exploiter les relations coefficients-racines, les polynômes symétriques et la multiplicité]
+\meta{id}{m-agreg-poly-sym-resultant}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-03-polynomes}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{whentouse}{Pour calculer une somme symétrique des racines d'un polynôme scindé sans les déterminer, détecter une racine multiple ou prouver qu'un polynôme possède des racines complexes non réelles.}
+\meta{exercises}{ex-agreg-poly-1,ex-agreg-poly-2}
+\begin{enumerate}
+\item \textbf{Écrire les fonctions symétriques élémentaires :} pour $P(X) = a_n X^n + \dots + a_0 = a_n \prod_{k=1}^n (X - x_k)$, poser $\sigma_k = \sum_{1 \le i_1 < \dots < i_k \le n} x_{i_1}\cdots x_{i_k} = (-1)^k \frac{a_{n-k}}{a_n}$.
+\item \textbf{Passer aux sommes de Newton :} pour $S_p = \sum_{k=1}^n x_k^p$, exprimer $S_1 = \sigma_1$, $S_2 = \sigma_1^2 - 2\sigma_2$, puis utiliser la relation $P(x_k) = 0$ multipliée par $x_k^{p-n}$ et sommée sur $k$ : $a_n S_p + a_{n-1} S_{p-1} + \dots + a_0 S_{p-n} = 0$.
+\item \textbf{Tester les racines multiples par PGCD :} $P$ est sans facteur multiple sur un corps de caractéristique nulle si et seulement si $\pgcd(P, P') = 1$.
+\item \textbf{Combiner avec le dérivé logarithmique :} la décomposition $\frac{P'(X)}{P(X)} = \sum_{k=1}^n \frac{1}{X - x_k}$ permet d'évaluer des sommes de fractions rationnelles en les racines (ex. $\sum \frac{1}{x_k - a} = -\frac{P'(a)}{P(a)}$).
+\end{enumerate}
+\begin{variants}
+\item \textbf{Méthode matricielle (matrice compagnon) :} les racines de $P$ unitaire sont les valeurs propres de sa matrice compagnon $C_P$, donc $S_p = \tr(C_P^p)$ et $\prod_{k=1}^n Q(x_k) = \det(Q(C_P))$.
+\item \textbf{Méthode analytique sur $\R$ :} utiliser le théorème de Rolle pour localiser les racines de $P'$ entre celles de $P$ (si $P$ est scindé sur $\R$, alors $P'$ l'est aussi, avec les mêmes multiplicités diminuées de $1$).
+\end{variants}
+\begin{tips}
+\item Pour montrer qu'un polynôme réel $P$ n'est \emph{pas} scindé sur $\R$, calculer $S_2 = \sigma_1^2 - 2\sigma_2$ : si $S_2 < 0$, il ne peut avoir toutes ses racines réelles (car une somme de carrés réels est positive).
+\item Si $0$ n'est pas racine, les inverses $1/x_k$ sont les racines du polynôme réciproque $X^n P(1/X)$, ce qui donne immédiatement $\sum x_k^{-p}$ sans recalculer.
+\end{tips}
+\begin{workedexample}
+Soit $P(X) = X^3 - 2X + 5$, de racines complexes $x_1, x_2, x_3$. Calculer $S_2 = \sum x_k^2$, $S_3 = \sum x_k^3$ et $\sum \frac{1}{x_k - 1}$.
+\begin{solution}
+On a $\sigma_1 = 0$, $\sigma_2 = -2$ et $\sigma_3 = -5$. Donc $S_2 = \sigma_1^2 - 2\sigma_2 = 4$. Comme $x_k^3 = 2x_k - 5$ pour tout $k$, on somme : $S_3 = 2S_1 - 15 = -15$. Enfin, $P(1) = 4 \neq 0$ et $P'(X) = 3X^2 - 2$ donne $P'(1) = 1$, d'où :
+$$\sum_{k=1}^3 \frac{1}{x_k - 1} = -\frac{P'(1)}{P(1)} = -\frac{1}{4}.$$
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Attention aux signes alternés $(-1)^k$ dans $\sigma_k = (-1)^k a_{n-k}/a_n$ : une erreur de signe sur $\sigma_2$ ou $\sigma_3$ fausse tout le calcul.
+\item En caractéristique $p > 0$ (corps $\F_p$), $P'$ peut être nul sans que $P$ soit constant (ex. $X^p - 1$), ce qui nuance la caractérisation des racines multiples.
+\end{jury}
+\end{method}
+
+\begin{method}[Réduire une conique ou une quadrique en base orthonormée et déterminer sa nature]
+\meta{id}{m-agreg-coniques-quadriques-reduction}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-07-quadratiques}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{whentouse}{Pour classifier une conique $\mathcal{C} \subset \R^2$ ou une quadrique $\mathcal{Q} \subset \R^3$ donnée par une équation cartésienne générale du second degré avec termes rectangles.}
+\meta{exercises}{ex-agreg-quad-1,ex-agreg-quad-2}
+\begin{enumerate}
+\item \textbf{Séparer partie quadratique et partie linéaire :} écrire l'équation sous la forme ${}^t X A X + {}^t B X + c = 0$ avec $A \in \mathcal{S}_n(\R)$ symétrique réelle.
+\item \textbf{Diagonaliser $A$ en base orthonormée :} trouver $P \in \SO_n(\R)$ telle que ${}^t P A P = \diag(\lambda_1, \dots, \lambda_n)$ et effectuer le changement de repère $X = P Y$ (rotation pure conservant les longueurs et l'orientation).
+\item \textbf{Éliminer les termes linéaires par translation :} pour chaque indice $i$ tel que $\lambda_i \neq 0$, mettre sous forme canonique $\lambda_i(y_i + \alpha_i)^2 - \lambda_i \alpha_i^2$ ; poser $z_i = y_i + \alpha_i$ (translation du centre).
+\item \textbf{Classifier géométriquement :} lire la signature de la partie quadratique réduite et le signe de la constante finale (ellipse, hyperbole, parabole, vide, point, deux droites en dimension $2$ ; ellipsoïde, hyperboloïde à une ou deux nappes, cône, paraboloïde en dimension $3$).
+\end{enumerate}
+\begin{variants}
+\item \textbf{Invariants euclidiens rapides en dimension $2$ :} sans diagonaliser, $\det(A) > 0$ indique le genre ellipse, $\det(A) < 0$ le genre hyperbole, et $\det(A) = 0$ le genre parabole (sous réserve de non-dégénérescence, testée par le déterminant de la matrice augmentée $3 \times 3$).
+\item \textbf{Réduction directe du centre :} si $\det(A) \neq 0$, trouver d'abord le centre $\Omega$ unique solution de $2A\Omega + B = 0$, puis translater l'origine en $\Omega$ avant de diagonaliser $A$.
+\end{variants}
+\begin{tips}
+\item Choisir systématiquement $P \in \SO_n(\R)$ ($\det P = +1$) plutôt qu'une simple matrice orthogonale afin de préserver l'orientation du repère et la lecture des axes principaux.
+\item Pour la parabole ($\lambda_1 \neq 0$, $\lambda_2 = 0$, $b_2' \neq 0$), translater également le long de l'axe $y_2$ pour absorber la constante résiduelle et obtenir la forme réduite $z_1^2 = 2p z_2$.
+\end{tips}
+\begin{workedexample}
+Identifier la conique d'équation $5x^2 - 6xy + 5y^2 - 8 = 0$ dans le plan euclidien $\R^2$.
+\begin{solution}
+La matrice symétrique associée est $A = \begin{pmatrix} 5 & -3 \\ -3 & 5 \end{pmatrix}$. Son polynôme caractéristique est $(5-\lambda)^2 - 9 = (\lambda - 2)(\lambda - 8)$, de valeurs propres $\lambda_1 = 2$ (associée à $u_1 = \frac{1}{\sqrt{2}}(1, 1)$) et $\lambda_2 = 8$ (associée à $u_2 = \frac{1}{\sqrt{2}}(-1, 1)$). Dans la base orthonormée directe $(u_1, u_2)$, l'équation devient $2y_1^2 + 8y_2^2 = 8$, soit $\frac{y_1^2}{4} + \frac{y_2^2}{1} = 1$ : c'est une ellipse de centre $O$, de demi-axes $a = 2$ (suivant $y = x$) et $b = 1$ (suivant $y = -x$).
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item La méthode de Gauss (sans orthogonalité) donne la signature mais \emph{pas} les longueurs des demi-axes ni l'excentricité : pour les propriétés métriques d'une conique, la base de réduction doit impérativement être orthonormée.
+\item Ne pas oublier les cas dégénérés (ensemble vide $y_1^2 + y_2^2 = -1$, singleton $y_1^2 + y_2^2 = 0$, réunion de deux droites $y_1^2 - y_2^2 = 0$).
+\end{jury}
+\end{method}
+
+\begin{method}[Démontrer un alignement, un parallélisme ou un concours en géométrie affine]
+\meta{id}{m-agreg-affine-alignement-concours}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-08-geometrie-affine}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{whentouse}{Pour établir qu'un ensemble de points est aligné ou que trois droites sont concourantes (ou parallèles) dans un espace affine, sans calcul analytique lourd.}
+\meta{exercises}{ex-agreg-aff-1,ex-agreg-aff-2}
+\begin{enumerate}
+\item \textbf{Vérifier le caractère purement affine de l'énoncé :} si seuls des milieux, rapports de longueurs sur une même droite, parallélismes ou intersections interviennent, privilégier une preuve affine (indépendante d'un produit scalaire).
+\item \textbf{Traduire en coordonnées barycentriques :} choisir un repère affine $(A, B, C)$ adapté au triangle de la figure et exprimer chaque point construit comme barycentre pondéré de $A, B, C$.
+\item \textbf{Conclure par associativité ou déterminant :} un concours résulte de l'écriture d'un même barycentre $G$ de trois façons différentes (associativité) ; un alignement résulte de la nullité du déterminant $3 \times 3$ des coordonnées barycentriques normalisées.
+\item \textbf{Vérifier la non-nullité des sommes de masses :} si la somme des poids s'annule dans une combinaison, interpréter le cas limite en termes de parallélisme de droites.
+\end{enumerate}
+\begin{variants}
+\item \textbf{Théorèmes de Ménélaüs et de Céva :} idéaux dès que des points sont situés sur les côtés d'un triangle via des rapports algébriques $\frac{\overline{P B}}{\overline{P C}}$.
+\item \textbf{Composition d'homothéties et translations :} pour prouver que trois centres d'homothéties sont alignés (théorème de Monge) ou que trois droites concourent, utiliser que la composée de deux homothéties de rapports $k_1, k_2$ ($k_1 k_2 \neq 1$) a son centre aligné avec les deux premiers.
+\end{variants}
+\begin{tips}
+\item Si une figure est invariante par transformation affine, on peut envoyer un triangle quelconque sur le triangle rectangle isocèle $(O, e_1, e_2)$ pour simplifier tous les calculs de coordonnées sans perte de généralité !
+\item Ne jamais oublier le cas du parallélisme dans la conclusion du théorème de Céva ou de Pappus/Desargues en géométrie affine (contrepartie des points à l'infini du plan projectif).
+\end{tips}
+\begin{workedexample}
+Dans un triangle $ABC$, soient $A', B', C'$ les milieux respectifs de $[BC], [CA], [AB]$, et $P$ un point tel que $\overrightarrow{BP} = \frac{1}{3}\overrightarrow{BC}$. Montrer que $(AP)$, $(BB')$ et une cévienne $(CQ)$ que l'on précisera sont concourantes.
+\begin{solution}
+On a $P = \operatorname{bar}\{(B, 2), (C, 1)\}$ et $B' = \operatorname{bar}\{(A, 1), (C, 1)\}$. Choisissons le point $G = \operatorname{bar}\{(A, 1), (B, 2), (C, 1)\}$ (masse totale $4 \neq 0$). Par associativité du barycentre :
+\begin{itemize}
+\item $G = \operatorname{bar}\{(A, 1), (P, 3)\} \in (AP)$,
+\item $G = \operatorname{bar}\{(B, 2), (B', 2)\} \in (BB')$ (en fait $G$ est le milieu de $[BB']$),
+\item en posant $Q = \operatorname{bar}\{(A, 1), (B, 2)\}$ (soit $\overrightarrow{AQ} = \frac{2}{3}\overrightarrow{AB}$), on a $G = \operatorname{bar}\{(Q, 3), (C, 1)\} \in (CQ)$.
+\end{itemize}
+Les trois droites $(AP)$, $(BB')$ et $(CQ)$ concourent donc en $G$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Un calcul barycentrique sans vérifier que les sommes de coefficients sont non nulles est immédiatement sanctionné par le jury d'oral.
+\item Préciser clairement dans quel repère affine on travaille et pourquoi les points choisis sont affinement indépendants.
+\end{jury}
+\end{method}
+
+\begin{method}[Composer deux isométries et décomposer en produit de réflexions (Cartan-Dieudonné)]
+\meta{id}{m-agreg-isometrie-composer-decomposer}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-09-isometries}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{whentouse}{Pour déterminer la nature et les éléments caractéristiques de la composée $f \circ g$ de deux isométries du plan ou de l'espace (rotations, réflexions, vissages) sans passer par un produit matriciel lourd.}
+\meta{exercises}{ex-agreg-iso-1,ex-agreg-isom-2}
+\begin{enumerate}
+\item \textbf{Décomposer chaque isométrie en réflexions :} dans le plan, une rotation de centre $\Omega$ et d'angle $\theta$ s'écrit $r = s_{D_2} \circ s_{D_1}$ pour deux droites passant par $\Omega$ faisant un angle orienté $\theta/2$ ; une translation de vecteur $u$ s'écrit $s_{D_2} \circ s_{D_1}$ avec $D_1 \parallel D_2 \perp u$ séparées de $\frac{1}{2}u$.
+\item \textbf{Choisir une droite (ou un plan) charnière commune :} ajuster la décomposition de $f = s_{D_3} \circ s_{D_2}$ et $g = s_{D_2} \circ s_{D_1}$ pour que la réflexion intermédiaire $s_{D_2}$ soit identique.
+\item \textbf{Simplifier par involution :} puisque $s_{D_2} \circ s_{D_2} = \Id$, il reste $f \circ g = s_{D_3} \circ s_{D_1}$.
+\item \textbf{Lire directement la nature de la composée :} dans $\R^2$, si $D_1 \parallel D_3$ c'est une translation ; si $D_1 \cap D_3 = \{\Omega'\}$ c'est une rotation de centre $\Omega'$ et d'angle $2\widehat{(D_1, D_3)}$. En dimension $3$, utiliser le même procédé avec des plans (droite d'intersection des deux axes pour deux rotations d'axes sécants).
+\end{enumerate}
+\begin{variants}
+\item \textbf{Méthode complexe dans le plan euclidien orienté :} écrire $f(z) = a z + b$ (déplacement, $|a| = 1$) ou $a \bar{z} + b$ (antidéplacement), composer algébriquement et lire le point fixe $z_\Omega = \frac{b}{1 - a}$ si $a \neq 1$.
+\item \textbf{Méthode par point fixe et partie linéaire en dimension $3$ :} calculer la matrice orthogonale $M = M_f M_g$, déterminer son axe $\Ker(M - I_3)$ et sa trace $1 + 2\cos\theta$, puis projeter le vecteur translation sur l'axe pour obtenir le pas du vissage.
+\end{variants}
+\begin{tips}
+\item La décomposition de Cartan-Dieudonné assure que toute isométrie vectorielle de $\R^n$ est produit d'au plus $n$ réflexions hyperplanes (au plus $n + 1$ en affine), et la parité du nombre de réflexions est donnée par le signe du déterminant.
+\item Attention au sens de la composition : $s_{D_2} \circ s_{D_1}$ tourne de $2\widehat{(D_1, D_2)}$ (de la première droite appliquée $D_1$ vers la seconde $D_2$).
+\end{tips}
+\begin{workedexample}
+Déterminer la nature et les éléments géométriques de $r(B, \pi/2) \circ r(A, \pi/2)$ dans le plan orienté, où $A \neq B$.
+\begin{solution}
+Soit $D = (AB)$ la droite charnière. On écrit $r(A, \pi/2) = s_D \circ s_{D_1}$ où $D_1$ passe par $A$ et vérifie $\widehat{(D_1, D)} = \pi/4$, et $r(B, \pi/2) = s_{D_2} \circ s_D$ où $D_2$ passe par $B$ et vérifie $\widehat{(D, D_2)} = \pi/4$. Alors :
+$$r(B, \pi/2) \circ r(A, \pi/2) = s_{D_2} \circ s_D \circ s_D \circ s_{D_1} = s_{D_2} \circ s_{D_1}.$$
+L'angle $\widehat{(D_1, D_2)} = \pi/4 + \pi/4 = \pi/2$, donc $D_1 \perp D_2$ se coupent en un point $\Omega$ tel que le triangle $AB\Omega$ soit rectangle isocèle direct en $\Omega$. La composée est la symétrie centrale de centre $\Omega$ (rotation d'angle $\pi$).
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Dans $\R^3$, le signe de l'angle d'une rotation n'a de sens qu'une fois un vecteur unitaire orientant l'axe choisi ; on le détermine avec $\det(u, x, r(x))$ pour un vecteur $x \perp u$ non nul.
+\item La composée de deux réflexions planes dans $\R^3$ dont les plans sont parallèles est une translation, jamais une rotation.
+\end{jury}
+\end{method}
+
+\begin{method}[Déterminer plan tangent, vecteur normal et nature locale d'une surface dans $\R^3$]
+\meta{id}{m-agreg-surface-plan-tangent-courbure}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-10-courbes-surfaces}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{whentouse}{Pour étudier une surface $\mathcal{S} \subset \R^3$ donnée soit sous forme implicite $F(x, y, z) = 0$, soit sous forme paramétrée $(u, v) \mapsto M(u, v)$, soit comme graphe $z = f(x, y)$.}
+\meta{exercises}{ex-agreg-courbe-1,ex-agreg-courb-2}
+\begin{enumerate}
+\item \textbf{Vérifier la régularité au point $M_0$ :}
+  \begin{itemize}
+  \item Forme implicite $F(x,y,z) = 0$ : vérifier que $\nabla F(M_0) \neq 0$.
+  \item Forme paramétrée $M(u, v)$ : vérifier que $\frac{\partial M}{\partial u}(u_0, v_0) \wedge \frac{\partial M}{\partial v}(u_0, v_0) \neq 0$.
+  \end{itemize}
+\item \textbf{Écrire le plan tangent $T_{M_0}\mathcal{S}$ :} en implicite, $\langle \nabla F(M_0), M - M_0 \rangle = 0$ ; en paramétrique, $M_0 + \Vect\left(\partial_u M, \partial_v M\right)$, de vecteur normal $N = \partial_u M \wedge \partial_v M$.
+\item \textbf{Étudier la position par rapport au plan tangent :} pour un graphe $z = f(x, y)$, effectuer le développement de Taylor à l'ordre $2$ : $f(x_0+h, y_0+k) - f(x_0, y_0) - df(M_0)(h,k) = \frac{1}{2} q(h, k) + o(h^2 + k^2)$ où $q$ est associée à la matrice hessienne $H_f(M_0)$.
+\item \textbf{Classifier le point par le signe de $\det H_f(M_0)$ :} si $\det H_f > 0$, point elliptique (la surface reste localement d'un même côté du plan tangent) ; si $\det H_f < 0$, point hyperbolique (point selle, la surface traverse son plan tangent) ; si $\det H_f = 0$, point parabolique (étude à l'ordre supérieur).
+\end{enumerate}
+\begin{variants}
+\item \textbf{Surface de révolution ou réglée :} repérer les courbes coordonnées simples (méridiens et parallèles, ou génératrices rectilignes) : le plan tangent contient la tangente à toute courbe tracée sur la surface passant par $M_0$.
+\item \textbf{Courbe intersection de deux surfaces :} si $\mathcal{S}_1 : F = 0$ et $\mathcal{S}_2 : G = 0$ sont transverses en $M_0$ ($\nabla F(M_0) \wedge \nabla G(M_0) \neq 0$), la tangente à $\mathcal{S}_1 \cap \mathcal{S}_2$ en $M_0$ est dirigée par $\nabla F(M_0) \wedge \nabla G(M_0)$.
+\end{variants}
+\begin{tips}
+\item Pour une quadrique homogène $F(x, y, z) = 0$ de degré $2$, la formule de dédoublement donne instantanément l'équation du plan tangent en $(x_0, y_0, z_0)$ en remplaçant $x^2$ par $x_0 x$, $xy$ par $\frac{1}{2}(x_0 y + y_0 x)$, etc.
+\item Sur un graphe $z = f(x, y)$, ne pas oublier que $z - f(x, y) = 0$ donne le vecteur normal $(\partial_x f, \partial_y f, -1)$, jamais nul !
+\end{tips}
+\begin{workedexample}
+Déterminer le plan tangent à la surface $z = x^2 - y^2$ (paraboloïde hyperbolique) en $M_0 = (1, 1, 0)$ et la position locale de la surface par rapport à ce plan.
+\begin{solution}
+En posant $F(x, y, z) = x^2 - y^2 - z$, on a $\nabla F(1, 1, 0) = (2, -2, -1) \neq 0$. Le plan tangent a pour équation :
+$$2(x - 1) - 2(y - 1) - z = 0 \iff z = 2x - 2y.$$
+La différence verticale entre la surface et son plan tangent en $(1+h, 1+k)$ vaut :
+$$(1+h)^2 - (1+k)^2 - 2(h - k) = h^2 - k^2 = (h - k)(h + k),$$
+qui change de signe au voisinage de $(0, 0)$ : $M_0$ est un point hyperbolique et la surface traverse son plan tangent le long des deux génératrices rectilignes $h = k$ et $h = -k$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Aux points où $\nabla F(M_0) = 0$ (ex. le sommet d'un cône $x^2 + y^2 - z^2 = 0$), le plan tangent n'existe pas au sens régulier : ne jamais écrire une équation de plan tangent sans vérifier la non-nullité du gradient.
+\end{jury}
+\end{method}
+
+\begin{method}[Étudier la régularité et les limites aux bornes d'une somme de série de fonctions]
+\meta{id}{m-agreg-serie-fonctions-reg-terme}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-14-suites-fonctions}
+\meta{domain}{Analyse}
+\meta{whentouse}{Pour montrer qu'une somme $S(x) = \sum_{n=0}^{+\infty} u_n(x)$ est continue, de classe $\mathcal{C}^k$, dérivable ou pour déterminer sa limite / son équivalent au bord de son domaine de définition.}
+\meta{exercises}{ex-agreg-sf-1,ex-agreg-sfn-2}
+\begin{enumerate}
+\item \textbf{Localiser sur tout compact $[a, b] \subset I$ :} la continuité et la classe $\mathcal{C}^k$ étant des propriétés locales, il suffit d'obtenir la convergence normale (ou uniforme) de $\sum u_n^{(j)}$ sur tout segment $[a, b]$ inclus dans l'ouvert $I$.
+\item \textbf{Choisir le bon outil pour la convergence uniforme :}
+  \begin{itemize}
+  \item Convergence normale : majorer $\|u_n\|_{\infty,[a,b]} \le \alpha_n$ avec $\sum \alpha_n < +\infty$ (en étudiant les variations de $u_n$ si besoin).
+  \item Si la série ne converge pas normalement : utiliser le critère spécial des séries alternées (majoration uniforme du reste $|R_N(x)| \le |u_{N+1}(x)|$) ou une transformation d'Abel uniforme.
+  \end{itemize}
+\item \textbf{Pour la limite en un bord $a$ (ou $+\infty$) :} appliquer le théorème de la double limite si la convergence est uniforme au voisinage de $a$, ou le théorème de convergence dominée discret (version série de $\sum u_n(x)$ dominée par une série numérique convergente $\sum \alpha_n$).
+\item \textbf{Pour un équivalent au bord lorsque la série diverge en $a$ :} comparer à une intégrale (si $n \mapsto u_n(x)$ est monotone) ou isoler le premier terme prépondérant et majorer le reste.
+\end{enumerate}
+\begin{variants}
+\item \textbf{Comparaison série-intégrale à paramètre :} si $t \mapsto f(t, x)$ est décroissante positive, encadrer $\int_1^{+\infty} f(t, x)\,dt \le \sum_{n=1}^{+\infty} f(n, x) \le f(1, x) + \int_1^{+\infty} f(t, x)\,dt$ puis faire un changement de variable dans l'intégrale pour extraire l'équivalent.
+\item \textbf{Sommes de Riemann :} pour $\sum_{n=1}^{+\infty} g(nx)$ lorsque $x \to 0^+$, multiplier par $x$ et reconnaître une somme de Riemann (avec encadrement par monotonie sur $]0, +\infty[$) : $x \sum_{n=1}^{+\infty} g(nx) \to \int_0^{+\infty} g(t)\,dt$.
+\end{variants}
+\begin{tips}
+\item Pour la classe $\mathcal{C}^\infty$ (ex. la fonction $\zeta(x) = \sum_{n=1}^{+\infty} n^{-x}$ sur $]1, +\infty[$), prouver la convergence normale de $\sum u_n^{(k)}$ sur $[a, +\infty[$ pour tout $a > 1$ et tout $k \ge 1$ : cela donne la régularité sur $]1, +\infty[$ sans exiger de convergence uniforme globale sur $]1, +\infty[$.
+\item Si l'on cherche un développement asymptotique au bord, penser à la sommation d'Abel ou à soustraire la partie principale terme à terme pour faire apparaître une série qui converge normalement jusqu'au bord !
+\end{tips}
+\begin{workedexample}
+Montrer que $S(x) = \sum_{n=1}^{+\infty} \frac{1}{n^2 + x^2}$ est continue sur $\R$ et déterminer un équivalent de $S(x)$ lorsque $x \to +\infty$.
+\begin{solution}
+Pour tout $x \in \R$ et $n \ge 1$, $\left|\frac{1}{n^2 + x^2}\right| \le \frac{1}{n^2}$, terme général d'une série convergente. La série converge donc normalement sur $\R$, d'où la continuité de $S$ sur $\R$ (et $\lim_{+\infty} S = 0$ par double limite).
+Pour l'équivalent en $+\infty$, pour $x > 0$ fixé, $t \mapsto \frac{1}{t^2 + x^2}$ est décroissante positive sur $[0, +\infty[$, donc :
+$$\int_1^{+\infty} \frac{dt}{t^2 + x^2} \le S(x) \le \int_0^{+\infty} \frac{dt}{t^2 + x^2}.$$
+Or $\int_0^{+\infty} \frac{dt}{t^2 + x^2} = \frac{\pi}{2x}$ et $\int_0^1 \frac{dt}{t^2 + x^2} \le \frac{1}{x^2} = o\left(\frac{1}{x}\right)$, d'où $S(x) \underset{x \to +\infty}{\sim} \frac{\pi}{2x}$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne pas oublier de vérifier la convergence simple de $\sum u_n$ en au moins un point avant d'invoquer la convergence uniforme de $\sum u_n'$ pour la dérivabilité terme à terme.
+\item Sur un domaine non borné, la comparaison série-intégrale est bien plus robuste qu'un argument informel de « somme de Riemann sur $[0, +\infty[$ ».
+\end{jury}
+\end{method}
+
+\begin{method}[Choisir entre Dirichlet, convergence normale, Fejér et Parseval pour une série de Fourier]
+\meta{id}{m-agreg-fourier-dirichlet-fejer}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-16-fourier-hilbert}
+\meta{domain}{Analyse}
+\meta{whentouse}{Pour justifier l'égalité entre une fonction $2\pi$-périodique et sa série de Fourier, calculer une somme numérique ou approcher uniformément une fonction périodique continue par des polynômes trigonométriques.}
+\meta{exercises}{ex-agreg-four-1,ex-agreg-fourier-2}
+\begin{enumerate}
+\item \textbf{Exploiter les symétries avant tout calcul :} si $f$ est paire, $b_n(f) = 0$ ; si $f$ est impaire, $a_n(f) = 0$ ; si $f(t + \pi) = -f(t)$, seuls les indices impairs subsistent.
+\item \textbf{Repérer la régularité pour choisir le théorème :}
+  \begin{itemize}
+  \item $f$ continue et $\mathcal{C}^1$ par morceaux : la série de Fourier converge \emph{normalement} vers $f$ sur $\R$ (car $c_n(f) = O(1/n^2)$ ou par Cauchy-Schwarz via $c_n(f') = in c_n(f)$).
+  \item $f$ seulement $\mathcal{C}^1$ par morceaux (discontinue) : appliquer le théorème de Dirichlet ponctuel : $S_N(f)(t) \to \frac{1}{2}(f(t^+) + f(t^-))$.
+  \item $f$ seulement continue : la série peut diverger en un point, mais les sommes de Cesàro convergent uniformément vers $f$ (théorème de Fejér).
+  \item $f$ continue par morceaux ($L^2$) : la convergence a toujours lieu en moyenne quadratique (Parseval).
+  \end{itemize}
+\item \textbf{Calculer une somme numérique :} évaluer l'égalité de Dirichlet en un point judicieux ($t = 0$, $t = \pi/2$, $t = \pi$) pour obtenir $\sum \frac{(-1)^n}{n^2}$ ou $\sum \frac{1}{n^2}$, et appliquer Parseval pour obtenir les sommes de carrés ($\sum \frac{1}{n^4}$, $\sum \frac{1}{n^6}$).
+\end{enumerate}
+\begin{variants}
+\item \textbf{Intégration par parties et décroissance des coefficients :} si $f$ est $\mathcal{C}^k$ et $2\pi$-périodique, alors $c_n(f^{(k)}) = (in)^k c_n(f)$, d'où $c_n(f) = o(n^{-k})$ par le lemme de Riemann-Lebesgue.
+\item \textbf{Résolution d'EDO périodique par analyse-synthèse :} pour trouver les solutions $2\pi$-périodiques de $y'' + \omega^2 y = f$, identifier les coefficients de Fourier $(-\!n^2 + \omega^2)c_n(y) = c_n(f)$ puis vérifier la convergence normale pour la synthèse.
+\end{variants}
+\begin{tips}
+\item Attention à la continuité \emph{périodisée} aux raccords $t = \pm \pi$ : $t \mapsto t$ sur $]-\pi, \pi[$ prolongée par $2\pi$-périodicité est discontinue en $\pi$ (saut de $-2\pi$), alors que $t \mapsto |t|$ ou $t^2$ sur $[-\pi, \pi]$ se prolonge continûment !
+\item Toujours retenir la convention de Parseval dans les deux formes : $\frac{1}{2\pi}\int_{-\pi}^\pi |f|^2 = \sum_{n \in \Z} |c_n(f)|^2 = \frac{|a_0(f)|^2}{4} + \frac{1}{2}\sum_{n=1}^{+\infty}(|a_n(f)|^2 + |b_n(f)|^2)$ (vérifier sur $f \equiv 1$ et $f(t) = \cos t$).
+\end{tips}
+\begin{workedexample}
+En développant en série de Fourier la fonction $2\pi$-périodique égale à $f(t) = t^2$ sur $[-\pi, \pi]$, calculer $\sum_{n=1}^{+\infty} \frac{1}{n^2}$ et $\sum_{n=1}^{+\infty} \frac{1}{n^4}$.
+\begin{solution}
+La fonction $f$ est paire, continue sur $\R$ (car $(-\pi)^2 = \pi^2$) et $\mathcal{C}^1$ par morceaux. On a $b_n = 0$, $a_0 = \frac{2}{\pi}\int_0^\pi t^2\,dt = \frac{2\pi^2}{3}$ et par deux intégrations par parties, $a_n = \frac{4(-1)^n}{n^2}$ pour $n \ge 1$.
+Par convergence normale, $t^2 = \frac{\pi^2}{3} + 4\sum_{n=1}^{+\infty}\frac{(-1)^n}{n^2}\cos(nt)$ pour tout $t \in [-\pi, \pi]$. En $t = \pi$, $\pi^2 = \frac{\pi^2}{3} + 4\sum_{n=1}^{+\infty}\frac{1}{n^2}$, d'où $\sum_{n=1}^{+\infty}\frac{1}{n^2} = \frac{\pi^2}{6}$.
+Par l'égalité de Parseval, $\frac{1}{\pi}\int_0^\pi t^4\,dt = \frac{a_0^2}{4} + \frac{1}{2}\sum_{n=1}^{+\infty} a_n^2$, soit $\frac{\pi^4}{5} = \frac{\pi^4}{9} + 8\sum_{n=1}^{+\infty}\frac{1}{n^4}$, d'où $\sum_{n=1}^{+\infty}\frac{1}{n^4} = \frac{\pi^4}{90}$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne jamais oublier de vérifier la condition de raccord $f(-\pi^+) = f(\pi^-)$ avant d'affirmer que la prolongée $2\pi$-périodique est continue sur $\R$.
+\item Distinguer soigneusement le coefficient $a_0(f) = \frac{1}{\pi}\int_{-\pi}^\pi f$ (avec $\frac{a_0}{2}$ dans la série) de $c_0(f) = \frac{a_0}{2}$ : tester mentalement la formule sur $f \equiv 1$ élimine tout risque de facteur $2$.
+\end{jury}
+\end{method}
+
+\begin{method}[Calculer ou trouver un équivalent d'une intégrale à paramètre (EDO, Fubini, Laplace)]
+\meta{id}{m-agreg-int-param-asymptotique-fubini}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-17-integration-parametres}
+\meta{domain}{Analyse}
+\meta{whentouse}{Pour calculer explicitement une intégrale dépendant d'un paramètre $F(x) = \int_I f(x, t)\,dt$ (ex. transformée de Fourier de la gaussienne, intégrale de Dirichlet) ou déterminer son comportement asymptotique quand $x \to +\infty$.}
+\meta{exercises}{ex-agreg-int-1,ex-agreg-int-2}
+\begin{enumerate}
+\item \textbf{Méthode de l'équation différentielle :} justifier que $F$ est $\mathcal{C}^1$ par dérivation sous le signe intégral, puis intégrer par parties sur $t$ dans $F'(x)$ pour faire réapparaître $F(x)$ ; résoudre l'EDO obtenue en fixant la constante avec $F(0)$ ou $\lim_{+\infty} F$.
+\item \textbf{Méthode de Fubini :} écrire un facteur sous forme d'une seconde intégrale (ex. $\frac{1}{t} = \int_0^{+\infty} e^{-tu}\,du$), vérifier l'intégrabilité absolue sur le produit (Tonelli puis Fubini) et intervertir.
+\item \textbf{Asymptotique par changement de variable et TCD :} pour $\int_0^{+\infty} e^{-x \varphi(t)} g(t)\,dt$ quand $x \to +\infty$, si $\varphi$ atteint son minimum strict en $t = 0$ avec $\varphi(t) \sim a t^p$, poser $u = x^{1/p} t$ pour sortir $x^{-1/p}$ et appliquer le TCD à l'intégrale résiduelle (méthode de Laplace).
+\item \textbf{Développement asymptotique par IPP successives :} pour les intégrales de Laplace $\int_0^{+\infty} e^{-xt} g(t)\,dt$, intégrer par parties en primitivant $e^{-xt}$ pour faire apparaître les puissances successives de $1/x$.
+\end{enumerate}
+\begin{variants}
+\item \textbf{Développement en série entière sous l'intégrale :} développer un facteur en série $\sum u_n(t)$ et appliquer le théorème d'intégration terme à terme après avoir vérifié $\sum \int_I |u_n(t)|\,dt < +\infty$ (Fubini-Tonelli mixte).
+\item \textbf{Troncature $\int_0^\eta + \int_\eta^{+\infty}$ (méthode de Laplace) :} quand le maximum est en $t_0$ mais la domination globale échoue, découper en un voisinage $[t_0 - \eta, t_0 + \eta]$ où l'on remplace par le développement de Taylor, et montrer que le complémentaire est exponentiellement négligeable $O(e^{-c x})$.
+\end{variants}
+\begin{tips}
+\item Pour obtenir une domination indépendante de $x$ dans la dérivation sous le signe somme, travailler sur un segment $[a, b]$ arbitraire (avec $a > 0$ si le problème est en $0$) plutôt que sur $]0, +\infty[$ tout entier.
+\item L'identité $\int_0^{+\infty} e^{-t^2}\,dt = \frac{\sqrt{\pi}}{2}$ et la fonction Gamma $\Gamma(p) = \int_0^{+\infty} t^{p-1} e^{-t}\,dt$ sont les briques de sortie de la quasi-totalité des équivalents de Laplace.
+\end{tips}
+\begin{workedexample}
+Déterminer un équivalent lorsque $x \to +\infty$ de $F(x) = \int_0^1 \frac{e^{-xt}}{\sqrt{1 + t}}\,dt$.
+\begin{solution}
+Effectuons le changement de variable $u = xt$ ($dt = du/x$) :
+$$F(x) = \frac{1}{x} \int_0^x \frac{e^{-u}}{\sqrt{1 + u/x}}\,du = \frac{1}{x} \int_0^{+\infty} \mathbf{1}_{[0, x]}(u)\frac{e^{-u}}{\sqrt{1 + u/x}}\,du.$$
+Pour tout $u \ge 0$, l'intégrande converge simplement vers $e^{-u}$ quand $x \to +\infty$, et est dominé par $e^{-u} \in L^1([0, +\infty[)$ car $\sqrt{1 + u/x} \ge 1$. Par le théorème de convergence dominée, l'intégrale tend vers $\int_0^{+\infty} e^{-u}\,du = 1$, donc $F(x) \underset{x \to +\infty}{\sim} \frac{1}{x}$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne jamais oublier de vérifier l'hypothèse de domination (par une fonction intégrable indépendante de $x$) dans le TCD comme dans le théorème de Leibniz : une simple convergence simple ne suffit pas.
+\end{jury}
+\end{method}
+
+\begin{method}[Mener l'étude qualitative d'une EDO non linéaire (solutions maximales, barrières, Lyapunov)]
+\meta{id}{m-agreg-edo-qualitatif-cauchy-lipschitz}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-19-equadiff}
+\meta{domain}{Analyse}
+\meta{whentouse}{Pour prouver qu'une solution maximale d'une équation autonome $y' = f(y)$ ou non autonome $y' = f(t, y)$ est globale (définie sur $\R$ ou $[t_0, +\infty[$), bornée, monotone ou convergente sans savoir l'intégrer explicitement.}
+\meta{exercises}{ex-agreg-ed-1,ex-agreg-edo-2}
+\begin{enumerate}
+\item \textbf{Appliquer Cauchy-Lipschitz local :} vérifier que $f$ est $\mathcal{C}^1$ (donc localement lipschitzienne en $y$) sur un ouvert $U$, ce qui assure l'existence et l'unicité d'une solution maximale $(I, y)$ pour chaque donnée initiale, et que deux courbes intégrales distinctes ne se coupent jamais.
+\item \textbf{Identifier les solutions constantes (équilibres) :} résoudre $f(y_0) = 0$. Par unicité, toute solution maximale ne peut traverser une solution constante : ces droites horizontales jouent le rôle de \emph{barrières infranchissables}.
+\item \textbf{Prouver la globalité par le théorème de sortie de tout compact :} si $y(t)$ reste dans un compact $K \subset U$ sur $[t_0, b[$ (par exemple piégée entre deux barrières ou par une fonction de Lyapunov décroissante), alors $b = +\infty$ (sinon $y$ sortirait de $K$).
+\item \textbf{Déterminer la limite à l'infini :} en dimension $1$ autonome, $y'$ garde un signe constant entre deux équilibres, donc $y$ est monotone et bornée, d'où $y(t) \to \ell \in \R$ ; par continuité de $f$, $y'(t) \to f(\ell)$, ce qui impose $f(\ell) = 0$ (sinon $y$ divergerait).
+\end{enumerate}
+\begin{variants}
+\item \textbf{Inégalité de Grönwall pour la globalité :} si $\|f(t, y)\| \le a(t)\|y\| + b(t)$ avec $a, b$ continues sur $\R$, alors $\|y(t)\|$ est majorée par une fonction finie sur tout segment $[t_0, T]$, donc pas d'explosion en temps fini et $I = \R$.
+\item \textbf{Fonction de Lyapunov / intégrale première en dimension $\ge 2$ :} pour un système hamiltonien $x'' + V'(x) = 0$, étudier l'énergie mécanique $E = \frac{1}{2}(x')^2 + V(x)$ (constante le long des trajectoires, ou décroissante en présence d'amortissement $-\gamma x'$).
+\end{variants}
+\begin{tips}
+\item Retenir le lemme standard : si $y : [t_0, +\infty[ \to \R$ est dérivable, admet une limite finie $\ell$ en $+\infty$, et $y'(t) \to L$ en $+\infty$, alors nécessairement $L = 0$ (preuve en 2 lignes par le théorème des accroissements finis sur $[t, t+1]$).
+\item Pour exhiber une explosion en temps fini (ex. $y' = 1 + y^2$ ou $y' = y^2$), séparer les variables ou minorer $y' \ge c y^2$ et intégrer $y'/y^2 = (-1/y)'$.
+\end{tips}
+\begin{workedexample}
+Soit $y$ la solution maximale de $y' = \sin(y)$ vérifiant $y(0) = \pi/2$. Montrer que $y$ est définie sur $\R$ et calculer $\lim_{t \to +\infty} y(t)$.
+\begin{solution}
+La fonction $f(y) = \sin(y)$ est de classe $\mathcal{C}^1$ sur $\R$ (en fait $1$-lipschitzienne globalement), donc la solution maximale est définie sur $\R$ tout entier. Les fonctions constantes $y \equiv 0$ et $y \equiv \pi$ sont solutions. Comme $0 < y(0) < \pi$, l'unicité de Cauchy-Lipschitz impose $0 < y(t) < \pi$ pour tout $t \in \R$.
+Ainsi $y'(t) = \sin(y(t)) > 0$ sur $\R$, donc $y$ est strictement croissante et majorée par $\pi$, d'où l'existence de $\ell = \lim_{t \to +\infty} y(t) \in ]\pi/2, \pi]$. Alors $y'(t) \to \sin(\ell)$, ce qui impose $\sin(\ell) = 0$, donc $\ell = \pi$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne jamais affirmer « $y'(t) \to 0$ car $y(t) \to \ell$ » sans avoir d'abord montré que $y'(t)$ admet une limite en $+\infty$ (contre-exemple : $y(t) = \frac{\sin(t^2)}{t}$ tend vers $0$ mais $y'(t)$ ne converge pas).
+\item En non autonome, une solution peut ne pas être bornée et rester pourtant globale (ex. $y' = y$, $y(t) = e^t$) : le critère d'explosion porte sur un temps fini $b < +\infty$.
+\end{jury}
+\end{method}
+
+\begin{method}[Calculer une loi ou une espérance discrète par conditionnement, indicatrices ou couplage]
+\meta{id}{m-agreg-prob-discrete-conditionnement}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-20-probas-discretes}
+\meta{domain}{Probabilités \& Statistiques}
+\meta{whentouse}{Pour calculer l'espérance ou la variance d'une variable de comptage complexe, trouver la loi d'une somme/maximum ou comparer deux probabilités sans calcul combinatoire direct.}
+\meta{exercises}{ex-agreg-prob-1,ex-agreg-prob-2}
+\begin{enumerate}
+\item \textbf{Décomposition en somme d'indicatrices :} écrire $X = \sum_{i=1}^n \mathbf{1}_{A_i}$ pour obtenir immédiatement $\E[X] = \sum_{i=1}^n \P(A_i)$ par linéarité (même sans indépendance !) et $\Var(X) = \sum_i p_i(1-p_i) + 2\sum_{i<j}(\P(A_i \cap A_j) - p_i p_j)$.
+\item \textbf{Formule des probabilités totales / conditionnement au premier pas :} conditionner par le résultat du premier tirage ou par une variable auxiliaire $Y$ : $\P(A) = \sum_y \P(A \mid Y = y)\P(Y = y)$ et $\E[X] = \sum_y \E[X \mid Y = y]\P(Y = y)$.
+\item \textbf{Formule de la queue de distribution :} pour $X$ à valeurs dans $\N$, utiliser $\E[X] = \sum_{k=1}^{+\infty} \P(X \ge k)$ (redoutable pour le minimum ou le maximum de variables indépendantes).
+\item \textbf{Fonction génératrice $G_X(s) = \E[s^X]$ :} transforme une somme de variables indépendantes en produit ($G_{X+Y} = G_X G_Y$) et une somme d'un nombre aléatoire $N$ de variables i.i.d. en composée ($G_{S_N} = G_N \circ G_X$).
+\end{enumerate}
+\begin{variants}
+\item \textbf{Réciprocité / symétrie d'échange :} dans un tirage sans remise de $k$ boules parmi $n$, la loi de la $j$-ième boule tirée est identique à celle de la première (uniforme sur les $n$ boules), ce qui court-circuite tout calcul d'arbre.
+\item \textbf{Méthode probabiliste (seuil / premier moment) :} pour prouver l'existence d'un objet combinatoire vérifiant une propriété, montrer que $\P(X \ge 1) > 0$ ou $\E[X] > 0$ ; pour prouver $\P(X \ge 1) \to 0$, utiliser Markov $\P(X \ge 1) \le \E[X]$.
+\end{variants}
+\begin{tips}
+\item Pour le problème du collectionneur de coupons ($n$ vignettes), décomposer le temps total $T = T_1 + \dots + T_n$ en temps d'attente géométriques indépendants : on obtient $\E[T] = n H_n$ et $\Var(T) \le \frac{\pi^2}{6}n^2$ en trois lignes !
+\item Avant de calculer $\E[X^2]$ via la fonction génératrice, se souvenir que $G_X''(1^-) = \E[X(X-1)]$, d'où $\Var(X) = G_X''(1^-) + G_X'(1^-) - (G_X'(1^-))^2$.
+\end{tips}
+\begin{workedexample}
+Soient $X_1, \dots, X_n$ des variables aléatoires indépendantes de même loi géométrique $\mathcal{G}(p)$ ($p \in ]0, 1[$). Déterminer la loi et l'espérance de $M = \min(X_1, \dots, X_n)$.
+\begin{solution}
+Pour tout $k \in \N^*$, par indépendance :
+$$\P(M \ge k) = \P(X_1 \ge k, \dots, X_n \ge k) = \prod_{i=1}^n \P(X_i \ge k) = (1 - p)^{n(k-1)} = \bigl((1 - p)^n\bigr)^{k-1}.$$
+En posant $q = 1 - (1 - p)^n \in ]0, 1[$, on reconnaît $\P(M \ge k) = (1 - q)^{k-1}$ pour tout $k \ge 1$, donc $M \sim \mathcal{G}(q)$ et :
+$$\E[M] = \sum_{k=1}^{+\infty} \P(M \ge k) = \frac{1}{q} = \frac{1}{1 - (1 - p)^n}.$$
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Toujours préciser la convention de la loi géométrique choisie : sur $\N^*$ ($\P(X = k) = p(1-p)^{k-1}$, espérance $1/p$) ou sur $\N$ (nombre d'échecs, espérance $(1-p)/p$).
+\item Dans une somme d'indicatrices, ne jamais écrire $\Var(\sum \mathbf{1}_{A_i}) = \sum \Var(\mathbf{1}_{A_i})$ si les événements $A_i$ ne sont pas deux à deux indépendants.
+\end{jury}
+\end{method}
+
+\begin{method}[Caractériser un vecteur gaussien, sa loi jointe et l'indépendance de ses composantes]
+\meta{id}{m-agreg-vecteurs-gaussiens-indep}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-21-densite-gaussiens}
+\meta{domain}{Probabilités \& Statistiques}
+\meta{whentouse}{Pour prouver qu'un vecteur $(Y_1, \dots, Y_d)$ est gaussien, montrer l'indépendance de combinaisons linéaires de variables gaussiennes (ex. théorème de Cochran) ou calculer une espérance conditionnelle gaussienne.}
+\meta{exercises}{ex-agreg-gauss-1,ex-agreg-gauss-2}
+\begin{enumerate}
+\item \textbf{Vérifier le caractère gaussien global :} un vecteur $X = (X_1, \dots, X_n)$ est gaussien si et seulement si toute combinaison linéaire $\langle u, X \rangle$ suit une loi normale (éventuellement dégénérée). En particulier, si $X_1, \dots, X_n$ sont gaussiennes \emph{indépendantes}, alors $X$ est gaussien, ainsi que toute image affine $Y = AX + b$.
+\item \textbf{Calculer les paramètres $(m_Y, \Sigma_Y)$ :} pour $Y = AX + b$, on obtient immédiatement $m_Y = A m_X + b$ et $\Sigma_Y = A \Sigma_X {}^t A$, ce qui caractérise entièrement la loi de $Y$ (via sa fonction caractéristique $\varphi_Y(t) = \exp\bigl(i\langle t, m_Y\rangle - \frac{1}{2}{}^t t \Sigma_Y t\bigr)$).
+\item \textbf{Tester l'indépendance par nullité des covariances :} pour des sous-vecteurs d'un \emph{même} vecteur gaussien, l'indépendance équivaut à la non-corrélation ($\Cov(Y_i, Y_j) = 0$ pour $i \neq j$, i.e. $\Sigma_Y$ diagonale par blocs).
+\item \textbf{Vérifier l'existence d'une densité :} $Y \sim \mathcal{N}_d(m, \Sigma)$ admet une densité sur $\R^d$ si et seulement si $\Sigma$ est inversible (définie positive).
+\end{enumerate}
+\begin{variants}
+\item \textbf{Projection orthogonale et théorème de Cochran :} si $X \sim \mathcal{N}_n(0, \sigma^2 I_n)$ et $F \oplus^\perp G = \R^n$, les projections orthogonales $p_F(X)$ et $p_G(X)$ sont indépendantes, et $\|p_F(X)\|^2/\sigma^2 \sim \chi^2(\dim F)$.
+\item \textbf{Régression linéaire exacte (espérance conditionnelle) :} pour un couple gaussien $(X, Y)$, choisir $\alpha = \frac{\Cov(X, Y)}{\Var(X)}$ rend $Y - \alpha X$ indépendant de $X$, ce qui donne aussitôt $\E[Y \mid X] = \E[Y] + \alpha(X - \E[X])$.
+\end{variants}
+\begin{tips}
+\item Piège classique : deux variables $X$ et $Y$ peuvent être chacune gaussiennes et de covariance nulle sans être indépendantes si le \emph{couple} $(X, Y)$ n'est pas gaussien (ex. $Y = \varepsilon X$ avec $\varepsilon \in \{-1, 1\}$ uniforme indépendant de $X \sim \mathcal{N}(0, 1)$) !
+\item Pour la moyenne empirique $\bar{X}_n$ et le vecteur centré $(X_1 - \bar{X}_n, \dots, X_n - \bar{X}_n)$ d'un échantillon $\mathcal{N}(\mu, \sigma^2)$, vérifier $\Cov(\bar{X}_n, X_k - \bar{X}_n) = 0$ suffit (car le vecteur global $(X_1, \dots, X_n)$ est gaussien) pour prouver que $\bar{X}_n$ et la variance empirique $S_n^2$ sont indépendantes.
+\end{tips}
+\begin{workedexample}
+Soient $X, Y$ deux variables indépendantes de loi $\mathcal{N}(0, 1)$. Montrer que $U = X + Y$ et $V = X - Y$ sont indépendantes et déterminer leur loi.
+\begin{solution}
+Comme $X$ et $Y$ sont gaussiennes indépendantes, le couple $(X, Y)$ est un vecteur gaussien $\mathcal{N}_2(0, I_2)$. Le vecteur $(U, V) = A \begin{pmatrix} X \\ Y \end{pmatrix}$ avec $A = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$ est donc un vecteur gaussien centré de matrice de covariance :
+$$\Sigma_{(U, V)} = A I_2 {}^t A = \begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix}.$$
+La covariance $\Cov(U, V)$ étant nulle au sein d'un vecteur gaussien, $U$ et $V$ sont indépendantes et suivent toutes deux la loi $\mathcal{N}(0, 2)$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Toujours justifier explicitement \emph{pourquoi} le couple ou vecteur $(U, V)$ est gaussien avant de déduire l'indépendance de $\Cov(U, V) = 0$.
+\end{jury}
+\end{method}
+
+\begin{method}[Exploiter le TCL, le lemme de Slutsky et la méthode delta pour une loi limite]
+\meta{id}{m-agreg-slutzky-delta-methode}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-22-convergences-limites}
+\meta{domain}{Probabilités \& Statistiques}
+\meta{whentouse}{Pour déterminer la convergence en loi d'une suite de statistiques non linéaires $g(\bar{X}_n)$, construire un intervalle de confiance asymptotique ou normaliser par un estimateur aléatoire $\hat{\sigma}_n$.}
+\meta{exercises}{ex-agreg-tcl-1,ex-agreg-conv-2}
+\begin{enumerate}
+\item \textbf{Appliquer la loi des grands nombres et le TCL :} pour $(X_k)$ i.i.d. dans $L^2$ d'espérance $\mu$ et variance $\sigma^2 > 0$, poser $Z_n = \frac{\sqrt{n}(\bar{X}_n - \mu)}{\sigma} \xrightarrow{\mathcal{L}} \mathcal{N}(0, 1)$ et $\bar{X}_n \xrightarrow{\text{p.s.}} \mu$.
+\item \textbf{Appliquer la méthode delta pour $g(\bar{X}_n)$ :} si $g$ est dérivable en $\mu$ avec $g'(\mu) \neq 0$, écrire par Taylor-Young :
+$$\sqrt{n}\bigl(g(\bar{X}_n) - g(\mu)\bigr) = \sqrt{n}(\bar{X}_n - \mu)\bigl(g'(\mu) + \varepsilon(\bar{X}_n - \mu)\bigr).$$
+Comme $\varepsilon(\bar{X}_n - \mu) \xrightarrow{\P} 0$, le lemme de Slutsky donne $\sqrt{n}\bigl(g(\bar{X}_n) - g(\mu)\bigr) \xrightarrow{\mathcal{L}} \mathcal{N}\bigl(0, \sigma^2 g'(\mu)^2\bigr)$.
+\item \textbf{Remplacer les paramètres inconnus par Slutsky :} si $\hat{\sigma}_n \xrightarrow{\P} \sigma > 0$, alors $\frac{\sqrt{n}(\bar{X}_n - \mu)}{\hat{\sigma}_n} = \frac{\sigma}{\hat{\sigma}_n} Z_n \xrightarrow{\mathcal{L}} \mathcal{N}(0, 1)$, ce qui fournit un intervalle de confiance asymptotique effectif.
+\item \textbf{Cas dégénéré $g'(\mu) = 0$ :} pousser Taylor à l'ordre $2$ : $n\bigl(g(\bar{X}_n) - g(\mu)\bigr) \xrightarrow{\mathcal{L}} \frac{1}{2}g''(\mu)\sigma^2 \chi^2(1)$.
+\end{enumerate}
+\begin{variants}
+\item \textbf{Méthode par fonction caractéristique (théorème de Lévy) :} pour une somme triangulaire ou des variables non i.i.d. (ex. loi binomiale $\mathcal{B}(n, \lambda/n) \to \mathcal{P}(\lambda)$), calculer $\varphi_{Y_n}(t)$ et montrer sa convergence simple vers $\varphi_Y(t)$ continue en $0$.
+\item \textbf{Transformation continue (mapping theorem) :} si $Y_n \xrightarrow{\mathcal{L}} Y$ et $h$ est continue, alors $h(Y_n) \xrightarrow{\mathcal{L}} h(Y)$ (ex. $Z_n^2 \xrightarrow{\mathcal{L}} \chi^2(1)$).
+\end{variants}
+\begin{tips}
+\item Attention au champ d'application de Slutsky : si $X_n \xrightarrow{\mathcal{L}} X$ et $Y_n \xrightarrow{\mathcal{L}} Y$ (non constante), on ne peut \emph{pas} en déduire $X_n + Y_n \xrightarrow{\mathcal{L}} X + Y$ sans hypothèse de convergence jointe ou d'indépendance ; il faut que $Y_n$ converge vers une \emph{constante} $c$ (en probabilité, ce qui équivaut ici à la convergence en loi).
+\item Pour stabiliser la variance d'un estimateur (ex. $p \mapsto \arcsin\sqrt{p}$ pour Bernoulli), choisir $g$ telle que $\sigma(p) g'(p)$ soit constante !
+\end{tips}
+\begin{workedexample}
+Soient $(X_k)_{k \ge 1}$ i.i.d. de loi de Poisson $\mathcal{P}(\lambda)$ ($\lambda > 0$). Déterminer la loi limite de $\sqrt{n}\bigl(\sqrt{\bar{X}_n} - \sqrt{\lambda}\bigr)$.
+\begin{solution}
+On a $\E[X_1] = \Var(X_1) = \lambda > 0$. Par le TCL, $\sqrt{n}(\bar{X}_n - \lambda) \xrightarrow{\mathcal{L}} \mathcal{N}(0, \lambda)$. La fonction $g(x) = \sqrt{x}$ est dérivable en $\lambda > 0$ de dérivée $g'(\lambda) = \frac{1}{2\sqrt{\lambda}}$. Par la méthode delta :
+$$\sqrt{n}\bigl(\sqrt{\bar{X}_n} - \sqrt{\lambda}\bigr) \xrightarrow{\mathcal{L}} \mathcal{N}\left(0, \lambda \cdot \frac{1}{4\lambda}\right) = \mathcal{N}\left(0, \frac{1}{4}\right).$$
+La variance asymptotique $1/4$ ne dépend plus du paramètre inconnu $\lambda$ (transformation stabilisatrice de variance).
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne pas confondre la convergence en probabilité vers $0$ de $g(\bar{X}_n) - g(\mu)$ (simple continuité + LGN) avec la vitesse de fluctuation en $1/\sqrt{n}$ donnée par la méthode delta.
+\end{jury}
+\end{method}
+
+\begin{method}[Construire un corps de rupture ou de décomposition et compter les morphismes]
+\meta{id}{m-agreg-corps-decomposition-galois}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-25-extensions}
+\meta{domain}{Algèbre \& Géométrie}
+\meta{whentouse}{Pour calculer le degré $[L:K]$ d'une extension algébrique, construire explicitement un corps fini $\F_{p^n}$ ou un corps de décomposition, et déterminer les $K$-automorphismes de $L$.}
+\meta{exercises}{ex-agreg-ext-1,ex-agreg-ext-2,ex-agreg-ext-3}
+\begin{enumerate}
+\item \textbf{Prouver l'irréductibilité du polynôme $P \in K[X]$ :} utiliser le critère d'Eisenstein, la réduction modulo un nombre premier $p$, ou en degré $2$ ou $3$ l'absence de racine dans $K$.
+\item \textbf{Construire le corps de rupture :} poser $K_1 = K[X]/(P) \simeq K(\alpha)$ où $\alpha$ est la classe de $X$. Alors $[K(\alpha):K] = \deg(P)$ et $(1, \alpha, \dots, \alpha^{d-1})$ est une $K$-base de $K(\alpha)$.
+\item \textbf{Passer au corps de décomposition par la base télescopique :} factoriser $P$ dans $K_1[X]$ ; s'il reste un facteur irréductible $Q$ de degré $\ge 2$, adjoindre une racine $\beta$ de $Q$ et appliquer la multiplicativité des degrés $[L:K] = [L:K_1][K_1:K]$.
+\item \textbf{Compter et décrire les $K$-morphismes :} tout $K$-morphisme $\sigma : K(\alpha) \to \Omega$ est entièrement déterminé par l'image $\sigma(\alpha)$, qui peut être choisie parmi les racines distinctes dans $\Omega$ du polynôme minimal $\mu_{\alpha, K}$ (en caractéristique $0$, il y en a exactement $\deg \mu_{\alpha, K}$).
+\end{enumerate}
+\begin{variants}
+\item \textbf{Cas des corps finis $\F_{q}$ ($q = p^n$) :} $\F_{p^n}$ est le corps de décomposition de $X^{p^n} - X$ sur $\F_p$ ; son groupe des automorphismes est cyclique d'ordre $n$, engendré par le morphisme de Frobenius $x \mapsto x^p$.
+\item \textbf{Encadrement du degré du corps de décomposition :} si $P \in K[X]$ est irréductible de degré $n$, le degré $[L:K]$ de son corps de décomposition vérifie $n \mid [L:K]$ et $[L:K] \mid n!$ (car les $K$-automorphismes permutent les $n$ racines).
+\end{variants}
+\begin{tips}
+\item Pour montrer qu'un nombre $\beta$ n'appartient pas à un sous-corps $K(\alpha)$ (ex. $\sqrt[3]{2} \notin \Q(\sqrt{2})$), comparer les degrés $[K(\alpha):K]$ et $[K(\beta):K]$ : si le second ne divise pas le premier, c'est immédiat par la tour d'extensions !
+\item Sur $\Q$, un polynôme irréductible de degré $3$ a pour corps de décomposition un degré égal à $3$ (si son discriminant $\Delta$ est un carré dans $\Q$) ou $6$ (sinon).
+\end{tips}
+\begin{workedexample}
+Déterminer le degré sur $\Q$ du corps de décomposition $L$ de $P(X) = X^3 - 2$ dans $\C$, puis décrire $\Aut_{\Q}(L)$.
+\begin{solution}
+$P$ est irréductible sur $\Q$ par le critère d'Eisenstein en $p = 2$. Ses racines dans $\C$ sont $\alpha = \sqrt[3]{2}$, $j\alpha$ et $j^2\alpha$ (où $j = e^{2i\pi/3}$). Ainsi $L = \Q(\alpha, j)$.
+Comme $\alpha \in \R$, $[\Q(\alpha):\Q] = 3$ et $j \notin \Q(\alpha) \subset \R$. Le polynôme minimal de $j$ sur $\Q$ est $X^2 + X + 1$, qui reste irréductible sur $\Q(\alpha)$ (car sans racine réelle), donc $[L:\Q(\alpha)] = 2$ et $[L:\Q] = 3 \times 2 = 6$.
+Tout $\sigma \in \Aut_{\Q}(L)$ est déterminé par $\sigma(\alpha) \in \{\alpha, j\alpha, j^2\alpha\}$ ($3$ choix) et $\sigma(j) \in \{j, j^2\}$ ($2$ choix), soit $6$ automorphismes formant un groupe isomorphe à $\mathfrak{S}_3$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne pas confondre corps de \emph{rupture} ($\Q(\sqrt[3]{2})$, qui ne contient qu'une racine) et corps de \emph{décomposition} ($\Q(\sqrt[3]{2}, j)$, qui contient toutes les racines).
+\item En caractéristique $p > 0$, vérifier la séparabilité avant d'affirmer que le nombre de racines distinctes vaut $\deg(P)$.
+\end{jury}
+\end{method}
+
+\begin{method}[Localiser les zéros et prolonger une fonction holomorphe (Rouché, zéros isolés, Liouville)]
+\meta{id}{m-agreg-zeros-rouche-prolongement}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-26-holomorphe}
+\meta{domain}{Analyse}
+\meta{whentouse}{Pour compter les zéros d'une fonction holomorphe ou d'un polynôme dans un disque, prouver une identité fonctionnelle sur $\C$ à partir de $\R$ ou montrer qu'une fonction entière est constante ou polynomiale.}
+\meta{exercises}{ex-agreg-holo-1,ex-agreg-holo-2,ex-agreg-holo-3}
+\begin{enumerate}
+\item \textbf{Compter les zéros dans un disque par le théorème de Rouché :} décomposer $h = f + g$ de sorte que $|g(z)| < |f(z)|$ sur tout le bord $\partial D(z_0, R)$ ; alors $f$ et $f + g$ ont le même nombre de zéros (comptés avec multiplicité) dans le disque ouvert $D(z_0, R)$.
+\item \textbf{Prolonger une identité par le principe des zéros isolés :} si $f, g$ sont holomorphes sur un ouvert \emph{connexe} $\Omega$ et coïncident sur une partie $A \subset \Omega$ possédant un point d'accumulation \emph{dans} $\Omega$ (par exemple un intervalle réel ou une suite $(1/n)$ avec $0 \in \Omega$), alors $f = g$ sur tout $\Omega$.
+\item \textbf{Démontrer qu'une fonction entière est polynomiale (Liouville généralisé) :} si $f \in \mathcal{O}(\C)$ vérifie $|f(z)| \le C(1 + |z|^k)$ pour tout $z \in \C$, appliquer les inégalités de Cauchy $|f^{(n)}(0)| \le \frac{n! M(R)}{R^n} \to 0$ pour $n > k$ (quand $R \to +\infty$) : $f$ est un polynôme de degré $\le k$.
+\item \textbf{Prolonger en une singularité isolée (Riemann) :} si $f$ est holomorphe sur $D(a, r)\setminus\{a\}$ et bornée au voisinage de $a$ (ou $(z-a)f(z) \to 0$), alors $a$ est une fausse singularité et $f$ se prolonge holomorphiquement en $a$.
+\end{enumerate}
+\begin{variants}
+\item \textbf{Principe du maximum :} si $f$ est holomorphe sur un ouvert connexe $\Omega$ et $|f|$ atteint un maximum local dans $\Omega$, alors $f$ est constante (utile pour montrer qu'une fonction bornée sur un bord l'est à l'intérieur, ou pour le lemme de Schwarz).
+\item \textbf{Théorème de Morera et holomorphie sous l'intégrale :} pour montrer qu'une intégrale à paramètre $F(z) = \int_I f(z, t)\,dt$ est holomorphe sur $\Omega$, vérifier que $z \mapsto f(z, t)$ est holomorphe et dominée localement par une fonction intégrable $\varphi_K(t)$ sur chaque compact $K \subset \Omega$.
+\end{variants}
+\begin{tips}
+\item Dans Rouché, si le cercle unité $|z| = 1$ est le bord naturel, tester le terme dont le module domine la somme des modules des autres coefficients sur $|z| = 1$ ; pour une couronne $r < |z| < R$, appliquer Rouché successivement sur $|z| = r$ et $|z| = R$ puis soustraire.
+\item Attention au piège du principe des zéros isolés : le point d'accumulation doit impérativement appartenir à l'ouvert $\Omega$ (ex. $\sin(\pi/z)$ s'annule en $1/n \to 0$, mais $0 \notin \C^*$).
+\end{tips}
+\begin{workedexample}
+Déterminer le nombre de racines du polynôme $P(z) = z^5 + 4z^2 + z + 1$ dans la couronne $\{z \in \C \mid 1 < |z| < 2\}$.
+\begin{solution}
+Sur le cercle $|z| = 2$, posons $f_1(z) = z^5$ et $g_1(z) = 4z^2 + z + 1$. On a $|f_1(z)| = 32$ et $|g_1(z)| \le 4\cdot 4 + 2 + 1 = 19 < 32$. Par le théorème de Rouché, $P$ possède exactement $5$ racines (toutes ses racines, comptées avec multiplicité) dans le disque ouvert $D(0, 2)$.
+Sur le cercle $|z| = 1$, posons $f_2(z) = 4z^2$ et $g_2(z) = z^5 + z + 1$. On a $|f_2(z)| = 4$ et $|g_2(z)| \le 1 + 1 + 1 = 3 < 4$. Par le théorème de Rouché, $P$ possède exactement $2$ racines dans $D(0, 1)$ (et aucune sur le cercle $|z| = 1$ puisque $|f_2| > |g_2|$). Par différence, $P$ possède exactement $5 - 2 = 3$ racines dans la couronne $\{1 < |z| < 2\}$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Dans l'application de Rouché, l'inégalité $|g(z)| < |f(z)|$ sur le bord doit être \emph{stricte} (sinon un zéro peut se trouver sur le contour).
+\item Ne jamais oublier l'hypothèse de \emph{connexité} de l'ouvert $\Omega$ pour le principe des zéros isolés et le principe du maximum.
+\end{jury}
+\end{method}
+
+\begin{method}[Sommation par paquets, produit de Cauchy et séries doubles en théorie des nombres]
+\meta{id}{m-agreg-produit-cauchy-paquets}
+\meta{concours}{agreg}
+\meta{chapterid}{agreg-ch-31-familles-sommables}
+\meta{domain}{Analyse}
+\meta{whentouse}{Pour calculer une série de Lambert $\sum \frac{a_n x^n}{1 - x^n}$, établir une identité de convolution de Dirichlet ou justifier le produit de Cauchy de deux séries.}
+\meta{exercises}{ex-agreg-somm-1,ex-agreg-somm-2}
+\begin{enumerate}
+\item \textbf{Développer en série géométrique ou en somme double :} par exemple, pour $|x| < 1$, écrire $\frac{x^n}{1 - x^n} = \sum_{k=1}^{+\infty} x^{nk}$.
+\item \textbf{Vérifier la sommabilité absolue de la famille double :} calculer la somme des modules dans l'ordre le plus simple : $\sum_{n=1}^{+\infty} \sum_{k=1}^{+\infty} |a_n| |x|^{nk} = \sum_{n=1}^{+\infty} \frac{|a_n| |x|^n}{1 - |x|^n} < +\infty$.
+\item \textbf{Regrouper par paquets selon l'invariant arithmétique :} regrouper les couples $(n, k)$ tels que $nk = m$ (les diviseurs de $m$), ou $n + k = m$ (pour le produit de Cauchy) :
+$$\sum_{n=1}^{+\infty} \frac{a_n x^n}{1 - x^n} = \sum_{m=1}^{+\infty} \left(\sum_{d \mid m} a_d\right) x^m.$$
+\item \textbf{Cas du produit de Cauchy sans convergence absolue des deux séries :} si $\sum a_n$ converge absolument et $\sum b_n$ converge simplement, le théorème de Mertens garantit encore la convergence du produit de Cauchy vers $\left(\sum a_n\right)\left(\sum b_n\right)$.
+\end{enumerate}
+\begin{variants}
+\item \textbf{Produit de séries de Dirichlet :} pour $\Re(s) > \sigma_0$ (domaine de convergence absolue), $\left(\sum_{n \ge 1} \frac{a_n}{n^s}\right)\left(\sum_{k \ge 1} \frac{b_k}{k^s}\right) = \sum_{m \ge 1} \frac{(a * b)_m}{m^s}$ où $(a * b)_m = \sum_{d \mid m} a_d b_{m/d}$ (convolution de Dirichlet).
+\item \textbf{Sommation par diagonales de $\sum_{(m,n) \in \Z^2 \setminus \{(0,0)\}} (m^2 + n^2)^{-\alpha}$ :} regrouper par carrés concentriques $\max(|m|, |n|) = k$ (contenant $8k$ points de norme $\ge k$ et $\le \sqrt{2}k$) pour montrer la sommabilité si et seulement si $\alpha > 1$.
+\end{variants}
+\begin{tips}
+\item Le regroupement par couches $\max(|m|, |n|) = k$ sur $\Z^d$ (qui contient $O(k^{d-1})$ points) prouve en trois lignes que la série de Riemann multidimensionnelle $\sum_{v \in \Z^d \setminus \{0\}} \|v\|^{-\beta}$ converge si et seulement si $\beta > d$.
+\item Pour la sommation par paquets d'une famille \emph{non} sommable (ex. séries alternées regroupées deux par deux), on peut toujours regrouper par paquets finis si la série converge déjà, mais on ne peut jamais permuter librement l'ordre des termes (théorème de Riemann).
+\end{tips}
+\begin{workedexample}
+Pour $|x| < 1$, prouver l'identité $\sum_{n=1}^{+\infty} \frac{x^n}{1 - x^n} = \sum_{m=1}^{+\infty} d(m) x^m$, où $d(m)$ désigne le nombre de diviseurs positifs de $m$.
+\begin{solution}
+Pour $|x| < 1$, la famille $(x^{nk})_{(n, k) \in (\N^*)^2}$ vérifie :
+$$\sum_{n=1}^{+\infty} \sum_{k=1}^{+\infty} |x|^{nk} = \sum_{n=1}^{+\infty} \frac{|x|^n}{1 - |x|^n} \le \frac{1}{1 - |x|} \sum_{n=1}^{+\infty} |x|^n = \frac{|x|}{(1 - |x|)^2} < +\infty.$$
+La famille est donc sommable. Par sommation par paquets selon les ensembles disjoints $I_m = \{(n, k) \in (\N^*)^2 \mid nk = m\}$ de cardinal $d(m)$ :
+$$\sum_{n=1}^{+\infty} \frac{x^n}{1 - x^n} = \sum_{n=1}^{+\infty} \sum_{k=1}^{+\infty} x^{nk} = \sum_{m=1}^{+\infty} \sum_{(n,k) \in I_m} x^m = \sum_{m=1}^{+\infty} d(m) x^m.$$
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne pas oublier le facteur $\frac{1}{1 - |x|^n} \le \frac{1}{1 - |x|}$ dans la majoration de la sommabilité : écrire simplement $|x|^{nk}$ sans vérifier la convergence de la somme double fait perdre des points.
+\end{jury}
+\end{method}
+
+\begin{method}[Identifier les extrema et différentier une fonction de plusieurs variables (Synthèse L2)]
+\meta{id}{m-agreg-l2-extrema-taylor-diff}
+\meta{concours}{agreg}
+\meta{chapterid}{licence-l2-analyse-series-diff}
+\meta{domain}{Analyse}
+\meta{whentouse}{Pour calculer la différentielle d'une application composée, rechercher les extrema locaux ou globaux d'une fonction $\mathcal{C}^2$ sur un ouvert ou un compact de $\R^n$ (niveau L2).}
+\meta{exercises}{ex-l2-int-1}
+\begin{enumerate}
+\item \textbf{Distinguer extremum sur un ouvert et sur un compact :} sur un compact $K$ non vide, une fonction continue atteint nécessairement son minimum et son maximum globaux ; il faut étudier \emph{séparément} l'intérieur $\mathring{K}$ (points critiques) et le bord $\partial K$ (paramétrage ou multiplicateurs de Lagrange).
+\item \textbf{Trouver les points critiques dans l'ouvert :} résoudre le système $\nabla f(a) = 0$ (condition nécessaire du premier ordre).
+\item \textbf{Analyser la matrice hessienne $H_f(a)$ :} calculer les dérivées partielles secondes (symétriques par le théorème de Schwarz) et étudier la signature de $H_f(a)$ :
+  \begin{itemize}
+  \item $H_f(a)$ définie positive $\implies$ minimum local strict ;
+  \item $H_f(a)$ définie négative $\implies$ maximum local strict ;
+  \item $H_f(a)$ admet deux valeurs propres de signes opposés $\implies$ point selle (ni minimum ni maximum).
+  \end{itemize}
+\item \textbf{Cas litigieux ($\det H_f(a) = 0$) :} la hessienne ne conclut pas ! Étudier directement le signe de $f(a + h) - f(a)$ le long de chemins bien choisis ($h = (t, 0)$, $h = (t, t)$, $h = (t, t^2)$).
+\end{enumerate}
+\begin{variants}
+\item \textbf{Existence d'un extremum global sur $\R^n$ entier par coercivité :} si $f$ est continue sur $\R^n$ et $\lim_{\|x\| \to +\infty} f(x) = +\infty$, restreindre $f$ à une boule fermée $\overline{B}(0, R)$ où $f(x) > f(0)$ hors de la boule : le minimum sur le compact $\overline{B}(0, R)$ est un minimum global sur $\R^n$.
+\item \textbf{Règle de la chaîne matricielle :} pour $g(u, v) = f(\varphi(u, v), \psi(u, v))$, utiliser la matrice jacobienne $J_g = J_f \cdot J_{(\varphi, \psi)}$ pour éviter toute confusion sur les dérivées partielles composées (notamment en coordonnées polaires).
+\end{variants}
+\begin{tips}
+\item En dimension $2$, le critère de Sylvester sur $H_f(a) = \begin{pmatrix} r & s \\ s & t \end{pmatrix}$ est immédiat : $rt - s^2 > 0$ et $r > 0 \implies$ minimum local strict ; $rt - s^2 > 0$ et $r < 0 \implies$ maximum local strict ; $rt - s^2 < 0 \implies$ point selle.
+\item Sur une fonction convexe $\mathcal{C}^1$ sur un ouvert convexe, tout point critique est automatiquement un minimum \emph{global} — inutile de calculer la hessienne !
+\end{tips}
+\begin{workedexample}
+Déterminer les extrema locaux et globaux sur $\R^2$ de $f(x, y) = x^4 + y^4 - 2(x - y)^2$.
+\begin{solution}
+La fonction $f$ est $\mathcal{C}^\infty$ sur $\R^2$. Comme $(x-y)^2 \le 2(x^2 + y^2)$, on a $f(x, y) \ge x^4 - 4x^2 + y^4 - 4y^2 \to +\infty$ quand $\|(x, y)\| \to +\infty$ : $f$ est coercive donc admet un minimum global (et pas de maximum global).
+Les points critiques vérifient $4x^3 - 4(x - y) = 0$ et $4y^3 + 4(x - y) = 0$. En sommant, $x^3 + y^3 = 0 \implies y = -x$, puis $x^3 = 2x \implies x \in \{0, \sqrt{2}, -\sqrt{2}\}$.
+En $(0, 0)$, $f(t, t) = 2t^4 > 0$ tandis que $f(t, -t) = 2t^4 - 8t^2 < 0$ pour $t$ petit : $(0, 0)$ est un point selle (bien que $\det H_f(0,0) = 0$). En $(\pm\sqrt{2}, \mp\sqrt{2})$, $f = -8$ et la hessienne vaut $\begin{pmatrix} 20 & 4 \\ 4 & 20 \end{pmatrix}$, définie positive : ce sont les deux minima globaux stricts de $f$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Un point critique sur le bord $\partial K$ n'a aucune raison d'annuler $\nabla f$ : ne jamais oublier d'étudier la restriction de $f$ au bord lors d'une recherche d'extremum sur un compact.
+\end{jury}
+\end{method}
+
+\begin{method}[Mobiliser compacité, complétude et point fixe de Banach en analyse L3]
+\meta{id}{m-agreg-l3-compacite-completude-banach}
+\meta{concours}{agreg}
+\meta{chapterid}{licence-l3-structures-topo-mesure}
+\meta{domain}{Analyse}
+\meta{whentouse}{Pour prouver l'existence et l'unicité d'une solution à une équation fonctionnelle, intégrale ou matricielle, ou pour extraire une sous-suite convergente en dimension finie ou infinie (niveau L3).}
+\meta{exercises}{ex-l3-topo-1,ex-l3-red-1}
+\begin{enumerate}
+\item \textbf{Choisir le bon espace métrique complet $E$ :} travailler dans un fermé $F$ d'un espace de Banach standard ($(\mathcal{C}([a, b], \R), \|\cdot\|_\infty)$, $\ell^p$, $L^2$, $\M_n(\R)$).
+\item \textbf{Vérifier la stabilité $T(F) \subset F$ et le caractère $k$-contractant :} prouver l'existence d'une constante $k \in [0, 1[$ (indépendante de $x, y$) telle que $d(T(x), T(y)) \le k\, d(x, y)$ pour tous $x, y \in F$.
+\item \textbf{Si $T$ n'est pas contractante, tester une itérée $T^p$ ou changer de norme :} en analyse (ex. équations intégrales de Volterra ou Cauchy-Lipschitz), remplacer $\|\cdot\|_\infty$ par une norme exponentielle équivalente $\|f\|_\alpha = \sup_{t \in [a,b]} e^{-\alpha t}|f(t)|$ rend immédiatement $T$ contractante pour $\alpha$ assez grand.
+\item \textbf{Exploiter la compacité pour la convergence d'une suite :} dans un compact métrique, si une suite $(x_n)$ n'a qu'une seule valeur d'adhérence $\ell$, alors $(x_n)$ converge vers $\ell$.
+\end{enumerate}
+\begin{variants}
+\item \textbf{Théorème de Baire :} dans un espace métrique complet, une intersection dénombrable d'ouverts denses est dense (utile pour montrer qu'un espace de Banach de dimension infinie ne peut avoir de base algébrique dénombrable).
+\item \textbf{Théorème d'Ascoli (compacité dans $\mathcal{C}(K, \R)$) :} pour extraire une sous-suite uniformément convergente de fonctions, vérifier la bornitude ponctuelle et l'équicontinuité (souvent obtenue par majoration uniforme de $\|f_n'\|_\infty$).
+\end{variants}
+\begin{tips}
+\item Retenir la distinction essentielle : $d(T(x), T(y)) < d(x, y)$ pour $x \neq y$ ne suffit \emph{pas} sur un espace complet non compact (ex. $T(x) = x + e^{-x}$ sur $[0, +\infty[$), mais suffit sur un espace \emph{compact} (en minimisant la fonction continue $x \mapsto d(x, T(x))$).
+\item En dimension infinie, la boule unité fermée n'est jamais compacte (théorème de Riesz) : toujours passer par la complétude ou Ascoli plutôt que Bolzano-Weierstrass.
+\end{tips}
+\begin{workedexample}
+Soit $K \in \mathcal{C}([0, 1]^2, \R)$ vérifiant $M = \sup_{[0,1]^2} |K| < 1$. Montrer que pour toute $g \in \mathcal{C}([0, 1], \R)$, l'équation intégrale de Fredholm $f(x) - \int_0^1 K(x, t) f(t)\,dt = g(x)$ possède une unique solution $f \in \mathcal{C}([0, 1], \R)$.
+\begin{solution}
+Munissons $E = \mathcal{C}([0, 1], \R)$ de la norme uniforme $\|\cdot\|_\infty$, qui en fait un espace de Banach (complet). L'application $T : E \to E$ définie par $(Tf)(x) = g(x) + \int_0^1 K(x, t)f(t)\,dt$ est bien à valeurs dans $E$ (continuité sous le signe somme sur un compact). Pour tous $f_1, f_2 \in E$ et $x \in [0, 1]$ :
+$$|(Tf_1)(x) - (Tf_2)(x)| \le \int_0^1 |K(x, t)|\,|f_1(t) - f_2(t)|\,dt \le M \|f_1 - f_2\|_\infty,$$
+donc $\|Tf_1 - Tf_2\|_\infty \le M \|f_1 - f_2\|_\infty$ avec $M < 1$. Par le théorème du point fixe de Banach, $T$ admet un unique point fixe $f \in E$, unique solution de l'équation.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Toujours vérifier explicitement les trois hypothèses du point fixe de Banach : complétude de l'espace (ou fermeture de $F$ dans un complet), stabilité $T(F) \subset F$, et constante de contraction $k < 1$ uniforme.
+\end{jury}
+\end{method}
+
+\begin{method}[Articuler intégration de Lebesgue (TCD, Fatou) et projection hilbertienne $L^2$ (Synthèse L3)]
+\meta{id}{m-agreg-l3-tcd-fourier-l2}
+\meta{concours}{agreg}
+\meta{chapterid}{licence-l3-structures-topo-mesure}
+\meta{domain}{Analyse}
+\meta{whentouse}{Pour passer à la limite sous une intégrale de Lebesgue, comparer les normes $L^p$ ou résoudre un problème de meilleure approximation quadratique dans $L^2$ (niveau L3).}
+\meta{exercises}{ex-l3-fourier-1,ex-l3-topo-1}
+\begin{enumerate}
+\item \textbf{Choisir le théorème de passage à la limite adapté :}
+  \begin{itemize}
+  \item Suite croissante de fonctions mesurables positives : convergence monotone (Beppo-Levi) sans aucune domination requise.
+  \item Suite de signe quelconque : convergence dominée (TCD) en exhibant $g \in L^1$ telle que $|f_n| \le g$ p.p.
+  \item Minoration d'une limite inférieure de fonctions positives : lemme de Fatou $\int \liminf f_n \le \liminf \int f_n$.
+  \end{itemize}
+\item \textbf{Manipuler les inclusions d'espaces $L^p$ :} sur un espace de mesure \emph{finie} (ex. $[a, b]$ ou espace probabilisé), $L^q \subset L^p$ pour $1 \le p \le q \le \infty$ (par Hölder) ; sur $\R$, aucune inclusion entre $L^p$ et $L^q$ n'a lieu.
+\item \textbf{Résoudre une approximation quadratique dans $L^2$ :} identifier le sous-espace fermé $F$ (ex. polynômes de degré $\le n$ ou polynômes trigonométriques), orthonormaliser une base par Gram-Schmidt et appliquer le théorème de projection orthogonale : $\min_{g \in F} \|f - g\|_2^2 = \|f\|_2^2 - \sum_{k=1}^d |\langle f, e_k \rangle|^2$.
+\item \textbf{Justifier la densité pour passer au cas général :} pour prouver une identité continue en norme $L^p$ ($1 \le p < +\infty$, ex. Riemann-Lebesgue), la prouver sur $\mathcal{C}_c^\infty$ ou les fonctions en escalier puis conclure par densité.
+\end{enumerate}
+\begin{variants}
+\item \textbf{Interversion série-intégrale dans $L^1$ :} vérifier $\sum_{n=0}^{+\infty} \int |u_n|\,d\mu < +\infty$ (Tonelli) pour déduire à la fois que $\sum u_n$ converge p.p. vers une fonction de $L^1$ et que $\int \sum u_n = \sum \int u_n$.
+\item \textbf{Réciproque partielle de la convergence $L^p$ :} si $f_n \to f$ dans $L^p$, il existe une \emph{sous-suite} $(f_{\varphi(n)})$ qui converge vers $f$ presque partout (et dominée par une fonction de $L^p$).
+\end{variants}
+\begin{tips}
+\item La convergence dans $L^2$ n'implique \emph{pas} la convergence presque partout (penser à la suite « machine à écrire » $\mathbf{1}_{I_n}$ sur $[0, 1]$), mais la convergence presque partout seule n'implique pas la convergence $L^2$ (bosse glissante ou pic $\sqrt{n}\mathbf{1}_{[0, 1/n]}$).
+\item En calcul de distance $L^2$ à un sous-espace de polynômes, le théorème de projection orthogonale évite de développer un système de dérivées partielles : écrire directement les équations normales $\langle f - p, X^k \rangle = 0$.
+\end{tips}
+\begin{workedexample}
+Calculer $\inf_{(a, b) \in \R^2} \int_{-1}^1 (x^2 - ax - b)^2\,dx$ et déterminer l'unique couple réalisant ce minimum.
+\begin{solution}
+Dans l'espace hilbertien $L^2([-1, 1])$ muni du produit scalaire $\langle f, g \rangle = \int_{-1}^1 f(x)g(x)\,dx$, la famille $(1, X)$ est déjà orthogonale (par parité !), avec $\|1\|_2^2 = 2$ et $\|X\|_2^2 = \frac{2}{3}$.
+La meilleure approximation de $f(x) = x^2$ dans $F = \Vect(1, X)$ est son projeté orthogonal :
+$$p_F(f) = \frac{\langle x^2, 1 \rangle}{\|1\|_2^2} \cdot 1 + \frac{\langle x^2, x \rangle}{\|X\|_2^2} \cdot x = \frac{2/3}{2} \cdot 1 + 0 \cdot x = \frac{1}{3}.$$
+Le minimum est donc atteint uniquement pour $(a, b) = (0, 1/3)$ et vaut :
+$$\|x^2 - 1/3\|_2^2 = \|x^2\|_2^2 - \|1/3\|_2^2 = \frac{2}{5} - \frac{2}{9} = \frac{8}{45}.$$
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Ne jamais confondre convergence presque partout et convergence en norme $L^p$, ni oublier que $L^p$ est constitué de classes d'équivalence de fonctions égales presque partout.
+\end{jury}
+\end{method}
+
+\begin{method}[Analyser le comportement asymptotique d'une chaîne de Markov finie et d'un système différentiel (Synthèse L3)]
+\meta{id}{m-agreg-l3-markov-ergodique-edo}
+\meta{concours}{agreg}
+\meta{chapterid}{licence-l3-probas-num-holomorphe}
+\meta{domain}{Probabilités \& Statistiques}
+\meta{whentouse}{Pour déterminer la loi limite d'une chaîne de Markov à espace d'états fini $P^n$, calculer un temps moyen d'atteinte ou étudier la stabilité d'un système différentiel linéaire $X' = AX$ (niveau L3).}
+\meta{exercises}{ex-l3-markov-1,ex-l3-ed-1}
+\begin{enumerate}
+\item \textbf{Modéliser la matrice de transition $P$ :} vérifier que $P$ est stochastique ($p_{i,j} \ge 0$ et $\sum_j p_{i,j} = 1$) et tracer le graphe orienté des transitions de probabilité non nulle.
+\item \textbf{Étudier irréductibilité et apériodicité :} vérifier que le graphe est fortement connexe (irréductible) ; s'il existe une boucle ($p_{i,i} > 0$) ou deux cycles de longueurs premières entre elles, la chaîne est apériodique (et $P^k > 0$ pour un $k \ge 1$).
+\item \textbf{Déterminer l'unique probabilité invariante $\pi$ :} résoudre le système linéaire $\pi P = \pi$ (vecteur ligne à gauche !) avec $\sum_i \pi_i = 1$ et $\pi_i \ge 0$. Par le théorème ergodique / Perron-Frobenius, $P^n$ converge vers la matrice dont toutes les lignes valent $\pi$.
+\item \textbf{Analogie pour un système différentiel $X' = AX$ :} la stabilité asymptotique en $0$ ($\lim_{t \to +\infty} e^{tA} = 0$) équivaut à $\Re(\lambda) < 0$ pour toute valeur propre complexe $\lambda \in \Sp_{\C}(A)$ (analogue continu de $|\lambda| < 1$ en temps discret).
+\end{enumerate}
+\begin{variants}
+\item \textbf{Équation de réversibilité (balance détaillée) :} avant de résoudre le système $\pi P = \pi$, tester l'équation locale $\pi_i p_{i,j} = \pi_j p_{j,i}$ pour tout $(i, j)$ : toute probabilité vérifiant la balance détaillée est automatiquement invariante !
+\item \textbf{Temps moyen d'absorption par analyse au premier pas :} pour calculer $h_i = \E_i[T_A]$ (temps moyen d'atteinte d'un ensemble absorbant $A$), résoudre le système $h_i = 0$ pour $i \in A$ et $h_i = 1 + \sum_j p_{i,j} h_j$ pour $i \notin A$.
+\end{variants}
+\begin{tips}
+\item Si la matrice $P$ est \emph{bistochastique} (somme de chaque ligne \emph{et} de chaque colonne égale à $1$), alors la loi uniforme $\pi = \left(\frac{1}{N}, \dots, \frac{1}{N}\right)$ est immédiatement invariante sans aucun calcul !
+\item En temps continu, pour une matrice $2 \times 2$ réelle, $\Re(\lambda) < 0$ pour toutes les valeurs propres équivaut simplement à $\tr(A) < 0$ et $\det(A) > 0$ (critère de Routh-Hurwitz).
+\end{tips}
+\begin{workedexample}
+Soit $P = \begin{pmatrix} 1/2 & 1/2 & 0 \\ 1/4 & 1/2 & 1/4 \\ 0 & 1/2 & 1/2 \end{pmatrix}$ la matrice de transition d'une chaîne de Markov sur $\{1, 2, 3\}$. Montrer que $P^n$ converge et déterminer sa limite.
+\begin{solution}
+Les transitions $1 \leftrightarrow 2 \leftrightarrow 3$ rendent la chaîne irréductible, et $p_{1,1} = 1/2 > 0$ assure l'apériodicité (on vérifie même $P^2 > 0$). Cherchons une mesure réversible $\pi_i p_{i,j} = \pi_j p_{j,i}$ :
+$$\pi_1 \cdot \frac{1}{2} = \pi_2 \cdot \frac{1}{4} \implies \pi_2 = 2\pi_1, \qquad \pi_2 \cdot \frac{1}{4} = \pi_3 \cdot \frac{1}{2} \implies \pi_3 = \pi_1.$$
+La condition $\pi_1 + \pi_2 + \pi_3 = 1$ donne $\pi = \left(\frac{1}{4}, \frac{1}{2}, \frac{1}{4}\right)$. Comme la chaîne est irréductible et apériodique, $P^n$ converge quand $n \to +\infty$ vers la matrice de rang $1$ dont chaque ligne vaut $\left(\frac{1}{4}, \frac{1}{2}, \frac{1}{4}\right)$.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Attention au sens de multiplication : $\pi$ est un vecteur \emph{ligne} ($\pi P = \pi$, soit ${}^t P {}^t \pi = {}^t \pi$). Ne pas résoudre $P u = u$ (qui donne le vecteur constant $(1, \dots, 1)$).
+\item Sans apériodicité (ex. chaîne périodique sur $\{1, 2\}$ avec $P = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$), la probabilité invariante est unique mais $P^n$ ne converge pas !
+\end{jury}
+\end{method}
+
+\begin{method}[Identifier une loi limite par fonction caractéristique et inégalités de concentration (Synthèse L3)]
+\meta{id}{m-agreg-l3-probas-fonction-carac}
+\meta{concours}{agreg}
+\meta{chapterid}{licence-l3-probas-num-holomorphe}
+\meta{domain}{Probabilités \& Statistiques}
+\meta{whentouse}{Pour prouver la convergence en loi d'une suite de variables aléatoires, identifier la loi d'une somme de variables indépendantes ou majorer finement une probabilité de déviation $\P(|S_n - \E[S_n]| \ge t)$ (niveau L3).}
+\meta{exercises}{ex-l3-prob-1,ex-l3-markov-1}
+\begin{enumerate}
+\item \textbf{Passer à la fonction caractéristique $\varphi_X(t) = \E[e^{itX}]$ :} elle existe toujours (sans aucune hypothèse de moment !), est continue, bornée par $1$, caractérise la loi de $X$, et vérifie $\varphi_{aX+b}(t) = e^{itb}\varphi_X(at)$ et $\varphi_{X+Y}(t) = \varphi_X(t)\varphi_Y(t)$ en cas d'indépendance.
+\item \textbf{Appliquer le théorème de continuité de Lévy :} calculer $\varphi_{X_n}(t)$ à $t \in \R$ fixé, faire tendre $n \to +\infty$ via un développement limité en $0$ (ex. $\varphi_X(t/\sqrt{n}) = 1 - \frac{\sigma^2 t^2}{2n} + o(1/n)$) et reconnaître la fonction caractéristique $\varphi_X(t)$ d'une loi connue (continue en $0$).
+\item \textbf{Majorer une déviation par Chernoff / Hoeffding :} lorsque Bienaymé-Tchebychev (en $1/t^2$) ne suffit pas (par exemple pour appliquer Borel-Cantelli), utiliser l'inégalité de Chernoff : pour tout $\lambda > 0$,
+$$\P(S_n \ge a) = \P(e^{\lambda S_n} \ge e^{\lambda a}) \le e^{-\lambda a}\E[e^{\lambda S_n}],$$
+puis optimiser en $\lambda > 0$.
+\item \textbf{Conclure sur la convergence presque sûre via Borel-Cantelli :} si pour tout $\varepsilon > 0$, $\sum_{n=1}^{+\infty} \P(|X_n - X| \ge \varepsilon) < +\infty$, alors $X_n \xrightarrow{\text{p.s.}} X$.
+\end{enumerate}
+\begin{variants}
+\item \textbf{Inégalité de Bienaymé-Tchebychev d'ordre $4$ :} si $\E[X_1^4] < +\infty$ et $\E[X_1] = 0$, alors $\E[S_n^4] = O(n^2)$, d'où $\P(|\bar{X}_n| \ge \varepsilon) \le \frac{\E[S_n^4]}{\varepsilon^4 n^4} = O(n^{-2})$, qui est sommable et donne la loi forte des grands nombres par Borel-Cantelli !
+\item \textbf{Inégalité de Hoeffding pour variables bornées :} si $X_1, \dots, X_n$ sont indépendantes à valeurs dans $[a_k, b_k]$, alors $\P(S_n - \E[S_n] \ge t) \le \exp\left(-\frac{2t^2}{\sum (b_k - a_k)^2}\right)$, donnant une décroissance exponentielle immédiate.
+\end{variants}
+\begin{tips}
+\item Connaître par cœur les 5 fonctions caractéristiques canoniques : $\mathcal{N}(m, \sigma^2) \mapsto e^{imt - \sigma^2 t^2/2}$, $\mathcal{P}(\lambda) \mapsto e^{\lambda(e^{it} - 1)}$, $\mathcal{E}(\lambda) \mapsto \frac{\lambda}{\lambda - it}$, $\mathcal{C}(a) \mapsto e^{-a|t|}$, $\mathcal{B}(n, p) \mapsto (1 - p + pe^{it})^n$.
+\item La loi de Cauchy $\mathcal{C}(1)$ vérifie $\varphi_{\bar{X}_n}(t) = (\varphi_{X_1}(t/n))^n = e^{-|t|}$ : la moyenne empirique $\bar{X}_n$ suit exactement la même loi $\mathcal{C}(1)$ que $X_1$ (contre-exemple fondamental à la loi des grands nombres lorsque $X_1 \notin L^1$).
+\end{tips}
+\begin{workedexample}
+Soient $(X_k)_{k \ge 1}$ i.i.d. de loi de Cauchy standard (de densité $\frac{1}{\pi(1+x^2)}$). Montrer que $\bar{X}_n = \frac{1}{n}\sum_{k=1}^n X_k$ a même loi que $X_1$ pour tout $n \ge 1$.
+\begin{solution}
+La fonction caractéristique de $X_1$ est $\varphi_{X_1}(t) = \int_{-\infty}^{+\infty} \frac{e^{itx}}{\pi(1+x^2)}\,dx = e^{-|t|}$ (calculée par résidus ou par inversion de Fourier de $u \mapsto e^{-|u|}$). Par indépendance :
+$$\varphi_{\bar{X}_n}(t) = \E\left[\exp\left(i\frac{t}{n}\sum_{k=1}^n X_k\right)\right] = \left(\varphi_{X_1}\left(\frac{t}{n}\right)\right)^n = \left(e^{-|t|/n}\right)^n = e^{-|t|} = \varphi_{X_1}(t).$$
+Par injectivité de la transformée de Fourier (caractérisation de la loi par $\varphi$), $\bar{X}_n$ suit la loi de Cauchy standard pour tout $n \ge 1$, et ne converge donc vers aucune constante.
+\end{solution}
+\end{workedexample}
+\begin{jury}
+\item Dans le théorème de Lévy, la continuité en $0$ de la limite $\psi(t) = \lim \varphi_{X_n}(t)$ est indispensable : si $X_n \sim \mathcal{N}(0, n)$, $\varphi_{X_n}(t) = e^{-nt^2/2}$ tend vers $\mathbf{1}_{\{0\}}(t)$ (discontinue en $0$) et la masse s'échappe à l'infini.
+\end{jury}
+\end{method}
+
+\end{document}

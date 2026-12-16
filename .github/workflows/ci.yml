@@ -1,0 +1,41 @@
+name: Intégration continue (Lint, Tests & Build)
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Vérification TypeScript, LaTeX/KaTeX et Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Installer les dépendances
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install --no-audit --no-fund
+          fi
+
+      - name: Vérification TypeScript (lint)
+        run: npm run lint
+
+      - name: Tests unitaires, intégrité du corpus et validation KaTeX
+        run: npm test
+
+      - name: Build de production Vite + PWA
+        run: npm run build

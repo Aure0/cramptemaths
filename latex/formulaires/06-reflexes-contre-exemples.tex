@@ -1,0 +1,87 @@
+\documentclass[11pt,a4paper]{article}
+\input{../preamble}
+
+\concours{commun}
+\chapterid{form-06-reflexes-contre-exemples}
+\domain{Formulaire · Réflexes, Contre-exemples \& Astuces}
+\order{6}
+\title{Réflexes transversaux, contre-exemples et astuces d'exercice}
+\summary{Guide transversal CAPES / Agrégation : arbres de décision rapides, catalogue des contre-exemples incontournables (algèbre, analyse, topologie, probabilités) et astuces calculatoires classiques en exercice.}
+\sourcelabel{Synthèse CAPES / Agrégation — Réflexes transversaux et contre-exemples}
+\sourceurl{https://www.bibmath.net/formulaire/index.php}
+
+\begin{document}
+\maketitle
+
+\section{Arbres de décision et réflexes transversaux}
+
+\begin{proposition}[Quel théorème choisir face à une question classique ?]
+\begin{itemize}
+  \item \textbf{Prouver qu'une matrice $A \in \M_n(\K)$ est inversible :} (1) $\det(A) \neq 0$ ; (2) $\Ker(A) = \{0\}$ (en dim. finie) ; (3) diagonale strictement dominante (Hadamard) ; (4) polynôme annulateur à terme constant non nul ; (5) $\|I_n - A\| < 1$ pour une norme subordonnée (série de Neumann).
+  \item \textbf{Prouver qu'une suite $(u_n)$ converge :} (1) monotone bornée / suites adjacentes ; (2) encadrement (gendarmes) ; (3) $u_{n+1} - u_n$ terme général d'une série convergente ; (4) espace complet + suite de Cauchy ou point fixe contractant ; (5) compact + unicité de la valeur d'adhérence ; (6) Césaro ou comparaison série-intégrale.
+  \item \textbf{Prouver qu'une série $\sum u_n$ converge :} (1) $u_n \not\to 0 \implies$ divergence grossière ; (2) termes positifs : équivalent, Riemann $n^\alpha u_n$, d'Alembert/Cauchy, comparaison série-intégrale ; (3) signe quelconque : convergence absolue, critère spécial des séries alternées (CSSA), DL asymptotique pour isoler un terme alterné + un $O(1/n^2)$, ou transformation d'Abel.
+  \item \textbf{Justifier une interversion $\lim/\int$, $\sum/\int$, $\partial_x/\int$ :} (1) sur un segment $[a, b]$ : convergence uniforme ; (2) sur un intervalle quelconque : TCD (domination intégrable indépendante du paramètre), convergence monotone (termes positifs), ou Fubini-Tonelli (vérifier d'abord sur $|f|$).
+  \item \textbf{Montrer qu'une fonction $f$ est holomorphe / constante / sans zéro :} (1) constante : Liouville (entière bornée) ou principe du maximum ; (2) identité sur $\Omega$ connexe : principe des zéros isolés ; (3) nombre de zéros dans un disque : théorème de Rouché ; (4) intégrale réelle : théorème des résidus.
+\end{itemize}
+\end{proposition}
+
+\section{Contre-exemples incontournables en Algèbre}
+
+\begin{proposition}[Algèbre générale et algèbre linéaire]
+\begin{itemize}
+  \item \textbf{Réciproque de Lagrange fausse :} le groupe alterné $\mathfrak{A}_4$ est d'ordre $12$, mais ne possède aucun sous-groupe d'ordre $6$.
+  \item \textbf{Normalité non transitive :} dans $D_4$, un sous-groupe d'ordre $2$ engendré par une réflexion est distingué dans un sous-groupe isomorphe à $(\Z/2\Z)^2$, lui-même distingué dans $D_4$, sans être distingué dans $D_4$.
+  \item \textbf{Anneau factoriel non principal :} $\Z[X]$ et $\K[X, Y]$ sont factoriels mais non principaux (les idéaux $(2, X)$ et $(X, Y)$ ne sont pas principaux).
+  \item \textbf{Même polynôme caractéristique mais non semblables :} $I_2$ et $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ ont même $\chi(X) = (X-1)^2$, mais des polynômes minimaux distincts ($X-1$ contre $(X-1)^2$).
+  \item \textbf{Même $\chi$ et même $\mu$ mais non semblables (en dimension $\ge 4$) :} $\diag(J_2, J_2)$ et $\diag(J_2, 0, 0)$ dans $\M_4(\K)$ (où $J_2 = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$) ont même $\chi(X) = X^4$ et même $\mu(X) = X^2$, mais des rangs différents ($2$ contre $1$).
+  \item \textbf{Somme / produit de diagonalisables non diagonalisable :} $A = \begin{pmatrix} 1 & 1 \\ 0 & 0 \end{pmatrix}$ et $B = \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}$ sont diagonalisables (projections), mais $A + B = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ ne l'est pas (ils ne commutent pas !).
+  \item \textbf{Nilpotent + diagonalisable sans commutation :} $\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$ et $\begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}$ sont nilpotentes, mais leur somme $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ est inversible et diagonalisable.
+  \item \textbf{Dimension infinie :} le shift à droite $S(u_0, u_1, \dots) = (0, u_0, u_1, \dots)$ sur $\ell^2(\N)$ est injectif non surjectif, et le shift à gauche $L$ est surjectif non injectif (impossible en dimension finie !).
+\end{itemize}
+\end{proposition}
+
+\section{Contre-exemples incontournables en Analyse et Topologie}
+
+\begin{proposition}[Fonctions, séries, intégrales et calcul différentiel]
+\begin{itemize}
+  \item \textbf{Dérivable mais non $\mathcal{C}^1$ :} $f(x) = x^2 \sin(1/x)$ (prolongée par $0$ en $0$) est dérivable sur $\R$, mais $f'$ est discontinue en $0$.
+  \item \textbf{Fonction $\mathcal{C}^\infty$ non analytique :} $f(x) = e^{-1/x^2}$ pour $x \neq 0$ et $f(0) = 0$ vérifie $f^{(n)}(0) = 0$ pour tout $n \in \N$, donc sa série de Taylor en $0$ est nulle et ne coïncide avec $f$ qu'en $0$.
+  \item \textbf{Intégrale convergente sans que $f(t) \to 0$ :} une fonction continue positive formée de pics triangulaires de hauteur $1$ (ou même $n$) et de base $2/n^3$ centrés en $n$ est intégrable sur $[0, +\infty[$, mais ne tend pas vers $0$ en $+\infty$.
+  \item \textbf{Série semi-convergente et comparaison par équivalents :} $u_n = \frac{(-1)^n}{\sqrt{n}}$ et $v_n = \frac{(-1)^n}{\sqrt{n}} + \frac{1}{n}$ vérifient $u_n \sim v_n$, pourtant $\sum u_n$ converge (CSSA) alors que $\sum v_n$ diverge !
+  \item \textbf{Convergence simple $\not\Rightarrow$ interversion $\lim/\int$ :} la bosse glissante $f_n(x) = \mathbf{1}_{[n, n+1]}(x)$ sur $\R$ ou le pic $g_n(x) = n \mathbf{1}_{]0, 1/n]}(x)$ sur $[0, 1]$ tendent simplement vers $0$ mais $\int f_n = \int g_n = 1 \neq 0$.
+  \item \textbf{Dérivées partielles existantes (même directionnelles) $\not\Rightarrow$ continuité :} $f(x, y) = \frac{xy}{x^2 + y^2}$ (et $f(0,0) = 0$) a ses dérivées partielles nulles en $(0,0)$, mais n'est pas continue en $(0,0)$ ($f(t, t) = 1/2$).
+  \item \textbf{Normes non équivalentes en dimension infinie :} sur $\mathcal{C}([0, 1], \R)$, $f_n(x) = x^n$ vérifie $\|f_n\|_1 = \frac{1}{n+1} \to 0$ tandis que $\|f_n\|_\infty = 1$ (et $(\mathcal{C}([0,1]), \|\cdot\|_1)$ n'est pas complet).
+  \item \textbf{Fermé borné non compact en dimension infinie :} dans $\ell^2(\N)$, la base canonique $(e_n)$ est dans la sphère unité fermée bornée, mais $\|e_p - e_q\|_2 = \sqrt{2}$ pour $p \neq q$ : aucune sous-suite ne converge.
+\end{itemize}
+\end{proposition}
+
+\section{Contre-exemples incontournables en Probabilités}
+
+\begin{proposition}[Indépendance, espérance et modes de convergence]
+\begin{itemize}
+  \item \textbf{Indépendance deux à deux $\not\Rightarrow$ indépendance mutuelle :} lancer deux pièces équilibrées, poser $A = \{X_1 = 1\}$, $B = \{X_2 = 1\}$ et $C = \{X_1 = X_2\}$ ; deux à deux indépendants mais $\P(A \cap B \cap C) = \frac{1}{4} \neq \frac{1}{8}$.
+  \item \textbf{Covariance nulle $\not\Rightarrow$ indépendance (même pour des marginales gaussiennes !) :} si $X \sim \mathcal{N}(0, 1)$ et $\varepsilon \in \{-1, 1\}$ uniforme indépendant de $X$, alors $Y = \varepsilon X \sim \mathcal{N}(0, 1)$ et $\Cov(X, Y) = 0$, mais $|Y| = |X|$ donc $X$ et $Y$ ne sont pas indépendantes (le couple $(X, Y)$ n'est pas gaussien).
+  \item \textbf{Convergence en probabilité $\not\Rightarrow$ convergence p.s. :} la « machine à écrire » $X_n = \mathbf{1}_{I_n}$ sur $([0, 1], \lambda)$ (où $I_n$ parcourt les intervalles dyadiques $[k 2^{-m}, (k+1) 2^{-m}]$) tend vers $0$ en $L^2$ et en probabilité, mais $\limsup X_n = 1$ et $\liminf X_n = 0$ partout.
+  \item \textbf{Convergence p.s. $\not\Rightarrow$ convergence $L^1$ :} $X_n = n \mathbf{1}_{[0, 1/n]}$ sur $[0, 1]$ tend vers $0$ presque sûrement (et donc en probabilité), mais $\E[X_n] = 1 \not\to 0$.
+  \item \textbf{Convergence en loi $\not\Rightarrow$ convergence en probabilité :} si $X \sim \mathcal{N}(0, 1)$ et $X_n = (-1)^n X$, alors $X_n \xrightarrow{\mathcal{L}} X$ (même loi à chaque rang), mais $|X_n - X| = 2|X|$ aux rangs impairs !
+  \item \textbf{Échec de la loi des grands nombres hors $L^1$ :} pour $(X_k)$ i.i.d. de loi de Cauchy $\mathcal{C}(1)$, la moyenne empirique $\bar{X}_n$ suit exactement la loi $\mathcal{C}(1)$ pour tout $n \ge 1$.
+\end{itemize}
+\end{proposition}
+
+\section{Astuces calculatoires classiques en exercice}
+
+\begin{proposition}[Boîte à outils pour débloquer un calcul]
+\begin{itemize}
+  \item \textbf{Changement de variable symétrique (règle du roi) :} $\int_a^b f(x)\,dx = \int_a^b f(a + b - x)\,dx$, d'où $I = \frac{1}{2}\int_a^b \bigl(f(x) + f(a+b-x)\bigr)\,dx$ (magique pour $\int_0^{\pi/2} \frac{\sin^\alpha x}{\sin^\alpha x + \cos^\alpha x}\,dx = \frac{\pi}{4}$).
+  \item \textbf{Sommation d'Abel (IPP discrète) :} en posant $B_n = \sum_{k=0}^n b_k$ ($B_{-1} = 0$),
+  $$\sum_{k=0}^N a_k b_k = a_N B_N + \sum_{k=0}^{N-1} (a_k - a_{k+1}) B_k.$$
+  \item \textbf{Cauchy-Schwarz avec le facteur $1$ :} écrire $f(x) = f(x)\cdot 1$ ou $\sqrt{a_k}\cdot \frac{1}{\sqrt{a_k}}$ donne $\left(\sum_{k=1}^n x_k\right)^2 \le n \sum_{k=1}^n x_k^2$ et $\left(\sum_{k=1}^n a_k\right)\left(\sum_{k=1}^n \frac{1}{a_k}\right) \ge n^2$ (pour $a_k > 0$).
+  \item \textbf{Complément de Schur (déterminant par blocs) :} si $A$ est inversible,
+  $$\det\begin{pmatrix} A & B \\ C & D \end{pmatrix} = \det(A)\det(D - C A^{-1} B),$$
+  et en particulier pour une matrice de rang $1$ : $\det(I_n + u {}^t v) = 1 + {}^t v u$ (lemme du déterminant matriciel).
+  \item \textbf{Astuce de l'espérance par indicatrices ou queue :} pour $X$ à valeurs dans $\N$, $\E[X] = \sum_{k=1}^{+\infty}\P(X \ge k)$ ; pour $X \ge 0$ continue, $\E[X] = \int_0^{+\infty} \P(X > t)\,dt$.
+  \item \textbf{Dérivation par rapport à un paramètre artificiel :} pour calculer $\sum_{n=1}^{+\infty} n x^n$ ou $\int_0^{+\infty} t^2 e^{-t^2}\,dt$, introduire un paramètre $\alpha$ ($\int_0^{+\infty} e^{-\alpha t^2}\,dt = \frac{1}{2}\sqrt{\frac{\pi}{\alpha}}$) et dériver en $\alpha = 1$.
+\end{itemize}
+\end{proposition}
+
+\end{document}

@@ -57,6 +57,17 @@ Le groupe alterné $\mathfrak{A}_4$ est d'ordre $12$, mais ne possède aucun sou
 Les classes de conjugaison de $\mathfrak{S}_4$ correspondent aux partitions de $4$ : identité ($1$), transpositions ($6$), doubles transpositions ($3$), $3$-cycles ($8$) et $4$-cycles ($6$). L’équation aux classes s’écrit $24 = 1 + 6 + 3 + 8 + 6$, ce qui permet d’identifier immédiatement les seuls sous-groupes distingués : $\{\id\}$, $V_4$ ($1+3=4$), $A_4$ ($1+3+8=12$) et $\mathfrak{S}_4$.
 \end{example}
 
+\begin{counterexample}[Normalité non transitive et limites de l'ordre des éléments]
+\begin{itemize}
+\item \textbf{La relation « être distingué dans » n'est pas transitive :} dans le groupe diédral $D_4$ (symétries du carré), le sous-groupe $K = \{\id, s\}$ engendré par une réflexion est distingué dans $H = \{\id, s, r^2, r^2 s\} \simeq (\Z/2\Z)^2$ (d'indice $2$), qui est lui-même distingué dans $D_4$ (d'indice $2$), mais $K$ n'est \emph{pas} distingué dans $D_4$.
+\item \textbf{Même ordre et mêmes ordres d'éléments sans isomorphisme :} le groupe abélien $(\Z/3\Z)^3$ et le groupe non abélien des matrices triangulaires supérieures unipotentes de $\M_3(\F_3)$ (groupe de Heisenberg) sont tous deux d'ordre $27$ et tous leurs éléments non neutres sont d'ordre $3$.
+\end{itemize}
+\end{counterexample}
+
+\begin{remark}[Réflexes en exercice de théorie des groupes]
+Tout sous-groupe d'indice $2$ est automatiquement distingué. Plus généralement, si $H$ est d'indice $p$ égal au \emph{plus petit diviseur premier} de $|G|$, alors $H \triangleleft G$ (preuve par action par translation à gauche sur $G/H$, donnant un morphisme $G \to \mathfrak{S}_p$). Pour montrer qu'un groupe d'ordre $p^2$ ($p$ premier) est abélien, montrer que son centre $Z(G)$ est non trivial par l'équation aux classes, puis que $G/Z(G)$ est cyclique.
+\end{remark}
+
 \begin{jury}[Attendus du jury de l'Agrégation interne]
 Ne pas réduire la leçon 101 ou 102 à un catalogue d'énoncés : donner des applications géométriques (groupes d'isométries des polyèdres réguliers, tétraèdre $\mathfrak{A}_4$, cube $\mathfrak{S}_4$) et arithmétiques (Euler, Wilson, $n = \sum_{d \mid n} \varphi(d)$).
 \end{jury}

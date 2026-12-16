@@ -21,6 +21,7 @@ import {
   compileLatexDocument,
   KATEX_MACROS,
   normalizeLatexInlineText,
+  parseMethodsFromLatex,
 } from './latexCompiler';
 import {
   buildCorpusFromLatexFiles,
@@ -184,17 +185,19 @@ Soit $f : [a,b] \\to \\R$ continue sur $[a,b]$.
   assert.ok(!standalone.includes('\\input{preamble}'));
 });
 
-test('all 108 LaTeX source files in /latex compile cleanly including Formulaires, MPSI/MP/MP*, L1-L3 chapters, exercises and orals', () => {
-  assert.equal(BUILT.latexFiles.length, 108, `Expected 108 .tex files, got ${BUILT.latexFiles.length}`);
+test('all 111 LaTeX source files in /latex compile cleanly including Formulaires, MPSI/MP/MP*, L1-L3 chapters, methods, exercises and orals', () => {
+  assert.equal(BUILT.latexFiles.length, 111, `Expected 111 .tex files, got ${BUILT.latexFiles.length}`);
   assert.ok(BUILT.preambleSource.includes('\\newcommand{\\R}{\\mathbb{R}}'));
   assert.ok(BUILT.preambleSource.includes('\\newenvironment{altproof}'));
+  assert.ok(BUILT.preambleSource.includes('\\newenvironment{variants}'));
+  assert.ok(BUILT.preambleSource.includes('\\newenvironment{tips}'));
 
   const licenceFiles = BUILT.latexFiles.filter((f) => f.category === 'licence');
   assert.equal(licenceFiles.length, 6, `Expected 6 L1-L3 licence revision files, got ${licenceFiles.length}`);
 
   const formulaireFiles = BUILT.latexFiles.filter((f) => f.category === 'formulaire');
-  assert.equal(formulaireFiles.length, 5, `Expected 5 Bibmath formulaire files, got ${formulaireFiles.length}`);
-  assert.equal(BUILT.formulaires.length, 5);
+  assert.equal(formulaireFiles.length, 6, `Expected 6 Bibmath formulaire files, got ${formulaireFiles.length}`);
+  assert.equal(BUILT.formulaires.length, 6);
   for (const form of BUILT.formulaires) {
     assert.ok(form.sections.length >= 3, `Formulaire ${form.id} should have >= 3 sections`);
   }
@@ -207,7 +210,7 @@ test('all 108 LaTeX source files in /latex compile cleanly including Formulaires
   assert.equal(agregChapters.length, 37, `Expected 37 Agreg chapters, got ${agregChapters.length}`);
   assert.equal(licenceChapters.length, 6, `Expected 6 Licence synthesis chapters, got ${licenceChapters.length}`);
   assert.equal(BUILT.revisions.length, 64, `Expected 64 revision sheets, got ${BUILT.revisions.length}`);
-  assert.ok(BUILT.methods.length >= 91, `Expected >= 91 methods, got ${BUILT.methods.length}`);
+  assert.ok(BUILT.methods.length >= 129, `Expected >= 129 methods, got ${BUILT.methods.length}`);
   assert.ok(BUILT.exercises.length >= 142, `Expected >= 142 exercises, got ${BUILT.exercises.length}`);
   assert.ok(BUILT.demonstrations.length >= 186, `Expected >= 186 demos, got ${BUILT.demonstrations.length}`);
   assert.equal(BUILT.oralLessons.length, 52, `Expected 52 oral dossiers, got ${BUILT.oralLessons.length}`);
@@ -316,6 +319,13 @@ test('every LaTeX formula across all chapters, revisions, formulaires, methods, 
     checkMathInText(`method:${m.id}`, m.title);
     checkMathInText(`method:${m.id}`, m.whenToUse);
     for (const step of m.steps) checkMathInText(`method:${m.id}`, step);
+    if (m.variants) {
+      for (const v of m.variants) checkMathInText(`method:${m.id}/variant`, v);
+    }
+    if (m.exerciseTips) {
+      for (const t of m.exerciseTips) checkMathInText(`method:${m.id}/tip`, t);
+    }
+    for (const p of m.pitfalls) checkMathInText(`method:${m.id}/pitfall`, p);
     checkMathInText(`method:${m.id}/ex`, m.workedExample.statement);
     checkMathInText(`method:${m.id}/sol`, m.workedExample.solution);
   }
@@ -670,6 +680,68 @@ test('notionDirectory groups all 64 chapters into canonical Bibm@th domains (wit
     onlySynth.reduce((sum, g) => sum + g.chapters.length, 0),
     3
   );
+});
+
+test('100% of all 64 chapters have >= 2 methods, variants/tips parse and index cleanly, and Formulaire 06 is complete', () => {
+  const chaptersUnderTwoMethods = BUILT.chapters
+    .filter((ch) => BUILT.methods.filter((m) => m.chapterId === ch.id).length < 2)
+    .map((ch) => `${ch.id} (${BUILT.methods.filter((m) => m.chapterId === ch.id).length})`);
+
+  assert.deepEqual(
+    chaptersUnderTwoMethods,
+    [],
+    `Chapters with fewer than 2 methods: ${chaptersUnderTwoMethods.join(', ')}`
+  );
+
+  const enrichedMethods = BUILT.methods.filter(
+    (m) => (m.variants?.length ?? 0) > 0 && (m.exerciseTips?.length ?? 0) > 0
+  );
+  assert.ok(
+    enrichedMethods.length >= 38,
+    `Expected >= 38 methods with variants and exercise tips, got ${enrichedMethods.length}`
+  );
+
+  const parsedSample = parseMethodsFromLatex(`
+\\begin{method}[Méthode test]
+\\meta{id}{m-test}
+\\meta{concours}{agreg}
+\\meta{chapterid}{agreg-ch-01-groupes}
+\\meta{domain}{Algèbre}
+\\meta{whentouse}{Quand on teste.}
+\\meta{exercises}{ex-agreg-grp-1}
+\\begin{enumerate}
+\\item Étape 1.
+\\end{enumerate}
+\\begin{variants}
+\\item Variante $A$.
+\\end{variants}
+\\begin{tips}
+\\item Réflexe $B$.
+\\end{tips}
+\\begin{workedexample}
+Énoncé.
+\\begin{solution}
+Solution.
+\\end{solution}
+\\end{workedexample}
+\\begin{jury}
+\\item Piège.
+\\end{jury}
+\\end{method}
+`, 'agreg');
+  assert.equal(parsedSample.length, 1);
+  assert.deepEqual(parsedSample[0].variants, ['Variante $A$.']);
+  assert.deepEqual(parsedSample[0].exerciseTips, ['Réflexe $B$.']);
+
+  const routhHit = searchCorpus(FULL_CORPUS, 'Routh-Hurwitz');
+  assert.ok(
+    routhHit.some((r) => r.id === 'm-agreg-l3-markov-ergodique-edo'),
+    'searchCorpus should index method exerciseTips'
+  );
+
+  const form06 = BUILT.formulaires.find((f) => f.id === 'form-06-reflexes-contre-exemples');
+  assert.ok(form06, 'Formulaire 06 (réflexes et contre-exemples) must exist');
+  assert.ok(form06!.sections.length >= 5, `Formulaire 06 should have >= 5 sections, got ${form06!.sections.length}`);
 });
 
 

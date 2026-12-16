@@ -10,7 +10,7 @@
 \programref{Bibm@th Agrég. interne · Théorèmes limites et chaînes de Markov · Leçons 230, 231}
 \sourcelabel{Bibm@th — Convergences et théorèmes limites (Agrég. interne)}
 \sourceurl{https://www.bibmath.net/ressources/index.php?action=affiche&quoi=agreginterne/index}
-\linkedmethods{m-agreg-convergences-probas}
+\linkedmethods{m-agreg-convergences-probas,m-agreg-slutzky-delta-methode}
 \linkedexercises{ex-agreg-tcl-1}
 \linkeddemos{demo-lfgn-l4,demo-tcl-levy,demo-slustky}
 
@@ -70,6 +70,10 @@ Pour approcher $I = \int_0^1 f(x)\,dx$ avec $f \in L^2([0,1])$, on tire $U_1, \d
 \item \textbf{En loi $\not\Rightarrow$ en probabilité :} si $X$ suit une loi symétrique non nulle (ex. Rademacher $\pm 1$) et $X_n = (-1)^n X$, alors $X_n \xrightarrow{\mathcal{L}} X$, mais $|X_{n+1} - X_n| = 2|X| = 2$ ne tend pas vers $0$.
 \end{itemize}
 \end{counterexample}
+
+\begin{remark}[Réflexes et pièges en probabilités asymptotiques]
+En présence d'une suite de moyennes empiriques $\bar{X}_n$ : (1) la LGN donne la limite presque sûre (nécessite $X_1 \in L^1$, échoue pour la loi de Cauchy) ; (2) le TCL donne la vitesse de fluctuation en $1/\sqrt{n}$ (nécessite $X_1 \in L^2$) ; (3) pour $g(\bar{X}_n)$, la méthode delta propage la normalité asymptotique avec variance $\sigma^2 g'(\mu)^2$ ; (4) dans le lemme de Slutsky, le second terme $Y_n$ doit impérativement converger vers une \emph{constante} $c$ (une simple convergence en loi de $X_n$ et $Y_n$ séparément ne donne pas la loi de $X_n + Y_n$).
+\end{remark}
 
 \begin{jury}[Point de vigilance du jury]
 Savoir donner un contre-exemple simple montrant que $X_n \xrightarrow{\P} 0$ n'implique pas $X_n \xrightarrow{\mathrm{p.s.}} 0$ : prendre des variables indépendantes $X_n \sim \mathcal{B}(1/n)$ (par le second lemme de Borel-Cantelli, $\P(\limsup \{X_n = 1\}) = 1$ car $\sum \frac{1}{n} = +\infty$, donc $(X_n)$ ne converge pas p.s. vers $0$, bien que $\P(|X_n| > \eps) = \frac{1}{n} \to 0$).

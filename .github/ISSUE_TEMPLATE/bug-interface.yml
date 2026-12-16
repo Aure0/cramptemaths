@@ -1,0 +1,36 @@
+name: Bug d'interface ou de rendu
+description: Signaler un problème d'affichage, de navigation, de rendu KaTeX, de thème ou d'export PDF.
+title: "[Bug UI] "
+labels: ["bug", "interface"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description du problème
+      description: Expliquez clairement le comportement constaté et le comportement attendu.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Étapes pour reproduire
+      placeholder: |
+        1. Ouvrir l'espace Agrégation
+        2. Cliquer sur le chapitre...
+        3. Constater que...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: device
+    attributes:
+      label: Support & Navigateur
+      options:
+        - Ordinateur — Chrome / Chromium / Edge
+        - Ordinateur — Firefox
+        - Ordinateur — Safari
+        - Mobile — iOS Safari
+        - Mobile — Android Chrome
+    validations:
+      required: true
