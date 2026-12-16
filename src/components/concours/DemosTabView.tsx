@@ -29,6 +29,7 @@ interface DemosTabViewProps {
   onSetExigFilter: (val: 'all' | ExigibiliteLevel) => void;
   onSetDemoQuery: (val: string) => void;
   onResetFilters: () => void;
+  onOpenChapterHome: (chapterId: string) => void;
   onOpenRevision: (chapterId: string) => void;
   onOpenCourse: (chapterId: string) => void;
   onSetStatus: (id: string, status: MasteryStatus) => void;
@@ -55,6 +56,7 @@ export const DemosTabView: React.FC<DemosTabViewProps> = ({
   onSetExigFilter,
   onSetDemoQuery,
   onResetFilters,
+  onOpenChapterHome,
   onOpenRevision,
   onOpenCourse,
   onSetStatus,
@@ -186,6 +188,7 @@ export const DemosTabView: React.FC<DemosTabViewProps> = ({
                 concours={concours}
                 accentText={accentText}
                 countLabel={`${items.length} démonstration${items.length > 1 ? 's' : ''}`}
+                onOpenChapterHome={onOpenChapterHome}
                 onOpenRevision={onOpenRevision}
                 onOpenCourse={onOpenCourse}
               />

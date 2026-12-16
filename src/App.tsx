@@ -219,6 +219,8 @@ export default function App() {
             <ConcoursSpaceView
               concours={route.page}
               activeTab={route.tab}
+              chapterId={route.chapterId}
+              chapterSection={route.chapterSection}
               targetItemId={route.itemId}
               progress={progress}
               darkMode={darkMode}
@@ -276,14 +278,14 @@ export default function App() {
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2 shrink-0">
                 <button
                   type="button"
-                  onClick={() => navigate({ page: 'capes', tab: 'cours' })}
+                  onClick={() => navigate({ page: 'capes', tab: 'sommaire' })}
                   className="min-h-[36px] sm:min-h-0 hover:text-zinc-900 dark:hover:text-white cursor-pointer"
                 >
                   CAPES Externe
                 </button>
                 <button
                   type="button"
-                  onClick={() => navigate({ page: 'agreg', tab: 'cours' })}
+                  onClick={() => navigate({ page: 'agreg', tab: 'sommaire' })}
                   className="min-h-[36px] sm:min-h-0 hover:text-zinc-900 dark:hover:text-white cursor-pointer"
                 >
                   Agrégation Interne

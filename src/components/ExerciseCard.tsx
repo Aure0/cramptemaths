@@ -197,7 +197,13 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
               key={method.id}
               type="button"
               onClick={() =>
-                onNavigate({ page: method.concours, tab: 'methodes', itemId: method.id })
+                onNavigate({
+                  page: method.concours,
+                  tab: 'methodes',
+                  chapterId: method.chapterId,
+                  chapterSection: 'methodes',
+                  itemId: method.id,
+                })
               }
               className="inline-flex items-center gap-1 min-h-[36px] sm:min-h-0 font-medium text-[#1E3A8A] dark:text-blue-400 hover:underline cursor-pointer text-left"
             >

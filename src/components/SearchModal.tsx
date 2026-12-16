@@ -56,7 +56,9 @@ export const SearchModal: React.FC<SearchModalProps> = ({ open, onClose, onNavig
     onNavigate({
       page: res.targetPage,
       tab: res.targetTab,
-      itemId: res.id,
+      chapterId: res.chapterId,
+      chapterSection: res.chapterSection,
+      itemId: res.kind === 'cours' || res.kind === 'fiche' ? undefined : res.id,
     });
     onClose();
   };

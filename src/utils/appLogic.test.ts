@@ -40,6 +40,12 @@ import {
   parseFontScale,
   pickRandomItem,
 } from './studyTools';
+import {
+  buildChapterBundle,
+  filterDirectoryDomains,
+  groupChaptersByCanonicalDomain,
+  resolveCanonicalDomain,
+} from './notionDirectory';
 
 function loadAllLatexFilesFromDisk(rootDir: string): Record<string, string> {
   const result: Record<string, string> = {};
@@ -91,13 +97,36 @@ test('parseMathSegments & splitMathSegmentsIntoBlocks preserve multi-line displa
   assert.equal(blocks[2].kind, 'line');
 });
 
-test('hashRouter roundtrips GitHub Pages deep links accurately', () => {
+test('hashRouter roundtrips GitHub Pages deep links for sommaire, notion hub, and transversal views', () => {
+  assert.deepEqual(parseHashRoute('#/capes'), { page: 'capes', tab: 'sommaire' });
+  assert.equal(serializeHashRoute({ page: 'capes', tab: 'sommaire' }), '#/capes');
+
+  const notionHome = {
+    page: 'capes' as const,
+    tab: 'sommaire' as const,
+    chapterId: 'capes-ch-06-reduction',
+    chapterSection: 'accueil' as const,
+  };
+  assert.equal(serializeHashRoute(notionHome), '#/capes/chapitre/capes-ch-06-reduction');
+  assert.deepEqual(parseHashRoute('#/capes/chapitre/capes-ch-06-reduction'), notionHome);
+
+  const notionEx = {
+    page: 'agreg' as const,
+    tab: 'exercices' as const,
+    chapterId: 'agreg-ch-05-reduction',
+    chapterSection: 'exercices' as const,
+    itemId: 'ex-agreg-red-1',
+  };
+  const exHash = serializeHashRoute(notionEx);
+  assert.equal(exHash, '#/agreg/chapitre/agreg-ch-05-reduction/exercices?item=ex-agreg-red-1');
+  assert.deepEqual(parseHashRoute(exHash), notionEx);
+
   const route = { page: 'capes' as const, tab: 'methodes' as const, itemId: 'm-capes-diag' };
   const hash = serializeHashRoute(route);
   assert.equal(hash, '#/capes/methodes?item=m-capes-diag');
   assert.deepEqual(parseHashRoute(hash), route);
 
-  assert.deepEqual(parseHashRoute('#/invalid-path'), { page: 'home', tab: 'cours' });
+  assert.deepEqual(parseHashRoute('#/invalid-path'), { page: 'home', tab: 'sommaire' });
   assert.deepEqual(parseHashRoute('#/agreg/oraux?item=oral-agreg-101'), {
     page: 'agreg',
     tab: 'oraux',
@@ -579,5 +608,69 @@ test('studyTools pure utilities: reading scale, oral countdown, random draw, ora
     ]
   );
 });
+
+test('notionDirectory groups all 64 chapters into canonical Bibm@th domains (with Licence syntheses integrated) and builds complete chapter bundles', () => {
+  const capesDomains = groupChaptersByCanonicalDomain('capes', BUILT.chapters);
+  const agregDomains = groupChaptersByCanonicalDomain('agreg', BUILT.chapters);
+
+  assert.equal(capesDomains.length, 6, `Expected 6 canonical CAPES domains, got ${capesDomains.length}`);
+  assert.equal(agregDomains.length, 5, `Expected 5 canonical Agreg domains, got ${agregDomains.length}`);
+
+  const capesCount = capesDomains.reduce((sum, g) => sum + g.chapters.length, 0);
+  const agregCount = agregDomains.reduce((sum, g) => sum + g.chapters.length, 0);
+  assert.equal(capesCount, 27);
+  assert.equal(agregCount, 37);
+
+  // Every Licence synthesis chapter must sit inside a real disciplinary domain (not a separate 'Parcours Licence' bucket)
+  const licenceChapters = BUILT.chapters.filter((c) => c.isLicenceSynthesis);
+  assert.equal(licenceChapters.length, 6);
+  for (const syn of licenceChapters) {
+    const dom = resolveCanonicalDomain(syn);
+    assert.ok(
+      !dom.label.toLowerCase().includes('parcours licence'),
+      `Synthesis ${syn.id} should be integrated into a disciplinary domain, got ${dom.label}`
+    );
+  }
+
+  // Build full ChapterBundle for a flagship chapter
+  const agregRed = BUILT.chapters.find((c) => c.id === 'agreg-ch-05-reduction')!;
+  assert.ok(agregRed);
+  const agregSlice = {
+    chapters: BUILT.chapters.filter((c) => c.concours === 'agreg'),
+    revisions: BUILT.revisions.filter((r) => r.concours === 'agreg'),
+    methods: BUILT.methods.filter((m) => m.concours === 'agreg'),
+    exercises: BUILT.exercises.filter((e) => e.concours === 'agreg'),
+    demonstrations: BUILT.demonstrations.filter((d) => d.concours.includes('agreg')),
+    oralLessons: BUILT.oralLessons.filter((o) => o.concours === 'agreg'),
+  };
+  const bundle = buildChapterBundle(agregRed, agregSlice, {});
+  assert.ok(bundle.revision, 'Chapter bundle must resolve its revision sheet');
+  assert.ok(bundle.methods.length >= 2, 'Reduction bundle should have >= 2 methods');
+  assert.ok(bundle.exercises.length >= 2, 'Reduction bundle should have >= 2 exercises');
+  assert.ok(bundle.demonstrations.length >= 3, 'Reduction bundle should have >= 3 demonstrations');
+  assert.ok(bundle.oralLessons.length >= 1, 'Reduction bundle should automatically link >= 1 oral lesson');
+
+  // Verify directory filtering by query and licence-only level
+  const filteredByQuery = filterDirectoryDomains(
+    capesDomains,
+    { query: 'arithmetique', level: 'all', mastery: 'all' },
+    {}
+  );
+  assert.ok(filteredByQuery.length >= 1);
+  assert.ok(
+    filteredByQuery.some((g) => g.chapters.some((c) => c.id.includes('arithmetique')))
+  );
+
+  const onlySynth = filterDirectoryDomains(
+    agregDomains,
+    { query: '', level: 'licence-only', mastery: 'all' },
+    {}
+  );
+  assert.equal(
+    onlySynth.reduce((sum, g) => sum + g.chapters.length, 0),
+    3
+  );
+});
+
 
 

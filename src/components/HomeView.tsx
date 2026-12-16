@@ -11,12 +11,14 @@ import {
   getAllConcoursItemIds,
   getChaptersByConcours,
   getDemonstrationsByConcours,
+  getExerciseById,
   getExercisesByConcours,
   getMethodsByConcours,
   getOralLessonsByConcours,
 } from '../data/corpus';
 import { CONCOURS_META } from '../data/concoursMeta';
 import type { AppRoute, ProgressMap } from '../types/content';
+import { getDemoChapterIds } from '../utils/chapterGrouping';
 import { computeProgressStats } from '../utils/progressStore';
 import { getTrackedItemIds, pickRandomItem } from '../utils/studyTools';
 import { MathText } from './MathText';
@@ -62,9 +64,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
         resolved.push({
           id: item.id,
           title: ch.title,
-          kindLabel: `Cours · ${ch.concours === 'capes' ? 'CAPES' : 'Agrégation'}`,
+          kindLabel: `Chapitre · ${ch.concours === 'capes' ? 'CAPES' : 'Agrégation'}`,
           reason: item.reason,
-          route: { page: ch.concours, tab: 'cours', itemId: ch.id },
+          route: {
+            page: ch.concours,
+            tab: 'sommaire',
+            chapterId: ch.id,
+            chapterSection: 'accueil',
+          },
         });
         continue;
       }
@@ -75,7 +82,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
           title: rev.chapterTitle,
           kindLabel: `Fiche · ${rev.concours === 'capes' ? 'CAPES' : 'Agrégation'}`,
           reason: item.reason,
-          route: { page: rev.concours, tab: 'fiches', itemId: rev.id },
+          route: {
+            page: rev.concours,
+            tab: 'fiches',
+            chapterId: rev.chapterId,
+            chapterSection: 'fiche',
+          },
         });
         continue;
       }
@@ -86,18 +98,37 @@ export const HomeView: React.FC<HomeViewProps> = ({
           title: ex.title,
           kindLabel: `Exercice · ${ex.concours === 'capes' ? 'CAPES' : 'Agrégation'}`,
           reason: item.reason,
-          route: { page: ex.concours, tab: 'exercices', itemId: ex.id },
+          route: {
+            page: ex.concours,
+            tab: 'exercices',
+            chapterId: ex.chapterId,
+            chapterSection: 'exercices',
+            itemId: ex.id,
+          },
         });
         continue;
       }
       const demo = ALL_DEMONSTRATIONS.find((d) => d.id === item.id);
       if (demo) {
+        const primaryConcours = demo.concours[0];
+        const demoChapterId = primaryConcours
+          ? getDemoChapterIds(demo, getChaptersByConcours(primaryConcours), primaryConcours)[0]
+          : undefined;
         resolved.push({
           id: item.id,
           title: demo.title,
           kindLabel: 'Démonstration',
           reason: item.reason,
-          route: { page: 'demonstrations', tab: 'demonstrations', itemId: demo.id },
+          route:
+            primaryConcours && demoChapterId
+              ? {
+                  page: primaryConcours,
+                  tab: 'demonstrations',
+                  chapterId: demoChapterId,
+                  chapterSection: 'demonstrations',
+                  itemId: demo.id,
+                }
+              : { page: 'demonstrations', tab: 'demonstrations', itemId: demo.id },
         });
         continue;
       }
@@ -108,7 +139,13 @@ export const HomeView: React.FC<HomeViewProps> = ({
           title: method.title,
           kindLabel: `Méthode · ${method.concours === 'capes' ? 'CAPES' : 'Agrégation'}`,
           reason: item.reason,
-          route: { page: method.concours, tab: 'methodes', itemId: method.id },
+          route: {
+            page: method.concours,
+            tab: 'methodes',
+            chapterId: method.chapterId,
+            chapterSection: 'methodes',
+            itemId: method.id,
+          },
         });
         continue;
       }
@@ -129,14 +166,27 @@ export const HomeView: React.FC<HomeViewProps> = ({
   const handleDrawRandomExercise = (concours: 'capes' | 'agreg') => {
     const picked = pickRandomItem(getExercisesByConcours(concours));
     if (picked) {
-      onNavigate({ page: concours, tab: 'exercices', itemId: picked.id });
+      onNavigate({
+        page: concours,
+        tab: 'exercices',
+        chapterId: picked.chapterId,
+        chapterSection: 'exercices',
+        itemId: picked.id,
+      });
     }
   };
 
   const handleDrawRandomDemo = (concours: 'capes' | 'agreg') => {
     const picked = pickRandomItem(getDemonstrationsByConcours(concours));
     if (picked) {
-      onNavigate({ page: concours, tab: 'demonstrations', itemId: picked.id });
+      const chId = getDemoChapterIds(picked, getChaptersByConcours(concours), concours)[0];
+      onNavigate({
+        page: concours,
+        tab: 'demonstrations',
+        chapterId: chId,
+        chapterSection: chId ? 'demonstrations' : undefined,
+        itemId: picked.id,
+      });
     }
   };
 
@@ -218,7 +268,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
                 {(
                   [
-                    ['cours', 'Cours complets'],
+                    ['sommaire', 'Sommaire des chapitres'],
                     ['fiches', 'Fiches express'],
                     ['methodes', 'Méthodes'],
                     ['exercices', 'Exercices'],
@@ -248,7 +298,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
               </div>
               <button
                 type="button"
-                onClick={() => onNavigate({ page: 'capes', tab: 'cours' })}
+                data-testid="open-capes-portal"
+                onClick={() => onNavigate({ page: 'capes', tab: 'sommaire' })}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] sm:min-h-0 px-5 py-2.5 text-sm font-medium rounded-lg bg-[#1E3A8A] text-white hover:bg-[#172D6B] dark:bg-blue-500 dark:text-slate-950 dark:hover:bg-blue-400 transition-colors cursor-pointer"
               >
                 <span>Ouvrir l’espace CAPES</span>
@@ -299,7 +350,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
                 {(
                   [
-                    ['cours', 'Cours complets'],
+                    ['sommaire', 'Sommaire des chapitres'],
                     ['fiches', 'Fiches express'],
                     ['methodes', 'Méthodes'],
                     ['exercices', 'Exercices'],
@@ -329,7 +380,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
               </div>
               <button
                 type="button"
-                onClick={() => onNavigate({ page: 'agreg', tab: 'cours' })}
+                data-testid="open-agreg-portal"
+                onClick={() => onNavigate({ page: 'agreg', tab: 'sommaire' })}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] sm:min-h-0 px-5 py-2.5 text-sm font-medium rounded-lg bg-[#0F766E] text-white hover:bg-[#115E59] dark:bg-teal-500 dark:text-slate-950 dark:hover:bg-teal-400 transition-colors cursor-pointer"
               >
                 <span>Ouvrir l’espace Agrégation</span>
@@ -505,7 +557,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <button
               key={ch.id}
               type="button"
-              onClick={() => onNavigate({ page: ch.concours, tab: 'cours', itemId: ch.id })}
+              onClick={() =>
+                onNavigate({
+                  page: ch.concours,
+                  tab: 'sommaire',
+                  chapterId: ch.id,
+                  chapterSection: 'accueil',
+                })
+              }
               className="text-left p-4 sm:p-5 rounded-xl border border-stone-200 dark:border-slate-800 bg-white dark:bg-[#161D2B] hover:border-[#1E3A8A] dark:hover:border-blue-400 transition-colors flex flex-col justify-between gap-3 cursor-pointer"
             >
               <div className="space-y-1.5">
@@ -617,28 +676,39 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 <button
                   type="button"
                   onClick={() =>
-                    onNavigate({ page: method.concours, tab: 'methodes', itemId: method.id })
+                    onNavigate({
+                      page: method.concours,
+                      tab: 'methodes',
+                      chapterId: method.chapterId,
+                      chapterSection: 'methodes',
+                      itemId: method.id,
+                    })
                   }
                   className="min-h-[36px] sm:min-h-0 text-xs font-medium text-[#1E3A8A] dark:text-blue-400 hover:underline inline-flex items-center gap-1 cursor-pointer"
                 >
                   <span>Ouvrir la méthode</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
-                {method.linkedExerciseIds[0] && (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onNavigate({
-                        page: method.concours,
-                        tab: 'exercices',
-                        itemId: method.linkedExerciseIds[0],
-                      })
-                    }
-                    className="min-h-[36px] sm:min-h-0 text-xs font-medium text-zinc-700 dark:text-slate-300 hover:text-zinc-950 dark:hover:text-white hover:underline cursor-pointer"
-                  >
-                    Exercice lié →
-                  </button>
-                )}
+                {method.linkedExerciseIds[0] && (() => {
+                  const linkedEx = getExerciseById(method.linkedExerciseIds[0]);
+                  return (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onNavigate({
+                          page: linkedEx?.concours ?? method.concours,
+                          tab: 'exercices',
+                          chapterId: linkedEx?.chapterId ?? method.chapterId,
+                          chapterSection: 'exercices',
+                          itemId: method.linkedExerciseIds[0],
+                        })
+                      }
+                      className="min-h-[36px] sm:min-h-0 text-xs font-medium text-zinc-700 dark:text-slate-300 hover:text-zinc-950 dark:hover:text-white hover:underline cursor-pointer"
+                    >
+                      Exercice lié →
+                    </button>
+                  );
+                })()}
               </div>
             </div>
           ))}

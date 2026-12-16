@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { BookMarked, Moon, Sun } from 'lucide-react';
+import { ArrowLeft, BookMarked, ChevronRight, Moon, Sun } from 'lucide-react';
 import { CONCOURS_META } from '../data/concoursMeta';
 import {
   ALL_FORMULAIRES,
@@ -14,6 +14,7 @@ import {
 import type {
   AcademicLevel,
   AppRoute,
+  ChapterSection,
   ConcoursId,
   ConcoursTab,
   DifficultyLevel,
@@ -27,10 +28,17 @@ import {
   groupExercisesByChapter,
   groupMethodsByChapter,
 } from '../utils/chapterGrouping';
+import {
+  buildChapterBundle,
+  groupChaptersByCanonicalDomain,
+  type ConcoursCorpusSlice,
+} from '../utils/notionDirectory';
 import { computeProgressStats } from '../utils/progressStore';
 import { filterDemonstrations, filterExercises } from '../utils/searchAndFilter';
 import { filterOralLessonsByQuery, type FontScale } from '../utils/studyTools';
 import type { LatexStudioDoc } from './LatexStudioModal';
+import { ChapterHubView } from './concours/ChapterHubView';
+import { ConcoursDirectoryView } from './concours/ConcoursDirectoryView';
 import { CourseTabView } from './concours/CourseTabView';
 import { RevisionTabView } from './concours/RevisionTabView';
 import { MethodsTabView } from './concours/MethodsTabView';
@@ -41,6 +49,8 @@ import { OralsTabView } from './concours/OralsTabView';
 interface ConcoursSpaceViewProps {
   concours: ConcoursId;
   activeTab: ConcoursTab;
+  chapterId?: string;
+  chapterSection?: ChapterSection;
   targetItemId?: string;
   progress: ProgressMap;
   darkMode: boolean;
@@ -55,9 +65,21 @@ interface ConcoursSpaceViewProps {
   onOpenFormulaire: (formulaireId: string) => void;
 }
 
+const TAB_LABELS: Record<ConcoursTab, string> = {
+  sommaire: 'Sommaire des chapitres',
+  cours: 'Cours complets',
+  fiches: 'Fiches express',
+  methodes: 'Fiches méthodes',
+  exercices: 'Banque d’exercices',
+  demonstrations: 'Démonstrations',
+  oraux: 'Oraux & Leçons',
+};
+
 export const ConcoursSpaceView: React.FC<ConcoursSpaceViewProps> = ({
   concours,
   activeTab,
+  chapterId,
+  chapterSection,
   targetItemId,
   progress,
   darkMode,
@@ -79,9 +101,39 @@ export const ConcoursSpaceView: React.FC<ConcoursSpaceViewProps> = ({
   const demonstrations = useMemo(() => getDemonstrationsByConcours(concours), [concours]);
   const oralLessons = useMemo(() => getOralLessonsByConcours(concours), [concours]);
 
+  const corpusSlice: ConcoursCorpusSlice = useMemo(
+    () => ({
+      concours,
+      chapters,
+      revisions,
+      methods,
+      exercises,
+      demonstrations,
+      oralLessons,
+    }),
+    [concours, chapters, revisions, methods, exercises, demonstrations, oralLessons]
+  );
+
+  const orderedChapters = useMemo(
+    () => groupChaptersByCanonicalDomain(concours, chapters).flatMap((d) => d.chapters),
+    [concours, chapters]
+  );
+
+  const hubChapter = useMemo(
+    () => (chapterId ? chapters.find((c) => c.id === chapterId) : undefined),
+    [chapterId, chapters]
+  );
+
+  const hubBundle = useMemo(
+    () => (hubChapter ? buildChapterBundle(hubChapter, corpusSlice, progress) : undefined),
+    [hubChapter, corpusSlice, progress]
+  );
+
+  const allConcoursItemIds = useMemo(() => getAllConcoursItemIds(concours), [concours]);
+
   const stats = useMemo(
-    () => computeProgressStats(progress, getAllConcoursItemIds(concours)),
-    [progress, concours]
+    () => computeProgressStats(progress, allConcoursItemIds),
+    [progress, allConcoursItemIds]
   );
 
   // Course & Revision selected chapter + level filter
@@ -375,15 +427,34 @@ export const ConcoursSpaceView: React.FC<ConcoursSpaceViewProps> = ({
       ? filteredRevisions[activeRevisionIdx + 1]
       : undefined;
 
-  const handleOpenCourse = (chapterId: string) => {
-    setSelectedChapterId(chapterId);
-    onNavigate({ page: concours, tab: 'cours', itemId: chapterId });
+  const handleOpenChapterHome = (targetChapterId: string) => {
+    onNavigate({
+      page: concours,
+      tab: 'sommaire',
+      chapterId: targetChapterId,
+      chapterSection: 'accueil',
+    });
   };
 
-  const handleOpenRevision = (chapterId: string) => {
-    const revId = `rev-${chapterId}`;
+  const handleOpenCourse = (targetChapterId: string) => {
+    setSelectedChapterId(targetChapterId);
+    onNavigate({
+      page: concours,
+      tab: 'cours',
+      chapterId: targetChapterId,
+      chapterSection: 'cours',
+    });
+  };
+
+  const handleOpenRevision = (targetChapterId: string) => {
+    const revId = `rev-${targetChapterId}`;
     setSelectedRevisionId(revId);
-    onNavigate({ page: concours, tab: 'fiches', itemId: revId });
+    onNavigate({
+      page: concours,
+      tab: 'fiches',
+      chapterId: targetChapterId,
+      chapterSection: 'fiche',
+    });
   };
 
   const handleSelectRevision = (revisionId: string) => {
@@ -392,16 +463,108 @@ export const ConcoursSpaceView: React.FC<ConcoursSpaceViewProps> = ({
   };
 
   const handleJumpToChapterTab = (
-    chapterId: string,
+    targetChapterId: string,
     tab: 'methodes' | 'exercices' | 'demonstrations',
     itemId: string
   ) => {
-    setChapterFilter(chapterId);
-    onNavigate({ page: concours, tab, itemId });
+    setChapterFilter(targetChapterId);
+    onNavigate({
+      page: concours,
+      tab,
+      chapterId: targetChapterId,
+      chapterSection: tab,
+      itemId,
+    });
   };
 
+  // Level 3: Dedicated Notion Landing Hub + Internal Chapter Resource Tabs
+  if (hubBundle) {
+    return (
+      <ChapterHubView
+        concours={concours}
+        bundle={hubBundle}
+        orderedChapters={orderedChapters}
+        activeSection={chapterSection ?? 'accueil'}
+        targetItemId={targetItemId}
+        progress={progress}
+        darkMode={darkMode}
+        fontScale={fontScale}
+        onSetFontScale={onSetFontScale}
+        onToggleDarkMode={onToggleDarkMode}
+        onSetStatus={onSetStatus}
+        onToggleBookmark={onToggleBookmark}
+        onNavigate={onNavigate}
+        onOpenLatexStudio={onOpenLatexStudio}
+        onExportPdf={onExportPdf}
+        onOpenFormulaire={onOpenFormulaire}
+      />
+    );
+  }
+
+  // Level 2: Concours Directory / Sommaire grouped by Bibm@th canonical domains
+  if (activeTab === 'sommaire') {
+    return (
+      <ConcoursDirectoryView
+        concours={concours}
+        slice={corpusSlice}
+        allConcoursItemIds={allConcoursItemIds}
+        progress={progress}
+        darkMode={darkMode}
+        onToggleDarkMode={onToggleDarkMode}
+        onNavigate={onNavigate}
+        onOpenFormulaire={onOpenFormulaire}
+      />
+    );
+  }
+
+  // Transversal Concours Views (Oraux, Démonstrations, Exercices, Méthodes, Fiches, Cours)
   return (
     <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6 sm:space-y-7">
+      {/* Breadcrumb + Return to Sommaire */}
+      <div className="no-print flex flex-wrap items-center justify-between gap-2.5">
+        <nav aria-label="Fil d’Ariane" className="text-xs text-zinc-500 dark:text-slate-400">
+          <ol className="flex flex-wrap items-center gap-1.5">
+            <li>
+              <button
+                type="button"
+                onClick={() => onNavigate({ page: 'home', tab: 'sommaire' })}
+                className="hover:text-zinc-900 dark:hover:text-white hover:underline cursor-pointer"
+              >
+                Accueil
+              </button>
+            </li>
+            <li aria-hidden="true">
+              <ChevronRight className="w-3.5 h-3.5" />
+            </li>
+            <li>
+              <button
+                type="button"
+                onClick={() => onNavigate({ page: concours, tab: 'sommaire' })}
+                className="hover:text-zinc-900 dark:hover:text-white hover:underline cursor-pointer"
+              >
+                {meta.shortName}
+              </button>
+            </li>
+            <li aria-hidden="true">
+              <ChevronRight className="w-3.5 h-3.5" />
+            </li>
+            <li aria-current="page" className="font-medium text-zinc-900 dark:text-slate-100">
+              {TAB_LABELS[activeTab]}
+            </li>
+          </ol>
+        </nav>
+
+        <button
+          type="button"
+          data-testid="transversal-back-to-sommaire"
+          onClick={() => onNavigate({ page: concours, tab: 'sommaire' })}
+          className="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 text-xs font-medium rounded-lg border border-stone-300 dark:border-slate-700 bg-white dark:bg-[#161D2B] text-zinc-800 dark:text-slate-200 hover:bg-stone-100 dark:hover:bg-slate-800 transition-colors cursor-pointer whitespace-nowrap"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+          <span>Tous les chapitres</span>
+        </button>
+      </div>
+
       {/* Compact Concours Header */}
       <section className="space-y-3.5 sm:space-y-4 pb-4 sm:pb-5 border-b border-stone-200 dark:border-slate-800">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
@@ -493,11 +656,11 @@ export const ConcoursSpaceView: React.FC<ConcoursSpaceViewProps> = ({
           </div>
         </div>
 
-        {/* 6-Tab Workspace Bar */}
+        {/* Transversal Workspace Bar */}
         <div
           ref={tablistRef}
           role="tablist"
-          aria-label={`Sections de révision ${meta.shortName}`}
+          aria-label={`Vues transversales ${meta.shortName}`}
           className="no-print flex items-center gap-1 p-1 rounded-lg bg-[#F1EFE9] dark:bg-slate-900 border border-stone-200 dark:border-slate-800 overflow-x-auto no-scrollbar lg:flex-wrap"
         >
           {tabs.map((t) => {
@@ -601,6 +764,7 @@ export const ConcoursSpaceView: React.FC<ConcoursSpaceViewProps> = ({
           progress={progress}
           onSetChapterFilter={setChapterFilter}
           onSetDomainFilter={setDomainFilter}
+          onOpenChapterHome={handleOpenChapterHome}
           onOpenRevision={handleOpenRevision}
           onOpenCourse={handleOpenCourse}
           onSetStatus={onSetStatus}
@@ -638,6 +802,7 @@ export const ConcoursSpaceView: React.FC<ConcoursSpaceViewProps> = ({
             setMasteryFilter('all');
             setExerciseQuery('');
           }}
+          onOpenChapterHome={handleOpenChapterHome}
           onOpenRevision={handleOpenRevision}
           onOpenCourse={handleOpenCourse}
           onSetStatus={onSetStatus}
@@ -668,6 +833,7 @@ export const ConcoursSpaceView: React.FC<ConcoursSpaceViewProps> = ({
             setExigFilter('all');
             setDemoQuery('');
           }}
+          onOpenChapterHome={handleOpenChapterHome}
           onOpenRevision={handleOpenRevision}
           onOpenCourse={handleOpenCourse}
           onSetStatus={onSetStatus}

@@ -338,7 +338,20 @@ export const DemonstrationsArchiveView: React.FC<DemonstrationsArchiveViewProps>
                     <span>{items.length}</span>
                   </div>
                   <h2 className="font-editorial text-lg sm:text-xl font-semibold text-zinc-950 dark:text-white leading-snug">
-                    <MathText text={chapter.title} as="span" />
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onNavigate({
+                          page: chapter.concours,
+                          tab: 'sommaire',
+                          chapterId: chapter.id,
+                          chapterSection: 'accueil',
+                        })
+                      }
+                      className="text-left hover:text-[#1E3A8A] dark:hover:text-blue-400 hover:underline cursor-pointer"
+                    >
+                      <MathText text={chapter.title} as="span" />
+                    </button>
                   </h2>
                 </div>
 
@@ -346,16 +359,40 @@ export const DemonstrationsArchiveView: React.FC<DemonstrationsArchiveViewProps>
                   <button
                     type="button"
                     onClick={() =>
-                      onNavigate({ page: chapter.concours, tab: 'fiches', itemId: `rev-${chapter.id}` })
+                      onNavigate({
+                        page: chapter.concours,
+                        tab: 'sommaire',
+                        chapterId: chapter.id,
+                        chapterSection: 'accueil',
+                      })
                     }
                     className="min-h-[36px] sm:min-h-0 text-xs font-medium text-zinc-700 dark:text-slate-300 hover:text-zinc-950 dark:hover:text-white hover:underline cursor-pointer"
                   >
-                    Résumé
+                    Accueil notion
                   </button>
                   <button
                     type="button"
                     onClick={() =>
-                      onNavigate({ page: chapter.concours, tab: 'cours', itemId: chapter.id })
+                      onNavigate({
+                        page: chapter.concours,
+                        tab: 'fiches',
+                        chapterId: chapter.id,
+                        chapterSection: 'fiche',
+                      })
+                    }
+                    className="min-h-[36px] sm:min-h-0 text-xs font-medium text-zinc-700 dark:text-slate-300 hover:text-zinc-950 dark:hover:text-white hover:underline cursor-pointer"
+                  >
+                    Fiche
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onNavigate({
+                        page: chapter.concours,
+                        tab: 'cours',
+                        chapterId: chapter.id,
+                        chapterSection: 'cours',
+                      })
                     }
                     className="min-h-[36px] sm:min-h-0 inline-flex items-center gap-1 text-xs font-medium text-[#1E3A8A] dark:text-blue-400 hover:underline cursor-pointer"
                   >

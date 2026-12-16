@@ -30,6 +30,8 @@ export interface GlobalSearchResult {
   concours: ConcoursId | 'commun';
   targetPage: 'capes' | 'agreg' | 'demonstrations';
   targetTab: ConcoursTab;
+  chapterId?: string;
+  chapterSection?: 'accueil' | 'cours' | 'fiche' | 'methodes' | 'exercices' | 'demonstrations' | 'oraux';
 }
 
 export interface SearchableCorpus {
@@ -59,12 +61,14 @@ export function searchCorpus(corpus: SearchableCorpus, query: string, limit = 24
       results.push({
         id: ch.id,
         kind: 'cours',
-        kindLabel: 'Cours complet',
+        kindLabel: 'Notion & Cours',
         title: ch.title,
         subtitle: `${ch.concours === 'capes' ? 'CAPES Externe' : 'Agrégation Interne'} · ${ch.domain}`,
         concours: ch.concours,
         targetPage: ch.concours,
         targetTab: 'cours',
+        chapterId: ch.id,
+        chapterSection: 'accueil',
       });
     }
   }
@@ -75,12 +79,14 @@ export function searchCorpus(corpus: SearchableCorpus, query: string, limit = 24
       results.push({
         id: sheet.id,
         kind: 'fiche',
-        kindLabel: 'Fiche de révision',
+        kindLabel: 'Fiche express',
         title: sheet.title,
         subtitle: `${sheet.concours === 'capes' ? 'CAPES Externe' : 'Agrégation Interne'} · ${sheet.domain}`,
         concours: sheet.concours,
         targetPage: sheet.concours,
         targetTab: 'fiches',
+        chapterId: sheet.chapterId,
+        chapterSection: 'fiche',
       });
     }
   }
@@ -97,6 +103,8 @@ export function searchCorpus(corpus: SearchableCorpus, query: string, limit = 24
         concours: m.concours,
         targetPage: m.concours,
         targetTab: 'methodes',
+        chapterId: m.chapterId,
+        chapterSection: 'methodes',
       });
     }
   }
@@ -113,6 +121,8 @@ export function searchCorpus(corpus: SearchableCorpus, query: string, limit = 24
         concours: ex.concours,
         targetPage: ex.concours,
         targetTab: 'exercices',
+        chapterId: ex.chapterId,
+        chapterSection: 'exercices',
       });
     }
   }
@@ -120,6 +130,10 @@ export function searchCorpus(corpus: SearchableCorpus, query: string, limit = 24
   for (const demo of corpus.demonstrations) {
     const hay = `${demo.title} ${demo.domain} ${demo.statement} ${demo.keyIdea} ${demo.linkedLessonCodes.join(' ')}`;
     if (matchesAll(hay)) {
+      const primaryChapterId = demo.chapterIds?.[0];
+      const primaryChapter = primaryChapterId
+        ? corpus.chapters.find((c) => c.id === primaryChapterId)
+        : undefined;
       results.push({
         id: demo.id,
         kind: 'demonstration',
@@ -127,8 +141,10 @@ export function searchCorpus(corpus: SearchableCorpus, query: string, limit = 24
         title: demo.title,
         subtitle: `${demo.concours.map((c) => (c === 'capes' ? 'CAPES' : 'Agrég. interne')).join(' & ')} · ${demo.domain}`,
         concours: demo.concours.length === 2 ? 'commun' : demo.concours[0],
-        targetPage: 'demonstrations',
+        targetPage: primaryChapter ? primaryChapter.concours : 'demonstrations',
         targetTab: 'demonstrations',
+        chapterId: primaryChapter?.id,
+        chapterSection: primaryChapter ? 'demonstrations' : undefined,
       });
     }
   }

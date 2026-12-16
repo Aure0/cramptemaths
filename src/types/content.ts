@@ -3,8 +3,18 @@ export type ConcoursId = 'capes' | 'agreg';
 export type AcademicLevel = 'L1' | 'L2' | 'L3' | 'Secondaire / Didactique';
 
 export type ConcoursTab =
+  | 'sommaire'
   | 'cours'
   | 'fiches'
+  | 'methodes'
+  | 'exercices'
+  | 'demonstrations'
+  | 'oraux';
+
+export type ChapterSection =
+  | 'accueil'
+  | 'cours'
+  | 'fiche'
   | 'methodes'
   | 'exercices'
   | 'demonstrations'
@@ -201,6 +211,8 @@ export type ProgressMap = Record<string, ItemProgress>;
 export interface AppRoute {
   page: TopPage;
   tab: ConcoursTab;
+  chapterId?: string;
+  chapterSection?: ChapterSection;
   itemId?: string;
 }
 

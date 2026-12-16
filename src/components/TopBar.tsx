@@ -22,7 +22,10 @@ export const TopBar: React.FC<TopBarProps> = ({ route, onNavigate, onOpenSearch 
 
   const handleNavClick = (e: React.MouseEvent, page: TopPage) => {
     e.preventDefault();
-    onNavigate({ page, tab: 'cours' });
+    onNavigate({
+      page,
+      tab: page === 'demonstrations' ? 'demonstrations' : 'sommaire',
+    });
     setMobileOpen(false);
   };
 
@@ -45,7 +48,10 @@ export const TopBar: React.FC<TopBarProps> = ({ route, onNavigate, onOpenSearch 
         >
           {NAV_ITEMS.map((item) => {
             const active = route.page === item.page;
-            const href = serializeHashRoute({ page: item.page, tab: 'cours' });
+            const href = serializeHashRoute({
+              page: item.page,
+              tab: item.page === 'demonstrations' ? 'demonstrations' : 'sommaire',
+            });
             return (
               <a
                 key={item.page}
@@ -97,7 +103,10 @@ export const TopBar: React.FC<TopBarProps> = ({ route, onNavigate, onOpenSearch 
         >
           {NAV_ITEMS.map((item) => {
             const active = route.page === item.page;
-            const href = serializeHashRoute({ page: item.page, tab: 'cours' });
+            const href = serializeHashRoute({
+              page: item.page,
+              tab: item.page === 'demonstrations' ? 'demonstrations' : 'sommaire',
+            });
             return (
               <a
                 key={item.page}

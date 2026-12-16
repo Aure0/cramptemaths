@@ -33,6 +33,7 @@ interface ExercisesTabViewProps {
   onSetMasteryFilter: (val: 'all' | MasteryStatus | 'bookmarked') => void;
   onSetExerciseQuery: (val: string) => void;
   onResetFilters: () => void;
+  onOpenChapterHome: (chapterId: string) => void;
   onOpenRevision: (chapterId: string) => void;
   onOpenCourse: (chapterId: string) => void;
   onSetStatus: (id: string, status: MasteryStatus) => void;
@@ -63,6 +64,7 @@ export const ExercisesTabView: React.FC<ExercisesTabViewProps> = ({
   onSetMasteryFilter,
   onSetExerciseQuery,
   onResetFilters,
+  onOpenChapterHome,
   onOpenRevision,
   onOpenCourse,
   onSetStatus,
@@ -230,6 +232,7 @@ export const ExercisesTabView: React.FC<ExercisesTabViewProps> = ({
                 concours={concours}
                 accentText={accentText}
                 countLabel={`${items.length} exercice${items.length > 1 ? 's' : ''}`}
+                onOpenChapterHome={onOpenChapterHome}
                 onOpenRevision={onOpenRevision}
                 onOpenCourse={onOpenCourse}
               />
